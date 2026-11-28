@@ -238,7 +238,7 @@
    "art": "Versuch",
    "status": "direktlink",
    "adresse": "alpha/theorie/khipu/",
-   "kurz": "Versuch (28.11.2026): das Khipu der Theorie als Zugang zu den Zetteln; je Zettel eine Schnur mit geknoteter Nummer, Nebenschnüre als Verweise; Antippen öffnet den Zettel."
+   "kurz": "Versuch (28.11.2026): das Khipu der Theorie als Zugang zu den Zetteln; je Zettel eine Schnur mit geknoteter Nummer, Nebenschnüre als Verweise; Antippen öffnet den Zettel. Verlinkt auf Epsilon."
   },
   {
    "id": "the-fictory",
@@ -578,7 +578,7 @@
    "art": "Übersicht",
    "status": "direktlink",
    "adresse": "epsilon/",
-   "kurz": "Aktuelle Projekte: Formen, Theorie, Stimme und Hochrendern."
+   "kurz": "Aktuelle Projekte: Formen, Theorie (Probeseite und Khipu), Stimme und Hochrendern."
   },
   {
    "id": "bisher",
