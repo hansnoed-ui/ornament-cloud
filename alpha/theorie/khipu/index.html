@@ -15,11 +15,12 @@
 <body>
 <canvas id="khipu" aria-hidden="true"></canvas>
 <p class="heim"><a href="../">Theorie der Kunst</a></p>
-<p class="hinweis" id="hinweis">Ziehen dreht das Khipu · Eine Schnur antippen</p>
+<p class="hinweis" id="hinweis">Ziehen dreht und neigt · Zwei Finger zoomen und verschieben · Schnur antippen</p>
 <button class="lesen" id="lesen" type="button" aria-expanded="false" aria-controls="legende">Wie liest man das?</button>
 <div class="legende" id="legende" hidden>
   <p>Ein Khipu ist die Knotenschrift der Anden. Hier zeichnet es die Theorie auf.</p>
   <p><b>Jede Schnur</b> ist ein Zettel, die Farbe zeigt den Bereich.<br><b>Knoten oben</b> zählen den Bereich, <b>der Knoten unten</b> den Zettel: ein langer Knoten mit so vielen Windungen, bei 1 ein Achterknoten.<br><b>Nebenschnüre</b> sind Verweise, in der Farbe des Ziels.</p>
+  <p>Ein Finger dreht und neigt, zwei Finger zoomen und verschieben. Doppeltipp stellt die Ansicht zurück.</p>
 </div>
 <section class="blatt" id="blatt" aria-live="polite" hidden>
   <button class="zu" id="zu" type="button" aria-label="Schliessen">×</button>
@@ -31,6 +32,6 @@
 </section>
 <nav class="liste" id="liste" aria-label="Alle Zettel"></nav>
 <script type="importmap">{ "imports": { "three": "../../../vendor/three-0.185.1/three.module.min.js", "three/addons/": "../../../vendor/three-0.185.1/addons/" } }</script>
-<script type="module" src="khipu.js?v=1"></script>
+<script type="module" src="khipu.js?v=2"></script>
 </body>
 </html>

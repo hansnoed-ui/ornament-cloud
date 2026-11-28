@@ -23,6 +23,14 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   die Inschrift 7/1 (`inschrift.mjs`). Das Band ist ein dichtes Netz (1,4 mm), dessen Höhe jedes Bild gesetzt wird.
 - `granit.py`: schwarzer, polierter Granit mit Zettel 3/4 und Signet in Blattgold (`tafel.mjs`), die Rotunde spiegelt sich.
 
+- `garn.py`: Baustein für Garn (Zwirn aus Einzelfäden, Faserrichtung, Flaum aus Haarkurven), für Khipu, Webstuhl und Draht.
+- `khipu.py`: Khipu der Theorie (53 Schnüre, 134 Nebenschnüre, Knoten in der Zählweise der Inka, Hauptschnur als Signet). Zweite
+  Fassung 58 s: Flug an einer Schnur hinab, langsames Lesen von drei Schnüren, Spirale nach oben zum Zeichen. `--spur` schreibt die
+  Bildorte der Schnüre; `beschriften.py` legt damit die Lesehilfe über den Film. Daten: `zettel.mjs` → `daten/zettel.json`.
+- `webstuhl.py`, `muster.py`: Schussrips, 64 Kettfäden, 392 Schüsse, Stufenmuster mit eingewobenem Satz von Zettel 3/2.
+- `schlaufen.py`: Schlaufenkörper des Signets (zu Ruth Asawa, `docs/asawa.md`): ein Draht, Reihe um Reihe zu Maschen verhängt, die
+  äussere Form geht unten in die innere über; heller Raum, der Schatten als zweites Werk.
+
 ## Lehren (28. November 2026)
 
 - Ein Block unter einer gravierten Platte darf nicht bis knapp unter die Oberfläche reichen: seine Deckfläche füllt jede Kerbe wie

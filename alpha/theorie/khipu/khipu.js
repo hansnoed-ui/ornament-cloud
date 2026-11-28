@@ -2,7 +2,8 @@
 // in neun Gruppen (Bereiche) an einer Hauptschnur, die im Grundriss der Re-entry-Schlaufe des Signets folgt. Die Knoten tragen die
 // Nummer in der Zählweise der Inka: oben einfache Knoten für den Bereich (Zehnerstelle), unten für den Zettel ein langer Knoten mit so
 // vielen Windungen, bei 1 ein Achterknoten (Einerstelle). Je Verweis hängt eine dünnere Nebenschnur in der Farbe des Zielbereichs.
-// Ziehen dreht das Khipu, Antippen wählt eine Schnur: ihr Zettel erscheint unten, die Schnüre ihrer Verweise bleiben hell.
+// Ein Finger dreht und neigt das Khipu, zwei Finger zoomen und verschieben, Antippen wählt eine Schnur: ihr Zettel erscheint unten,
+// die Schnüre ihrer Verweise bleiben hell. Doppeltipp stellt die Ansicht zurück.
 // Für das Telefon gebaut: einfache Körper statt gezwirnter Fäden (der Film dazu ist mit Blender gerechnet, src/videos/src/gpu/khipu.py).
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -106,16 +107,20 @@ function start() {
     schnuere.push({ halter, kurs, teile, winkel: Math.atan2(p.x, p.z), phase: zuf(2) * 6.28, staerke: 0.7 + 0.6 * zuf(4), hell: 1 });
   });
 
-  // Blick: leicht von oben; im Hochformat steht das Khipu im oberen Teil, unten bleibt Platz für das Blatt
-  let nah = 0, nahZiel = 0;
+  // Blick: frei beweglich (Christian: «Ich möchte die Installation in alle Richtungen bewegen können, und zoomen»).
+  // Gedreht wird das Khipu selbst (dreh); die Kamera neigt sich (neig), kommt näher (zoom) und verschiebt den Blickpunkt (versatz).
+  let nah = 0, nahZiel = 0, neig = 0.2, zoom = 1, vx = 0, vy = 0, vZurueck = false, abstand = 1;
+  const NEIG0 = 0.2;
   function groesse() {
     const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false); kamera.aspect = w / h; kamera.updateProjectionMatrix();
   }
   function blick() {
     const hoch = kamera.aspect < 1, halb = Math.tan((kamera.fov / 2) * Math.PI / 180), breit = 0.40 / (halb * kamera.aspect), tief = 0.50 / halb;
-    const d = (hoch ? breit : Math.max(breit, tief)) * (1 - (hoch ? 0.1 : -0.12) * nah);
+    const d = (hoch ? breit : Math.max(breit, tief)) * (1 - (hoch ? 0.1 : -0.12) * nah) * zoom; abstand = d;
     // im Hochformat steht das Khipu im oberen Teil; ist ein Zettel gewählt, rückt es über das Blatt
-    kamera.position.set(0, 0.2 * d, d); kamera.lookAt(0, hoch ? -0.27 - halb * d * (0.16 + 0.34 * nah) : -0.27 - halb * d * 0.3 * nah, 0);
+    const yb = (hoch ? -0.27 - halb * d * (0.16 + 0.34 * nah) : -0.27 - halb * d * 0.3 * nah) * Math.cos(neig) ** 2;
+    const c = Math.cos(neig), sn = Math.sin(neig), zx = vx, zy = yb + vy * c, zz = -vy * sn;      // Blickpunkt: Grundpunkt plus Verschiebung in der Bildebene
+    kamera.position.set(zx, zy + d * sn, zz + d * c); kamera.up.set(0, c, -sn); kamera.lookAt(zx, zy, zz);
   }
   addEventListener('resize', groesse); groesse();
 
@@ -131,6 +136,7 @@ function start() {
     const v = $('b-verweise'); v.textContent = '';
     for (const id of z.v) { const kn = document.createElement('button'); kn.type = 'button'; kn.innerHTML = '<i></i>'; kn.firstChild.style.background = FARBE[ZETTEL[NR[id]].b]; kn.append(id + ' ' + ZETTEL[NR[id]].kurz); kn.addEventListener('click', () => waehle(NR[id])); v.appendChild(kn); }
     // die Schnur nach vorn drehen (auf dem kürzeren Weg)
+    vZurueck = true;                       // die gewählte Schnur kommt in die Mitte
     let ziel = -schnuere[nr].winkel; while (ziel - dreh > Math.PI) ziel -= 2 * Math.PI; while (ziel - dreh < -Math.PI) ziel += 2 * Math.PI; drehZiel = ziel; schwung = 0;
     if (!ausHash) history.replaceState(null, '', '#z-' + z.id.replace('/', '-'));
   }
@@ -138,19 +144,44 @@ function start() {
   $('lesen').addEventListener('click', () => { const l = $('legende'); l.hidden = !l.hidden; $('lesen').setAttribute('aria-expanded', String(!l.hidden)); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('legende').hidden) $('lesen').click(); else waehle(-1); } });
 
-  // Ziehen dreht, Antippen wählt
-  const strahl = new T.Raycaster(), maus = new T.Vector2(); let zug = null;
-  cv.addEventListener('pointerdown', (e) => { zug = { x: e.clientX, x0: e.clientX, y0: e.clientY, t: performance.now() }; cv.setPointerCapture?.(e.pointerId); cv.style.cursor = 'grabbing'; });
-  cv.addEventListener('pointermove', (e) => { if (!zug) return; const dx = e.clientX - zug.x; zug.x = e.clientX; dreh += dx * 0.006; schwung = dx * 0.006 * 60; drehZiel = null; $('hinweis').style.opacity = 0; });
-  cv.addEventListener('pointerup', (e) => {
-    cv.style.cursor = 'grab'; if (!zug) return;
-    const tipp = Math.hypot(e.clientX - zug.x0, e.clientY - zug.y0) < 8 && performance.now() - zug.t < 400; zug = null;
+  // Ein Finger dreht und neigt, zwei Finger zoomen und verschieben, Antippen wählt, Doppeltipp stellt die Ansicht zurück.
+  // Mit der Maus: Ziehen dreht und neigt, Rad zoomt, rechte Taste (oder Umschalt) verschiebt.
+  const strahl = new T.Raycaster(), maus = new T.Vector2(), finger = new Map(); let zug = null, geste = null, letzterTipp = 0;
+  const klemm = (x, a, b) => Math.max(a, Math.min(b, x));
+  const schiebe = (dx, dy) => { const m = (2 * abstand * Math.tan((kamera.fov / 2) * Math.PI / 180)) / cv.clientHeight; vx = klemm(vx - dx * m, -0.7, 0.7); vy = klemm(vy + dy * m, -0.7, 0.7); vZurueck = false; };
+  function zurueck() { neig = NEIG0; zoom = 1; vZurueck = true; }
+  cv.addEventListener('contextmenu', (e) => e.preventDefault());
+  cv.addEventListener('pointerdown', (e) => {
+    finger.set(e.pointerId, { x: e.clientX, y: e.clientY }); cv.setPointerCapture?.(e.pointerId); cv.style.cursor = 'grabbing';
+    if (finger.size === 1) zug = { x0: e.clientX, y0: e.clientY, t: performance.now(), mehr: false, schieben: e.button === 2 || e.shiftKey };
+    else if (zug) zug.mehr = true;
+    if (finger.size === 2) { const [p, q] = [...finger.values()]; geste = { weite: Math.hypot(p.x - q.x, p.y - q.y), mx: (p.x + q.x) / 2, my: (p.y + q.y) / 2 }; }
+  });
+  cv.addEventListener('pointermove', (e) => {
+    const f = finger.get(e.pointerId); if (!f) return;
+    const dx = e.clientX - f.x, dy = e.clientY - f.y; f.x = e.clientX; f.y = e.clientY; $('hinweis').style.opacity = 0;
+    if (finger.size === 1 && zug) {
+      if (zug.schieben) schiebe(dx, dy);
+      else { dreh += dx * 0.006; schwung = dx * 0.006 * 60; drehZiel = null; neig = klemm(neig + dy * 0.005, -0.45, 1.5); }
+    } else if (finger.size === 2 && geste) {
+      const [p, q] = [...finger.values()], weite = Math.hypot(p.x - q.x, p.y - q.y), mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+      if (weite > 10 && geste.weite > 10) zoom = klemm(zoom * geste.weite / weite, 0.22, 1.9);
+      schiebe(mx - geste.mx, my - geste.my); geste = { weite, mx, my }; schwung = 0; drehZiel = null;
+    }
+  });
+  function los(e) {
+    const f = finger.get(e.pointerId); finger.delete(e.pointerId); if (finger.size < 2) geste = null;
+    if (finger.size) return;
+    cv.style.cursor = 'grab'; const z = zug; zug = null; if (!f || !z || e.type === 'pointercancel') return;
+    const tipp = !z.mehr && Math.hypot(e.clientX - z.x0, e.clientY - z.y0) < 8 && performance.now() - z.t < 400;
     if (!tipp) return;
+    const jetzt = performance.now(); if (jetzt - letzterTipp < 320) { letzterTipp = 0; zurueck(); return; } letzterTipp = jetzt;
     schwung = 0; maus.set((e.clientX / cv.clientWidth) * 2 - 1, -(e.clientY / cv.clientHeight) * 2 + 1); strahl.setFromCamera(maus, kamera);
     const treffer = strahl.intersectObjects(greifer, false);
     waehle(treffer.length ? treffer[0].object.userData.nr : -1);
-  });
-  cv.addEventListener('pointercancel', () => { zug = null; cv.style.cursor = 'grab'; });
+  }
+  cv.addEventListener('pointerup', los); cv.addEventListener('pointercancel', los);
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); zoom = klemm(zoom * Math.exp(e.deltaY * 0.0012), 0.22, 1.9); $('hinweis').style.opacity = 0; }, { passive: false });
 
   function ausAdresse() { const m = /^#z-(\d)-(\d+)$/.exec(location.hash); if (m && NR[m[1] + '/' + m[2]] !== undefined) waehle(NR[m[1] + '/' + m[2]], true); }
   addEventListener('hashchange', ausAdresse); ausAdresse();
@@ -159,7 +190,8 @@ function start() {
   function bild(t) {
     const dt = Math.min(0.05, (t - zuletzt) / 1000 || 0.016); zuletzt = t;
     if (drehZiel !== null) dreh += (drehZiel - dreh) * Math.min(1, dt * 4);
-    else if (!zug) { dreh += schwung * dt; if (gewaehlt < 0 && !ruhig) schwung += (0.1 - schwung) * dt * 0.6; else schwung *= 1 - Math.min(1, dt * 2.5); }
+    else if (!finger.size) { dreh += schwung * dt; if (gewaehlt < 0 && !ruhig) schwung += (0.1 - schwung) * dt * 0.6; else schwung *= 1 - Math.min(1, dt * 2.5); }
+    if (vZurueck) { vx += (0 - vx) * Math.min(1, dt * 5); vy += (0 - vy) * Math.min(1, dt * 5); }
     khipu.rotation.y = dreh; nah += (nahZiel - nah) * Math.min(1, dt * 3); blick();
     const s = t / 1000;
     for (const sn of schnuere) {
