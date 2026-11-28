@@ -10,7 +10,8 @@
 #     Zettel 3/4 liest sich also als 34;
 #   - je Verweis eine dünnere Nebenschnur in der Farbe des Zielbereichs, mit der Nummer des Ziels geknotet (134 Verweise).
 # Die Hauptschnur folgt im Grundriss der Re-entry-Schlaufe des Signets (r = 0,45 + cos t): von der Seite eine hängende Installation,
-# von oben das Zeichen von ornament.cloud. Film, 30 s: nah an den Knoten entlang, zurück in den Raum, am Ende der Blick von oben.
+# von oben das Zeichen von ornament.cloud. Film, 58 s: ein Flug an einer Schnur hinab, langsames Lesen von vier Schnüren, dann zurück in
+# den Raum und in der Spirale nach oben bis zum Blick auf das Zeichen.
 # Garn: Zwirn mit Faserrichtung und Flaum (garn.py). Farben nach Naturfarbstoffen der Anden (Cochenille, Indigo, Naturtöne der
 # Kamelidenwolle und Baumwolle) *(G)*; keine Nachbildung eines bestimmten überlieferten Khipu.
 #   blender -b -P khipu.py -- --bilder 1-900 --aus /w/khipu/f
@@ -31,7 +32,7 @@ ap.add_argument('--daten', default=os.path.join(os.path.dirname(os.path.abspath(
 ap.add_argument('--flaum', type=float, default=1.0)   # 0 = ohne Härchen (schnelle Probe)
 ap.add_argument('--spur', default='')                 # statt zu rechnen: Bildorte der Schnüre je Bild in diese Datei (für die Beschriftung, beschriften.py)
 a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-BILDER, TAU, ZEIT = 900, math.tau, 30.0
+ZEIT = 58.0; BILDER, TAU = int(ZEIT * 30), math.tau          # zweite Fassung: länger (Christian: «Der Film darf auch länger dauern»)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -228,20 +229,30 @@ def vor(i, ab, hoehe, seit=0.0):
     return (x + nx * ab + tx * seit, y + ny * ab + ty * seit, Z0 - hoehe), (x, y, Z0 - hoehe)
 # Christian: «bring jeweils genug Kamerabewegung in die Animation, mach's nicht zu statisch.» Die Kamera steht nie: nah an sieben
 # Schnüren entlang (dabei sinkend), dann in einer steigenden Spirale um das Khipu, bis sie von oben auf das Zeichen sieht und weiterdreht.
-k0, z0 = vor(iv - 3, 0.25, 0.11, -0.04); k1, z1 = vor(iv - 1, 0.21, 0.19); k2, z2 = vor(iv + 1, 0.23, 0.27); k3, z3 = vor(iv + 3, 0.30, 0.32, 0.05)
 def kreis(grad, radius, hoehe): w_ = math.radians(grad); return (radius * math.cos(w_), radius * math.sin(w_), hoehe)
-STUETZEN = [
-    (0.0,  k0, z0, 62, 4.0),
-    (3.5,  k1, z1, 62, 4.0),
-    (7.0,  k2, z2, 60, 4.0),
-    (10.0, k3, z3, 56, 4.5),
-    (13.5, kreis(-128, 1.50, 1.42), (0.0, 0.0, 1.33), 50, 5.6),
-    (17.0, kreis(-68, 1.28, 1.62),  (0.0, 0.0, 1.33), 50, 5.6),
-    (20.5, kreis(-5, 1.10, 2.05),   (0.0, 0.0, 1.36), 48, 5.6),
-    (24.0, kreis(62, 0.78, 2.60),   (0.0, 0.0, 1.42), 44, 6.3),
-    (27.0, kreis(125, 0.42, 2.95),  (0.0, 0.0, 1.50), 46, 7.1),
-    (30.0, kreis(185, 0.22, 3.08),  (0.0, 0.03, 1.55), 50, 8.0),
-    (33.0, kreis(240, 0.16, 3.12),  (0.0, 0.03, 1.55), 52, 8.0),
+# Zweite Fassung (Christian: «Die Lesehilfe-Texte kommen zu schnell … langsamer, grösser … am Schluss ein Kameraflug zur Logo-Form …
+# gerne auch noch einen Flug einem Faden entlang»):
+#   0 bis 7 s      Flug dicht an einer Schnur hinab, von der Schlinge bis zur Quaste
+#   10 bis 35,5 s  Lesen: die Kamera verweilt bei drei benachbarten Schnüren je 7,5 s und sinkt dabei von den Zehner- zu den Einerknoten
+#   35,5 bis 58 s  zurück in den Raum und in der Spirale nach oben, bis die Hauptschnur das Zeichen zeigt (ohne Text)
+LESE = [iv - 1, iv, iv + 1]; LESE_T = [(10.0 + k * 9.0, 17.5 + k * 9.0) for k in range(3)]
+def entlang(i, tief):
+    """dicht an der Schnur i, auf Höhe tief unter der Hauptschnur, den Faden hinab blickend"""
+    x, y, tx, ty = orte[i]; nx, ny = ty, -tx
+    if nx * x + ny * y < 0: nx, ny = -nx, -ny
+    return (x + nx * 0.085 + tx * 0.035, y + ny * 0.085 + ty * 0.035, Z0 - tief + 0.075), (x, y, Z0 - tief - 0.045)
+STUETZEN = [(t_, *entlang(LESE[0], h_), 32, 5.6) for t_, h_ in ((0.0, -0.03), (2.3, 0.13), (4.7, 0.29), (7.0, 0.43))]
+for i, (t0, t1) in zip(LESE, LESE_T):
+    ka, za = vor(i, 0.30, 0.17, -0.012); kb, zb = vor(i, 0.30, 0.25, 0.012)      # die Knoten stehen in den oberen zwei Dritteln, unten bleibt Platz für den Text
+    STUETZEN += [(t0, ka, za, 42, 5.6), (t1, kb, zb, 42, 5.6)]
+STUETZEN += [
+    (40.0, kreis(-128, 1.50, 1.42), (0.0, 0.0, 1.33), 50, 5.6),
+    (43.5, kreis(-68, 1.28, 1.62),  (0.0, 0.0, 1.33), 50, 5.6),
+    (47.0, kreis(-5, 1.10, 2.05),   (0.0, 0.0, 1.36), 48, 5.6),
+    (50.5, kreis(62, 0.78, 2.60),   (0.0, 0.0, 1.42), 44, 6.3),
+    (54.0, kreis(125, 0.42, 2.95),  (0.0, 0.0, 1.50), 46, 7.1),
+    (58.0, kreis(195, 0.22, 3.08),  (0.0, 0.03, 1.55), 50, 8.0),
+    (62.0, kreis(260, 0.16, 3.12),  (0.0, 0.03, 1.55), 52, 8.0),
 ]
 def fahrt(t):
     ts = [s_[0] for s_ in STUETZEN]; i = max(0, min(len(ts) - 2, int(np.searchsorted(ts, t, side='right')) - 1))
@@ -280,7 +291,8 @@ if a.spur:
                 v = world_to_camera_view(sc, kam, halter.matrix_world @ Vector((0, 0, -tief))); orte_ += [round(v.x, 4), round(v.y, 4), round(v.z, 4)]
             zeile.append(orte_)
         spur[fr] = zeile
-    json.dump(spur, open(a.spur, 'w')); print('SPUR', len(spur), 'Bilder'); sys.exit(0)
+    spur['meta'] = {'bilder': BILDER, 'zeit': ZEIT, 'lesen': [LESE_T[0][0] - 0.6, LESE_T[-1][1] + 0.3], 'schnuere': LESE}
+    json.dump(spur, open(a.spur, 'w')); print('SPUR', len(spur) - 1, 'Bilder'); sys.exit(0)
 for fr in liste(a.bilder):
     stelle((fr - 1) / BILDER * ZEIT)
     sc.render.filepath = f'{a.aus}{fr:04d}.jpg'
