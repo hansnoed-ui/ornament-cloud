@@ -1,10 +1,10 @@
 # Der Webstuhl (Blender Cycles). 28. November 2026. Christian: «Khipu und Webstuhl, aber auf höchstem Niveau», «dezente Farben»,
 # «genug Kamerabewegung».
-# In 30 Sekunden entsteht ein Gewebe, Faden für Faden gerechnet: 64 Kettfäden aus Baumwolle, 300 Schüsse aus Wolle, jeder Schuss läuft
+# In 30 Sekunden entsteht ein Gewebe, Faden für Faden gerechnet: 64 Kettfäden aus Baumwolle, 392 Schüsse aus Wolle, jeder Schuss läuft
 # wirklich über und unter den Kettfäden (Schussrips: die Kette verschwindet, das Bild liegt im Schuss, wie in den Wirkereien der Anden)
 # *(G)*. Zuerst langsam, damit man das Weben sieht: das Fach öffnet sich (der Litzenstab hebt jeden zweiten Kettfaden), das Schiffchen
 # trägt den Schuss durch, der Schuss wird angeschlagen, das Fach wechselt. Dann im Zeitraffer, und das Muster wächst: Stufenrauten und
-# Stufenzickzack (muster.py), ein Rapport, der sich nicht ganz wiederholt (Zettel 3/2). Text und Textil: beide von lat. texere, weben.
+# Stufenzickzack (muster.py), ein Rapport, der sich nicht ganz wiederholt (Zettel 3/2), dazu als Schriftband der Satz von 3/2 selbst. Text und Textil: beide von lat. texere, weben.
 # Garn: Zwirn mit Faserrichtung und Flaum (garn.py). Die Kamera steht nie: nah am Warenrand, dann steigend um das wachsende Gewebe,
 # am Ende im Streiflicht dicht über das fertige Muster.
 #   blender -b -P webstuhl.py -- --bilder 1-900 --aus /w/webstuhl/f
@@ -48,7 +48,7 @@ NW, NP = muster.SPALTEN, muster.REIHEN * 4            # Kettfäden, Schüsse (vi
 KA, RW, RF, PA = 0.0024, 0.00042, 0.00058, 0.0006     # Kettabstand, Radius Kette, Radius Schuss, Schussabstand
 X = (np.arange(NW) - (NW - 1) / 2) * KA; BREIT = X[-1] - X[0]
 AMP = (RW + RF) * 0.82                                # Auf und Ab des Schusses um die Kette
-Y0, Y1 = -0.035, 0.30                                 # Kette von hier bis dort
+Y0, Y1 = -0.035, 0.37                                 # Kette von hier bis dort
 HUB, LITZE = 0.011, 0.07                              # Öffnung des Fachs am Litzenstab, Abstand des Litzenstabs vom Warenrand
 FELD = muster.farbfeld()
 KETTFARBE = (0.66, 0.61, 0.5)
@@ -178,19 +178,20 @@ kam = bpy.data.objects.new('kamera', cam); sc.collection.objects.link(kam); sc.c
 ziel = bpy.data.objects.new('ziel', None); sc.collection.objects.link(ziel)
 tk = kam.constraints.new('TRACK_TO'); tk.target = ziel; tk.track_axis = 'TRACK_NEGATIVE_Z'; tk.up_axis = 'UP_Y'
 cam.dof.focus_object = ziel
-LANG = NP * PA
+LANG = NP * PA; TEXT_Y = (40 + 18) * 4 * PA      # Mitte des Schriftbands (muster.py: Reihen 40 bis 75)
 STUETZEN = [   # Zeit, Ort, Ziel, Brennweite, Blende
     (0.0,  (-0.080, -0.090, 0.055), (-0.012, 0.018, 0.002), 55, 7.1),
     (2.6,  (-0.010, -0.112, 0.046), (0.000, 0.022, 0.003),  55, 7.1),
     (5.2,  (0.072, -0.080, 0.060),  (0.010, 0.024, 0.002),  55, 7.1),
     (8.0,  (0.125, -0.060, 0.105),  (0.004, 0.034, 0.0),    52, 7.1),
-    (11.5, (0.110, -0.170, 0.190),  (0.0, 0.050, 0.0),      50, 5.6),
-    (15.5, (-0.040, -0.215, 0.250), (0.0, 0.075, 0.0),      50, 5.6),
-    (19.5, (-0.175, -0.120, 0.270), (0.0, 0.092, 0.0),      50, 6.3),
-    (23.5, (-0.115, 0.010, 0.330),  (0.0, 0.095, 0.0),      50, 6.3),
-    (26.5, (0.075, -0.010, 0.150),  (0.0, 0.095, 0.0),      52, 7.1),
-    (30.0, (0.120, 0.070, 0.070),   (0.005, 0.105, 0.0),    55, 9.0),
-    (33.0, (0.115, 0.150, 0.065),   (-0.010, 0.125, 0.0),   55, 9.0),
+    (11.5, (0.110, -0.170, 0.190),  (0.0, 0.060, 0.0),      50, 5.6),
+    (15.5, (-0.040, -0.215, 0.260), (0.0, 0.095, 0.0),      50, 5.6),
+    (19.5, (-0.175, -0.100, 0.300), (0.0, 0.120, 0.0),      50, 6.3),
+    (23.0, (-0.090, 0.020, 0.400),  (0.0, 0.125, 0.0),      50, 6.3),
+    # Schluss: dicht über das Schriftband (die Schrift steht aufrecht, Blick von der Seite der Weberin), dann zurück, bis der ganze Satz steht
+    (26.3, (0.075, 0.050, 0.085),   (0.020, TEXT_Y, 0.0),   55, 7.1),
+    (30.0, (-0.010, 0.000, 0.190),  (0.0, TEXT_Y, 0.0),     40, 8.0),
+    (33.0, (-0.030, -0.030, 0.230), (0.0, TEXT_Y, 0.0),     40, 8.0),
 ]
 def fahrt(t):
     ts = [s_[0] for s_ in STUETZEN]; i = max(0, min(len(ts) - 2, int(np.searchsorted(ts, t, side='right')) - 1))

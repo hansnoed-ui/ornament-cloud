@@ -232,6 +232,15 @@
    "kurz": "Versuch (28.11.2026): ein Satz der Theorie als Gravur in Marmor, nur im Streiflicht lesbar; das Licht folgt dem Finger."
   },
   {
+   "id": "theorie-khipu",
+   "name": "Theorie der Kunst · Khipu",
+   "tuer": "spielen-denken",
+   "art": "Versuch",
+   "status": "direktlink",
+   "adresse": "alpha/theorie/khipu/",
+   "kurz": "Versuch (28.11.2026): das Khipu der Theorie als Zugang zu den Zetteln; je Zettel eine Schnur mit geknoteter Nummer, Nebenschnüre als Verweise; Antippen öffnet den Zettel."
+  },
+  {
    "id": "the-fictory",
    "name": "The Fictory",
    "tuer": "spielen-denken",

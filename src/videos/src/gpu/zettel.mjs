@@ -7,7 +7,7 @@ for (let i = b; i < s.length; i++) { const c = s[i]; if (c === '"') { i++; while
 const D = JSON.parse(s.slice(b, e + 1)), ids = new Set(D.Z.map(z => z.id));
 const Z = D.Z.map(z => {
   const v = []; for (const m of JSON.stringify(z.quer ?? []).matchAll(/\b([1-9])\/([1-9][0-9]?)\b/g)) { const id = m[1] + '/' + m[2]; if (ids.has(id) && id !== z.id && !v.includes(id)) v.push(id); }
-  return { id: z.id, b: z.b, j: z.j, v };
+  return { id: z.id, b: z.b, j: z.j, v, kurz: z.kurz, satz: z.satz };
 });
 mkdirSync(new URL('daten/', import.meta.url), { recursive: true });
 writeFileSync(new URL('daten/zettel.json', import.meta.url), JSON.stringify({ bereiche: D.B.map(x => ({ n: x.n, name: x.name })), zettel: Z }));

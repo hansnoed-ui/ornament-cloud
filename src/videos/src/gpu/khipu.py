@@ -29,6 +29,7 @@ ap.add_argument('--aus', default='/w/aus/f')
 ap.add_argument('--stoff', default='/w/stoff/')
 ap.add_argument('--daten', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'zettel.json'))
 ap.add_argument('--flaum', type=float, default=1.0)   # 0 = ohne Härchen (schnelle Probe)
+ap.add_argument('--spur', default='')                 # statt zu rechnen: Bildorte der Schnüre je Bild in diese Datei (für die Beschriftung, beschriften.py)
 a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
 BILDER, TAU, ZEIT = 900, math.tau, 30.0
 
@@ -266,6 +267,20 @@ def liste(s):
         else: out.append(int(teil))
     return out
 
+if a.spur:
+    # Bildorte je Schnur: Aufhängung, Mitte der Zehnerknoten, Einerknoten (x, y in 0 … 1 von links unten, Abstand zur Kamera in Metern)
+    from bpy_extras.object_utils import world_to_camera_view
+    from mathutils import Vector
+    spur = {}
+    for fr in liste(a.bilder):
+        stelle((fr - 1) / BILDER * ZEIT); bpy.context.view_layer.update(); zeile = []
+        for (halter, *_), z in zip(schnuere, ZETTEL):
+            orte_ = []
+            for tief in (0.0, 0.10 + (z['b'] - 1) * 6.2 * RP / 2 + 1.6 * RP, 0.285 + (z['j'] * RP if z['j'] > 1 else 3 * RP)):
+                v = world_to_camera_view(sc, kam, halter.matrix_world @ Vector((0, 0, -tief))); orte_ += [round(v.x, 4), round(v.y, 4), round(v.z, 4)]
+            zeile.append(orte_)
+        spur[fr] = zeile
+    json.dump(spur, open(a.spur, 'w')); print('SPUR', len(spur), 'Bilder'); sys.exit(0)
 for fr in liste(a.bilder):
     stelle((fr - 1) / BILDER * ZEIT)
     sc.render.filepath = f'{a.aus}{fr:04d}.jpg'
