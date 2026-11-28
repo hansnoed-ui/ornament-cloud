@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Theorie der Kunst · Khipu</title>
+<!-- Versuch (28. November 2026): das Khipu der Theorie als Zugang zu den Zetteln. Je Zettel eine Schnur, die Knoten tragen ihre Nummer
+     (oben der Bereich, unten der Zettel, in der Zählweise der Inka), je Verweis eine Nebenschnur in der Farbe des Zielbereichs.
+     Christian: «Und sieht man dann etwas von den Texten oder ist das mehr symbolisch?» Antippen öffnet den Zettel.
+     Daten: daten.js aus tools/build-theorie-khipu.mjs. Nur per Direktlink, noindex. -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../vendor/fonts/animationen.css">
+<link rel="stylesheet" href="khipu.css?v=1">
+</head>
+<body>
+<canvas id="khipu" aria-hidden="true"></canvas>
+<p class="heim"><a href="../">Theorie der Kunst</a></p>
+<p class="hinweis" id="hinweis">Ziehen dreht das Khipu · Eine Schnur antippen</p>
+<button class="lesen" id="lesen" type="button" aria-expanded="false" aria-controls="legende">Wie liest man das?</button>
+<div class="legende" id="legende" hidden>
+  <p>Ein Khipu ist die Knotenschrift der Anden. Hier zeichnet es die Theorie auf.</p>
+  <p><b>Jede Schnur</b> ist ein Zettel, die Farbe zeigt den Bereich.<br><b>Knoten oben</b> zählen den Bereich, <b>der Knoten unten</b> den Zettel: ein langer Knoten mit so vielen Windungen, bei 1 ein Achterknoten.<br><b>Nebenschnüre</b> sind Verweise, in der Farbe des Ziels.</p>
+</div>
+<section class="blatt" id="blatt" aria-live="polite" hidden>
+  <button class="zu" id="zu" type="button" aria-label="Schliessen">×</button>
+  <p class="nr"><span id="b-nr"></span> <span class="bereich" id="b-bereich"></span></p>
+  <h1 id="b-kurz"></h1>
+  <p class="satz" id="b-satz"></p>
+  <p class="verweise" id="b-verweise"></p>
+  <p><a class="oeffnen" id="b-link" href="../">Zettel lesen</a></p>
+</section>
+<nav class="liste" id="liste" aria-label="Alle Zettel"></nav>
+<script type="importmap">{ "imports": { "three": "../../../vendor/three-0.185.1/three.module.min.js", "three/addons/": "../../../vendor/three-0.185.1/addons/" } }</script>
+<script type="module" src="khipu.js?v=1"></script>
+</body>
+</html>

@@ -516,6 +516,29 @@ Jahresringe, Flechten auf Stein.
 - Spiegelkugel auf *In Stein* (`?kugel`): Christian: «Eine Spiegelkugel könnte auch über eine Website rollen.» Probe gebaut: rollt
   beim Neigen, spiegelt die Rotunde (Poly Haven, CC0) und die Gravur. Bezug: Beobachter (3/4, 6/1).
 
+### Gemietete Grafikkarte: erste Stücke (28. November 2026)
+
+Mit Runpod (RTX 4090) und Blender Cycles gelang, woran es ohne Grafikkarte scheiterte (Skripte in `src/videos/src/gpu/`):
+echte Spiegelungen (Kugel, Granit), echter Keilschnitt (Furchen), echte Kerben (Meisseln). Texte: Hauptsatz, 3/4, 7/1; das Signet als
+Steinmetzzeichen. Christian: Furchenfahrt «gefällt mir», Granit «kommt gut», die Kugel soll über die Schrift rollen. Meisseln: «hier
+müsste wennschon eine Skulptur gemeisselt werden»: vorgemerkt als eigenes Vorhaben (eine Form, die aus dem Block hervorgeht).
+
+Skulptur (Re-entry-Knoten als Spiegel aus Marmor, non finito): Christian: «gefällt mir noch nicht, das wirkt so nicht sehr
+interessant. Aber ich möchte das mal lassen.» Ruht.
+
+### Nächste Stufe: weiche Stoffe auf der Grafikkarte (28. November 2026)
+
+Christian: «Nachher werden wir wieder kreativ: Textiles, Tusche, Seidenpapier, Kunst und Theorie.» Die Skulptur (Re-entry-Knoten,
+Spiegel aus Marmor, non finito) schliesst die Steinreihe ab. Vorschläge, je mit dem Begriff, den das Material vollzieht:
+
+- **Tusche in Wasser** (Rauch- und Flüssigkeitssimulation in Blender, als Volumen gerechnet): ein Tropfen sinkt, verzweigt sich,
+  bildet Wirbel. Medium und Form: die Form entsteht im Medium und vergeht wieder. Bezug zum Favoriten «Tuschezug».
+- **Seidenpapier** (Stoffsimulation, durchscheinend im Gegenlicht): ein Blatt mit einem Satz der Theorie sinkt, knittert, legt
+  sich; das Licht scheint durch die Fasern. Schrift, die man nur im Gegenlicht ganz liest (wie *In Stein* im Streiflicht).
+- **Textil** (Stoffsimulation, Gewebe mit echtem Fadenmuster): ein Tuch mit Rapport fällt über den Re-entry-Knoten und gibt ihn
+  als Abdruck wieder. Rapport, der sich nicht ganz wiederholt (3/2): das Muster verzieht sich in den Falten.
+- **Kunst und Theorie**: je Stück ein Satz, der nicht erklärt, sondern mit dem Material zusammen erst trägt (Verbindungskarte).
+
 ## Nächste Skizzen (Vorschlag)
 
 - **Fünf Schwellen:** dieselbe Linie, fünfmal; je eine Schwelle aus `docs/gotische-linie.md` wird überschritten

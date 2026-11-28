@@ -1,0 +1,42 @@
+# Gemietete Grafikkarte (Runpod)
+
+Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für dieses Projekt, zum Ausprobieren.»
+
+- **Zugang:** Der Runpod-Schlüssel liegt als Netzwerk-Geheimnis in der Cloud-Umgebung (Host `mcp.runpod.io`); der Proxy setzt
+  ihn ein. Er steht nie im Repo und nie im Chat. Die Skripte hier sprechen den Runpod-MCP-Server direkt über HTTPS an.
+- **Ablauf:** Pod mieten (RTX 4090, Community, rund 0,34 Dollar pro Stunde; `create-pod`), die Pod-ID in `pod.id` schreiben
+  (nicht einchecken) oder als `POD=` setzen, Dateien mit `hoch.py` hinauf, Befehle über `exec-pod` (`rpmod.ex`), Ergebnisse mit
+  `runter.py` zurück. **Danach den Pod sofort löschen** (`delete-pod`), sonst läuft die Rechnung weiter.
+- Auf dem Pod: `nvidia/cuda:12.4.1-base-ubuntu22.04`, `NVIDIA_DRIVER_CAPABILITIES=all` (OptiX), Blender 4.2.3 LTS von
+  download.blender.org, Stoffe direkt von Poly Haven.
+
+## Werke
+
+- `kugeln.py`: Spiegelkugeln auf Stein (Blender Cycles, OptiX). Fünf Kugeln rollen auf einer Acht über den gravierten Hauptsatz,
+  in der Rotunde (HDRI). 900 Bilder, 4:5, 30 s, rund 1,6 s pro Bild auf der RTX 4090 (192 Proben, OptiX-Entrauschung).
+  Gravur: `gravur.mjs` (Marcellus, Keilschnitt) → `gravur.png`. Film: `film.sh`.
+- `kugel.py`: eine grosse Spiegelkugel um den Hauptsatz (zweite Fassung; Christian: «lesen kann man es so nicht. Eine grosse
+  Kugel», «Mit Logo unten»). Keilschnitt rot gefasst (Rubrizierung), Signet und Name gross darunter (`gravur.mjs … 1.5 1.5`).
+- `furchen.py`: Fahrt durch die Furchen, echte Geometrie. Der Hauptsatz als Keilschnitt (Tiefe aus dem Abstand zum Strichrand,
+  `keil.py`) in Marmor, darunter das Signet als Steinmetzzeichen; Cycles unterteilt beim Rechnen (adaptive Unterteilung).
+- `meisseln.py`: Kerbschnitt in Marmor. Wolfszahn-Fries aus dreiseitigen Pyramiden, je zwei Schläge, Splitter; darüber läuft
+  die Inschrift 7/1 (`inschrift.mjs`). Das Band ist ein dichtes Netz (1,4 mm), dessen Höhe jedes Bild gesetzt wird.
+- `granit.py`: schwarzer, polierter Granit mit Zettel 3/4 und Signet in Blattgold (`tafel.mjs`), die Rotunde spiegelt sich.
+
+## Lehren (28. November 2026)
+
+- Ein Block unter einer gravierten Platte darf nicht bis knapp unter die Oberfläche reichen: seine Deckfläche füllt jede Kerbe wie
+  ein flacher Boden. Erst wirkten Keilschnitt und Pyramiden darum flach.
+- Wer ein Netz in Python verändert, ruft danach `update_tag()` und `view_layer.update()`, sonst rechnet Cycles mit dem alten Netz.
+- Spiegelung braucht einen dunklen, glatten Stein und eine helle, gegliederte Umgebung (Rotunde); dann trägt sie auch bei steilerem Blick.
+- Auf dem Pod nie `pkill -f "<muster>"` über `exec-pod`: der Befehl selbst enthält das Muster und beendet sich zuerst (Exit 143),
+  die gemeinten Prozesse laufen weiter. Prozesse mit `ps -eo pid,lstart,args` suchen und per PID beenden.
+
+## Christians Urteil (28. November 2026)
+
+- Fahrt durch die Furchen: «gefällt mir».
+- Granit: «kommt gut, Logo kleiner» (Signet von 0,13 auf 0,085 der Breite).
+- Eine Kugel: «ist gut», soll aber über die Schrift rollen und sie spiegeln (liegende Acht, `kugel.py`).
+- Meisseln (Kerbschnitt): «gefällt mir nicht, hier müsste wennschon eine Skulptur gemeisselt werden». Ruht.
+- Skulptur (`skulptur.py`, Re-entry-Knoten als Spiegel aus dem Marmorblock, non finito): «gefällt mir noch nicht, das wirkt so nicht
+  sehr interessant. Aber ich möchte das mal lassen.» Ruht.
