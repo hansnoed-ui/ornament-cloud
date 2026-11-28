@@ -19,11 +19,12 @@ const url = await p.evaluate(async ([bm, hm, zeilen]) => {
   const P = Array.from({ length: 721 }, (_, i) => pkt(i / 720 * Math.PI * 2));
   const xs = P.map(q => q[0]), ys = P.map(q => q[1]);
   const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2, sp = Math.max(...xs) - Math.min(...xs);
-  const M = W * 0.13 / sp, cx = W / 2, cy = oben + (Z.length - 1) * zh + gr * 1.7 + (Math.max(...ys) - my) * M;
-  g.lineWidth = gr * 0.07; g.lineJoin = g.lineCap = 'round'; g.beginPath();
+  const M = W * 0.085 / sp,   // Christian: «Granit kommt gut, Logo kleiner» (vorher 0,13)
+    cx = W / 2, cy = oben + (Z.length - 1) * zh + gr * 1.45 + (Math.max(...ys) - my) * M;
+  g.lineWidth = gr * 0.055; g.lineJoin = g.lineCap = 'round'; g.beginPath();
   P.forEach(([x, y], i) => (i ? g.lineTo : g.moveTo).call(g, cx + (x - mx) * M, cy + (y - my) * M)); g.closePath(); g.stroke();
-  g.font = `400 ${gr * 0.3}px M`; g.letterSpacing = `${gr * 0.3 * 0.2}px`;
-  g.fillText('ORNAMENT.CLOUD', W / 2, cy + (Math.max(...ys) - my) * M + gr * 0.5);
+  g.font = `400 ${gr * 0.22}px M`; g.letterSpacing = `${gr * 0.22 * 0.2}px`;
+  g.fillText('ORNAMENT.CLOUD', W / 2, cy + (Math.max(...ys) - my) * M + gr * 0.38);
   return [c.toDataURL('image/png'), gr];
 }, [Number(bm), Number(hm), zeilen]);
 console.log('Schriftgrösse', url[1], 'px');

@@ -1,7 +1,7 @@
 # Eine grosse Spiegelkugel auf Stein (Blender Cycles). 28. November 2026, zweite Fassung von kugeln.py.
 # Christian zur ersten Fassung: «Sieht gut aus, lesen kann man es so nicht. Eine grosse Kugel.» Darum: der Hauptsatz als echter
 # Keilschnitt wie in furchen.py (mit dem Signet als Steinmetzzeichen), steiler Blick von oben, flaches Streiflicht; eine Chromkugel
-# Kerben rot gefasst (Rubrizierung), damit man liest. Die Kugel rollt langsam um die Inschrift und spiegelt Satz, Kuppel und Licht, ohne die Schrift zu verdecken. Schleife 30 s.
+# Kerben rot gefasst (Rubrizierung), damit man liest. Die Kugel rollt langsam auf einer liegenden Acht über die Inschrift und spiegelt Satz, Kuppel und Licht. Schleife 30 s.
 #   blender -b -P kugel.py -- --bilder 1-900 --aus /w/kugel/f
 import argparse, math, sys
 import bpy
@@ -105,15 +105,27 @@ chrom = bpy.data.materials.new('chrom'); chrom.use_nodes = True; cp = chrom.node
 cp.inputs['Base Color'].default_value = (0.93, 0.93, 0.92, 1); cp.inputs['Metallic'].default_value = 1.0; cp.inputs['Roughness'].default_value = 0.01
 bpy.ops.mesh.primitive_uv_sphere_add(radius=R, segments=160, ring_count=80); kugel = bpy.context.object
 bpy.ops.object.shade_smooth(); kugel.data.materials.append(chrom)
-EX, EY, EM = 1.5, 2.15, -0.5
+# Christian: «ich wünschte schon, dass sie auch über die Schrift rollt und diese spiegelt»: liegende Acht quer über den Satz,
+# nach Bogenlänge gleichmässig; das Signet unten bleibt frei
+A8, YM = 1.45, 0.12
+def acht(t): s_ = math.sin(t); c = math.cos(t); q = 1 + s_ * s_; return (A8 * c / q, YM + A8 * s_ * c / q)
+NA = 4000; PA = [acht(TAU * i / NA) for i in range(NA + 1)]; LA = [0.0]
+for i in range(NA): LA.append(LA[-1] + math.dist(PA[i], PA[i + 1]))
+def bahn(p):
+    s_ = (p % 1.0) * LA[-1]; lo, hi = 0, NA
+    while hi - lo > 1:
+        mi = (lo + hi) // 2
+        if LA[mi] <= s_: lo = mi
+        else: hi = mi
+    f = (s_ - LA[lo]) / max(1e-9, LA[hi] - LA[lo]); return (PA[lo][0] + f * (PA[hi][0] - PA[lo][0]), PA[lo][1] + f * (PA[hi][1] - PA[lo][1]))
 
-cam.lens = 40; cam.dof.aperture_fstop = 11
-ziel.location = (0.0, -0.4, 0.0)
+cam.lens = 36; cam.dof.aperture_fstop = 11
+ziel.location = (0.0, -0.12, 0.0)
 
 def stelle(p):
-    w = TAU * p - math.pi / 2
-    kugel.location = (EX * math.cos(w), EM + EY * math.sin(w), R + 0.0)
-    ko.location = (0.2 * math.sin(TAU * p), -2.75, 3.8)
+    x, y = bahn(p + 0.25)
+    kugel.location = (x, y, R)
+    ko.location = (0.2 * math.sin(TAU * p), -3.0, 3.1)   # flacher als zuvor: die untere Hälfte der Kugel zeigt den Stein mit der Schrift
 
 def liste(s):
     out = []

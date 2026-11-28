@@ -29,3 +29,12 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   ein flacher Boden. Erst wirkten Keilschnitt und Pyramiden darum flach.
 - Wer ein Netz in Python verändert, ruft danach `update_tag()` und `view_layer.update()`, sonst rechnet Cycles mit dem alten Netz.
 - Spiegelung braucht einen dunklen, glatten Stein und eine helle, gegliederte Umgebung (Rotunde); dann trägt sie auch bei steilerem Blick.
+- Auf dem Pod nie `pkill -f "<muster>"` über `exec-pod`: der Befehl selbst enthält das Muster und beendet sich zuerst (Exit 143),
+  die gemeinten Prozesse laufen weiter. Prozesse mit `ps -eo pid,lstart,args` suchen und per PID beenden.
+
+## Christians Urteil (28. November 2026)
+
+- Fahrt durch die Furchen: «gefällt mir».
+- Granit: «kommt gut, Logo kleiner» (Signet von 0,13 auf 0,085 der Breite).
+- Eine Kugel: «ist gut», soll aber über die Schrift rollen und sie spiegeln (liegende Acht, `kugel.py`).
+- Meisseln (Kerbschnitt): «gefällt mir nicht, hier müsste wennschon eine Skulptur gemeisselt werden». Ruht.

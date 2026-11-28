@@ -516,6 +516,13 @@ Jahresringe, Flechten auf Stein.
 - Spiegelkugel auf *In Stein* (`?kugel`): Christian: «Eine Spiegelkugel könnte auch über eine Website rollen.» Probe gebaut: rollt
   beim Neigen, spiegelt die Rotunde (Poly Haven, CC0) und die Gravur. Bezug: Beobachter (3/4, 6/1).
 
+### Gemietete Grafikkarte: erste Stücke (28. November 2026)
+
+Mit Runpod (RTX 4090) und Blender Cycles gelang, woran es ohne Grafikkarte scheiterte (Skripte in `src/videos/src/gpu/`):
+echte Spiegelungen (Kugel, Granit), echter Keilschnitt (Furchen), echte Kerben (Meisseln). Texte: Hauptsatz, 3/4, 7/1; das Signet als
+Steinmetzzeichen. Christian: Furchenfahrt «gefällt mir», Granit «kommt gut», die Kugel soll über die Schrift rollen. Meisseln: «hier
+müsste wennschon eine Skulptur gemeisselt werden»: vorgemerkt als eigenes Vorhaben (eine Form, die aus dem Block hervorgeht).
+
 ## Nächste Skizzen (Vorschlag)
 
 - **Fünf Schwellen:** dieselbe Linie, fünfmal; je eine Schwelle aus `docs/gotische-linie.md` wird überschritten
