@@ -84,11 +84,9 @@ ms = n.new('ShaderNodeMixShader'); l.new(lt.outputs['Value'], ms.inputs['Fac']);
 l.new(ms.outputs['Shader'], ausgang.inputs['Surface'])
 for o in (tafel, platte, block, rand): o.data.materials.append(m)
 
-bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, -0.15)); boden = bpy.context.object
-mb = bpy.data.materials.new('boden'); mb.use_nodes = True; b = mb.node_tree.nodes['Principled BSDF']
-b.inputs['Base Color'].default_value = (0, 0, 0, 1); b.inputs['Roughness'].default_value = 0.8; b.inputs['Specular IOR Level'].default_value = 0.0   # ohne Glanz, sonst grauer Streifen hinter der Platte; boden.data.materials.append(mb)
+# kein Boden: die Platte liegt im Schwarz (ein Boden zeigte sich in jeder Fassung als grauer Streifen hinter der Platte)
 
-cam = bpy.data.cameras.new('kamera'); cam.lens = 34; cam.dof.use_dof = True; cam.dof.aperture_fstop = 4.0
+cam = bpy.data.cameras.new('kamera'); cam.lens = 29; cam.dof.use_dof = True; cam.dof.aperture_fstop = 4.0
 ko = bpy.data.objects.new('kamera', cam); sc.collection.objects.link(ko); sc.camera = ko
 ziel = bpy.data.objects.new('ziel', None); sc.collection.objects.link(ziel)
 t = ko.constraints.new('TRACK_TO'); t.target = ziel; t.track_axis = 'TRACK_NEGATIVE_Z'; t.up_axis = 'UP_Y'
@@ -96,8 +94,8 @@ cam.dof.focus_object = ziel
 
 def stelle(p):
     s = math.sin(TAU * p)
-    ko.location = (0.75 * s, -1.6, 1.2 + 0.08 * math.cos(TAU * p))
-    ziel.location = (0.3 * s, 0.05, 0.0)
+    ko.location = (0.42 * s, -1.6, 1.2 + 0.08 * math.cos(TAU * p))
+    ziel.location = (0.16 * s, 0.05, 0.0)
 
 def liste(s):
     out = []
