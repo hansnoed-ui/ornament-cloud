@@ -81,16 +81,18 @@ def netz(name, V, F, UV=None, glatt=True):
     me.update(); me.validate()
     return me
 
-def haare(name, H, radius=0.000016):
+def haare(name, H, radius=0.000016, farben=None):
     """Haarkurven (Cycles rechnet sie als Fasern) aus h×k×3 Punkten"""
     h, k, _ = H.shape
     hc = bpy.data.hair_curves.new(name); hc.add_curves([k] * h)
     hc.points.foreach_set('position', np.asarray(H, np.float32).ravel())
     rad = np.tile(np.linspace(radius, radius * 0.35, k, dtype=np.float32), h)
     hc.points.foreach_set('radius', rad)
+    if farben is not None:   # Farbe je Haar (h×3), für Gewebe mit wechselnder Schussfarbe
+        at = hc.attributes.new('farbe', 'FLOAT_COLOR', 'POINT'); at.data.foreach_set('color', np.repeat(np.concatenate([farben, np.ones((h, 1))], 1), k, axis=0).astype(np.float32).ravel())
     return hc
 
-def garnstoff(name, farbe, rauh=0.9, glanz=0.3, faser=1.0):
+def garnstoff(name, farbe, rauh=0.9, glanz=0.3, faser=1.0, attribut=None):
     """Stoff für Zwirn: matte Faser mit Glanzschleier (Sheen), Faserlinien als Bump entlang der UV-Richtung, leichte Unruhe in der Farbe"""
     m = bpy.data.materials.new(name); m.use_nodes = True; n = m.node_tree.nodes; l = m.node_tree.links
     bs = n['Principled BSDF']; bs.inputs['Roughness'].default_value = rauh
@@ -107,11 +109,13 @@ def garnstoff(name, farbe, rauh=0.9, glanz=0.3, faser=1.0):
     tc = n.new('ShaderNodeTexCoord'); no = n.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 140.0; no.inputs['Detail'].default_value = 4.0
     l.new(tc.outputs['Object'], no.inputs['Vector'])
     hsv = n.new('ShaderNodeHueSaturation'); hsv.inputs['Color'].default_value = (*farbe, 1)
+    if attribut:   # Farbe je Punkt aus dem Netz (Schussfäden, deren Farbe mit dem Muster wechselt)
+        at = n.new('ShaderNodeAttribute'); at.attribute_name = attribut; l.new(at.outputs['Color'], hsv.inputs['Color'])
     vr = n.new('ShaderNodeMapRange'); vr.inputs['To Min'].default_value = 0.72; vr.inputs['To Max'].default_value = 1.22
     l.new(no.outputs['Fac'], vr.inputs['Value']); l.new(vr.outputs['Result'], hsv.inputs['Value']); l.new(hsv.outputs['Color'], bs.inputs['Base Color'])
     return m
 
-def flaumstoff(name, farbe):
+def flaumstoff(name, farbe, attribut=None):
     """Stoff der Härchen: heller als der Faden, lichtdurchlässig (im Gegenlicht leuchtet der Flaum)"""
     m = bpy.data.materials.new(name); m.use_nodes = True; n = m.node_tree.nodes; l = m.node_tree.links
     bs = n['Principled BSDF']; hell = [min(1.0, c * 1.05 + 0.01) for c in farbe]
@@ -119,5 +123,7 @@ def flaumstoff(name, farbe):
     bs.inputs['Sheen Weight'].default_value = 0.4
     tr = n.new('ShaderNodeBsdfTranslucent'); tr.inputs['Color'].default_value = (*hell, 1)
     mx = n.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = 0.22
+    if attribut:
+        at = n.new('ShaderNodeAttribute'); at.attribute_name = attribut; l.new(at.outputs['Color'], bs.inputs['Base Color']); l.new(at.outputs['Color'], tr.inputs['Color'])
     l.new(bs.outputs['BSDF'], mx.inputs[1]); l.new(tr.outputs['BSDF'], mx.inputs[2]); l.new(mx.outputs['Shader'], n['Material Output'].inputs['Surface'])
     return m
