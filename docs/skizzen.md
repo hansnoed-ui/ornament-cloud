@@ -523,6 +523,9 @@ echte Spiegelungen (Kugel, Granit), echter Keilschnitt (Furchen), echte Kerben (
 Steinmetzzeichen. Christian: Furchenfahrt «gefällt mir», Granit «kommt gut», die Kugel soll über die Schrift rollen. Meisseln: «hier
 müsste wennschon eine Skulptur gemeisselt werden»: vorgemerkt als eigenes Vorhaben (eine Form, die aus dem Block hervorgeht).
 
+Skulptur (Re-entry-Knoten als Spiegel aus Marmor, non finito): Christian: «gefällt mir noch nicht, das wirkt so nicht sehr
+interessant. Aber ich möchte das mal lassen.» Ruht.
+
 ### Nächste Stufe: weiche Stoffe auf der Grafikkarte (28. November 2026)
 
 Christian: «Nachher werden wir wieder kreativ: Textiles, Tusche, Seidenpapier, Kunst und Theorie.» Die Skulptur (Re-entry-Knoten,

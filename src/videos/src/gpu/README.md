@@ -38,3 +38,5 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
 - Granit: «kommt gut, Logo kleiner» (Signet von 0,13 auf 0,085 der Breite).
 - Eine Kugel: «ist gut», soll aber über die Schrift rollen und sie spiegeln (liegende Acht, `kugel.py`).
 - Meisseln (Kerbschnitt): «gefällt mir nicht, hier müsste wennschon eine Skulptur gemeisselt werden». Ruht.
+- Skulptur (`skulptur.py`, Re-entry-Knoten als Spiegel aus dem Marmorblock, non finito): «gefällt mir noch nicht, das wirkt so nicht
+  sehr interessant. Aber ich möchte das mal lassen.» Ruht.
