@@ -18,8 +18,8 @@ und «Hausfrauenkunst» abgetan *(G)*.
 
 | | Was man bei Asawa sieht | Begriff der Theorie | Zettel |
 |---|---|---|---|
-| 1 | **Innen wird aussen.** Das Netz ist eine einzige Fläche; sie stülpt sich ein und bildet die innere Form aus derselben Haut wie die äussere. Keine Naht, kein zweites Stück. | **Re-entry**: die Unterscheidung innen/aussen tritt in sich selbst wieder ein. Das ist genau die Schlaufe des Signets, hier als Körper. | Re-entry-Knoten; 2/1 |
-| 2 | **Man sieht den Draht und die Form zugleich.** Das Netz verdeckt nichts, die Form ist nur Spannung und Schwerkraft. | **Medium und Form**: lose gekoppelte Schlaufen (Medium), fest gekoppelt zur Gestalt (Form); beides bleibt sichtbar. | 2/… |
+| 1 | **Innen wird aussen.** Das Netz ist eine einzige Fläche; sie stülpt sich ein und bildet die innere Form aus derselben Haut wie die äussere. Keine Naht, kein zweites Stück. | **Re-entry**: die Unterscheidung innen/aussen tritt in sich selbst wieder ein. Das ist genau die Schlaufe des Signets, hier als Körper. | Re-entry-Knoten; 2/5, 9/2 |
+| 2 | **Man sieht den Draht und die Form zugleich.** Das Netz verdeckt nichts, die Form ist nur Spannung und Schwerkraft. | **Medium und Form**: lose gekoppelte Schlaufen (Medium), fest gekoppelt zur Gestalt (Form); beides bleibt sichtbar. Noch ohne eigenen Zettel. | 2/3, 7/1 |
 | 3 | **Tausende gleiche Schlaufen, keine gleich.** Von Hand, eine nach der anderen; die Bäuche einer Säule wiederholen sich und weichen ab. | **Ornament als Wiederholung, die sich nicht ganz wiederholt**; variierte Redundanz. | 3/2, 3/9 |
 | 4 | **Eine Linie wird Fläche wird Körper.** Der Draht ist gezeichnet, nicht geformt; die Hand führt, nicht das Auge. | **Gotische Linie**, die Hand, die sich vom Auge löst; der Körper schreibt. | 3/7, 7/6 |
 | 5 | **Der Schatten ist ein zweites Werk.** Wo Lagen sich überdecken, entsteht Moiré; mit jedem Schritt kippt, was vorn und was hinten ist. | **Beobachtung**: das Werk zeigt, von wo man schaut; Kippfigur im Raum. | 3/4, 6/1 |
