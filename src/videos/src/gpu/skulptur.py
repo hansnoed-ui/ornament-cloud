@@ -18,6 +18,7 @@ ap.add_argument('--b', type=int, default=1080)
 ap.add_argument('--h', type=int, default=1350)
 ap.add_argument('--aus', default='/w/aus/f')
 ap.add_argument('--stoff', default='/w/stoff/')
+ap.add_argument('--material', default='spiegel', choices=['marmor', 'spiegel', 'rubin', 'diamant'])   # Christian: «Lieber Spiegel als Marmor», «Oder Rubin, Diamant»
 a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
 BILDER, TAU, ZEIT = 900, math.tau, 30.0
 
@@ -32,6 +33,7 @@ sc.cycles.samples = a.proben; sc.cycles.use_adaptive_sampling = True
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPTIX'
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = a.b, a.h, 100
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 93
+sc.cycles.max_bounces = 24; sc.cycles.transmission_bounces = 24; sc.cycles.glossy_bounces = 16
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 
 def sanft(x): x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
@@ -68,10 +70,21 @@ def marmor(name, rau, spur):
         l.new(vo.outputs['Distance'], bu.inputs['Height']); l.new(bu.outputs['Normal'], bs.inputs['Normal'])
     return m
 POLIERT, GROB, BRUCH = marmor('poliert', 0.12, 0), marmor('grob', 0.62, 0.9), marmor('bruch', 0.5, 0.35)
+# das Innere des Steins: Spiegel, Rubin oder Diamant (der Stein gibt das Juwel frei)
+def juwel(art):
+    m = bpy.data.materials.new(art); m.use_nodes = True; p = m.node_tree.nodes['Principled BSDF']
+    if art == 'spiegel':
+        p.inputs['Base Color'].default_value = (0.95, 0.95, 0.94, 1); p.inputs['Metallic'].default_value = 1.0; p.inputs['Roughness'].default_value = 0.008
+    else:
+        p.inputs['Transmission Weight'].default_value = 1.0; p.inputs['Roughness'].default_value = 0.0
+        p.inputs['IOR'].default_value = 1.77 if art == 'rubin' else 2.418
+        p.inputs['Base Color'].default_value = (0.85, 0.03, 0.08, 1) if art == 'rubin' else (1, 1, 1, 1)
+    return m
+if a.material != 'marmor': POLIERT = juwel(a.material)
 
 # --- der Knoten: Re-entry-Schlaufe als Röhre, aufrecht (x quer, z hoch), Kreuzung räumlich gelöst (y = D · sin t) ---
 LA, LB, LK, LOFF = 1.0, 0.45, 1.2, -0.84
-NK = 600
+NK = 84 if a.material == 'diamant' else 600   # Diamant: grosse Facetten entlang der Schlaufe
 roh = []
 for i in range(NK):
     t = TAU * i / NK; r = LB + LA * math.cos(t)
@@ -80,15 +93,29 @@ xs = [p[0] for p in roh]; zs = [p[2] for p in roh]
 MASS = 0.62; MX = (min(xs) + max(xs)) / 2; ZU = min(zs)
 PUNKTE = [((x - MX) * MASS, y * MASS, (z - ZU) * MASS + 0.28) for x, y, z in roh]   # unten 28 cm über dem Boden, im Block
 RT = 0.075                                                                             # Radius der Röhre
-cu = bpy.data.curves.new('knoten', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = RT; cu.bevel_resolution = 10; cu.resolution_u = 2
+cu = bpy.data.curves.new('knoten', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = RT; cu.bevel_resolution = 1 if a.material == 'diamant' else 10; cu.resolution_u = 1 if a.material == 'diamant' else 2
 sp = cu.splines.new('POLY'); sp.points.add(NK - 1)
 for i, p in enumerate(PUNKTE): sp.points[i].co = (*p, 1)
 sp.use_cyclic_u = True
 ko_ = bpy.data.objects.new('knoten', cu); sc.collection.objects.link(ko_)
 bpy.context.view_layer.objects.active = ko_; ko_.select_set(True); bpy.ops.object.convert(target='MESH')
-knoten = bpy.context.object; bpy.ops.object.shade_smooth(); knoten.data.materials.append(POLIERT)
+knoten = bpy.context.object
+if a.material == 'diamant': bpy.ops.object.shade_flat()
+else: bpy.ops.object.shade_smooth()
+knoten.data.materials.append(POLIERT)
 # die grobe Hülle: dieselbe Röhre, je Punkt entlang der Normalen aufgeblasen (wie viel Stein noch um die Form steht)
-huelle = knoten.copy(); huelle.data = knoten.data.copy(); sc.collection.objects.link(huelle)
+if a.material == 'diamant':
+    cu2 = bpy.data.curves.new('huelle', 'CURVE'); cu2.dimensions = '3D'; cu2.bevel_depth = RT; cu2.bevel_resolution = 10; cu2.resolution_u = 2
+    sp2 = cu2.splines.new('POLY'); sp2.points.add(599)
+    for i in range(600):
+        t = TAU * i / 600; r_ = LB + LA * math.cos(t); x, y, z = LK * r_ * math.cos(t) + LOFF, 0.11 / 0.62 * math.sin(t), LK * r_ * math.sin(t)
+        sp2.points[i].co = ((x - MX) * MASS, y * MASS, (z - ZU) * MASS + 0.28, 1)
+    sp2.use_cyclic_u = True
+    h_ = bpy.data.objects.new('huelle', cu2); sc.collection.objects.link(h_)
+    for o in bpy.context.view_layer.objects: o.select_set(False)
+    bpy.context.view_layer.objects.active = h_; h_.select_set(True); bpy.ops.object.convert(target='MESH'); huelle = bpy.context.object; bpy.ops.object.shade_smooth()
+else:
+    huelle = knoten.copy(); huelle.data = knoten.data.copy(); sc.collection.objects.link(huelle)
 huelle.data.materials.clear(); huelle.data.materials.append(GROB)
 HN = len(huelle.data.vertices)
 H0 = np.empty(HN * 3, np.float32); huelle.data.vertices.foreach_get('co', H0); H0 = H0.reshape(-1, 3)
@@ -205,6 +232,18 @@ def liste(s):
 
 for fr in liste(a.bilder):
     stelle((fr - 1) / BILDER * ZEIT)
-    sc.render.filepath = f'{a.aus}{fr:04d}.jpg'
-    bpy.ops.render.render(write_still=True)
+    ziel_ = f'{a.aus}{fr:04d}.jpg'
+    if a.material != 'diamant':
+        sc.render.filepath = ziel_; bpy.ops.render.render(write_still=True)
+    else:
+        kan = []
+        for k, ior in enumerate((2.400, 2.418, 2.452)):   # Diamant: Brechzahl für Rot, Grün, Blau (Dispersion 0,044)
+            POLIERT.node_tree.nodes['Principled BSDF'].inputs['IOR'].default_value = ior
+            sc.render.filepath = f'/tmp/kanal{k}.png'; sc.render.image_settings.file_format = 'PNG'; bpy.ops.render.render(write_still=True)
+            im = bpy.data.images.load(f'/tmp/kanal{k}.png', check_existing=False); im.colorspace_settings.name = 'Non-Color'
+            px = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(px); kan.append(px.reshape(-1, 4)); bpy.data.images.remove(im)
+        neu = kan[1].copy(); neu[:, 0] = kan[0][:, 0]; neu[:, 2] = kan[2][:, 2]
+        out_ = bpy.data.images.new('feuer', a.b, a.h, alpha=False); out_.colorspace_settings.name = 'Non-Color'
+        out_.pixels.foreach_set(neu.ravel()); out_.filepath_raw = ziel_; out_.file_format = 'JPEG'; out_.save(); bpy.data.images.remove(out_)
+        sc.render.image_settings.file_format = 'JPEG'
     print('BILD', fr, flush=True)
