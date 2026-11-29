@@ -35,6 +35,10 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   Zunahmen und Abnahmen, dunkler Draht, schief gehängt; drei Wandschatten, drei überlagerte Bodenschatten auf weisser Platte, Lichtdecke.
   44 s, 1320 Bilder, in zwei Hälften gleichzeitig gerechnet (rund 0,5 Bilder pro Sekunde auf der RTX 4090, 128 Proben).
 
+- `schlaufen3.py`: fünf Körper, deren Schatten sich überlagern (Christian: «Mehrere Körper», «gerne mit Verengungen und Erweiterungen»).
+  Eine Familie aus dem eigenen Zeichen: das Signet und vier Säulen mit Bäuchen und Hälsen, jede endet in der Schlaufe r = a + cos t mit
+  anderem a. Drei Strahler an der Decke, fünfzehn Grundrisse auf der weissen Platte. 42 s, 1260 Bilder, `TEILE=3 sh film2.sh …`.
+
 ## Lehren (28. November 2026)
 
 - Ein Block unter einer gravierten Platte darf nicht bis knapp unter die Oberfläche reichen: seine Deckfläche füllt jede Kerbe wie
@@ -44,6 +48,10 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
 - Schatten eines Drahtgeflechts zeigen das Maschenbild nur, wenn der Strahler sehr klein ist (Radius 2 bis 4 mm bei 3 m Abstand);
   jedes weitere Licht auf derselben Fläche und jedes Auflicht macht alle Schatten blasser. Belichtung senken statt Lichter stärken.
 - `h ** 1.5` mit numpy wird still zu NaN, wenn h knapp unter null fällt: vorher begrenzen (sonst rechnet Blender leere Bilder).
+- Hohe Körper werfen ihre Schatten weit weg (Verschiebung = Abstand zum Strahler × Höhe / Resthöhe bis zur Decke): damit sich die
+  Schatten auf der Platte treffen, die Strahler rund um die Mitte setzen und die Körper nicht zu hoch hängen.
+- Eine einzige Wand reicht nicht: ausserhalb der Lichtkegel steht sie schwarz, der offene Raum dahinter auch. Abhilfe: Welt nur für die
+  Kamera hell (Light Path), dazu ein schwaches, grosses Auflicht von vorn; zu stark, und alle Schatten verschwinden.
 - Auf dem Pod nie `pkill -f "<muster>"` über `exec-pod`: der Befehl selbst enthält das Muster und beendet sich zuerst (Exit 143),
   die gemeinten Prozesse laufen weiter. Prozesse mit `ps -eo pid,lstart,args` suchen und per PID beenden.
 

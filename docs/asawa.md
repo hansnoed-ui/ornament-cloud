@@ -114,7 +114,10 @@ Der Schlaufenkörper ist das Gegenstück (eine Linie, die Fläche wird). Beide V
   als Raster für den Blick von unten. Die Form bleibt das eigene Zeichen.
 - **Noch offen: das Khipu im hellen Raum, Licht von oben.** Dann zeichnet sein Schatten am Boden die Hauptschnur, also das Signet. Der
   Blick von oben, mit dem der Khipu-Film endet, wäre dann kein Kameraflug mehr, sondern der Schatten selbst.
-- **Noch offen: mehrere Körper, deren Schatten sich überlagern** (Beobachtung J). Ein Körper allein zeigt das nicht.
+- **Fünf Körper, überlagerte Schatten** (`src/videos/src/gpu/schlaufen3.py`, 29. November 2026, gebaut; Christian: «Mehrere Körper»,
+  «gerne mit Verengungen und Erweiterungen»): das Signet und vier Säulen mit Bäuchen und Hälsen an je einem Draht. Alle enden in der
+  Schlaufe r = a + cos t, mit anderem a: so wandert das Verhältnis von aussen und innen durch die Familie (Beobachtung N am Eigenen).
+  Die Körper wachsen nacheinander, mit ihnen das Bild am Boden (Beobachtung J).
 
 ## Praxis: was daraus entstehen kann (Vorschläge, noch nichts gebaut)
 
