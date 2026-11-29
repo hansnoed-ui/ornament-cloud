@@ -54,7 +54,7 @@ Fotos und zwei, drei Sätze je Beobachtung genügen; daraus werden Verbindungska
 
 ## Besuch am 29. November 2026: was Christians Fotos zeigen
 
-Neunzehn Fotos aus der Ausstellung in zwei Reihen (nicht im Repository). Gelesen aus den Bildern; was davon vor Ort anders war, entscheidet Christian.
+Zweiundzwanzig Fotos aus der Ausstellung in drei Reihen (nicht im Repository). Gelesen aus den Bildern; was davon vor Ort anders war, entscheidet Christian.
 
 | | Beobachtung im Foto | Begriff | Zettel |
 |---|---|---|---|
@@ -79,6 +79,22 @@ Neunzehn Fotos aus der Ausstellung in zwei Reihen (nicht im Repository). Gelesen
 | N | **Eine Familie von Formen aus einem Verfahren:** Ketten von Linsen, Kugel in Kugel, gestapelte Trichter mit freiem Schlaufenrand, sternförmig Verzweigtes. | Variierte Redundanz zwischen den Werken, nicht nur im Werk. | 3/2, 3/4 |
 | O | **Man sieht durch jeden Körper hindurch** auf die anderen, auf die Leute, aus dem Fenster. Die Form verdeckt nichts, sie tönt nur. | Form als Filter: Unterscheidung ohne Ausschluss. | 2/5 |
 
+### Dritte Reihe Fotos (drei Bilder: die gebundenen Drähte)
+
+Ein anderes Verfahren als das Verhängen: ein Bündel gerader Drähte, in der Mitte gebunden, teilt sich, die Teile teilen sich wieder, bis
+am Rand einzelne Drähte stehen. Zwei Arbeiten an der Wand (Stern, von vorn und von der Seite), eine hängend (wie eine Wurzel).
+
+| | Beobachtung im Foto | Begriff | Zettel |
+|---|---|---|---|
+| P | **Nichts wird hinzugefügt, alles wird geteilt.** Die Zahl der Drähte ist in der Mitte dieselbe wie am Rand; die Form entsteht allein daraus, wo das Bündel sich trennt. | Unterscheiden als einzige Operation: jede Teilung ist eine Unterscheidung am schon Unterschiedenen. | 2/5 |
+| Q | **Die Dicke zählt.** Der Stamm ist dick, weil er alle Drähte führt; jeder Ast ist so dick wie die Zahl seiner Drähte. Man liest die Geschichte der Teilungen an der Strichstärke ab. | Die Form trägt ihre Herkunft sichtbar mit. | 3/4 |
+| R | **Baum und Geflecht stehen im selben Saal.** Das Verhängen kennt keine Mitte und keinen Stamm (eine Linie wird Fläche), das Binden kennt nur Mitte und Verzweigung (ein Bündel wird Linie). | Deleuze/Guattari: Baum und Rhizom, hier als zwei Handgriffe mit demselben Draht. | 7/2 |
+| S | **Die Wand verdoppelt die Äste.** Der Stern steht mit Abstand vor der Wand, sein Schatten liegt leicht versetzt dahinter: jede Gabel zweimal. | Wie bei A: das Licht beobachtet mit. | 6/1 |
+| T | **Hängend wird der Stern zur Wurzel**, an der Wand zur Blüte oder zum Eiskristall. Dieselbe Regel, andere Lage, anderes Ding. | Die Deutung hängt an der Lage im Raum, nicht an der Form. | 4/1 |
+
+Verbindung zum Eigenen: Das Khipu ist ein gebundener Draht aus Wolle (Hauptschnur, Schnüre, Nebenschnüre: eine Verzweigung, die zählt).
+Der Schlaufenkörper ist das Gegenstück (eine Linie, die Fläche wird). Beide Verfahren liegen also schon vor, je an einem eigenen Stück.
+
 ### Zettelkandidaten (Arbeitstitel, Christian schreibt)
 
 1. **«Der Schatten zählt»**: Dunkelheit als Anzahl der Lagen; der Schatten als Schnitt, der zeigt, wie oft eine Form in sich eintritt (A, B).
@@ -87,6 +103,8 @@ Neunzehn Fotos aus der Ausstellung in zwei Reihen (nicht im Repository). Gelesen
 4. **«Aufriss und Grundriss»**: der Raum beobachtet das Werk zweimal, an der Wand und am Boden (C, D).
 5. **«Der Umriss ist Dichte»**: der Rand entsteht, wo das Licht mehr Draht trifft, nicht wo eine Linie gezogen ist (K).
 6. **«Reihe und Rippe»**: gemacht wird in Reihen, gesehen werden Rippen; zwei Ordnungen im selben Geflecht (M).
+7. **«Teilen statt Hinzufügen»**: eine Form, die nur aus Trennungen besteht; die Strichstärke zählt, was noch beisammen ist (P, Q).
+8. **«Binden und Verhängen»**: Baum und Geflecht als zwei Handgriffe mit demselben Draht (R).
 
 ### Was das für die eigene Praxis heisst
 
