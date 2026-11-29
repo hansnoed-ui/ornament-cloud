@@ -31,12 +31,19 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
 - `schlaufen.py`: Schlaufenkörper des Signets (zu Ruth Asawa, `docs/asawa.md`): ein Draht, Reihe um Reihe zu Maschen verhängt, die
   äussere Form geht unten in die innere über; heller Raum, der Schatten als zweites Werk.
 
+- `schlaufen2.py`: zweite Fassung nach dem Besuch (29. November 2026): ein durchgehender Draht in Spirale, Schlaufen mit Streuung,
+  Zunahmen und Abnahmen, dunkler Draht, schief gehängt; drei Wandschatten, drei überlagerte Bodenschatten auf weisser Platte, Lichtdecke.
+  44 s, 1320 Bilder, in zwei Hälften gleichzeitig gerechnet (rund 0,5 Bilder pro Sekunde auf der RTX 4090, 128 Proben).
+
 ## Lehren (28. November 2026)
 
 - Ein Block unter einer gravierten Platte darf nicht bis knapp unter die Oberfläche reichen: seine Deckfläche füllt jede Kerbe wie
   ein flacher Boden. Erst wirkten Keilschnitt und Pyramiden darum flach.
 - Wer ein Netz in Python verändert, ruft danach `update_tag()` und `view_layer.update()`, sonst rechnet Cycles mit dem alten Netz.
 - Spiegelung braucht einen dunklen, glatten Stein und eine helle, gegliederte Umgebung (Rotunde); dann trägt sie auch bei steilerem Blick.
+- Schatten eines Drahtgeflechts zeigen das Maschenbild nur, wenn der Strahler sehr klein ist (Radius 2 bis 4 mm bei 3 m Abstand);
+  jedes weitere Licht auf derselben Fläche und jedes Auflicht macht alle Schatten blasser. Belichtung senken statt Lichter stärken.
+- `h ** 1.5` mit numpy wird still zu NaN, wenn h knapp unter null fällt: vorher begrenzen (sonst rechnet Blender leere Bilder).
 - Auf dem Pod nie `pkill -f "<muster>"` über `exec-pod`: der Befehl selbst enthält das Muster und beendet sich zuerst (Exit 143),
   die gemeinten Prozesse laufen weiter. Prozesse mit `ps -eo pid,lstart,args` suchen und per PID beenden.
 

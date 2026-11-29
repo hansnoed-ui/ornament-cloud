@@ -54,7 +54,7 @@ Fotos und zwei, drei Sätze je Beobachtung genügen; daraus werden Verbindungska
 
 ## Besuch am 29. November 2026: was Christians Fotos zeigen
 
-Elf Fotos aus der Ausstellung (nicht im Repository). Gelesen aus den Bildern; was davon vor Ort anders war, entscheidet Christian.
+Neunzehn Fotos aus der Ausstellung in zwei Reihen (nicht im Repository). Gelesen aus den Bildern; was davon vor Ort anders war, entscheidet Christian.
 
 | | Beobachtung im Foto | Begriff | Zettel |
 |---|---|---|---|
@@ -67,18 +67,36 @@ Elf Fotos aus der Ausstellung (nicht im Repository). Gelesen aus den Bildern; wa
 | G | **Keine Schlaufe gleicht der anderen** (Nahaufnahme): von Hand, eng und weit, die Reihen laufen als Spirale um den Körper. | Die Abweichung ist der Beitrag der Hand. | 3/9, 7/2 |
 | H | **Die Säule hängt nicht im Lot.** Von unten sieht man die Bäuche gegeneinander verkippt, die Hälse schräg. | Verkrüppelte Symmetrie; Lot und Abweichung. | 3/9 |
 
+### Zweite Reihe Fotos (acht Bilder, die Säle im Überblick und der Boden)
+
+| | Beobachtung im Foto | Begriff | Zettel |
+|---|---|---|---|
+| I | **Die Schatten liegen auf weissen Platten am Boden**, wie auf einem Blatt. Mehrere Strahler an der Decke: jeder Körper wirft mehrere Grundrisse, verschieden verzogen. | Der Boden ist die Zeichenfläche, das Licht zeichnet. | 6/1 |
+| J | **Die Schatten verschiedener Körper überlagern sich.** Auf der Platte entsteht ein Bild aus Kreisen, das keiner der Körper allein hat. | Konstellation: das Ornament liegt zwischen den Werken. | 5/1, 5/4 |
+| K | **Der Rand des Schattens ist dunkler als die Mitte.** Am Rand der Kugel läuft das Licht fast entlang der Fläche und trifft mehr Draht. Der Umriss ist keine Linie, sondern Dichte. | Form aus Verdichtung, ohne gezogene Grenze. | 2/5 |
+| L | **Im Schatten ist das Maschenbild zu sehen**, fein wie eine Radierung; je weiter der Strahler, desto schärfer. | Der Schatten wiederholt das Werk, aber nicht ganz. | 3/2 |
+| M | **Die Schlaufen stehen als senkrechte Rippen.** Aus der Ferne liest man Meridiane, nicht Reihen, obwohl der Draht in Reihen läuft. | Zwei Ordnungen in einem Geflecht: die gemachte (Reihe) und die gesehene (Rippe). | 4/1 |
+| N | **Eine Familie von Formen aus einem Verfahren:** Ketten von Linsen, Kugel in Kugel, gestapelte Trichter mit freiem Schlaufenrand, sternförmig Verzweigtes. | Variierte Redundanz zwischen den Werken, nicht nur im Werk. | 3/2, 3/4 |
+| O | **Man sieht durch jeden Körper hindurch** auf die anderen, auf die Leute, aus dem Fenster. Die Form verdeckt nichts, sie tönt nur. | Form als Filter: Unterscheidung ohne Ausschluss. | 2/5 |
+
 ### Zettelkandidaten (Arbeitstitel, Christian schreibt)
 
 1. **«Der Schatten zählt»**: Dunkelheit als Anzahl der Lagen; der Schatten als Schnitt, der zeigt, wie oft eine Form in sich eintritt (A, B).
 2. **«Innen ohne Naht»**: Re-entry als Körper, die Stelle, an der aussen innen wird, lässt sich nicht finden (Verbindung 1 von oben).
 3. **«Der Rand, der offen bleibt»**: der Korb mit der freien letzten Reihe; ein Werk endet, ohne sich zu schliessen (F).
 4. **«Aufriss und Grundriss»**: der Raum beobachtet das Werk zweimal, an der Wand und am Boden (C, D).
+5. **«Der Umriss ist Dichte»**: der Rand entsteht, wo das Licht mehr Draht trifft, nicht wo eine Linie gezogen ist (K).
+6. **«Reihe und Rippe»**: gemacht wird in Reihen, gesehen werden Rippen; zwei Ordnungen im selben Geflecht (M).
 
 ### Was das für die eigene Praxis heisst
 
-- **Der Schlaufenkörper ist zu regelmässig.** Bei Asawa läuft ein Draht als Spirale, jede Schlaufe von Hand; unserer hat geschlossene, gleichmässige Reihen wie von der Maschine. Nächste Fassung: ein durchgehender Draht in Spirale, Schlaufen mit Streuung, dunkler Draht.
-- **Mehrere Lichter, Wand und Boden:** nicht ein Schatten, sondern drei oder vier, dazu der Grundriss am Boden.
-- **Das Khipu im hellen Raum, Licht von oben:** dann zeichnet sein Schatten am Boden die Hauptschnur, also das Signet. Der Blick von oben, mit dem der Khipu-Film endet, wäre dann kein Kameraflug mehr, sondern der Schatten selbst.
+- **Schlaufenkörper, zweite Fassung** (`src/videos/src/gpu/schlaufen2.py`, 29. November 2026, gebaut): ein einziger Draht in Spirale,
+  jede Schlaufe anders hoch, breit und schief, Zunahmen und Abnahmen wie beim Verhängen von Hand, dunkler Draht, der Körper nicht im Lot.
+  Drei Strahler für die Wand (Aufriss, dreimal), drei an der Decke für die weisse Bodenplatte (Grundriss, dreimal überlagert), Lichtdecke
+  als Raster für den Blick von unten. Die Form bleibt das eigene Zeichen.
+- **Noch offen: das Khipu im hellen Raum, Licht von oben.** Dann zeichnet sein Schatten am Boden die Hauptschnur, also das Signet. Der
+  Blick von oben, mit dem der Khipu-Film endet, wäre dann kein Kameraflug mehr, sondern der Schatten selbst.
+- **Noch offen: mehrere Körper, deren Schatten sich überlagern** (Beobachtung J). Ein Körper allein zeigt das nicht.
 
 ## Praxis: was daraus entstehen kann (Vorschläge, noch nichts gebaut)
 
