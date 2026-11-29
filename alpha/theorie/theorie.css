@@ -142,6 +142,8 @@ a:hover .roll > span, button:hover .roll > span, a:focus-visible .roll > span, b
 .aspekt .zurueck:hover .roll > span { transform: translateY(-1.02em); }
 .aspekt .mitte { display: grid; gap: 22px; padding-block: 9vh 0; }
 .aspekt .zn { font-size: var(--klein); color: var(--grau); font-variant-numeric: tabular-nums; }
+.aspekt .zn a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; padding: 8px 0; }   /* «Im Khipu»: zurück zur Schnur dieses Zettels */
+.aspekt .zn a:hover { color: var(--tinte); }
 .aspekt h2 { font-size: clamp(2.3rem, 6.4vw, 4.6rem); font-weight: 600; letter-spacing: -0.055em; line-height: 0.96; text-wrap: balance; }
 .aspekt h2.mittel { font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -0.05em; line-height: 1; }
 .aspekt h2.lang { font-size: clamp(1.6rem, 3.3vw, 2.5rem); letter-spacing: -0.045em; line-height: 1.04; }

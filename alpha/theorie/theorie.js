@@ -278,7 +278,9 @@
     try { localStorage.setItem("theorie-gelesen", JSON.stringify(Object.keys(gelesen))); } catch (e) {}
     var b = B[a.b - 1], zt = b.name;
     $("a-zurueck").href = "#b-" + b.n; $("a-z1").textContent = zt; $("a-z2").textContent = zt;
-    $("a-zn").textContent = "Zettel " + a.id + " · " + a.j + " von " + b.z.length;
+    $("a-zn").textContent = "Zettel " + a.id + " · " + a.j + " von " + b.z.length + " · ";
+    // zurück zum Khipu, mit dieser Schnur gewählt (Christian, 29. November 2026: «wieder zurück zum Khipu schalten können»)
+    var kh = document.createElement("a"); kh.href = "khipu/#z-" + a.id.replace("/", "-"); kh.textContent = "Im Khipu"; $("a-zn").append(kh);
     var h = $("a-titel"), n = roh(a.lt).length * 1.6; h.innerHTML = a.lt; $("a-leit").innerHTML = a.satz; $("a-schluss").innerHTML = a.schluss; h.classList.toggle("mittel", n >= 40 && n < 80); h.classList.toggle("lang", n >= 80);
     var tx = $("a-text"); tx.textContent = "";
     a.lese.forEach(function (t) { var p = document.createElement("p"); p.innerHTML = t; tx.append(p); });
