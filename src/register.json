@@ -218,7 +218,7 @@
    "name": "Theorie der Kunst (Probeseite)",
    "tuer": "spielen-denken",
    "art": "Theorie",
-   "status": "direktlink",
+   "status": "verlinkt",
    "adresse": "alpha/theorie/",
    "kurz": "Probeseite der neuen Kunsttheorie (26.11.2026): ein Ornament-Körper aus 53 Zetteln in neun Bereichen, der sich durch alle Ansichten entfaltet (Körper, Reihe, Figur), Kerntext, Bereiche, Zettel, Quellen; Texte aus dem Gerüst der Theorie."
   },
@@ -234,11 +234,13 @@
   {
    "id": "theorie-khipu",
    "name": "Theorie der Kunst · Khipu",
-   "tuer": "spielen-denken",
+   "tuer": "atelier",
    "art": "Versuch",
-   "status": "direktlink",
+   "status": "verlinkt",
    "adresse": "alpha/theorie/khipu/",
-   "kurz": "Versuch (28.11.2026): das Khipu der Theorie als Zugang zu den Zetteln; je Zettel eine Schnur mit geknoteter Nummer, Nebenschnüre als Verweise; Antippen öffnet den Zettel. Verlinkt auf Epsilon."
+   "kurz": "Die Theorie der Kunst als Knotenschrift: 53 Schnüre, jede ein Zettel, die Knoten tragen seine Nummer. Antippen öffnet ihn.",
+   "kurzEn": "The theory of art as knotted cords: 53 cords, one per note, the knots carry its number. Tap to open it (in German).",
+   "atelier": true
   },
   {
    "id": "the-fictory",
