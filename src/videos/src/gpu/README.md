@@ -46,6 +46,10 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   Erste Fassung am 29.11.2026: 112 Proben, rund 75 Minuten (RTX 4090, 1.22 Dollar). Christian: «Schatten stärker, Sekunde 25 ist schwarz».
   Zweite Fassung: zwei Strahler statt drei (1900 und 1000 W), Fluter und Auflicht per Light Linking von der Platte ausgeschlossen
   (`light_linking.receiver_collection`, Eintrag auf `EXCLUDE`): die Wand bleibt hell, die Schatten werden nicht gefüllt.
+  Dritte Fassung (Christian: «mehr Zoom und Kameraflug durch die Objekte durch»): Brennweiten 24–70 statt 26–35, die Kamera fliegt
+  durch die Maschen in alle fünf Körper hinein und hinaus. `frei(t)` weicht auf der Bahn aus, wenn die Kamera in einem Bild näher als
+  4 mm an einem Draht stünde. Im Körper Blende 11–13, sonst verschwimmt die nahe Masche. Der Blick bleibt beim Anflug auf dem Körper,
+  bis die Kamera in ihm ist: wandert das Ziel vorher weiter, schwenkt das Bild über die leere Wand.
 
 ## Lehren (28. November 2026)
 

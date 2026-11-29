@@ -128,10 +128,10 @@ FAMILIE = [   # Name, Profil, Ort auf der Platte, Schieflage, Biegung, wächst v
                                                              (-0.68, -0.78), (0.03, 0.03),    0.012, 14.0, 18.0),
 ]
 SEITEN, STK = 6, 260; ring = np.arange(SEITEN) / SEITEN * TAU; jj = np.arange(SEITEN)[None, :]; j1 = (jj + 1) % SEITEN
-stuecke, faeden, MITTEN = [], [], []
+stuecke, faeden, MITTEN, DRAEHTE = [], [], [], []
 for nummer, (name, (PR_, PZ_), ort, kipp, biege, t0, t1) in enumerate(FAMILIE):
     P, anteil, schlaufen = koerper(PR_, PZ_, 29 + nummer * 7, ort, kipp, biege)
-    T_, N_, B_, sl = garn.rahmen(P); dick = DRAHT * (1 + 0.04 * np.sin(TAU * sl / 0.21 + nummer))
+    DRAEHTE.append(P); T_, N_, B_, sl = garn.rahmen(P); dick = DRAHT * (1 + 0.04 * np.sin(TAU * sl / 0.21 + nummer))
     Q = P[:, None, :] + dick[:, None, None] * (np.cos(ring)[None, :, None] * N_[:, None, :] + np.sin(ring)[None, :, None] * B_[:, None, :])
     for c, i0 in enumerate(range(0, len(P) - 1, STK)):                   # der Draht in kurzen Stücken, damit er im Film wachsen kann
         i1 = min(len(P) - 1, i0 + STK); ii = np.arange(i1 - i0)[:, None]
@@ -143,6 +143,7 @@ for nummer, (name, (PR_, PZ_), ort, kipp, biege, t0, t1) in enumerate(FAMILIE):
     sc.collection.objects.link(oa); ma.materials.append(DR); faeden.append(oa)
     MITTEN.append(np.array([ort[0], ort[1], (oben + float(PZ_.min())) / 2]))
     print(name, ': ein Draht,', round(float(sl[-1]), 1), 'm,', schlaufen, 'Schlaufen, Höhe', round(float(PZ_.min()), 2), 'bis', round(oben, 2), 'm, Durchmesser', round(2 * float(PR_.max()), 2), 'm', flush=True)
+ALLE = np.concatenate(DRAEHTE)
 print('zusammen', len(stuecke), 'Stücke', flush=True)
 
 # ---------- Raum: Wand, Holzboden, weisse Platte, Lichtdecke, zwei Strahler ----------
@@ -205,20 +206,24 @@ ziel = bpy.data.objects.new('ziel', None); sc.collection.objects.link(ziel)
 tk = kam.constraints.new('TRACK_TO'); tk.target = ziel; tk.track_axis = 'TRACK_NEGATIVE_Z'; tk.up_axis = 'UP_Y'
 cam.dof.focus_object = ziel
 bx, by = float(BM[0]), float(BM[1])
-STUETZEN = [   # Zeit, Ort, Ziel, Brennweite, Blende: die Kamera steht nie
-    (0.0,  (-0.35, -0.80, 1.98), (0.0, 0.0, 1.68), 50, 4.5),        # nah am ersten Körper: der Draht beginnt
-    (4.0,  (-1.30, -2.30, 2.05), (0.0, 0.0, 0.95), 35, 7.1),        # zurück: der Körper und seine drei Schatten auf der leeren Platte
-    (9.0,  (0.50, -3.00, 1.75),  (-0.2, 0.1, 1.20), 32, 8.0),       # die Kette wächst, das Bild am Boden wird dichter
-    (14.0, (2.10, -2.00, 1.60),  (0.0, 0.0, 1.30), 32, 8.0),        # herum: die Weite, die Linse, der Kleine
-    (19.0, (1.45, -0.95, 1.15),  (0.0, 0.1, 1.30), 35, 7.1),        # zwischen die Körper: durch den einen sieht man die anderen
-    (23.0, (0.28, -0.40, 0.36),  (0.10, 0.0, 1.70), 26, 8.0),       # von unten: Kreise in Kreisen vor dem Raster der Lichtdecke
-    (25.0, (-0.02, -0.33, 0.30), (-0.05, 0.05, 1.75), 26, 8.0),      # Stütze dazwischen: ohne sie taucht die Kurve unter die Platte (Bild schwarz, 24,7–26 s)
-    (27.0, (-0.32, -0.22, 0.38), (-0.20, 0.10, 1.80), 26, 8.0),
-    (31.0, (-2.00, -1.60, 2.70), (bx, by, 0.04), 30, 8.0),          # hinauf und hinab auf die Platte: das Bild, das keiner allein hat
-    (35.0, (-0.50, -2.30, 3.10), (bx + 0.1, by + 0.1, 0.04), 35, 8.0),
-    (39.0, (0.35, -3.80, 1.70),  (0.0, 0.3, 1.25), 30, 9.0),        # alles zusammen
-    (42.0, (0.65, -4.05, 1.62),  (0.0, 0.3, 1.25), 30, 9.0),
-    (45.0, (0.90, -4.20, 1.58),  (0.0, 0.3, 1.25), 30, 9.0),
+STUETZEN = [   # Zeit, Ort, Ziel, Brennweite, Blende. Christian, 29.11.2026: «mehr Zoom und Kameraflug durch die Objekte durch».
+    # Die Kamera bleibt nah und fliegt durch die Maschen in die Körper hinein und wieder hinaus; scharf ist immer das Ziel.
+    (0.0,  (-0.20, -0.55, 1.88), (0.00, 0.00, 1.72), 70, 5.6),      # nah am Pol: der Draht beginnt
+    (4.0,  (-0.70, -1.35, 1.72), (0.00, 0.00, 1.42), 55, 6.3),      # der erste Körper wächst
+    (8.0,  (0.20, -1.15, 1.56),  (0.00, 0.00, 1.30), 42, 7.1),      # er ist fertig: aussen und die Form in ihm
+    (11.0, (0.06, -0.44, 1.52),  (0.00, 0.02, 1.24), 30, 8.0),      # an die Wand heran …
+    (13.5, (0.00, -0.08, 1.50),  (-0.02, 0.07, 1.22), 24, 11.0),    # … und hindurch: im Signet, unten die innere Form
+    (16.0, (-0.30, 0.18, 1.36),  (-0.95, 0.50, 1.10), 28, 9.0),     # hinten links hinaus, auf den untersten Bauch der Säule zu
+    (18.3, (-0.74, 0.38, 1.23),  (-0.95, 0.50, 1.07), 28, 11.0),    # der Blick bleibt auf ihm, bis die Kamera in ihm ist (sonst schwenkt er über die leere Wand)
+    (20.3, (-0.93, 0.50, 1.21),  (-0.30, 0.95, 1.70), 24, 11.0),    # in der Säule: der Blick dreht nach draussen, durch ihre Wand
+    (23.0, (0.00, 0.98, 1.74),   (0.86, 0.56, 1.58), 38, 7.1),      # hinter der Gruppe entlang zur Weiten
+    (26.0, (0.80, 0.60, 1.70),   (0.66, -0.20, 1.40), 24, 13.0),    # in ihr, über ihrer grossen inneren Form
+    (29.5, (0.52, -0.80, 1.74),  (-0.10, -0.70, 0.60), 28, 13.0),   # durch den Tropfen, Blick hinab
+    (33.0, (-0.05, -0.98, 0.62), (-0.42, -0.30, 0.04), 55, 6.3),    # tief über der Platte: das Maschenbild im Schatten
+    (36.5, (-0.66, -0.80, 1.17), (-0.10, -0.05, 1.32), 30, 11.0),    # durch den Kleinen, vor ihm das Signet
+    (40.0, (-1.20, -1.70, 1.44), (0.00, 0.10, 1.46), 42, 8.0),      # hinaus: die Gruppe, nah
+    (42.0, (-1.38, -1.95, 1.47), (0.00, 0.10, 1.46), 42, 8.0),
+    (45.0, (-1.55, -2.20, 1.50), (0.00, 0.10, 1.46), 42, 8.0),
 ]
 def fahrt(t):
     ts = [s_[0] for s_ in STUETZEN]; i = max(0, min(len(ts) - 2, int(np.searchsorted(ts, t, side='right')) - 1))
@@ -228,13 +233,20 @@ def fahrt(t):
         return 0.5 * (2 * p1 + (p2 - p0) * f_ + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f_ * f_ + (-p0 + 3 * p1 - 3 * p2 + p3) * f_ ** 3)
     o_ = cr(1); o_[2] = max(o_[2], 0.16)   # nie in die Platte (Oberkante 0,04 m)
     return o_, cr(2), float(cr(3)), float(cr(4))
+def frei(t):
+    """Die Kamera fliegt durch die Maschen. Stünde sie in einem Bild näher als 4 mm an einem Draht, wäre das Bild verdeckt:
+    dann nimmt sie die nächste freie Stelle auf ihrer Bahn, höchstens einen Zwanzigstel einer Sekunde daneben."""
+    for dt in (0.0, 0.008, -0.008, 0.016, -0.016, 0.025, -0.025, 0.035, -0.035, 0.05, -0.05):
+        r = fahrt(t + dt)
+        if float(np.min(np.sum((ALLE - r[0]) ** 2, 1))) > 0.004 ** 2: break
+    return r
 
 def stelle(t):
     # die Körper wachsen nacheinander, mit ihnen das Bild am Boden
     front = [(-1.0 if t < f_[5] and k > 0 else 0.015 + 1.01 * sanft((t - f_[5]) / (f_[6] - f_[5])) ** 0.95) for k, f_ in enumerate(FAMILIE)]
     for k, anteil, ob in stuecke: ob.hide_render = anteil >= front[k]
     for k, ob in enumerate(faeden): ob.hide_render = front[k] < 0
-    o_, z_, bw, bl = fahrt(t)
+    o_, z_, bw, bl = frei(t)
     kam.location = o_; ziel.location = z_; cam.lens = bw; cam.dof.aperture_fstop = bl
 
 def liste(s):
