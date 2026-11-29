@@ -195,6 +195,125 @@ LeWitt, «Dance» (1979) · Trisha Brown, Zeichnen mit dem ganzen Körper · Wil
 Alltag und Ritus: Kolam, die täglich neu gestreuten Schwellenmuster in Südindien (schliesst an Gell in 3/4 an) ·
 Sandbilder der Navajo · Ebru.
 
+### Textkandidaten 8 bis 11: Ruth Asawa (29. November 2026; noch nicht freigegeben, nicht auf der Seite)
+
+Christian nach dem Besuch der Retrospektive in der Fondation Beyeler: «Ich möchte dann noch mehr von Ruth's Technik und Referenzen
+einbinden in die Theorie», dann «1-3» (Quellen sichern, Notizblatt, vier Zettel). Vier Vorschläge in der Form der Seite, aus den
+Zettelkandidaten in `docs/asawa.md`. Anders als bei den Kandidaten 2 bis 7 sind die Aussagen über Asawa **am Original gelesen**
+(acht Quellen, abgelegt im Repo `Wissen`, Nachweise in `wiki/konzepte/asawa-draht-linie-form.md` und im Abschnitt «Technik und
+Referenzen» von `docs/asawa.md`). Ihre Sätze sind englisch überliefert; die deutschen Fassungen in den Lesetexten sind von Claude
+übersetzt, das Original steht je unter «Belege». Was aus Christians Fotos gelesen ist, steht als solches da. Die Nummern sind
+Vorschläge; die Sätze sind Christians, er ändert sie.
+
+#### Kandidat 8 · Innen ohne Naht (Vorschlag: 2/7, nach «Die Schleife»; Film `schlaufen2`, `schlaufen3`)
+
+- **Satz:** Eine Form kann in sich selbst eintreten, ohne dass irgendwo eine Naht wäre
+- **Kurz:** Innen ohne Naht · **Titel des Lesetexts:** Wo aussen aufhört
+- **Lesetext:**
+  1. Ruth Asawa verhängt Draht zu Schlaufen, Reihe um Reihe, bis ein Netz entsteht, das sich zur Kugel rundet. Dann läuft
+     dieselbe Reihe weiter, stülpt sich ein und bildet in der Kugel eine zweite. Sie nannte das eine durchgehende Form in der
+     Form: eine Gestalt, die zugleich innen und aussen ist. Was Aussenfläche war, schrieb sie, wird Innenfläche und wieder
+     Aussenfläche, und so fort bis zum Ende.
+  2. Man kann mit dem Auge einer Reihe folgen, von aussen nach innen, und findet die Stelle nicht, an der aussen aufhört. Es
+     gibt kein zweites Stück und keine Naht. Die Unterscheidung von innen und aussen ist da, man sieht ja zwei Körper. Aber sie
+     ist mit einem einzigen Zug gemacht, und sie kommt auf einer ihrer beiden Seiten noch einmal vor.
+  3. Magritte und Johns zeigen diese Schleife im Bild. Asawa baut sie, und ihr Netz verdeckt dabei nichts: Die innere Form
+     steht sichtbar in der äusseren. Sie braucht dafür keinen Begriff. Sie braucht einen Handgriff, den sie 1947 an
+     mexikanischen Eierkörben gelernt hat, und die Entscheidung, nicht aufzuhören, wo der Korb fertig wäre.
+- **Schlusssatz:** Bei Asawa ist der Wiedereintritt kein Gedanke, sondern ein Handgriff: weiter verhängen.
+- **Frage:** Beobachtet eine Form, die in sich eintritt, schon sich selbst, oder braucht es jemanden, der der Reihe folgt?
+- **Querverweise:** 2/5 (die Schleife), 9/2 (Spencer-Brown), 7/2 (die erste Betrachterin)
+- **Belege:** «continuous form within a form»; «a shape that was inside and outside at the same time»; «I have tried to make use
+  of the space inside and find what is an outer surface can become an inner surface and then an outer surface and so on to
+  completion» (MoMA, Saal- und Werktexte 2025). Toluca 1947, Körbe für Eier (MoMA; Nachlass). «Mit einem einzigen Zug» gilt für
+  die Fläche; ob ein Körper aus einem einzigen Draht besteht, ist je Werk verschieden (Chalaby 2021). «Man findet die Stelle
+  nicht» ist Beobachtung vor Ort und an Christians Fotos.
+
+#### Kandidat 9 · Der Schatten zählt (Vorschlag: 5/5; Filme `schlaufen3`, `khipu.py --fassung schatten`)
+
+- **Satz:** Im Schatten wird Wiederkehr zum Grauwert: Er zählt, wie oft eine Form durch das Licht geht
+- **Kurz:** Der Schatten zählt · **Titel des Lesetexts:** Was das Licht mitschreibt
+- **Lesetext:**
+  1. Unter Asawas hängenden Körpern liegen weisse Platten, und auf ihnen liegt jeder Körper noch einmal, als Schatten. Eine Lage
+     Netz gibt ein helles Grau. Wo zwei Lagen hintereinanderstehen, wird es dunkler, bei dreien fast schwarz. Der Rand ist
+     dunkler als die Mitte, weil das Licht dort fast an der Fläche entlangläuft und mehr Draht trifft. Niemand hat diesen Umriss
+     gezogen. Er ist Dichte.
+  2. Der Schatten ist darum kein blasses Abbild. Er ist ein Schnitt und zeigt die Schachtelung klarer als der Körper: eine
+     Scheibe mit dunklem Kern. Asawa wusste das. 1954 schrieb sie, der Schatten zeige ein genaues Bild des Gegenstands. Wenn sie
+     ihre Körper zeichnete, legte sie Rasterfolien übereinander, eine für jede Lage.
+  3. Was der Schatten zählt, ist Wiederkehr: dieselbe Fläche, die noch einmal durch denselben Lichtstrahl geht. Hier beobachtet
+     das Licht das Werk, und wir beobachten, was es dabei festhält. Hängen mehrere Strahler an der Decke, liegt jeder Körper
+     mehrfach am Boden, verschieden gross, verschieden verzogen, und die Schatten der Nachbarn legen sich darüber. Dieses Bild
+     gehört keinem Körper allein.
+- **Schlusssatz:** Der Körper zeigt, dass er in sich eintritt. Der Schatten zeigt, wie oft.
+- **Frage:** Gehört der Schatten zum Werk oder zum Raum, und wer hat ihn gemacht, wenn ein anderer die Lampen hängt?
+- **Querverweise:** 5/2 (Raum und Zeit aus Wiederholung), 6/1 (als Kunst gesehen), 2/5 (die Schleife)
+- **Belege:** «The shadow will reveal an exact image of the object» (Asawa 1954, Nachlass). «incorporate shadow into the works
+  themselves» (Nachlass). Rasterfolien (screentone) für die Tonstufen der ineinanderliegenden Flächen (MoMA, Werktexte). Weisse
+  Platten, Grauwerte, dunkler Rand, überlagerte Schatten: gelesen aus Christians Fotos vom 29. November 2026 (Beobachtungen A, B,
+  I bis L); «bei dreien fast schwarz» ist Augenmass, keine Messung. Nachgebaut in `schlaufen3.py`.
+
+#### Kandidat 10 · Teilen statt Hinzufügen (Vorschlag: 2/8)
+
+- **Satz:** Eine Form kann allein aus Trennungen bestehen: Nichts kommt hinzu, es wird nur geteilt
+- **Kurz:** Teilen statt Hinzufügen · **Titel des Lesetexts:** Was beisammen bleibt
+- **Lesetext:**
+  1. 1962 bekam Ruth Asawa eine vertrocknete Wüstenpflanze geschenkt, zum Zeichnen. Sie war so verwickelt, dass es nicht ging.
+     Asawa baute sie aus Draht nach, um sie zeichnen zu können, und fand dabei ein Verfahren: ein Bündel von einigen hundert
+     geraden Drähten, in der Mitte gebunden, das sich teilt. Die Teile teilen sich wieder, bis am Rand einzelne Drähte stehen.
+  2. In der Mitte sind so viele Drähte wie am Rand. Es wird nichts angesetzt und nichts weggenommen. Die Form entsteht allein
+     daraus, wo getrennt wird, und man liest ihre Geschichte an der Dicke ab: Jeder Ast ist so stark wie die Zahl der Drähte, die
+     er noch führt. Das ist Unterscheiden ohne Zutat. Jede Teilung trifft etwas, das schon unterschieden ist, und was getrennt
+     wurde, kommt nicht wieder zusammen.
+  3. Mit jeder Gabel entsteht ausserdem etwas, das niemand gebunden hat: der Zwischenraum zwischen den Ästen, jedes Mal ein
+     neuer. Eine Unterscheidung macht nicht nur zwei Seiten. Sie macht auch die Lücke zwischen ihnen, und die Lücke hat eine
+     Form.
+- **Schlusssatz:** Die Strichstärke zählt, was noch beisammen ist.
+- **Frage:** Lässt sich jede Form als Folge von Teilungen lesen, oder nur eine, die ihre Herkunft sichtbar mitführt?
+- **Querverweise:** 2/1 (der erste Strich), 7/1 (Material), 3/4 (nie fertig gesehen)
+- **Belege:** «I tried to draw it, but it was such a tangle that I had to construct it in wire in order to draw it»; Mittelstamm
+  aus 200 bis 1000 Drähten (Nachlass, Seite «Sculpture»). Zwischenraum: «With each split of the branches … Asawa also multiplied
+  the shapes created by negative space» (MoMA, Saaltexte). «So viele Drähte in der Mitte wie am Rand» und «Dicke gleich Zahl der
+  Drähte» folgen aus dem Verfahren und sind an Christians Fotos gelesen (Beobachtungen P, Q), nicht aus einer Quelle zitiert.
+
+#### Kandidat 11 · Binden und Verhängen (Vorschlag: 7/7; Brücke zu Bereich 9)
+
+- **Satz:** Baum und Geflecht sind keine Weltbilder, sondern zwei Handgriffe mit demselben Draht
+- **Kurz:** Binden und Verhängen · **Titel des Lesetexts:** Zwei Handgriffe
+- **Lesetext:**
+  1. Beim Verhängen hängt jede Schlaufe in der vorigen. Es gibt keine Mitte und keinen Stamm, nur Anschluss, und an jedem Rand
+     könnte es weitergehen: Asawas Körbe enden in einer Reihe freier Schlaufen, als fehle bloss die nächste. Beim Binden ist es
+     umgekehrt. Alles geht von einer Mitte aus, teilt sich und teilt sich wieder, vom Stamm zum Ast zum einzelnen Draht.
+  2. Gilles Deleuze und Félix Guattari haben 1980 den Baum und das Geflecht gegeneinandergestellt, als zwei Arten zu denken: von
+     einer Wurzel her geordnet oder von jedem Punkt aus verbunden. Bei Asawa hängen beide im selben Saal. Dieselben Hände,
+     derselbe Draht, und keines ist gegen das andere gemacht. Sie sagte, sie folge dem, was der Draht vorgibt.
+  3. Für die Theorie sind es die zwei Operationen, mit denen sie selbst arbeitet. Das eine Verfahren schliesst an, das andere
+     unterscheidet. Man muss sich nicht für eines entscheiden. Man muss merken, welchen Handgriff das Material gerade verlangt,
+     und das merkt die Hand früher als der Begriff.
+- **Schlusssatz:** Das eine Verfahren schliesst an, das andere unterscheidet. Ein Werk braucht beide Hände.
+- **Frage:** Gibt es einen dritten Handgriff, der weder anschliesst noch teilt, oder ist das Weben, wo zwei Fäden sich kreuzen,
+  schon beides zugleich?
+- **Querverweise:** 9/1 (das Dritte), 7/3 (der Körper geht voraus), 3/7 (gotische Linie)
+- **Belege:** Verhängen und Binden als zwei Verfahren (alle Quellen; SFMOMA in je einem Satz). «what the wire dictates»
+  (Guggenheim Bilbao). Freie Schlaufenreihe am Korbrand: Christians Fotos (Beobachtung F). Deleuze/Guattari, *Mille Plateaux*
+  (1980), Einleitung «Rhizom»: **aus dem Gedächtnis, am Original nachzulesen**; «Geflecht» steht hier für das Rhizom, und ob
+  Asawas regelmässiges Netz eines ist, wäre zu prüfen (es hat Reihen und eine Richtung).
+
+#### Für die Seite «Quellen» der Theorie (Vorschlag)
+
+Eine Zeile in der Liste «Woraus die Theorie gemacht ist», nach Luhmanns Zettelkasten:
+«Ruth Asawa, Retrospektive in der Fondation Beyeler – Besuch und Lektüre».
+
+#### Weitere Anschlüsse aus den Quellen, noch nicht ausformuliert
+
+- **Bauen, um zu sehen:** Die Pflanze liess sich nur als Draht zeichnen. Herstellen als Mittel der Beobachtung (zu 7/2).
+- **Rückwärts laufen lassen:** das umgekehrte Galvanisieren (Abtragen wird Wachsen), die umgekehrte Richtung des Verhängens, die
+  Umkehrungen der Lithografie. Ein Verfahren wird Form, wenn man es gegen seinen Zweck laufen lässt (zu 7/1).
+- **Der Stempel der Wäscherei:** aus zwei gespiegelten C wird ein H. Rapport macht neue Zeichen (zu 3/2, 3/9).
+- **Was der Pinsel nicht tut:** Asawa über Kalligrafie: Man achtet auf die Räume um den Strich. Die andere Seite der
+  Unterscheidung mitführen (zu 2/5).
+- **«It’s a definition that people put on things»:** Asawa 2002 über Kunst und Handwerk (zu 6/1).
+
 ## Logbuch
 
 | Nr. | Skizze | Aspekt und Frage | Zettel | Stand |

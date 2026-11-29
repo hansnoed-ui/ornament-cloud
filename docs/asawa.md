@@ -7,12 +7,14 @@ Khipu und des Webstuhls. Christian: «Ich möchte dazu auch ein paar Verbindunge
 
 ## Kurz zur Künstlerin
 
-Ruth Asawa (1926–2013), geboren in Kalifornien als Tochter japanischer Einwanderer, im Zweiten Weltkrieg interniert *(G)*. Studium am
-Black Mountain College (1946–1949) bei Josef Albers, dort auch Buckminster Fuller und Merce Cunningham *(G)*. Im Sommer 1947 lernt sie
-in Toluca, Mexiko, von einem Korbmacher, Draht zu Schlaufen zu verhängen: die Technik der Eierkörbe. Daraus entstehen die hängenden
-Drahtkörper: eine einzige Schlaufentechnik, ein durchgehendes Netz, das Formen in Formen bildet. Ab 1962 die gebundenen
-Drahtarbeiten, die sich verzweigen wie Pflanzen *(G)*. Daneben Zeichnungen, Faltungen, Drucke, Brunnen; lange als «Kunsthandwerk»
-und «Hausfrauenkunst» abgetan *(G)*.
+Ruth Asawa (1926–2013), geboren in Norwalk, Kalifornien, als Tochter japanischer Einwanderer; im Zweiten Weltkrieg interniert (Santa
+Anita, dann Rohwer, Arkansas). Studium am Black Mountain College (1946–1949) bei Josef Albers, dort auch Buckminster Fuller, der
+Mathematiker Max Dehn und Merce Cunningham. Im Sommer 1947 lernt sie in Toluca, Mexiko, Draht zu Schlaufen zu verhängen: die Technik der
+Eierkörbe (von wem, sagen die Quellen verschieden: «a craftsman», «a craftsperson at the school», «local craftswomen»). Daraus
+entstehen die hängenden Drahtkörper: eine einzige Schlaufentechnik, ein durchgehendes Netz, das Formen in Formen bildet. Ab 1962 die
+gebundenen Drahtarbeiten, die sich verzweigen wie Pflanzen. Daneben Zeichnungen, Faltungen, Drucke, Brunnen. Die frühe Kritik rückte
+die Körper zu Körben und Fischreusen (Otis Gage 1955); «Hausfrauenkunst» ist noch unbelegt *(G)*. Belege seit dem 29. November 2026
+im Abschnitt «Technik und Referenzen» unten.
 
 ## Sieben Verbindungen zur Theorie
 
@@ -29,6 +31,55 @@ und «Hausfrauenkunst» abgetan *(G)*.
 Die stärkste ist die erste. Asawas Körper sind, was die Theorie Re-entry nennt, und zwar ohne Begriff: Man kann mit dem Auge einer
 Schlaufenreihe von aussen nach innen folgen und findet die Stelle nicht, an der aussen aufhört.
 
+## Technik und Referenzen (belegt, 29. November 2026)
+
+Christian: «Ich möchte dann noch mehr von Ruth's Technik und Referenzen einbinden in die Theorie.» Dazu sind acht Quellen im Original
+gelesen und in der Wissensbasis abgelegt (Repo `Wissen`: `raw/artikel/2026-11-29-…`, `raw/papers/2025-moma-asawa-…`; Seite
+`wiki/konzepte/asawa-draht-linie-form.md` mit allen Nachweisen): die Saal- und Werktexte des MoMA (2025), drei Seiten des Nachlasses
+(ruthasawa.com), der Saaltext aus Bilbao, ein Absatz des SFMOMA und der Aufsatz von Cora Chalaby (Courtauld 2021). Zitate bleiben englisch.
+
+### Die Verfahren
+
+| | Was belegt ist | Asawas Wort | Anschluss an die Theorie |
+|---|---|---|---|
+| **Verhängen** | 1947 in Toluca gesehen (Drahtkörbe in Hühnerform für Eier) und gelernt. Danach zwei Änderungen: die Reihen enger, bis ein feines Netz entsteht, und die Richtung umgekehrt, nach oben (MoMA, Werktexte). | «A woven mesh not unlike medieval mail. A continuous piece of wire, forms envelop inner forms, yet all forms are visible (transparent). The shadow will reveal an exact image of the object.» (1954, Nachlass) | Aus einer Technik wird eine Form, indem man sie leicht verschiebt: 7/1, 7/2. Der Schatten gehört für sie selbst zum Werk: Beobachtungen A, I, L. |
+| **Form in der Form** | Um 1951. Eine Linie aus Schlaufen verschränkt sich zu einer offenen Kugel und läuft weiter zu einer zweiten um die erste (MoMA, Werktexte). | «… what is an outer surface can become an inner surface and then an outer surface and so on to completion.» · «a shape that was inside and outside at the same time» · «Everything is connected, continuous.» | Re-entry in ihren eigenen Worten. Trägt den Kandidaten «Innen ohne Naht». |
+| **Verfahren als Wachstum** | Sie nennt die Formen der 1950er-Jahre das «vocabulary of my sculpture». | «The work is one which dictates a way of growing, and the more one learns about this way of growing the more possibilities are opened up.» (1952) | Herstellen heisst, sich vom Werk zeigen lassen, was geschehen ist: 7/2. |
+| **Linie** | Die Schlaufenlinien seien «an extension of drawing», die Körper «made mostly of air». | «a line can go anywhere» | Gotische Linie, 3/7: eine Linie, die Fläche und Körper wird, ohne Figur zu werden. |
+| **Durchsicht** | Das Wort kam von Albers. | «It was Albers’s word. I liked the idea, and it turns out my sculpture is like that. You can see through it.» | Beobachtung O: Form als Filter, Unterscheidung ohne Ausschluss. |
+| **Lagen als Tonstufen** | Sie stellte die ineinanderliegenden Flächen mit übereinandergelegten Rasterfolien dar (MoMA, Werktexte). | – | «Der Schatten zählt»: Dunkelheit als Zahl der Lagen war schon ihr eigenes Darstellungsmittel. |
+| **Binden** | 1962 eine getrocknete Wüstenpflanze aus dem Death Valley. Mittelstamm aus 200 bis 1000 Drähten, geteilt in Äste; später geometrische Mitten mit vier bis sieben Punkten, deren Zahl die Form der Äste bestimmt (Nachlass). Mit jeder Teilung vervielfachen sich auch die Formen des Zwischenraums (MoMA). | «I tried to draw it, but it was such a tangle that I had to construct it in wire in order to draw it.» · sie folge, «what the wire dictates» | «Teilen statt Hinzufügen»; Bauen als Beobachten: Sie baut, um sehen zu können. |
+| **Hart zu weich** | Aus unpersönlichem, hartem Draht etwas machen, das gewachsen aussieht. | «And I like that transition from hard to soft.» | Material als Widerstand, 7/1. |
+| **Umgekehrtes Galvanisieren** | Aus der Reinigung der Körper wird ein Verfahren: Auf dem Kupferdraht wächst im Bad über Monate eine raue, grüne Haut (Nachlass). | «took pity on me and were willing to try new things» (über den Betrieb) | Ein Verfahren rückwärts laufen lassen: Abtragen wird Wachsen. |
+| **Wäschestempel** | Stempel mit den Initialen des Colleges, mit wechselndem Druck in gespiegelten Reihen: ein Muster wie ein Gewebe, in dem aus zwei C ein H wird. 1952 als Stoffmuster verkauft, ohne ihren Namen vervielfältigt (MoMA, Werktexte). | – | Rapport aus einem Gebrauchszeichen; die Spiegelung macht ein neues Zeichen: 3/2, 3/9. |
+| **Faltung** | Papierreliefs, deren Tuschbänder die Schatten der Falten nachahmen; 1959 patentiert. | – | Der gemalte Schatten neben dem echten: Beobachtung zweiter Ordnung, 6/1. |
+| **Zeichnen** | Täglich. | «The act of drawing, not the drawing itself, mattered to her.» (Nachlass) | Der Vollzug zählt, nicht das Blatt: 7/3, 7/6. |
+
+### Die Bezüge
+
+| | Was belegt ist | Anschluss |
+|---|---|---|
+| **Josef Albers** | «how to see»; Beziehungen und die Relativität der Wahrnehmung (Figur und Grund, Positiv und Negativ); *matière*-Übungen, die das Auge täuschen; der Mäander in einer fortlaufenden Linie. Der Nachlass führt die Entdeckung des Drahts in Toluca ausdrücklich auf die Materialübungen zurück. Albers: «We do not always create ‹works of art›, but rather experiments.» | Mäander und Linie: 3/7. Experiment statt Werk: 6/2. |
+| **Buckminster Fuller** | Ab Sommer 1948 am College, enger Austausch. Chalaby liest die Körper mit seinem Begriff «ephemeralization»: immer mehr mit immer weniger. Das ist ihre Deutung, nicht Asawas Wort. | Form ohne Masse; Gegenpol zum Stein. |
+| **Max Dehn** | Von Asawa als einer ihrer drei grossen Lehrer genannt («the mathematician»). Was sie bei ihm lernte, steht in keiner der Quellen. | Die Brücke zu Topologie und Knoten liegt nahe, ist aber **unbelegt**: nicht behaupten. |
+| **Merce Cunningham** | Tanzunterricht; ihre Kompositionen beginnen oft in der Mitte und strahlen nach aussen (MoMA). | Der Körper schreibt: 7/6. |
+| **Hof der Eltern** | Wiederholende Arbeit («doing many things that were repetitive»). Als Kind zog sie hinten auf dem Ackergerät mit den Zehen Linien in die feine Erde und erkannte darin spät die Umrisse ihrer Drahtkörper (Nachlass). | Die Linie ist vor der Form da, und der Körper zieht sie: 7/3. |
+| **Kalligrafie** | «you’re watching what it isn’t doing, so that you’re taking care of both the negative space and the positive space» | Die andere Seite der Unterscheidung mitführen: 2/5. |
+| **Internierung** | Zeichenunterricht in Santa Anita bei drei Zeichnern der Disney-Studios: «It was the art instruction by professional artists that kept our hope alive.» | – |
+| **Kunst und Handwerk** | Kritik 1955: zu nah an Körben und Fischreusen. Asawa 2002: «It doesn’t bother me. Whether it’s a craft or whether it’s art. That is a definition that people put on things.» | Kunst ist, was als Kunst beobachtet wird: 6/1. Die Grenze, an der das Ornament abgewertet wurde. |
+
+### Was sich an den früheren Notizen ändert
+
+- **Verbindung 1 und Kandidat «Innen ohne Naht»** stehen jetzt auf ihrem eigenen Satz, nicht nur auf der Lesart aus den Fotos.
+- **«Eine einzige Linie»** stimmt für die Fläche, nicht immer für den Draht: Sie schreibt 1954 «a continuous piece of wire», bei grösseren
+  Arbeiten sind es nach Chalaby mehrere Drähte. Für die Re-entry-Lesart genügt die durchgehende Fläche.
+- **«Der Schatten zählt»** hat ein Gegenstück bei ihr selbst: die Rasterfolien, die Lagen als Tonstufen zeigen.
+- **«Teilen statt Hinzufügen»** bekommt eine Zahl (200 bis 1000 Drähte) und einen zweiten Gedanken: Die Zahl der Punkte in der Mitte
+  bestimmt die Form; mit jeder Teilung entstehen auch neue Formen des Zwischenraums.
+- **Neu, noch ohne Kandidat:** «Bauen, um zu sehen» (die Pflanze, die sich nur als Draht zeichnen liess) und «Rückwärts laufen lassen»
+  (das umgekehrte Galvanisieren; die umgekehrte Richtung des Verhängens; die Umkehrungen der Lithografie).
+- **Noch nicht belegt:** wie das Verhängen von Hand genau geht (Werkzeug, Drahtstärken); der Satz von der «economy of a line»; Dehns Rolle.
+
 ## Verbindung zu dem, was heute entstand
 
 - **Khipu:** auch dort hängt alles, und die Form ist Reihe: Knoten an der Schnur wie Bäuche an der Säule. Beim Khipu trägt die Reihe
@@ -36,8 +87,9 @@ Schlaufenreihe von aussen nach innen folgen und findet die Stelle nicht, an der 
 - **Webstuhl:** Weben kreuzt zwei Fadensysteme, Asawas Schlaufen verhängen einen einzigen Faden mit sich selbst (wie Stricken ohne
   Nadel). Text/Textil kommt von texere; ihr Verfahren ist das andere textile Prinzip: Masche statt Kreuzung.
 - **Stein:** der Gegenpol. Stein ist Masse ohne Innen, Asawa ist Innen ohne Masse.
-- **Anni und Josef Albers** als Brücke: Anni Albers lernte von den Geweben der Anden, Asawa bei Josef Albers Wiederholung,
-  Figur und Grund, Mäander *(G)*; ihr eigenes Verfahren kam aus Mexiko.
+- **Anni und Josef Albers** als Brücke: Anni Albers lernte von den Geweben der Anden *(G)*, Asawa bei Josef Albers Figur und
+  Grund und den Mäander in einer einzigen fortlaufenden Linie (belegt, siehe unten); ihr eigenes Verfahren kam aus Mexiko. Einen
+  ihrer ersten Drahtkörbe schenkte sie Weihnachten 1947 Anni Albers.
 
 ## Worauf achten (für morgen, zum Mitnehmen)
 
@@ -96,6 +148,10 @@ Verbindung zum Eigenen: Das Khipu ist ein gebundener Draht aus Wolle (Hauptschnu
 Der Schlaufenkörper ist das Gegenstück (eine Linie, die Fläche wird). Beide Verfahren liegen also schon vor, je an einem eigenen Stück.
 
 ### Zettelkandidaten (Arbeitstitel, Christian schreibt)
+
+Kandidaten 1, 2, 7 und 8 sind seit dem 29. November 2026 als Textkandidaten 8 bis 11 ausgeschrieben (`docs/skizzen.md`, Abschnitt
+«Textkandidaten 8 bis 11: Ruth Asawa»): «Innen ohne Naht», «Der Schatten zählt», «Teilen statt Hinzufügen», «Binden und Verhängen».
+Noch nicht freigegeben.
 
 1. **«Der Schatten zählt»**: Dunkelheit als Anzahl der Lagen; der Schatten als Schnitt, der zeigt, wie oft eine Form in sich eintritt (A, B).
 2. **«Innen ohne Naht»**: Re-entry als Körper, die Stelle, an der aussen innen wird, lässt sich nicht finden (Verbindung 1 von oben).
