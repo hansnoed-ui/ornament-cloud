@@ -151,7 +151,7 @@ Der Schlaufenkörper ist das Gegenstück (eine Linie, die Fläche wird). Beide V
 
 Kandidaten 1, 2, 7 und 8 sind seit dem 29. November 2026 als Textkandidaten 8 bis 11 ausgeschrieben (`docs/skizzen.md`, Abschnitt
 «Textkandidaten 8 bis 11: Ruth Asawa»): «Innen ohne Naht», «Der Schatten zählt», «Teilen statt Hinzufügen», «Binden und Verhängen».
-Noch nicht freigegeben.
+Am selben Tag freigegeben («Texte ok») und als Zettel 2/7, 5/5, 2/8 und 7/7 auf der Theorie-Seite eingesetzt.
 
 1. **«Der Schatten zählt»**: Dunkelheit als Anzahl der Lagen; der Schatten als Schnitt, der zeigt, wie oft eine Form in sich eintritt (A, B).
 2. **«Innen ohne Naht»**: Re-entry als Körper, die Stelle, an der aussen innen wird, lässt sich nicht finden (Verbindung 1 von oben).

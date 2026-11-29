@@ -7,7 +7,7 @@
 // Für das Telefon gebaut: einfache Körper statt gezwirnter Fäden (der Film dazu ist mit Blender gerechnet, src/videos/src/gpu/khipu.py).
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { BEREICHE, ZETTEL } from './daten.js?v=2';
+import { BEREICHE, ZETTEL } from './daten.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 const FARBE = { 1: '#cfc4b3', 2: '#ad9e87', 3: '#9c665e', 4: '#617082', 5: '#b09e73', 6: '#78826b', 7: '#5a4d46', 8: '#85707a', 9: '#a88066' };   // dezente Naturtöne

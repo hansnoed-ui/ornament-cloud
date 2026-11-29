@@ -195,7 +195,7 @@ LeWitt, «Dance» (1979) · Trisha Brown, Zeichnen mit dem ganzen Körper · Wil
 Alltag und Ritus: Kolam, die täglich neu gestreuten Schwellenmuster in Südindien (schliesst an Gell in 3/4 an) ·
 Sandbilder der Navajo · Ebru.
 
-### Textkandidaten 8 bis 11: Ruth Asawa (29. November 2026; noch nicht freigegeben, nicht auf der Seite)
+### Textkandidaten 8 bis 11: Ruth Asawa (29. November 2026; Christian: «Texte ok»; auf der Seite als 2/7, 5/5, 2/8, 7/7; noch nicht live)
 
 Christian nach dem Besuch der Retrospektive in der Fondation Beyeler: «Ich möchte dann noch mehr von Ruth's Technik und Referenzen
 einbinden in die Theorie», dann «1-3» (Quellen sichern, Notizblatt, vier Zettel). Vier Vorschläge in der Form der Seite, aus den

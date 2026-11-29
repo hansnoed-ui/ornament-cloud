@@ -220,7 +220,7 @@
    "art": "Theorie",
    "status": "verlinkt",
    "adresse": "alpha/theorie/",
-   "kurz": "Probeseite der neuen Kunsttheorie (26.11.2026): ein Ornament-Körper aus 53 Zetteln in neun Bereichen, der sich durch alle Ansichten entfaltet (Körper, Reihe, Figur), Kerntext, Bereiche, Zettel, Quellen; Texte aus dem Gerüst der Theorie."
+   "kurz": "Probeseite der neuen Kunsttheorie (26.11.2026): ein Ornament-Körper aus 57 Zetteln in neun Bereichen, der sich durch alle Ansichten entfaltet (Körper, Reihe, Figur), Kerntext, Bereiche, Zettel, Quellen; Texte aus dem Gerüst der Theorie."
   },
   {
    "id": "theorie-stein",
@@ -238,7 +238,7 @@
    "art": "Versuch",
    "status": "verlinkt",
    "adresse": "alpha/theorie/khipu/",
-   "kurz": "Die Theorie der Kunst als Knotenschrift: 53 Schnüre, jede ein Zettel, die Knoten tragen seine Nummer. Antippen öffnet ihn.",
+   "kurz": "Die Theorie der Kunst als Knotenschrift: 57 Schnüre, jede ein Zettel, die Knoten tragen seine Nummer. Antippen öffnet ihn.",
    "kurzEn": "The theory of art as knotted cords: 53 cords, one per note, the knots carry its number. Tap to open it (in German).",
    "atelier": true
   },
