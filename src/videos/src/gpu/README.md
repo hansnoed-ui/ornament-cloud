@@ -33,6 +33,7 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   wirft keinen Schatten (`visible_shadow = False`), das Wandlicht wächst mit dem Sonnenstand (senkrecht trifft die Sonne die Wand nicht).
   Nah an einer schwingenden Schnur Blende 13: bei Blende 4 ist die Schärfe 5 mm tief, die Schnur war unscharf.
   Aufruf: `EXTRA='--fassung schatten' TEILE=3 sh film2.sh khipu.py khipu2 1260 160`.
+  Gerechnet am 29.11.2026 in rund 50 Minuten (160 Proben, RTX 4090 SECURE, 0.81 Dollar samt Proben und dem defekten Pod).
 - `webstuhl.py`, `muster.py`: Schussrips, 64 Kettfäden, 392 Schüsse, Stufenmuster mit eingewobenem Satz von Zettel 3/2.
 - `schlaufen.py`: Schlaufenkörper des Signets (zu Ruth Asawa, `docs/asawa.md`): ein Draht, Reihe um Reihe zu Maschen verhängt, die
   äussere Form geht unten in die innere über; heller Raum, der Schatten als zweites Werk.
