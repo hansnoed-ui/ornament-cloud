@@ -7,7 +7,8 @@
 # Form wird gross; grösser: sie wird klein). Vier sind Säulen: der Draht weitet sich zu Bäuchen und verengt sich zu Hälsen (Christian:
 # «gerne mit Verengungen und Erweiterungen»), erst im letzten Bauch tritt die Form in sich ein.
 # Jeder ist ein einziger Draht in Spirale, von Hand verhängt gerechnet wie in schlaufen2.py (Streuung, Zunahmen, Abnahmen, schief gehängt).
-# Drei Strahler an der Decke, verschieden weit, scharf und stark: jeder Körper wirft drei Grundrisse, fünfzehn überlagern sich auf der Platte.
+# Zwei Strahler an der Decke, scharf und verschieden stark: jeder Körper wirft zwei Grundrisse, zehn überlagern sich auf der Platte
+# (bis 29.11.2026 drei Strahler und fünfzehn Grundrisse: die Schatten waren zu blass).
 #   blender -b -P schlaufen3.py -- --bilder 1-1260 --aus /w/schlaufen3/f
 import argparse, math, os, sys
 import bpy
@@ -144,7 +145,7 @@ for nummer, (name, (PR_, PZ_), ort, kipp, biege, t0, t1) in enumerate(FAMILIE):
     print(name, ': ein Draht,', round(float(sl[-1]), 1), 'm,', schlaufen, 'Schlaufen, Höhe', round(float(PZ_.min()), 2), 'bis', round(oben, 2), 'm, Durchmesser', round(2 * float(PR_.max()), 2), 'm', flush=True)
 print('zusammen', len(stuecke), 'Stücke', flush=True)
 
-# ---------- Raum: Wand, Holzboden, weisse Platte, Lichtdecke, drei Strahler ----------
+# ---------- Raum: Wand, Holzboden, weisse Platte, Lichtdecke, zwei Strahler ----------
 wl = bpy.data.worlds.new('raum'); sc.world = wl; wl.use_nodes = True
 wn = wl.node_tree; wn.nodes['Background'].inputs['Color'].default_value = (0.82, 0.8, 0.76, 1)
 wp = wn.nodes.new('ShaderNodeLightPath'); wm = wn.nodes.new('ShaderNodeMath'); wm.operation = 'MULTIPLY_ADD'; wm.inputs[1].default_value = 0.62; wm.inputs[2].default_value = 0.08
@@ -183,16 +184,20 @@ def spot(name, ort_, kraft, kegel, weich, ziel_, farbe=(1.0, 0.96, 0.9), rand=0.
     c = lo.constraints.new('TRACK_TO'); c.target = lz; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
     return np.array(ort_, float)
 LA = spot('mitte', (0.30, -0.20, 4.45), 1900, 100, 0.0025, (0.0, 0.0, 1.0), rand=1.0)                   # fast senkrecht: die Grundrisse, scharf
-LB = spot('hinten', (-1.5, 1.0, 4.45), 1700, 100, 0.004, (0.0, 0.0, 1.0), (1.0, 0.97, 0.93), 1.0)       # schräg von hinten links: verzogene Grundrisse nach vorn rechts
-LC = spot('vorn', (1.4, -1.6, 4.45), 1300, 100, 0.007, (0.0, 0.0, 1.0), (0.96, 0.97, 1.0), 1.0)         # schräg von vorn rechts: nach hinten links, bis an die Wand, weicher, blasser
+LB = spot('hinten', (-1.5, 1.0, 4.45), 1000, 100, 0.004, (0.0, 0.0, 1.0), (1.0, 0.97, 0.93), 1.0)       # schräg von hinten links, schwächer: verzogene Grundrisse nach vorn rechts
+# Zwei Strahler statt drei (Christian, 29.11.2026: «Schatten stärker»): jedes weitere Licht auf derselben Platte macht alle Schatten blasser.
 fl = bpy.data.lights.new('fluter', 'AREA'); fl.shape = 'RECTANGLE'; fl.size = 9.0; fl.size_y = 0.25; fl.energy = 380; fl.color = (1.0, 0.97, 0.93)   # hellt die Wand oben auf
 fo = bpy.data.objects.new('fluter', fl); sc.collection.objects.link(fo); fo.location = (0, WAND_Y - 0.55, DECKE - 0.08); fo.rotation_euler = (math.radians(62), 0, 0); fo.visible_camera = False
 # weiches Licht von vorn auf die ganze Wand: ohne es steht die Wand ausserhalb der Strahler schwarz (Probe bei 16 s)
 fv = bpy.data.lights.new('vorn', 'AREA'); fv.shape = 'RECTANGLE'; fv.size = 14.0; fv.size_y = 2.5; fv.energy = 1000; fv.color = (1.0, 0.98, 0.95)
 fw = bpy.data.objects.new('vorn', fv); sc.collection.objects.link(fw); fw.location = (0, -6.5, 3.2); fw.rotation_euler = (math.radians(82), 0, 0); fw.visible_camera = False
+# Fluter und Auflicht leuchten nur für die Wände: auf der Platte würden sie die Schatten füllen (Light Linking, Blender ab 4.0)
+ohne = bpy.data.collections.new('ohne-auflicht'); ohne.objects.link(pl)
+for eintrag in ohne.collection_objects: eintrag.light_linking.link_state = 'EXCLUDE'
+fo.light_linking.receiver_collection = ohne; fw.light_linking.receiver_collection = ohne
 def am_boden(L, m): return L + (m - L) * ((L[2] - 0.04) / (L[2] - m[2]))
-for name, m in zip([f_[0] for f_ in FAMILIE], MITTEN): print('Schatten', name, [list(np.round(am_boden(L, m)[:2], 2)) for L in (LA, LB, LC)], flush=True)
-BM = np.mean([am_boden(L, m) for L in (LA, LB, LC) for m in MITTEN], axis=0)                                # Mitte des Schattenbilds auf der Platte
+for name, m in zip([f_[0] for f_ in FAMILIE], MITTEN): print('Schatten', name, [list(np.round(am_boden(L, m)[:2], 2)) for L in (LA, LB)], flush=True)
+BM = np.mean([am_boden(L, m) for L in (LA, LB) for m in MITTEN], axis=0)                                # Mitte des Schattenbilds auf der Platte
 
 cam = bpy.data.cameras.new('kamera'); cam.sensor_fit = 'AUTO'; cam.clip_start = 0.01; cam.dof.use_dof = True
 kam = bpy.data.objects.new('kamera', cam); sc.collection.objects.link(kam); sc.camera = kam
@@ -206,8 +211,9 @@ STUETZEN = [   # Zeit, Ort, Ziel, Brennweite, Blende: die Kamera steht nie
     (9.0,  (0.50, -3.00, 1.75),  (-0.2, 0.1, 1.20), 32, 8.0),       # die Kette wächst, das Bild am Boden wird dichter
     (14.0, (2.10, -2.00, 1.60),  (0.0, 0.0, 1.30), 32, 8.0),        # herum: die Weite, die Linse, der Kleine
     (19.0, (1.45, -0.95, 1.15),  (0.0, 0.1, 1.30), 35, 7.1),        # zwischen die Körper: durch den einen sieht man die anderen
-    (23.0, (0.28, -0.40, 0.24),  (0.10, 0.0, 1.70), 26, 8.0),       # von unten: Kreise in Kreisen vor dem Raster der Lichtdecke
-    (27.0, (-0.32, -0.22, 0.22), (-0.20, 0.10, 1.80), 26, 8.0),
+    (23.0, (0.28, -0.40, 0.36),  (0.10, 0.0, 1.70), 26, 8.0),       # von unten: Kreise in Kreisen vor dem Raster der Lichtdecke
+    (25.0, (-0.02, -0.33, 0.30), (-0.05, 0.05, 1.75), 26, 8.0),      # Stütze dazwischen: ohne sie taucht die Kurve unter die Platte (Bild schwarz, 24,7–26 s)
+    (27.0, (-0.32, -0.22, 0.38), (-0.20, 0.10, 1.80), 26, 8.0),
     (31.0, (-2.00, -1.60, 2.70), (bx, by, 0.04), 30, 8.0),          # hinauf und hinab auf die Platte: das Bild, das keiner allein hat
     (35.0, (-0.50, -2.30, 3.10), (bx + 0.1, by + 0.1, 0.04), 35, 8.0),
     (39.0, (0.35, -3.80, 1.70),  (0.0, 0.3, 1.25), 30, 9.0),        # alles zusammen
@@ -220,7 +226,8 @@ def fahrt(t):
     def cr(k):
         p0, p1, p2, p3 = (np.array(STUETZEN[max(0, min(len(ts) - 1, i + d))][k], float) for d in (-1, 0, 1, 2))
         return 0.5 * (2 * p1 + (p2 - p0) * f_ + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f_ * f_ + (-p0 + 3 * p1 - 3 * p2 + p3) * f_ ** 3)
-    return cr(1), cr(2), float(cr(3)), float(cr(4))
+    o_ = cr(1); o_[2] = max(o_[2], 0.16)   # nie in die Platte (Oberkante 0,04 m)
+    return o_, cr(2), float(cr(3)), float(cr(4))
 
 def stelle(t):
     # die Körper wachsen nacheinander, mit ihnen das Bild am Boden

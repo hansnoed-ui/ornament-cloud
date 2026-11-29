@@ -35,11 +35,17 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   Zunahmen und Abnahmen, dunkler Draht, schief gehängt; drei Wandschatten, drei überlagerte Bodenschatten auf weisser Platte, Lichtdecke.
   44 s, 1320 Bilder, in zwei Hälften gleichzeitig gerechnet (rund 0,5 Bilder pro Sekunde auf der RTX 4090, 128 Proben).
 
+- **Kamerabahn prüfen (29.11.2026):** Die Fahrt läuft als Catmull-Rom-Kurve durch die Stützen und schwingt zwischen zwei tiefen
+  Stützen unter sie hinaus, wenn die Nachbarn hoch liegen. In `schlaufen3` tauchte die Kamera so für gut eine Sekunde in die Platte:
+  Bild schwarz. `qc.py pops` (ein Bild) und `freeze` (ab 1,5 s) sehen das nicht. Vor dem Film die Kamerahöhe über alle Bilder
+  ausrechnen und nach dem Film die mittlere Helligkeit je Bild prüfen (ffmpeg `signalstats`, YAVG).
+
 - `schlaufen3.py`: fünf Körper, deren Schatten sich überlagern (Christian: «Mehrere Körper», «gerne mit Verengungen und Erweiterungen»).
   Eine Familie aus dem eigenen Zeichen: das Signet und vier Säulen mit Bäuchen und Hälsen, jede endet in der Schlaufe r = a + cos t mit
-  anderem a. Drei Strahler an der Decke, fünfzehn Grundrisse auf der weissen Platte. 42 s, 1260 Bilder, `TEILE=3 sh film2.sh …`.
-  Gerechnet am 29.11.2026 mit 112 Proben in rund 75 Minuten (RTX 4090, 1.22 Dollar). Schwach: die Schatten sind blass, weil
-  drei Strahler und das Auflicht dieselbe Platte aufhellen; das Maschenbild im Schatten sieht man nur in der vollen Fassung.
+  anderem a. Zwei Strahler an der Decke, zehn Grundrisse auf der weissen Platte. 42 s, 1260 Bilder, `TEILE=3 sh film2.sh …`.
+  Erste Fassung am 29.11.2026: 112 Proben, rund 75 Minuten (RTX 4090, 1.22 Dollar). Christian: «Schatten stärker, Sekunde 25 ist schwarz».
+  Zweite Fassung: zwei Strahler statt drei (1900 und 1000 W), Fluter und Auflicht per Light Linking von der Platte ausgeschlossen
+  (`light_linking.receiver_collection`, Eintrag auf `EXCLUDE`): die Wand bleibt hell, die Schatten werden nicht gefüllt.
 
 ## Lehren (28. November 2026)
 
