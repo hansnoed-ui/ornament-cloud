@@ -50,6 +50,7 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   durch die Maschen in alle fünf Körper hinein und hinaus. `frei(t)` weicht auf der Bahn aus, wenn die Kamera in einem Bild näher als
   4 mm an einem Draht stünde. Im Körper Blende 11–13, sonst verschwimmt die nahe Masche. Der Blick bleibt beim Anflug auf dem Körper,
   bis die Kamera in ihm ist: wandert das Ziel vorher weiter, schwenkt das Bild über die leere Wand.
+  Gerechnet in rund 80 Minuten (112 Proben, 1.50 Dollar samt Proben). Schwach: um Sekunde 34 ist das Bild fast leer (Platte und Wand).
 
 ## Lehren (28. November 2026)
 
