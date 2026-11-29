@@ -27,6 +27,12 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
 - `khipu.py`: Khipu der Theorie (53 Schnüre, 134 Nebenschnüre, Knoten in der Zählweise der Inka, Hauptschnur als Signet). Zweite
   Fassung 58 s: Flug an einer Schnur hinab, langsames Lesen von drei Schnüren, Spirale nach oben zum Zeichen. `--spur` schreibt die
   Bildorte der Schnüre; `beschriften.py` legt damit die Lesehilfe über den Film. Daten: `zettel.mjs` → `daten/zettel.json`.
+  `--fassung schatten` (29.11.2026, Christian: «Khipu-Schatten»): dasselbe Khipu im hellen Raum, 42 s. Ein Sonnenlicht (gleichlaufende
+  Strahlen, Winkel 0,06 Grad) wandert von 70 Grad Neigung nach senkrecht: der Schatten geht als Aufriss von der Wand auf den Boden und
+  wird dort zum Signet. Sonne statt Strahler, weil nur gleichlaufende Strahlen den Grundriss in wahrer Grösse geben. Die Lichtdecke
+  wirft keinen Schatten (`visible_shadow = False`), das Wandlicht wächst mit dem Sonnenstand (senkrecht trifft die Sonne die Wand nicht).
+  Nah an einer schwingenden Schnur Blende 13: bei Blende 4 ist die Schärfe 5 mm tief, die Schnur war unscharf.
+  Aufruf: `EXTRA='--fassung schatten' TEILE=3 sh film2.sh khipu.py khipu2 1260 160`.
 - `webstuhl.py`, `muster.py`: Schussrips, 64 Kettfäden, 392 Schüsse, Stufenmuster mit eingewobenem Satz von Zettel 3/2.
 - `schlaufen.py`: Schlaufenkörper des Signets (zu Ruth Asawa, `docs/asawa.md`): ein Draht, Reihe um Reihe zu Maschen verhängt, die
   äussere Form geht unten in die innere über; heller Raum, der Schatten als zweites Werk.
@@ -34,6 +40,10 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
 - `schlaufen2.py`: zweite Fassung nach dem Besuch (29. November 2026): ein durchgehender Draht in Spirale, Schlaufen mit Streuung,
   Zunahmen und Abnahmen, dunkler Draht, schief gehängt; drei Wandschatten, drei überlagerte Bodenschatten auf weisser Platte, Lichtdecke.
   44 s, 1320 Bilder, in zwei Hälften gleichzeitig gerechnet (rund 0,5 Bilder pro Sekunde auf der RTX 4090, 128 Proben).
+
+- **Runpod, günstige Maschine (29.11.2026):** Ein COMMUNITY-Pod (RTX 4090) zeigte die Karte in `nvidia-smi`, Blender brach aber mit
+  «CUDA cuInit: Unknown error» ab und fand kein OptiX. Das liegt am Rechner des Vermieters: Pod löschen, neuen nehmen (SECURE lief).
+  Vor dem Einrichten kurz prüfen, ob Blender die Karte sieht.
 
 - **Kamerabahn prüfen (29.11.2026):** Die Fahrt läuft als Catmull-Rom-Kurve durch die Stützen und schwingt zwischen zwei tiefen
   Stützen unter sie hinaus, wenn die Nachbarn hoch liegen. In `schlaufen3` tauchte die Kamera so für gut eine Sekunde in die Platte:

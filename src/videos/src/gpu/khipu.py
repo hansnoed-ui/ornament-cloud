@@ -15,6 +15,13 @@
 # Garn: Zwirn mit Faserrichtung und Flaum (garn.py). Farben nach Naturfarbstoffen der Anden (Cochenille, Indigo, Naturtöne der
 # Kamelidenwolle und Baumwolle) *(G)*; keine Nachbildung eines bestimmten überlieferten Khipu.
 #   blender -b -P khipu.py -- --bilder 1-900 --aus /w/khipu/f
+#
+# Fassung «schatten» (29. November 2026, nach dem Besuch bei Ruth Asawa in der Fondation Beyeler, docs/asawa.md; Christian: «Khipu-Schatten»):
+# dasselbe Khipu im hellen Raum. Ein einziges Licht mit gleichlaufenden Strahlen steht zuerst schräg vorn und wandert dann nach oben.
+# Schräg wirft es den Aufriss an die Wand: jede Schnur in ihrer Länge, mit ihren Knoten. Je höher das Licht steigt, desto tiefer gleitet
+# der Schatten, knickt über die Kante auf den Boden und wird kürzer. Steht das Licht senkrecht, sind die Schnüre nur noch Punkte, und am
+# Boden liegt der Grundriss: die Hauptschnur, also das Zeichen. Der Blick von oben, mit dem der erste Film endet, ist hier der Schatten selbst.
+#   blender -b -P khipu.py -- --fassung schatten --bilder 1-1260 --aus /w/khipu2/f
 import argparse, json, math, os, sys
 import bpy
 import numpy as np
@@ -30,9 +37,11 @@ ap.add_argument('--aus', default='/w/aus/f')
 ap.add_argument('--stoff', default='/w/stoff/')
 ap.add_argument('--daten', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'zettel.json'))
 ap.add_argument('--flaum', type=float, default=1.0)   # 0 = ohne Härchen (schnelle Probe)
+ap.add_argument('--fassung', default='raum')        # 'raum': dunkler Raum, Lesefahrt (erster Film); 'schatten': heller Raum, das Licht wandert
 ap.add_argument('--spur', default='')                 # statt zu rechnen: Bildorte der Schnüre je Bild in diese Datei (für die Beschriftung, beschriften.py)
 a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-ZEIT = 58.0; BILDER, TAU = int(ZEIT * 30), math.tau          # zweite Fassung: länger (Christian: «Der Film darf auch länger dauern»)
+SCHATTEN = a.fassung == 'schatten'
+ZEIT = 42.0 if SCHATTEN else 58.0; BILDER, TAU = int(ZEIT * 30), math.tau          # zweite Fassung: länger (Christian: «Der Film darf auch länger dauern»)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -47,6 +56,7 @@ sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage 
 sc.render.use_persistent_data = True
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 94
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+if SCHATTEN: sc.view_settings.look = 'AgX - Base Contrast'; sc.view_settings.exposure = -0.75
 
 def sanft(x): x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
 def sanftv(x): x = np.clip(x, 0, 1); return x * x * (3 - 2 * x)
@@ -188,31 +198,72 @@ for nr, z in enumerate(ZETTEL):
 print('Khipu:', len(ZETTEL), 'Schnüre,', sum(len(z['v']) for z in ZETTEL), 'Nebenschnüre, Umfang', round(UMFANG, 2), 'm, Breite', round(float(np.ptp(GR[:, 0])), 2), 'm', flush=True)
 
 # ---------- Raum und Licht ----------
-w = bpy.data.worlds.new('raum'); sc.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; n.clear()
-env = n.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(a.stoff + 'sepulchral_chapel_rotunda_4k.hdr')
-hg = n.new('ShaderNodeBackground'); hg.inputs['Strength'].default_value = 0.1
-dunkel = n.new('ShaderNodeBackground'); dunkel.inputs['Color'].default_value = (0, 0, 0, 1)
-lp = n.new('ShaderNodeLightPath'); mx = n.new('ShaderNodeMixShader'); out = n.new('ShaderNodeOutputWorld')
-l.new(env.outputs['Color'], hg.inputs['Color']); l.new(lp.outputs['Is Camera Ray'], mx.inputs['Fac']); l.new(hg.outputs['Background'], mx.inputs[1]); l.new(dunkel.outputs['Background'], mx.inputs[2])
-l.new(mx.outputs['Shader'], out.inputs['Surface'])
 def flaeche(name, groesse, ort_, dreh, farbe, rauh):
     bpy.ops.mesh.primitive_plane_add(size=groesse, location=ort_, rotation=dreh); o = bpy.context.object
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (*farbe, 1); b.inputs['Roughness'].default_value = rauh; o.data.materials.append(m); return o
-flaeche('boden', 40, (0, 0, 0), (0, 0, 0), (0.007, 0.0065, 0.006), 0.9)
-# runde Wand um den Raum (Rundhorizont): der Übergang zum Boden bleibt bei jeder Kamerarichtung waagrecht
-bpy.ops.mesh.primitive_cylinder_add(radius=6.5, depth=10, vertices=96, end_fill_type='NOTHING', location=(0, 0, 5)); wand = bpy.context.object
-bpy.ops.object.shade_smooth(); mw = bpy.data.materials.new('wand'); mw.use_nodes = True; bw_ = mw.node_tree.nodes['Principled BSDF']
-bw_.inputs['Base Color'].default_value = (0.03, 0.028, 0.026, 1); bw_.inputs['Roughness'].default_value = 0.95; wand.data.materials.append(mw)
 def licht(name, ort_, ziel_, watt, groesse, farbe):
     li = bpy.data.lights.new(name, 'AREA'); li.energy = watt; li.size = groesse; li.color = farbe
     o = bpy.data.objects.new(name, li); sc.collection.objects.link(o); o.location = ort_
     z_ = bpy.data.objects.new(name + 'ziel', None); sc.collection.objects.link(z_); z_.location = ziel_
     c = o.constraints.new('TRACK_TO'); c.target = z_; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'; return o
-licht('haupt', (-1.7, -1.9, 2.9), (0, 0, 1.3), 135, 1.1, (1.0, 0.9, 0.78))        # warm, von vorn links oben
-licht('kante', (1.5, 1.7, 2.3), (0, 0, 1.35), 110, 0.7, (0.82, 0.9, 1.0))          # kühl, von hinten rechts: der Flaum leuchtet
-licht('fuell', (1.9, -1.4, 1.0), (0, 0, 1.3), 16, 1.6, (1.0, 0.95, 0.9))
-licht('wand', (0.0, 0.0, 0.25), (0.0, 0.0, 6.0), 30, 1.0, (1.0, 0.88, 0.74))                 # ein schwacher Schein von unten an die Decke und die runde Wand
+WAND_Y, DECKE = 1.6, 4.6
+def sonnenstand(t):
+    """Neigung des Lichts gegen die Senkrechte: 70 Grad, ab 8 s steigend, ab 30 s senkrecht"""
+    return math.radians(70.0) * (1 - sanft((t - 8.0) / 22.0))
+if SCHATTEN:
+    w = bpy.data.worlds.new('raum'); sc.world = w; w.use_nodes = True; wn = w.node_tree; wn.nodes['Background'].inputs['Color'].default_value = (0.80, 0.79, 0.77, 1)
+    wp = wn.nodes.new('ShaderNodeLightPath'); wm = wn.nodes.new('ShaderNodeMath'); wm.operation = 'MULTIPLY_ADD'; wm.inputs[1].default_value = 0.62; wm.inputs[2].default_value = 0.08
+    wn.links.new(wp.outputs['Is Camera Ray'], wm.inputs[0]); wn.links.new(wm.outputs[0], wn.nodes['Background'].inputs['Strength'])     # offener Raum: für die Kamera hell, als Licht schwach
+    wand = flaeche('wand', 30, (0, WAND_Y, 5), (math.pi / 2, 0, 0), (0.80, 0.785, 0.75), 0.9)
+    flaeche('boden', 30, (0, 0, 0), (0, 0, 0), (0.27, 0.20, 0.14), 0.5)                                # Holzboden
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0.0, WAND_Y - 1.7, 0.02)); pl = bpy.context.object; pl.scale = (4.4, 3.4, 0.04)   # weisse Platte bis an die Wand: auf ihr liegt am Ende das Zeichen
+    mp = bpy.data.materials.new('platte'); mp.use_nodes = True; mp.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.86, 0.855, 0.84, 1)
+    mp.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.8; pl.data.materials.append(mp)
+    # Lichtdecke wie in schlaufen3.py: für die Kamera hell, als Licht schwach; sie wirft keinen Schatten (das Licht kommt durch sie)
+    bpy.ops.mesh.primitive_plane_add(size=12, location=(0, -1.0, DECKE)); dk = bpy.context.object; dk.visible_shadow = False
+    md = bpy.data.materials.new('decke'); md.use_nodes = True; n = md.node_tree; n.nodes.clear()
+    aus_ = n.nodes.new('ShaderNodeOutputMaterial'); em = n.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (1.0, 0.97, 0.92, 1)
+    tk_ = n.nodes.new('ShaderNodeTexCoord'); sp = n.nodes.new('ShaderNodeSeparateXYZ'); n.links.new(tk_.outputs['Object'], sp.inputs['Vector'])
+    def rechne(op, x, y=None, z=None):
+        k = n.nodes.new('ShaderNodeMath'); k.operation = op
+        for i, wert in enumerate((x, y, z)):
+            if wert is None: continue
+            if isinstance(wert, (int, float)): k.inputs[i].default_value = wert
+            else: n.links.new(wert, k.inputs[i])
+        return k.outputs[0]
+    def feld(achse): return rechne('LESS_THAN', rechne('ABSOLUTE', rechne('SUBTRACT', rechne('FRACT', rechne('DIVIDE', sp.outputs[achse], 0.37)), 0.5)), 0.47)
+    lp = n.nodes.new('ShaderNodeLightPath')
+    n.links.new(rechne('MULTIPLY', rechne('MULTIPLY_ADD', lp.outputs['Is Camera Ray'], 4.5, 0.10), rechne('MULTIPLY_ADD', rechne('MULTIPLY', feld('X'), feld('Y')), 0.72, 0.28)), em.inputs['Strength'])
+    n.links.new(em.outputs[0], aus_.inputs['Surface']); dk.data.materials.append(md)
+    # das eine Licht: gleichlaufende Strahlen (Sonne), fast ohne Halbschatten, damit Schnüre von 2 bis 3 mm einen Schatten haben.
+    # Gleichlaufend, weil nur dann der senkrechte Schatten der Grundriss ist; ein Strahler an der Decke würde die Schnüre zu Strahlen auffächern.
+    so = bpy.data.lights.new('sonne', 'SUN'); so.energy = 6.0; so.angle = math.radians(0.06); so.color = (1.0, 0.96, 0.9)
+    sonne = bpy.data.objects.new('sonne', so); sc.collection.objects.link(sonne); sonne.rotation_mode = 'XYZ'
+    # weiches Licht für die Wand, von der Platte ausgeschlossen (Light Linking): es würde die Schatten füllen. Es ist zuerst schwach
+    # (der Aufriss an der Wand soll dunkel stehen) und wächst, während die Sonne steigt: senkrecht trifft sie die Wand nicht mehr.
+    fv = bpy.data.lights.new('vorn', 'AREA'); fv.shape = 'RECTANGLE'; fv.size = 14.0; fv.size_y = 2.5; fv.energy = 900; fv.color = (1.0, 0.98, 0.95)
+    fw = bpy.data.objects.new('vorn', fv); sc.collection.objects.link(fw); fw.location = (0, -6.5, 3.2); fw.rotation_euler = (math.radians(82), 0, 0); fw.visible_camera = False
+    ohne = bpy.data.collections.new('ohne-auflicht'); ohne.objects.link(pl)
+    for eintrag in ohne.collection_objects: eintrag.light_linking.link_state = 'EXCLUDE'
+    fw.light_linking.receiver_collection = ohne
+else:
+    w = bpy.data.worlds.new('raum'); sc.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links; n.clear()
+    env = n.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(a.stoff + 'sepulchral_chapel_rotunda_4k.hdr')
+    hg = n.new('ShaderNodeBackground'); hg.inputs['Strength'].default_value = 0.1
+    dunkel = n.new('ShaderNodeBackground'); dunkel.inputs['Color'].default_value = (0, 0, 0, 1)
+    lp = n.new('ShaderNodeLightPath'); mx = n.new('ShaderNodeMixShader'); out = n.new('ShaderNodeOutputWorld')
+    l.new(env.outputs['Color'], hg.inputs['Color']); l.new(lp.outputs['Is Camera Ray'], mx.inputs['Fac']); l.new(hg.outputs['Background'], mx.inputs[1]); l.new(dunkel.outputs['Background'], mx.inputs[2])
+    l.new(mx.outputs['Shader'], out.inputs['Surface'])
+    flaeche('boden', 40, (0, 0, 0), (0, 0, 0), (0.007, 0.0065, 0.006), 0.9)
+    # runde Wand um den Raum (Rundhorizont): der Übergang zum Boden bleibt bei jeder Kamerarichtung waagrecht
+    bpy.ops.mesh.primitive_cylinder_add(radius=6.5, depth=10, vertices=96, end_fill_type='NOTHING', location=(0, 0, 5)); wand = bpy.context.object
+    bpy.ops.object.shade_smooth(); mw = bpy.data.materials.new('wand'); mw.use_nodes = True; bw_ = mw.node_tree.nodes['Principled BSDF']
+    bw_.inputs['Base Color'].default_value = (0.03, 0.028, 0.026, 1); bw_.inputs['Roughness'].default_value = 0.95; wand.data.materials.append(mw)
+    licht('haupt', (-1.7, -1.9, 2.9), (0, 0, 1.3), 135, 1.1, (1.0, 0.9, 0.78))        # warm, von vorn links oben
+    licht('kante', (1.5, 1.7, 2.3), (0, 0, 1.35), 110, 0.7, (0.82, 0.9, 1.0))          # kühl, von hinten rechts: der Flaum leuchtet
+    licht('fuell', (1.9, -1.4, 1.0), (0, 0, 1.3), 16, 1.6, (1.0, 0.95, 0.9))
+    licht('wand', (0.0, 0.0, 0.25), (0.0, 0.0, 6.0), 30, 1.0, (1.0, 0.88, 0.74))                 # ein schwacher Schein von unten an die Decke und die runde Wand
 
 cam = bpy.data.cameras.new('kamera'); cam.sensor_fit = 'AUTO'; cam.clip_start = 0.01; cam.dof.use_dof = True
 kam = bpy.data.objects.new('kamera', cam); sc.collection.objects.link(kam); sc.camera = kam
@@ -254,6 +305,25 @@ STUETZEN += [
     (58.0, kreis(195, 0.22, 3.08),  (0.0, 0.03, 1.55), 50, 8.0),
     (62.0, kreis(260, 0.16, 3.12),  (0.0, 0.03, 1.55), 52, 8.0),
 ]
+if SCHATTEN:
+    # Nah beginnen (Christian zu schlaufen3: «mehr Zoom», «Kameraflug durch die Objekte durch»): an einer Schnur, dahinter ihr Schatten an
+    # der Wand. Dann zur Seite, dem Schatten nach über die Kante auf den Boden, hinauf, von oben durch die Schlaufe der Hauptschnur
+    # hindurch hinab und zuletzt tief über das Zeichen am Boden.
+    ka, za = vor(iv, 0.34, 0.10, -0.02); kb, zb = vor(iv, 0.36, 0.30, 0.03)
+    STUETZEN = [
+        (0.0,  ka, za, 55, 13.0),                                         # Blende klein: die Schnur schwingt, bei Blende 4 war sie unscharf
+        (5.0,  kb, zb, 55, 13.0),                                         # an der Schnur hinab: Knoten
+        (10.0, (-1.55, -0.95, 1.30), (0.05, 1.30, 0.95), 40, 8.0),        # zur Seite: das Khipu und sein Aufriss an der Wand
+        (16.0, (-1.35, -0.30, 0.85), (0.05, 1.45, 0.35), 45, 9.0),        # der Schatten knickt über die Kante auf den Boden
+        (22.0, (-1.05, -1.15, 2.05), (0.00, 0.45, 0.04), 40, 9.0),        # er wird kürzer und wandert unter das Khipu
+        (27.0, (-0.25, -0.75, 2.55), (0.02, 0.05, 0.60), 35, 9.0),        # über dem Khipu
+        (30.5, (0.02, -0.20, 2.10),  (0.08, 0.02, 0.04), 30, 11.0),       # senkrecht: Schnur und Schatten liegen übereinander
+        (33.5, (0.10, -0.06, 1.25),  (0.10, 0.16, 0.04), 28, 11.0),       # durch die Schlaufe der Hauptschnur hinab, zwischen den Schnüren
+        (36.5, (-0.12, -0.50, 0.55), (0.00, 0.02, 0.04), 35, 9.0),        # unter dem Khipu: das Zeichen am Boden
+        (39.5, (-0.70, -1.25, 0.85), (0.00, 0.02, 0.62), 38, 9.0),        # zurück und hinauf: das Khipu und unter ihm sein Zeichen
+        (42.0, (-0.86, -1.52, 1.02), (0.00, 0.02, 0.78), 38, 9.0),
+        (45.0, (-1.00, -1.75, 1.12), (0.00, 0.02, 0.80), 38, 9.0),
+    ]
 def fahrt(t):
     ts = [s_[0] for s_ in STUETZEN]; i = max(0, min(len(ts) - 2, int(np.searchsorted(ts, t, side='right')) - 1))
     f = (t - ts[i]) / (ts[i + 1] - ts[i]); f = min(1.0, max(0.0, f))
@@ -268,6 +338,9 @@ def stelle(t):
         w_ = math.radians(1.1) * math.sin(TAU * (t / 9.0 - u * 2)) + math.radians(0.5) * st * math.sin(TAU * t / 3.7 + ph)
         v_ = math.radians(0.6) * st * math.sin(TAU * t / 5.3 + ph * 1.7)
         halter.rotation_euler = (w_, v_, kurs)
+    if SCHATTEN:
+        sonne.rotation_euler = (sonnenstand(t), 0.0, math.radians(-9.0))    # von vorn, leicht von links: die Schatten laufen zur Wand
+        fv.energy = 900 * (0.15 + 0.85 * sanft((t - 12.0) / 18.0))
     o, z_, bw, bl = fahrt(t)
     kam.location = o; ziel.location = z_; cam.lens = bw; cam.dof.aperture_fstop = bl
 

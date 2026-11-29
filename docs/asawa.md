@@ -112,8 +112,14 @@ Der Schlaufenkörper ist das Gegenstück (eine Linie, die Fläche wird). Beide V
   jede Schlaufe anders hoch, breit und schief, Zunahmen und Abnahmen wie beim Verhängen von Hand, dunkler Draht, der Körper nicht im Lot.
   Drei Strahler für die Wand (Aufriss, dreimal), drei an der Decke für die weisse Bodenplatte (Grundriss, dreimal überlagert), Lichtdecke
   als Raster für den Blick von unten. Die Form bleibt das eigene Zeichen.
-- **Noch offen: das Khipu im hellen Raum, Licht von oben.** Dann zeichnet sein Schatten am Boden die Hauptschnur, also das Signet. Der
-  Blick von oben, mit dem der Khipu-Film endet, wäre dann kein Kameraflug mehr, sondern der Schatten selbst.
+- **Khipu-Schatten** (`src/videos/src/gpu/khipu.py --fassung schatten`, 29. November 2026, gebaut; Christian: «Khipu-Schatten»): das
+  Khipu der Theorie im hellen Raum. Ein einziges Licht mit gleichlaufenden Strahlen steht zuerst schräg vorn: an der Wand steht der
+  Aufriss, jede Schnur in ihrer Länge, mit ihren Knoten. Das Licht steigt, der Schatten gleitet die Wand hinab, knickt über die Kante
+  auf den Boden und wird kürzer. Steht das Licht senkrecht, sind die Schnüre nur noch Punkte, und am Boden liegt die Hauptschnur: das
+  Signet. Aufriss und Grundriss (Zettelkandidat 4) sind hier dasselbe Ding zu zwei Zeiten; dazwischen liegt nur der Stand des Lichts.
+  Der Blick von oben, mit dem der erste Khipu-Film endet, ist kein Kameraflug mehr, sondern der Schatten selbst. Nebenfund: ein
+  Strahler an der Decke (Punktlicht) würde die Schnüre am Boden zu Strahlen auffächern, wie ein Khipu, das man im Museum flach und
+  rund auslegt *(G)*; das wäre eine eigene Fassung.
 - **Fünf Körper, überlagerte Schatten** (`src/videos/src/gpu/schlaufen3.py`, 29. November 2026, gebaut; Christian: «Mehrere Körper»,
   «gerne mit Verengungen und Erweiterungen»): das Signet und vier Säulen mit Bäuchen und Hälsen an je einem Draht. Alle enden in der
   Schlaufe r = a + cos t, mit anderem a: so wandert das Verhältnis von aussen und innen durch die Familie (Beobachtung N am Eigenen).
