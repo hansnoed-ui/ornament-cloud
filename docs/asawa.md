@@ -52,6 +52,34 @@ Schlaufenreihe von aussen nach innen folgen und findet die Stelle nicht, an der 
 
 Fotos und zwei, drei Sätze je Beobachtung genügen; daraus werden Verbindungskarten und Zettelkandidaten.
 
+## Besuch am 29. November 2026: was Christians Fotos zeigen
+
+Elf Fotos aus der Ausstellung (nicht im Repository). Gelesen aus den Bildern; was davon vor Ort anders war, entscheidet Christian.
+
+| | Beobachtung im Foto | Begriff | Zettel |
+|---|---|---|---|
+| A | **Der Schatten zeigt die Schachtelung klarer als der Körper.** An der Wand steht jede Form als helle Scheibe mit dunklem Kern: der Schatten ist ein Schnitt durch den Körper. | Beobachtung zweiter Ordnung: das Licht beobachtet das Werk, und wir beobachten diese Beobachtung. | 6/1, 3/4 |
+| B | **Dunkelheit ist eine Zahl.** Eine Lage Netz ist hell, zwei sind dunkler, drei fast schwarz. Wo die Fläche wieder in sich eintritt, wird es dunkler. | Re-entry als Grauwert; Dichte ist gezählte Wiederkehr. | 2/5, 5/2 |
+| C | **Wand und Boden zeichnen dasselbe zweimal.** Der Wandschatten ist der Aufriss, der Bodenschatten (Licht von oben) der Grundriss: Kreise in Kreisen. | Raum als Nebeneinander zweier Ansichten; Konstellation statt Vergleich. | 5/1, 5/4 |
+| D | **Jeder Körper hat mehrere Schatten**, verschieden gross und verschieden dunkel (mehrere Lichter). Der Rapport entsteht im Raum, nicht am Objekt. | Variierte Redundanz, hergestellt durch die Bedingungen des Beobachtens. | 3/2 |
+| E | **Von unten wird Kugel in Kugel zum Kreis im Kreis.** Die Schachtelung wird flach, ein Auge oder eine Zielscheibe, vor dem Raster der Lichtdecke. | Ornament als Projektion: der Körper wird Fläche, sobald man die Stelle wechselt. | 4/1, 3/1 |
+| F | **Der Korb hört nicht auf, er bleibt offen.** Am Rand steht die letzte Reihe als freie Schlaufen, bereit für eine nächste. | Das Ornament ist nie fertig; der Rand ist die Reihe, die noch fehlt. | 3/4 |
+| G | **Keine Schlaufe gleicht der anderen** (Nahaufnahme): von Hand, eng und weit, die Reihen laufen als Spirale um den Körper. | Die Abweichung ist der Beitrag der Hand. | 3/9, 7/2 |
+| H | **Die Säule hängt nicht im Lot.** Von unten sieht man die Bäuche gegeneinander verkippt, die Hälse schräg. | Verkrüppelte Symmetrie; Lot und Abweichung. | 3/9 |
+
+### Zettelkandidaten (Arbeitstitel, Christian schreibt)
+
+1. **«Der Schatten zählt»**: Dunkelheit als Anzahl der Lagen; der Schatten als Schnitt, der zeigt, wie oft eine Form in sich eintritt (A, B).
+2. **«Innen ohne Naht»**: Re-entry als Körper, die Stelle, an der aussen innen wird, lässt sich nicht finden (Verbindung 1 von oben).
+3. **«Der Rand, der offen bleibt»**: der Korb mit der freien letzten Reihe; ein Werk endet, ohne sich zu schliessen (F).
+4. **«Aufriss und Grundriss»**: der Raum beobachtet das Werk zweimal, an der Wand und am Boden (C, D).
+
+### Was das für die eigene Praxis heisst
+
+- **Der Schlaufenkörper ist zu regelmässig.** Bei Asawa läuft ein Draht als Spirale, jede Schlaufe von Hand; unserer hat geschlossene, gleichmässige Reihen wie von der Maschine. Nächste Fassung: ein durchgehender Draht in Spirale, Schlaufen mit Streuung, dunkler Draht.
+- **Mehrere Lichter, Wand und Boden:** nicht ein Schatten, sondern drei oder vier, dazu der Grundriss am Boden.
+- **Das Khipu im hellen Raum, Licht von oben:** dann zeichnet sein Schatten am Boden die Hauptschnur, also das Signet. Der Blick von oben, mit dem der Khipu-Film endet, wäre dann kein Kameraflug mehr, sondern der Schatten selbst.
+
 ## Praxis: was daraus entstehen kann (Vorschläge, noch nichts gebaut)
 
 - **Schlaufenkörper des Signets.** Die Re-entry-Schlaufe als Profil eines hängenden Körpers aus einem einzigen Draht, Schlaufe um
