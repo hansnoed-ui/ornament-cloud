@@ -38,6 +38,8 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
 - `schlaufen3.py`: fünf Körper, deren Schatten sich überlagern (Christian: «Mehrere Körper», «gerne mit Verengungen und Erweiterungen»).
   Eine Familie aus dem eigenen Zeichen: das Signet und vier Säulen mit Bäuchen und Hälsen, jede endet in der Schlaufe r = a + cos t mit
   anderem a. Drei Strahler an der Decke, fünfzehn Grundrisse auf der weissen Platte. 42 s, 1260 Bilder, `TEILE=3 sh film2.sh …`.
+  Gerechnet am 29.11.2026 mit 112 Proben in rund 75 Minuten (RTX 4090, 1.22 Dollar). Schwach: die Schatten sind blass, weil
+  drei Strahler und das Auflicht dieselbe Platte aufhellen; das Maschenbild im Schatten sieht man nur in der vollen Fassung.
 
 ## Lehren (28. November 2026)
 
