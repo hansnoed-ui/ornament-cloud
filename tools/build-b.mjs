@@ -557,7 +557,7 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
   {
     // Reihenfolge unter «Werkzeuge und Proben» (14. November 2026, Christian: «animations, composer, lab, multiverse, gamma (3. rad und alte website
     // aus dem atelier raus)»); was hier fehlt, aber "atelier": true hat, kommt danach in der Folge des Registers
-    const FOLGE = ["animations", "deleuze-start", "drittes-rad", "composer", "lab", "multiverse", "gamma"], rang = (e) => (FOLGE.indexOf(e.id) + 1 || 99);
+    const FOLGE = ["animations", "deleuze-start", "drittes-rad", "composer", "lab", "multiverse", "theorie-khipu", "gamma"], rang = (e) => (FOLGE.indexOf(e.id) + 1 || 99);
     const eintraege = register.arbeiten.filter((e) => e.atelier && !DENKEN.some((d) => d.slug === e.id)).sort((a, b) => rang(a) - rang(b));
     const body = `
 <section class="stueck-kopf"><div class="spalte">
