@@ -51,6 +51,16 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   Bild schwarz. `qc.py pops` (ein Bild) und `freeze` (ab 1,5 s) sehen das nicht. Vor dem Film die Kamerahöhe über alle Bilder
   ausrechnen und nach dem Film die mittlere Helligkeit je Bild prüfen (ffmpeg `signalstats`, YAVG).
 
+- `impasto.py` mit `pastos.py`: «Impasto» (30.11.2026, Christian zu «Papier wellt sich»: «noch nicht sehr interessant. Hier bitte eher
+  Richtung Acryl / Ölfarbe, kräftiger, spektakulärere Kamera, mehr Kunst und Material»). Ein Bild entsteht in dicker Farbe auf grundierter
+  Leinwand: Spachtelgründe, Pinselzüge um die Mitte, das Zeichen r = 0,45 + cos t als ein dicker roter Zug, weisse Tupfer. `pastos.py`
+  rechnet die Farbe als Höhenfeld in numpy (Werkzeug schiebt, füllt, nimmt Farbe auf und gibt sie weiter; Bahnen je Borste, darum
+  Schlieren), probierbar ohne Grafikkarte (`vorschau()`). Blender: Gitter 1200 × 1500 (0,25 mm), Ölglanz, Streiflicht, Spachtel und
+  Pinsel mit 260 biegsamen Haaren, Kamera schräg vor dem Werkzeug, am Ende von oben. `TEILE=3 sh film2.sh impasto.py impasto 990 96`.
+  Lehren: Stempel alle 0,3 mm und nur knapp hinter der Kante, sonst entstehen Perlen; Borstenrillen stetig über die Breite rechnen,
+  sonst wird es Frottee; Kamera vor das Werkzeug, nicht dahinter (sonst steht der Griff im Bild); polierter Stahl spiegelt den dunklen
+  Raum schwarz (Rauheit 0,3).
+
 - `papier.py`: «Papier wellt sich» (30.11.2026, Christian: «Richtung Papier und Flüssigfarbe, Web und Video»). Tropfen fallen auf
   Aquarellpapier im Streiflicht; Farbe, Wasser und Wellung rechnet der Browser (`src/videos/src/nass/karten.mjs`, derselbe Kern wie das
   Startbild der Maltherapie), Blender legt sie je Bild auf ein Blatt mit 400 × 500 Punkten, das sich wellt, wo es nass war, und glänzt,
