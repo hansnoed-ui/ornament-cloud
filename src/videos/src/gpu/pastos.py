@@ -135,7 +135,7 @@ def wulst_ablegen(lw, w, x, y, dx, dy):
 class Zug:
     """ein Zug: Werkzeug, Weg (Punkte in mm), Beginn und Dauer in Sekunden"""
     def __init__(self, werkzeug, weg, beginn, dauer, druck=1.0):
-        self.w, self.beginn, self.dauer, self.druck = werkzeug, beginn, dauer, druck
+        self.w, self.beginn, self.dauer, self.druck = werkzeug, beginn, dauer, druck; self.sanft = dauer > 2   # lange Züge setzen sanft an und aus
         P = np.asarray(weg, float)
         # weich durch die Punkte (Catmull-Rom), dann gleichmässig auf 0,5 mm
         Q = [P[0]]
@@ -148,7 +148,7 @@ class Zug:
         self.P = np.stack([np.interp(ss, s, Q[:, 0]), np.interp(ss, s, Q[:, 1])], 1); self.stand = 0; self.fertig = False
 
     def kopf(self, t):
-        f = min(1.0, max(0.0, (t - self.beginn) / self.dauer)); f = f * f * (3 - 2 * f) if self.w.art == 'messer' else f
+        f = min(1.0, max(0.0, (t - self.beginn) / self.dauer)); f = f * f * (3 - 2 * f) if (self.w.art == 'messer' or self.sanft) else f
         return int(f * (len(self.P) - 1))
 
     def bis(self, lw, t):
@@ -217,3 +217,24 @@ def komposition(B=300.0, H=375.0, saat=8):
         Z.append(Zug(Werkzeug('messer', rng.uniform(16, 24), 'titanweiss', ladung=rng.uniform(6000, 9000), bahnen=10, saat=90 + k, mischung=('kadmiumgelb', 0.08)),
                      [p0, p0 + d * 12, p0 + d * 26], t, 0.45, druck=1.3)); t += 0.75
     return Z, t
+
+
+def komposition_pinsel(B=300.0, H=375.0, saat=12):
+    """Ruhige Fassung (30. November 2026, Christian: «Pinsel gefällt mir, ist aber zu schnell und hektisch und keine schöne Kamerafahrt.
+    Spachtel kann weg.»): nur Pinsel, wenige langsame Züge, dazwischen Pausen, in denen der Pinsel sich hebt und hinübergleitet.
+    Breite Gründe, ein gelber Bogen, das Zeichen als langer roter Zug, zwei leichte Schlusszüge."""
+    rng = np.random.default_rng(saat); Z = []; t = 1.2
+    def zug(art):
+        nonlocal t
+        breite, farbe, mischung, ladung, weg, dauer = art
+        Z.append(Zug(Werkzeug('pinsel', breite, farbe, ladung=ladung, bahnen=34, saat=int(rng.integers(1000)), mischung=mischung), weg, t, dauer, druck=1.05))
+        t += dauer + 1.6                                               # Pause: der Pinsel hebt sich und gleitet hinüber
+    zug((42, 'ultramarin', ('titanweiss', 0.3), 60000, [(30, 300), (110, 285), (200, 300), (275, 270)], 4.2))
+    zug((40, 'ocker', ('kadmiumrot', 0.18), 56000, [(25, 95), (120, 120), (210, 100), (280, 130)], 4.0))
+    zug((30, 'kadmiumgelb', ('titanweiss', 0.1), 30000, [(60, 215), (110, 250), (180, 245), (240, 205)], 3.4))
+    tt = np.linspace(math.pi * 0.98, 3 * math.pi, 70); rr = 0.45 + np.cos(tt); s = 64
+    loop = np.stack([B / 2 - 8 + s * rr * np.cos(tt) * 1.15, H / 2 - 5 + s * rr * np.sin(tt)], 1)
+    zug((17, 'kadmiumrot', ('krapplack', 0.2), 30000, loop, 8.5))      # das Zeichen, langsam, in einem Zug
+    zug((22, 'titanweiss', ('kobaltblau', 0.12), 12000, [(70, 160), (120, 150), (170, 165)], 2.4))
+    zug((20, 'viridian', ('kadmiumgelb', 0.2), 11000, [(205, 330), (240, 345), (275, 330)], 2.2))
+    return Z, t - 1.6

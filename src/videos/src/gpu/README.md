@@ -61,6 +61,10 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   sonst wird es Frottee; Kamera vor das Werkzeug, nicht dahinter (sonst steht der Griff im Bild); polierter Stahl spiegelt den dunklen
   Raum schwarz (Rauheit 0,3).
   Gerechnet am 30.11.2026 auf einer RTX 4090 SECURE in rund 40 Minuten samt Proben (96 Proben, 990 Bilder, 0.41 Dollar).
+  Christian dazu: «Pinsel gefällt mir, ist aber zu schnell und hektisch und keine schöne Kamerafahrt. Spachtel kann weg.» Darum die
+  zweite Fassung `--fassung pinsel` (jetzt Vorgabe; die erste mit `--fassung alle`): sechs langsame Pinselzüge von 2 bis 8,5 s mit
+  Pausen, das Zeichen in 8,5 s; die Kamera folgt nicht mehr dem Werkzeug, sondern einer geplanten Bahn (je Zug zwei Stützen seitlich
+  vor dem Zug, Catmull-Rom), nur der Blick folgt dem Pinsel weich. 38 s, `TEILE=3 sh film2.sh impasto.py pinsel 1152 96`.
 
 - `papier.py`: «Papier wellt sich» (30.11.2026, Christian: «Richtung Papier und Flüssigfarbe, Web und Video»). Tropfen fallen auf
   Aquarellpapier im Streiflicht; Farbe, Wasser und Wellung rechnet der Browser (`src/videos/src/nass/karten.mjs`, derselbe Kern wie das

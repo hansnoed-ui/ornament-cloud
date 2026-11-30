@@ -21,10 +21,11 @@ ap.add_argument('--b', type=int, default=1080)
 ap.add_argument('--h', type=int, default=1350)
 ap.add_argument('--aus', default='/w/aus/f')
 ap.add_argument('--fein', type=int, default=1)          # 1: 1200 × 1500, 2: halb so fein (schnelle Probe)
+ap.add_argument('--fassung', default='pinsel')          # 'pinsel': ruhig, nur Pinsel (zweite Fassung); 'alle': mit Spachtel (erste)
 a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
 
-ZUEGE, ENDE = pastos.komposition()
-ZEIT = ENDE + 3.2; FPS = 30; BILDER = int(ZEIT * FPS)
+ZUEGE, ENDE = pastos.komposition_pinsel() if a.fassung == 'pinsel' else pastos.komposition()
+ZEIT = ENDE + (4.5 if a.fassung == 'pinsel' else 3.2); FPS = 30; BILDER = int(ZEIT * FPS)
 BW, BH = 300.0, 375.0                                   # mm
 NX, NY = 1200 // a.fein, 1500 // a.fein
 LW = pastos.Leinwand(nx=NX, ny=NY, zelle=0.25 * a.fein)
@@ -163,7 +164,8 @@ def zustand(t):
     return None, np.array([x, y, 160 * f]), d, z.w
 def werkzeug_stellen(t):
     z, p, d, w = zustand(t); winkel = math.atan2(d[1], d[0])
-    messer.hide_render = w.art != 'messer'; pinsel.hide_render = w.art != 'pinsel'
+    weg = z is None and t > ENDE + 1.0                     # nach dem letzten Zug: kein Werkzeug mehr im Bild
+    messer.hide_render = w.art != 'messer' or weg; pinsel.hide_render = w.art != 'pinsel' or weg
     for o in messer.children_recursive: o.hide_render = messer.hide_render
     for o in pinsel.children_recursive: o.hide_render = pinsel.hide_render
     werkzeug_formen(w)
@@ -199,6 +201,32 @@ def kamera_stellen(t, p, d):
     glatt['z'] = z_ if glatt['z'] is None else glatt['z'] + (z_ - glatt['z']) * kz
     kam.location = ort(*glatt['o']); ziel.location = ort(*glatt['z'])
     cam.lens = 38 + 2 * f; cam.dof.aperture_fstop = 14 + 4 * f
+
+# Zweite Fassung: eine geplante, weiche Kamerabahn. Je Zug zwei Stützen seitlich vor dem Zug (der Blick folgt dem Pinsel, der Ort
+# gleitet), dazwischen Catmull-Rom; am Anfang schwebt die Kamera über dem leeren Blatt herab, am Ende steigt sie auf das ganze Bild.
+def stuetzen_pinsel():
+    K = [(0.0, np.array([BW / 2 - 40, -60.0, 150.0]))]
+    for z in ZUEGE:
+        for f in (0.15, 0.85):
+            i = int(f * (len(z.P) - 1)); p = z.P[i]; d = z.P[min(i + 8, len(z.P) - 1)] - z.P[max(i - 8, 0)]; d /= max(np.hypot(*d), 1e-9)
+            n = np.array([d[1], -d[0]]);  n = -n if n[1] > 0 else n          # seitlich, auf der Seite zum Betrachter (unten im Bild)
+            K.append((z.beginn + f * z.dauer, np.array([p[0] + 105 * n[0] - 25 * d[0], p[1] + 105 * n[1] - 25 * d[1], 48.0])))
+    K.append((ENDE + 1.2, np.array([BW / 2, BH / 2 - 120, 260.0]))); K.append((ZEIT, np.array([BW / 2, BH / 2 - 20, 430.0])))
+    return K
+KAM = stuetzen_pinsel() if a.fassung == 'pinsel' else []
+def bahn(t):
+    ts = [k[0] for k in KAM]; i = max(0, min(len(ts) - 2, int(np.searchsorted(ts, t, side='right')) - 1))
+    f = min(1.0, max(0.0, (t - ts[i]) / (ts[i + 1] - ts[i])))
+    p0, p1, p2, p3 = (KAM[max(0, min(len(ts) - 1, i + d))][1] for d in (-1, 0, 1, 2))
+    return 0.5 * (2 * p1 + (p2 - p0) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (-p0 + 3 * p1 - 3 * p2 + p3) * f ** 3)
+def kamera_pinsel(t, p, d):
+    o_ = bahn(t); oben = sanft((t - ENDE - 0.3) / 2.5)
+    z_ = np.array([p[0], p[1], 1.5]) * (1 - oben) + np.array([BW / 2, BH / 2, 0.0]) * oben
+    k = 1 - math.exp(-1 / FPS / 0.7)                     # der Blick folgt dem Pinsel weich, nicht ruckartig
+    glatt['z'] = z_ if glatt['z'] is None else glatt['z'] + (z_ - glatt['z']) * k
+    kam.location = ort(*o_); ziel.location = ort(*glatt['z'])
+    cam.lens = 45 - 10 * oben; cam.dof.aperture_fstop = 11 + 5 * oben
+if a.fassung == 'pinsel': kamera_stellen = kamera_pinsel
 
 def liste(s):
     out = []
