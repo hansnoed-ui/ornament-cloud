@@ -667,7 +667,8 @@ Maltherapie-Website zu entwickeln», dann «ok» zum Vorschlag (ein Rechenkern, 
   (kein Wasser, kein Pigment geht unterwegs verloren), dünne Kante verdunstet schneller, darum der dunkle Trockenrand; Pigmente als
   optische Dichte, also Mischung wie Farbe und nicht wie Licht. Ruht, sobald das Blatt trocken ist.
 - **Web: «Nass in Nass»**, Startbild des Malraums (`maltherapie/`, Entwurf, noindex). Tippen, ziehen, «Wasser», acht Pigmente,
-  «Neues Blatt». Stand: **offen**.
+  «Neues Blatt». Live seit 30. November 2026 («Maltherapie live»); Christian: «die Seite ist ein guter Anfang, ich komme darauf
+  zurück». Stand: **verfolgt**.
 - **Video: «Einziehen»** (`src/videos/src/nass/einziehen.mjs`), verdünnte Farbe auf roher Leinwand, zu 7/2. Rinnende Läufe kann
   der Kern nicht (das Wasser wird zum Schleier statt zur Bahn); was trägt: Pfützen, die ineinanderlaufen, und der nasse Hof, der beim
   Trocknen zurückweicht. Stand: **offen**.
