@@ -22,6 +22,11 @@ src/
     Video.tsx         Zeitplan T und Szenen
     Rad.tsx           das Doppelrad, nachgezeichnet nach portfolio/nebeneinander-nacheinander/js/wheel.js
     daten.mjs         liest Daten unverändert aus der Website → orna/data/orna.json (nicht eingecheckt)
+  nass/               Papier und Flüssigfarbe (30. November 2026), gerechnet mit dem Kern des Maltherapie-Startbilds (maltherapie/nass.js),
+                      im unsichtbaren Browser, ohne Grafikkarte (SwiftShader, rund 0,7 s je Bild bei 1080 × 1350)
+    einziehen.mjs     «Einziehen»: verdünnte Farbe auf roher Leinwand, Pfützen laufen ineinander, der nasse Hof weicht beim Trocknen
+                      zurück; Kamera fährt heran und zurück. 32 s; ausgeliefert gekürzt (ab 18 s doppelt so schnell, 25 s)
+    karten.mjs        Farbe und Karten (Wasser, Wellung) je Bild für src/gpu/papier.py
 vorbereiten.mjs       Schriften nach public/, alle src/*/daten.mjs ausführen
 neues-video.mjs       Gerüst für ein neues Video
 ```

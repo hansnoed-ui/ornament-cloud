@@ -51,6 +51,11 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   Bild schwarz. `qc.py pops` (ein Bild) und `freeze` (ab 1,5 s) sehen das nicht. Vor dem Film die Kamerahöhe über alle Bilder
   ausrechnen und nach dem Film die mittlere Helligkeit je Bild prüfen (ffmpeg `signalstats`, YAVG).
 
+- `papier.py`: «Papier wellt sich» (30.11.2026, Christian: «Richtung Papier und Flüssigfarbe, Web und Video»). Tropfen fallen auf
+  Aquarellpapier im Streiflicht; Farbe, Wasser und Wellung rechnet der Browser (`src/videos/src/nass/karten.mjs`, derselbe Kern wie das
+  Startbild der Maltherapie), Blender legt sie je Bild auf ein Blatt mit 400 × 500 Punkten, das sich wellt, wo es nass war, und glänzt,
+  solange es nass ist. Karten nach `/w/papier` hochladen, dann `TEILE=3 EXTRA='--karten /w/papier' sh film2.sh papier.py papierfilm 600 96`.
+
 - `schlaufen3.py`: fünf Körper, deren Schatten sich überlagern (Christian: «Mehrere Körper», «gerne mit Verengungen und Erweiterungen»).
   Eine Familie aus dem eigenen Zeichen: das Signet und vier Säulen mit Bäuchen und Hälsen, jede endet in der Schlaufe r = a + cos t mit
   anderem a. Zwei Strahler an der Decke, zehn Grundrisse auf der weissen Platte. 42 s, 1260 Bilder, `TEILE=3 sh film2.sh …`.

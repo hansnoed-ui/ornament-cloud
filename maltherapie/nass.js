@@ -27,8 +27,8 @@ export const PIGMENTE = {
 };
 
 const PAPIER = [0.955, 0.962, 0.958];          // lineares Weiss des Blatts (etwas heller als der Seitengrund)
-const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-function dichte(hex) {                          // optische Dichte, bei der das Pigment voll seine Farbe zeigt
+export const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+export function dichte(hex) {                          // optische Dichte, bei der das Pigment voll seine Farbe zeigt
   const n = parseInt(hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => lin(v / 255));
   return c.map((v, i) => -Math.log(Math.max(v, 0.004) / PAPIER[i]));
 }
@@ -38,12 +38,20 @@ const ECKEN = KOPF + "const vec2 E[3]=vec2[3](vec2(-1,-1),vec2(3,-1),vec2(-1,3))
 
 // Papier: Korn, Wolken und Fasern aus ganzzahligem Rauschen (auf jeder Grafikkarte gleich). p in Zellen der Rechnung.
 const PAPIERFN = `
-uniform uint saat;
+uniform uint saat;uniform int art;
 uint hsh(uvec3 v){v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v.x;}
 float zuf(ivec2 i,uint k){return float(hsh(uvec3(uvec2(i+65536),saat*7919u+k))&0xffffffu)/16777215.;}
 float rau(vec2 p,uint k){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);ivec2 j=ivec2(i);
   return mix(mix(zuf(j,k),zuf(j+ivec2(1,0),k),f.x),mix(zuf(j+ivec2(0,1),k),zuf(j+ivec2(1,1),k),f.x),f.y);}
+vec2 leinwand(vec2 p){                          // rohes Baumwollgewebe: Kette und Schuss, im Wechsel oben
+  vec2 q=p/4.2+vec2(rau(p/23.,20u),rau(p/29.,21u))*.35;
+  float x=1.-abs(2.*fract(q.y)-1.),y=1.-abs(2.*fract(q.x)-1.);
+  float oben=mod(floor(q.x)+floor(q.y),2.);
+  float faden=mix(x,y,oben),wolke=rau(p/40.,22u)*.6+rau(p/9.,23u)*.4;
+  return vec2(.55*faden+.3*wolke+.15*rau(p/1.3,24u),.7+.5*faden+.3*wolke);
+}
 vec2 papier(vec2 p){
+  if(art==1)return leinwand(p);
   float wolke=rau(p/46.,1u)*.55+rau(p/17.,2u)*.3+rau(p/7.,3u)*.15;
   float korn=rau(p/2.3,4u)*.6+rau(p/1.1,5u)*.4;
   float faser=0.;
@@ -58,7 +66,7 @@ const PAPIERBILD = KOPF + PAPIERFN + `
 in vec2 uv;out vec4 o;void main(){o=vec4(papier(gl_FragCoord.xy-.5),0,0);}`;
 
 const FLUSS = KOPF + `
-uniform sampler2D tA,tB,tP;uniform ivec2 N;uniform float k,g,wNass,wHalt,trockenWid,verd,absatz,diff,wTrocken;uniform vec2 neig;
+uniform sampler2D tA,tB,tP;uniform ivec2 N;uniform float k,g,wNass,wHalt,trockenWid,verd,absatz,diff,wTrocken,fang;uniform vec2 neig;
 in vec2 uv;layout(location=0) out vec4 oA;layout(location=1) out vec4 oB;
 vec4 A(ivec2 q){return texelFetch(tA,clamp(q,ivec2(0),N-1),0);}
 vec2 P(ivec2 q){return texelFetch(tP,clamp(q,ivec2(0),N-1),0).xy;}
@@ -73,20 +81,20 @@ float fl(vec4 a,vec2 pa,vec4 b,vec2 pb,vec2 o,float m){
 }
 void main(){
   ivec2 i=ivec2(gl_FragCoord.xy);vec4 a=A(i);vec4 b=texelFetch(tB,i,0);vec2 pa=P(i);
-  vec3 ca=a.yzw/max(a.x,1e-4);float dw=0.,rand=0.;vec3 dS=vec3(0);
+  vec3 ca=a.yzw/max(a.x,1e-4);float dw=0.,rand=0.;vec3 dS=vec3(0),durch=vec3(0);
   for(int n=0;n<8;n++){
     ivec2 o=n<4?ivec2[4](ivec2(1,0),ivec2(-1,0),ivec2(0,1),ivec2(0,-1))[n]:ivec2[4](ivec2(1,1),ivec2(-1,1),ivec2(1,-1),ivec2(-1,-1))[n-4];
     float m=n<4?1.:.6;ivec2 j=i+o;if(any(lessThan(j,ivec2(0)))||any(greaterThanEqual(j,N)))continue;
     vec4 c=A(j);vec2 pc=P(j);vec3 cc=c.yzw/max(c.x,1e-4);rand+=m*(1.-smoothstep(0.,wNass,c.x));
     float ein=fl(c,pc,a,pa,-vec2(o),m),aus=fl(a,pa,c,pc,vec2(o),m);
-    dw+=ein-aus;dS+=ein*cc-aus*ca;
+    dw+=ein-aus;dS+=ein*cc-aus*ca;durch+=ein*cc;
     dS+=diff*m*min(a.x,c.x)*(cc-ca);                       // Pigment verteilt sich im Wasser
   }
   float w=a.x+dw;vec3 S=max(a.yzw+dS,0.);vec3 D=b.xyz;
   if(a.x>0.)w-=verd*(.5+.6*rand);   // rand: Anteil trockener Nachbarn (0 … 6,4)
   if(w<=wTrocken){D+=S;S=vec3(0);w=0.;}
-  else{vec3 ab=S*absatz*(.35+1.3*(1.-pa.x));D+=ab;S-=ab;}  // in den Tälern setzt sich mehr ab: Körnung
-  oA=vec4(w,S);oB=vec4(D,max(b.w-1.,0.));
+  else{vec3 ab=min(S,S*absatz*(.35+1.3*(1.-pa.x))+fang*durch*(.5+pa.y*.5));D+=ab;S-=ab;}   // fang: die Faser hält Pigment aus dem durchfliessenden Wasser fest  // in den Tälern setzt sich mehr ab: Körnung
+  oA=vec4(w,S);oB=vec4(D,max(b.w*.99997,smoothstep(0.,.35,w)));   // w von B: Wellung (das Papier wellt sich, wo es nass war)
 }`;
 
 const TUPFEN = KOPF + `
@@ -99,7 +107,7 @@ void main(){ivec2 i=ivec2(gl_FragCoord.xy);vec4 a=texelFetch(tA,i,0);vec4 b=texe
   if(f<.002){oA=a;oB=b;return;}
   float w=menge*f;
   if(trocken>0.){oA=a;oB=vec4(b.xyz+pig*w,b.w);return;}   // trockener Pinsel: gleich auf das Papier
-  oA=vec4(a.x+w,a.yzw+pig*w);oB=vec4(b.xyz,max(b.w,600.));}`;
+  oA=vec4(a.x+w,a.yzw+pig*w);oB=b;}`;
 
 const PRUEF = KOPF + `
 uniform sampler2D tA;uniform ivec2 N;out vec4 o;
@@ -108,25 +116,30 @@ void main(){ivec2 f=ivec2(gl_FragCoord.xy),g=(N+15)/16,a=f*g;float m=0.;
   o=vec4(m>0.?1.:0.,0,0,1);}`;
 
 const BILD = KOPF + `
-uniform sampler2D tA,tB,tP;uniform vec2 N;uniform vec3 weiss;uniform float sanft;
+uniform sampler2D tA,tB,tP;uniform vec2 N;uniform vec3 weiss;uniform float sanft,relief,nassDunkel;uniform vec3 blick;uniform int modus;
 in vec2 uv;out vec4 o;
 vec3 srgb(vec3 c){return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
 void main(){
-  vec2 p=uv*N;vec4 a=texture(tA,uv);vec4 b=texture(tB,uv);
-  vec2 e=1./N;float h=texture(tP,uv).x,hx=texture(tP,uv+vec2(e.x,0)).x-texture(tP,uv-vec2(e.x,0)).x,hy=texture(tP,uv+vec2(0,e.y)).x-texture(tP,uv-vec2(0,e.y)).x;
-  vec3 nrm=normalize(vec3(-hx*1.6,-hy*1.6,1.));float licht=.94+.06*dot(nrm,normalize(vec3(-.5,.6,.65)))+.03*(h-.5);
+  vec2 q=(uv-.5)/blick.z+blick.xy;   // blick: Mitte (x, y) und Vergrösserung der Kamera
+  vec4 a=texture(tA,q);vec4 b=texture(tB,q);
+  if(modus==2){o=vec4(clamp(a.x*2.,0.,1.),clamp(b.w,0.,1.),0,1);return;}
+  vec2 e=1./N;float h=texture(tP,q).x,hx=texture(tP,q+vec2(e.x,0)).x-texture(tP,q-vec2(e.x,0)).x,hy=texture(tP,q+vec2(0,e.y)).x-texture(tP,q-vec2(0,e.y)).x;
+  vec3 nrm=normalize(vec3(-hx*1.6*relief,-hy*1.6*relief,1.));float licht=.94+.06*relief*dot(nrm,normalize(vec3(-.5,.6,.65)))+.03*relief*(h-.5);
   float nass=smoothstep(0.,.06,a.x);
   vec3 dens=b.xyz+a.yzw*.92;
   vec3 c=weiss*licht*exp(-dens);
-  c*=1.-.045*nass;                                          // nasses Papier ist dunkler
+  if(modus==1){o=vec4(srgb(clamp(weiss*exp(-dens),0.,1.)),1);return;}
+  c*=1.-nassDunkel*nass;                                          // nasses Papier ist dunkler
   c+=nass*.018*pow(max(dot(reflect(-normalize(vec3(-.4,.5,1.)),nrm),vec3(0,0,1)),0.),40.);  // und glänzt ein wenig
   o=vec4(srgb(clamp(c*sanft,0.,1.)),1);
 }`;
 
 export class Blatt {
   VERD = 0.00009;   // Verdunstung je Schritt (ein Tropfen trocknet in 10 bis 20 Sekunden)
-  constructor(canvas, { lang = 640, saat = 7, schritte = 10, neigung = [0, 0] } = {}) {
+  constructor(canvas, { lang = 640, saat = 7, schritte = 10, neigung = [0, 0], grund = "papier", weiss = PAPIER, absatz = 0.0014, fang = 0 } = {}) {
+    this.absatz = absatz; this.fang = fang;
     this.cv = canvas; this.saat = saat; this.proSchritt = schritte; this.neig = neigung; this.lang = lang;
+    this.art = grund === "leinwand" ? 1 : 0; this.weiss = weiss;
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: true, powerPreference: "low-power" });
     if (!gl) throw new Error("kein WebGL2");
     if (!gl.getExtension("EXT_color_buffer_float") && !gl.getExtension("EXT_color_buffer_half_float")) throw new Error("keine Gleitkomma-Ziele");
@@ -165,7 +178,7 @@ export class Blatt {
     this.papier = tex(); const fp = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, fp); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.papier, 0);
     gl.drawBuffers([gl.COLOR_ATTACHMENT0]); gl.viewport(0, 0, W, H); gl.useProgram(this.pPapier.p); gl.bindVertexArray(this.vao);
-    gl.uniform1ui(this.pPapier.u.saat, this.saat); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.uniform1ui(this.pPapier.u.saat, this.saat); gl.uniform1i(this.pPapier.u.art, this.art); gl.drawArrays(gl.TRIANGLES, 0, 3);
     this.ziele = [0, 1].map(() => {
       const A = tex(), B = tex(), fb = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
@@ -223,7 +236,7 @@ export class Blatt {
     for (let s = 0; s < n; s++) this._pass(this.pFluss, (u) => {
       gl.uniform2i(u.N, this.N[0], this.N[1]);
       gl.uniform1f(u.k, 0.1); gl.uniform1f(u.g, 0.035); gl.uniform1f(u.wNass, 0.01); gl.uniform1f(u.wHalt, 0.05);
-      gl.uniform1f(u.trockenWid, 0.55); gl.uniform1f(u.verd, this.VERD); gl.uniform1f(u.absatz, 0.0014);
+      gl.uniform1f(u.trockenWid, 0.55); gl.uniform1f(u.verd, this.VERD); gl.uniform1f(u.absatz, this.absatz); gl.uniform1f(u.fang, this.fang);
       gl.uniform1f(u.diff, 0.1); gl.uniform1f(u.wTrocken, 0.0015);
       gl.uniform2f(u.neig, this.neig[0], -this.neig[1]);
     });
@@ -242,14 +255,15 @@ export class Blatt {
   }
   get trocken() { return !this.nass; }
 
-  zeichne({ sanft = 1 } = {}) {
+  zeichne({ sanft = 1, blick = [0.5, 0.5, 1], modus = 0 } = {}) {
     const gl = this.gl, z = this.ziele[this.akt], pr = this.pBild;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.cv.width, this.cv.height);
     gl.useProgram(pr.p); gl.bindVertexArray(this.vao);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, z.A); gl.uniform1i(pr.u.tA, 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, z.B); gl.uniform1i(pr.u.tB, 1);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, this.papier); gl.uniform1i(pr.u.tP, 2); gl.uniform2f(pr.u.N, this.N[0], this.N[1]);
-    gl.uniform3f(pr.u.weiss, ...PAPIER); gl.uniform1f(pr.u.sanft, sanft);
+    gl.uniform3f(pr.u.weiss, ...this.weiss); gl.uniform1f(pr.u.sanft, sanft); gl.uniform3f(pr.u.blick, ...blick); gl.uniform1i(pr.u.modus, modus);
+    gl.uniform1f(pr.u.relief, this.art ? 2.2 : 1); gl.uniform1f(pr.u.nassDunkel, this.art ? 0.13 : 0.045);   // rohe Leinwand: Gewebe deutlicher, nass viel dunkler
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
