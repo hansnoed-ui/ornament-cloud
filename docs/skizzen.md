@@ -676,7 +676,8 @@ Maltherapie-Website zu entwickeln», dann «ok» zum Vorschlag (ein Rechenkern, 
   Aquarellpapier im Streiflicht, das Papier wellt sich, wo es nass war, nasse Stellen glänzen. Christian: «noch nicht sehr interessant»; Stand: **ruht**.
 - **Video: «Impasto»** (`src/videos/src/gpu/impasto.py`, `pastos.py`; Christian: «eher Richtung Acryl / Ölfarbe, kräftiger,
   spektakulärere Kamera, mehr Kunst und Material»): ein Bild entsteht in dicker Farbe, Spachtel und Pinsel sichtbar, das Zeichen als
-  roter Zug, am Ende von oben. Stand: **offen**.
+  roter Zug, am Ende von oben. Christian: «Pinsel gefällt mir, ist aber zu schnell und hektisch und keine schöne Kamerafahrt.
+  Spachtel kann weg.» Zweite Fassung: nur Pinsel, sechs langsame Züge, geplante Kamerabahn. Stand: **offen**.
 
 ## Nächste Skizzen (Vorschlag)
 

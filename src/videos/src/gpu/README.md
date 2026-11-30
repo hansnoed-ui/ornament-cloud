@@ -65,6 +65,7 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   zweite Fassung `--fassung pinsel` (jetzt Vorgabe; die erste mit `--fassung alle`): sechs langsame Pinselzüge von 2 bis 8,5 s mit
   Pausen, das Zeichen in 8,5 s; die Kamera folgt nicht mehr dem Werkzeug, sondern einer geplanten Bahn (je Zug zwei Stützen seitlich
   vor dem Zug, Catmull-Rom), nur der Blick folgt dem Pinsel weich. 38 s, `TEILE=3 sh film2.sh impasto.py pinsel 1152 96`.
+  Gerechnet am 30.11.2026 in rund 30 Minuten samt Proben (0.40 Dollar).
 
 - `papier.py`: «Papier wellt sich» (30.11.2026, Christian: «Richtung Papier und Flüssigfarbe, Web und Video»). Tropfen fallen auf
   Aquarellpapier im Streiflicht; Farbe, Wasser und Wellung rechnet der Browser (`src/videos/src/nass/karten.mjs`, derselbe Kern wie das
