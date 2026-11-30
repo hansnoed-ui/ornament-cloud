@@ -658,6 +658,22 @@ Spiegel aus Marmor, non finito) schliesst die Steinreihe ab. Vorschläge, je mit
   als Abdruck wieder. Rapport, der sich nicht ganz wiederholt (3/2): das Muster verzieht sich in den Falten.
 - **Kunst und Theorie**: je Stück ein Satz, der nicht erklärt, sondern mit dem Material zusammen erst trägt (Verbindungskarte).
 
+### Papier und Flüssigfarbe (30. November 2026)
+
+Christian: «weitere Animationen, Richtung Papier und Flüssigfarbe, bitte Web und Video, um auch erste Schritte für die
+Maltherapie-Website zu entwickeln», dann «ok» zum Vorschlag (ein Rechenkern, drei Stücke).
+
+- **Der Kern** (`maltherapie/nass.js`): Wasser, Pigment und Papierfaser, vereinfacht nach Curtis u. a. (1997). Erhaltender Fluss
+  (kein Wasser, kein Pigment geht unterwegs verloren), dünne Kante verdunstet schneller, darum der dunkle Trockenrand; Pigmente als
+  optische Dichte, also Mischung wie Farbe und nicht wie Licht. Ruht, sobald das Blatt trocken ist.
+- **Web: «Nass in Nass»**, Startbild des Malraums (`maltherapie/`, Entwurf, noindex). Tippen, ziehen, «Wasser», acht Pigmente,
+  «Neues Blatt». Stand: **offen**.
+- **Video: «Einziehen»** (`src/videos/src/nass/einziehen.mjs`), verdünnte Farbe auf roher Leinwand, zu 7/2. Rinnende Läufe kann
+  der Kern nicht (das Wasser wird zum Schleier statt zur Bahn); was trägt: Pfützen, die ineinanderlaufen, und der nasse Hof, der beim
+  Trocknen zurückweicht. Stand: **offen**.
+- **Video: «Papier wellt sich»** (`src/videos/src/gpu/papier.py`, Karten aus `src/videos/src/nass/karten.mjs`): Tropfen fallen auf
+  Aquarellpapier im Streiflicht, das Papier wellt sich, wo es nass war, nasse Stellen glänzen. Stand: **offen**.
+
 ## Nächste Skizzen (Vorschlag)
 
 - **Fünf Schwellen:** dieselbe Linie, fünfmal; je eine Schwelle aus `docs/gotische-linie.md` wird überschritten
