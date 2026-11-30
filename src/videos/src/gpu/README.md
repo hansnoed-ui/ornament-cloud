@@ -59,6 +59,7 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   dürfen das Papier nie unter die Tischplatte drücken (sonst scheint der Tisch als dunkle Ellipse durch); bei flachem Blick spiegelt
   Wasser stark (Fresnel), ein helles Gegenlicht legt dann einen milchigen Schleier über die Farbe: Umgebung dunkel halten.
   Die Karten: 600 Bilder in rund 7,5 Minuten im Container; hochgeladen als ein Tar (57 MB) in 2,5 Minuten.
+  Gerechnet am 30.11.2026 auf einer RTX 4090 COMMUNITY (0.34 Dollar pro Stunde) in rund 20 Minuten, 96 Proben, 0.16 Dollar samt Proben.
 
 - `schlaufen3.py`: fünf Körper, deren Schatten sich überlagern (Christian: «Mehrere Körper», «gerne mit Verengungen und Erweiterungen»).
   Eine Familie aus dem eigenen Zeichen: das Signet und vier Säulen mit Bäuchen und Hälsen, jede endet in der Schlaufe r = a + cos t mit
