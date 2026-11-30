@@ -66,6 +66,11 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   Pausen, das Zeichen in 8,5 s; die Kamera folgt nicht mehr dem Werkzeug, sondern einer geplanten Bahn (je Zug zwei Stützen seitlich
   vor dem Zug, Catmull-Rom), nur der Blick folgt dem Pinsel weich. 38 s, `TEILE=3 sh film2.sh impasto.py pinsel 1152 96`.
   Gerechnet am 30.11.2026 in rund 30 Minuten samt Proben (0.40 Dollar).
+  Christian: «mehr Züge, kürzere Pausen, matter (Acryl)», dann «Der ‹magische› Farbwechsel des Pinsels muss nicht gezeigt werden».
+  Dritte Fassung `--fassung acryl` (jetzt Vorgabe): 13 Züge von oben nach unten, Pausen 0,8 s, matte Farbe (Rauheit 0,62, ohne Firnis);
+  eine Kamerastütze je Zug (bei kurzen Pausen sonst hastig); zwischen den Zügen hebt sich der Pinsel 19 cm aus dem Bild und wechselt
+  dort die Farbe, der Blick wartet beim nächsten Ansatz. 44 s, `TEILE=3 sh film2.sh impasto.py acryl 1317 96`.
+  Keine RTX 4090 frei (weder COMMUNITY noch SECURE, auch keine L40S): gerechnet auf einer A40 SECURE (0.59 Dollar/h), rund 2,7 s je Bild.
 
 - `papier.py`: «Papier wellt sich» (30.11.2026, Christian: «Richtung Papier und Flüssigfarbe, Web und Video»). Tropfen fallen auf
   Aquarellpapier im Streiflicht; Farbe, Wasser und Wellung rechnet der Browser (`src/videos/src/nass/karten.mjs`, derselbe Kern wie das

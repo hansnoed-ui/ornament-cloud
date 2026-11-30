@@ -21,14 +21,16 @@ ap.add_argument('--b', type=int, default=1080)
 ap.add_argument('--h', type=int, default=1350)
 ap.add_argument('--aus', default='/w/aus/f')
 ap.add_argument('--fein', type=int, default=1)          # 1: 1200 × 1500, 2: halb so fein (schnelle Probe)
-ap.add_argument('--fassung', default='pinsel')          # 'pinsel': ruhig, nur Pinsel (zweite Fassung); 'alle': mit Spachtel (erste)
+ap.add_argument('--fassung', default='acryl')           # 'acryl': 13 Züge, matt (dritte); 'pinsel': ruhig, 6 Züge, Öl (zweite); 'alle': mit Spachtel (erste)
 a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
 
-ZUEGE, ENDE = pastos.komposition_pinsel() if a.fassung == 'pinsel' else pastos.komposition()
-ZEIT = ENDE + (4.5 if a.fassung == 'pinsel' else 3.2); FPS = 30; BILDER = int(ZEIT * FPS)
+ZUEGE, ENDE = {'acryl': pastos.komposition_acryl, 'pinsel': pastos.komposition_pinsel, 'alle': pastos.komposition}[a.fassung]()
+RUHIG = a.fassung in ('acryl', 'pinsel')
+ZEIT = ENDE + (4.5 if RUHIG else 3.2); FPS = 30; BILDER = int(ZEIT * FPS)
 BW, BH = 300.0, 375.0                                   # mm
 NX, NY = 1200 // a.fein, 1500 // a.fein
 LW = pastos.Leinwand(nx=NX, ny=NY, zelle=0.25 * a.fein)
+if a.fassung == 'acryl': LW.pinselRau = 0.62
 MM = 0.001
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -75,6 +77,7 @@ mp = bpy.data.materials.new('farbe'); mp.use_nodes = True; nt = mp.node_tree; n 
 ti = n.new('ShaderNodeTexImage'); ti.image = bild; ti.interpolation = 'Linear'; ti.extension = 'EXTEND'
 L.new(ti.outputs['Color'], bs.inputs['Base Color']); L.new(ti.outputs['Alpha'], bs.inputs['Roughness'])
 bs.inputs['Coat Weight'].default_value = 0.35; bs.inputs['Coat Roughness'].default_value = 0.18; bs.inputs['Specular IOR Level'].default_value = 0.55
+if a.fassung == 'acryl': bs.inputs['Coat Weight'].default_value = 0.0; bs.inputs['Specular IOR Level'].default_value = 0.35   # Acryl: matt, ohne Firnis
 korn = n.new('ShaderNodeTexNoise'); korn.inputs['Scale'].default_value = 2600; korn.inputs['Detail'].default_value = 3
 bump = n.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.12; bump.inputs['Distance'].default_value = 0.00004
 L.new(korn.outputs['Fac'], bump.inputs['Height']); L.new(bump.outputs['Normal'], bs.inputs['Normal'])   # Pigmentkorn im ganz Nahen
@@ -159,12 +162,14 @@ def zustand(t):
         a_, b_ = vor[-1], nach[0]; (xa, ya), da, _ = a_.lage(a_.beginn + a_.dauer); (xb, yb), db, _ = b_.lage(b_.beginn)
         f = sanft((t - a_.beginn - a_.dauer) / (b_.beginn - a_.beginn - a_.dauer))
         w_ = a_.w if f < 0.5 else b_.w
-        return None, np.array([xa + (xb - xa) * f, ya + (yb - ya) * f, 35 * math.sin(math.pi * f)]), da * (1 - f) + db * f, w_
+        hub = 190 * math.sin(math.pi * f) ** 0.5 if RUHIG else 35 * math.sin(math.pi * f)   # ruhig: der Pinsel hebt sich aus dem Bild (dort wechselt er die Farbe)
+        return None, np.array([xa + (xb - xa) * f, ya + (yb - ya) * f, hub]), da * (1 - f) + db * f, w_
     z = vor[-1]; (x, y), d, _ = z.lage(z.beginn + z.dauer); f = sanft((t - z.beginn - z.dauer) / 0.8)   # nach dem letzten: weg nach oben
-    return None, np.array([x, y, 160 * f]), d, z.w
+    return None, np.array([x, y, 200 * f]), d, z.w
 def werkzeug_stellen(t):
     z, p, d, w = zustand(t); winkel = math.atan2(d[1], d[0])
-    weg = z is None and t > ENDE + 1.0                     # nach dem letzten Zug: kein Werkzeug mehr im Bild
+    weg = (z is None and t > ENDE + 1.0) or (RUHIG and p[2] > 120)   # nach dem letzten Zug oder hoch über dem Bild: kein Werkzeug sichtbar
+    # (Christian: «Der ‹magische› Farbwechsel des Pinsels muss nicht gezeigt werden»)
     messer.hide_render = w.art != 'messer' or weg; pinsel.hide_render = w.art != 'pinsel' or weg
     for o in messer.children_recursive: o.hide_render = messer.hide_render
     for o in pinsel.children_recursive: o.hide_render = pinsel.hide_render
@@ -207,13 +212,13 @@ def kamera_stellen(t, p, d):
 def stuetzen_pinsel():
     K = [(0.0, np.array([BW / 2 - 40, -60.0, 150.0]))]
     for z in ZUEGE:
-        for f in (0.15, 0.85):
+        for f in ((0.5,) if a.fassung == 'acryl' else (0.15, 0.85)):
             i = int(f * (len(z.P) - 1)); p = z.P[i]; d = z.P[min(i + 8, len(z.P) - 1)] - z.P[max(i - 8, 0)]; d /= max(np.hypot(*d), 1e-9)
             n = np.array([d[1], -d[0]]);  n = -n if n[1] > 0 else n          # seitlich, auf der Seite zum Betrachter (unten im Bild)
             K.append((z.beginn + f * z.dauer, np.array([p[0] + 105 * n[0] - 25 * d[0], p[1] + 105 * n[1] - 25 * d[1], 48.0])))
     K.append((ENDE + 1.2, np.array([BW / 2, BH / 2 - 120, 260.0]))); K.append((ZEIT, np.array([BW / 2, BH / 2 - 20, 430.0])))
     return K
-KAM = stuetzen_pinsel() if a.fassung == 'pinsel' else []
+KAM = stuetzen_pinsel() if RUHIG else []
 def bahn(t):
     ts = [k[0] for k in KAM]; i = max(0, min(len(ts) - 2, int(np.searchsorted(ts, t, side='right')) - 1))
     f = min(1.0, max(0.0, (t - ts[i]) / (ts[i + 1] - ts[i])))
@@ -221,12 +226,15 @@ def bahn(t):
     return 0.5 * (2 * p1 + (p2 - p0) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (-p0 + 3 * p1 - 3 * p2 + p3) * f ** 3)
 def kamera_pinsel(t, p, d):
     o_ = bahn(t); oben = sanft((t - ENDE - 0.3) / 2.5)
+    if p[2] > 3:                                          # der Pinsel ist in der Luft: der Blick wartet beim nächsten Ansatz, er folgt ihm nicht nach oben
+        nach = [z for z in ZUEGE if z.beginn > t]
+        if nach: p = np.array([*nach[0].P[0], 0.0])
     z_ = np.array([p[0], p[1], 1.5]) * (1 - oben) + np.array([BW / 2, BH / 2, 0.0]) * oben
     k = 1 - math.exp(-1 / FPS / 0.7)                     # der Blick folgt dem Pinsel weich, nicht ruckartig
     glatt['z'] = z_ if glatt['z'] is None else glatt['z'] + (z_ - glatt['z']) * k
     kam.location = ort(*o_); ziel.location = ort(*glatt['z'])
     cam.lens = 45 - 10 * oben; cam.dof.aperture_fstop = 11 + 5 * oben
-if a.fassung == 'pinsel': kamera_stellen = kamera_pinsel
+if RUHIG: kamera_stellen = kamera_pinsel
 
 def liste(s):
     out = []

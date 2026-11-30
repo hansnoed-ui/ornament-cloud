@@ -35,6 +35,7 @@ class Leinwand:
         self.H = np.zeros((ny, nx), np.float32)                         # Farbe in mm
         self.D = np.zeros((ny, nx, 3), np.float32)                      # Dichte der Farbe (0 = weiss wie der Grund)
         self.R = np.full((ny, nx), 0.55, np.float32)                    # Rauheit: Spachtel glättet, Pinsel raut auf
+        self.pinselRau = 0.34                                            # frische Ölfarbe glänzt; Acryl trocknet matt (0,62)
         self.rng = rng
 
     def farbe(self):
@@ -112,7 +113,7 @@ def stempel(lw, w, x, y, dx, dy, tiefe=0.9, druck=1.0):
     hn = h + geben
     dn = (d * h[:, None] + w.D[k] * geben[:, None]) / np.maximum(hn, 1e-6)[:, None]
     H[m] = hn; D[m] = np.where(hn[:, None] > 1e-5, dn, d)
-    R[m] = np.where(geben > 0.01, 0.12 if w.art == 'messer' else 0.3, R[m]) if w.art == 'messer' else np.minimum(R[m], 0.34)
+    R[m] = np.where(geben > 0.01, 0.12 if w.art == 'messer' else 0.3, R[m]) if w.art == 'messer' else np.where(geben > 0.002, lw.pinselRau, R[m])
     # Grate: ein Teil des Weggeschobenen liegt neben der Bahn
     s = (np.abs(u) >= 1) & (np.abs(u) < 1.16) & (v < 0) & (v > -tiefe)
     if s.any() and vol.sum() > 0:
@@ -238,3 +239,29 @@ def komposition_pinsel(B=300.0, H=375.0, saat=12):
     zug((22, 'titanweiss', ('kobaltblau', 0.12), 12000, [(70, 160), (120, 150), (170, 165)], 2.4))
     zug((20, 'viridian', ('kadmiumgelb', 0.2), 11000, [(205, 330), (240, 345), (275, 330)], 2.2))
     return Z, t - 1.6
+
+
+def komposition_acryl(B=300.0, H=375.0, saat=21):
+    """Dritte Fassung (30. November 2026, Christian: «mehr Züge, kürzere Pausen, matter (Acryl)»): 13 Pinselzüge, Pausen von 0,6 s,
+    von oben nach unten über das Bild, damit die Kamera ruhig von Zug zu Zug gleiten kann; das Zeichen in der Mitte."""
+    rng = np.random.default_rng(saat); Z = []; t = 1.0
+    def zug(breite, farbe, mischung, ladung, weg, dauer):
+        nonlocal t
+        Z.append(Zug(Werkzeug('pinsel', breite, farbe, ladung=ladung, bahnen=34, saat=int(rng.integers(1000)), mischung=mischung), weg, t, dauer, druck=1.05))
+        t += dauer + 0.8                                               # kurze Pause: der Pinsel hebt sich aus dem Bild und kommt mit neuer Farbe
+    zug(42, 'ultramarin', ('titanweiss', 0.3), 50000, [(25, 322), (110, 302), (200, 320), (280, 292)], 2.6)
+    zug(40, 'kobaltblau', ('titanweiss', 0.35), 46000, [(285, 250), (190, 266), (100, 284), (20, 272)], 2.4)     # zurück, in das nasse Blau
+    zug(20, 'viridian', ('kadmiumgelb', 0.2), 11000, [(205, 345), (240, 358), (275, 342)], 1.4)
+    zug(30, 'kadmiumgelb', ('titanweiss', 0.1), 26000, [(55, 222), (85, 262), (150, 270), (210, 250)], 2.1)
+    zug(16, 'krapplack', ('kadmiumrot', 0.2), 8000, [(236, 268), (268, 240)], 1.1)
+    zug(22, 'titanweiss', ('kadmiumgelb', 0.15), 12000, [(218, 222), (252, 192), (264, 150)], 1.6)
+    tt = np.linspace(math.pi * 0.98, 3 * math.pi, 70); rr = 0.45 + np.cos(tt); s = 62
+    loop = np.stack([B / 2 - 8 + s * rr * np.cos(tt) * 1.15, H / 2 - 8 + s * rr * np.sin(tt)], 1)
+    zug(17, 'kadmiumrot', ('krapplack', 0.2), 28000, loop, 6.5)                                                   # das Zeichen
+    zug(18, 'titanweiss', ('kobaltblau', 0.12), 9000, [(72, 172), (112, 160), (158, 172)], 1.4)
+    zug(18, 'kadmiumgelb', ('kadmiumrot', 0.3), 9000, [(40, 198), (46, 152)], 1.2)
+    zug(24, 'viridian', ('kadmiumgelb', 0.15), 13000, [(62, 160), (72, 120), (106, 96)], 1.7)
+    zug(26, 'krapplack', ('kadmiumrot', 0.25), 15000, [(252, 152), (232, 106), (182, 86)], 1.8)
+    zug(40, 'ocker', ('kadmiumrot', 0.18), 46000, [(282, 122), (210, 92), (120, 112), (25, 86)], 2.6)
+    zug(36, 'umbra', ('ocker', 0.4), 38000, [(30, 42), (140, 56), (275, 36)], 2.3)
+    return Z, t - 0.8
