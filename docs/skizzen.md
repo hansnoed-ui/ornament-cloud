@@ -673,7 +673,10 @@ Maltherapie-Website zu entwickeln», dann «ok» zum Vorschlag (ein Rechenkern, 
   der Kern nicht (das Wasser wird zum Schleier statt zur Bahn); was trägt: Pfützen, die ineinanderlaufen, und der nasse Hof, der beim
   Trocknen zurückweicht. Stand: **offen**.
 - **Video: «Papier wellt sich»** (`src/videos/src/gpu/papier.py`, Karten aus `src/videos/src/nass/karten.mjs`): Tropfen fallen auf
-  Aquarellpapier im Streiflicht, das Papier wellt sich, wo es nass war, nasse Stellen glänzen. Stand: **offen**.
+  Aquarellpapier im Streiflicht, das Papier wellt sich, wo es nass war, nasse Stellen glänzen. Christian: «noch nicht sehr interessant»; Stand: **ruht**.
+- **Video: «Impasto»** (`src/videos/src/gpu/impasto.py`, `pastos.py`; Christian: «eher Richtung Acryl / Ölfarbe, kräftiger,
+  spektakulärere Kamera, mehr Kunst und Material»): ein Bild entsteht in dicker Farbe, Spachtel und Pinsel sichtbar, das Zeichen als
+  roter Zug, am Ende von oben. Stand: **offen**.
 
 ## Nächste Skizzen (Vorschlag)
 
