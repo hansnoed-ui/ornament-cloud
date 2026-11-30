@@ -677,7 +677,8 @@ Maltherapie-Website zu entwickeln», dann «ok» zum Vorschlag (ein Rechenkern, 
 - **Video: «Impasto»** (`src/videos/src/gpu/impasto.py`, `pastos.py`; Christian: «eher Richtung Acryl / Ölfarbe, kräftiger,
   spektakulärere Kamera, mehr Kunst und Material»): ein Bild entsteht in dicker Farbe, Spachtel und Pinsel sichtbar, das Zeichen als
   roter Zug, am Ende von oben. Christian: «Pinsel gefällt mir, ist aber zu schnell und hektisch und keine schöne Kamerafahrt.
-  Spachtel kann weg.» Zweite Fassung: nur Pinsel, sechs langsame Züge, geplante Kamerabahn. Stand: **offen**.
+  Spachtel kann weg.» Zweite Fassung: nur Pinsel, sechs langsame Züge, geplante Kamerabahn. Dritte («mehr Züge, kürzere Pausen,
+  matter (Acryl)»): 13 Züge, matte Farbe, der Pinsel wechselt die Farbe ausserhalb des Bilds. Stand: **offen**.
 
 ## Nächste Skizzen (Vorschlag)
 
