@@ -32,15 +32,25 @@ const AUSNAHMEN = [
   ["The Fictory mit dem Kopf der App statt der Kopfleiste (21. Oktober 2026, zweisprachig); ihre App-Seite app/ trägt die Navigation", /^alpha\/the-fictory\/(?!app\/)/],
   ["Die Redaktion von «Social Media» im Neubau (22. Oktober 2026, «im neuen design am neuen ort»): ihr Formular src/b/redaktion.html und die Weiterleitung an der alten Adresse", /^(social-media\/redaktion\/index|src\/b\/redaktion)\.html$/],
   ["«Kunst», Hypertext der Facebook-Beiträge mit eigener Kopfzeile, steht für sich, nur per Direktlink (1. November 2026)", /^alpha\/kunst\//],
+  ["«Theorie der Kunst zwischen Luhmann und Deleuze», Montage eigener Beiträge mit eigenem Kopf, steht für sich, nur per Direktlink, noindex (18. November 2026)", /^alpha\/kunsttheorie\//],
+  ["Probeseite der neuen Kunsttheorie, ein Körper in der Mitte und Randwörter statt Kopfleiste, steht für sich, nur per Direktlink, noindex (26. November 2026)", /^alpha\/theorie\//],
   ["ORNAMENT AV STUDIO 0.1 (Probe), Visualisierung des Composers, eigene Oberfläche wie Lab und Composer, nur per Direktlink, noindex (9. November 2026)", /^alpha\/av\//],
   ["ORNAMENT COMPOSER 0.1, Spuren und Plugins, mit eigener Oberfläche wie das Lab, steht für sich, nur per Direktlink, noindex (9. November 2026)", /^alpha\/composer\//],
+  ["ORNAMENT FORMEN 0.1 (Katalog und Ornamentkörper) mit eigener Oberfläche wie das Lab, nur per Direktlink, noindex (26. November 2026; docs/formen.md)", /^alpha\/formen\//],
+  ["Epsilon, Übersicht der aktuellen Projekte mit eigenem Kopf wie das Lab, nur per Direktlink, noindex (26. November 2026)", /^epsilon\//],
   ["ORNAMENT LAB 0.1 mit eigener Oberfläche, steht für sich, nur per Direktlink (23. Oktober 2026; alpha/lab/README.md)", /^alpha\/lab\//],
   ["Die Website für das Maltherapie-Angebot, eigenständig und in sich geschlossen; zieht später auf eine eigene Adresse bei Hostpoint (24. Oktober 2026, maltherapie/DESIGN.md)", /^maltherapie\//],
+  ["«Brillante Ideen», Titelsequenz als Beispiel-Website mit dem Brillanten aus dem Kristallbild, eigene Oberfläche, nur per Direktlink, noindex (20. November 2026)", /^alpha\/brillant\//],
+  ["«the deleuzian scheme», Prototypen aus hansnoed-ui/the-deleuzian-scheme (Kristallbild), eigene Oberfläche, nur per Direktlink, noindex (19. November 2026)", /^alpha\/deleuze\//],
   ["KONSTELLATION, statische Fassung der App aus hansnoed-ui/konstellation mit eigener nüchterner Kopfzeile, steht für sich, nur per Direktlink, noindex (6. November 2026)", /^alpha\/konstellation\//],
-  ["Hörseite der EP «directer» von the i, schlichter Player für Freunde, steht für sich, nur per Direktlink, noindex (10. November 2026, docs/ep-directer.md)", /^listen\//],
+  ["Hörseite der EP «directer» von the i, schlichter Player für Freunde, steht für sich mit eigener dunkler Oberfläche; bis 13. November 2026 nur per Direktlink, seither öffentlich (10. November 2026, docs/ep-directer.md)", /^listen\//],
+  ["Die Stimme im Rahmen des Neubaus (14. November 2026), erzeugt von tools/build-b.mjs; nur per Direktlink, mit Passwort; eigene Tests in tests/voice-php.test.mjs", /^alpha\/voice\/index\.html$/],
+  ["Der Zettelkasten «Social Media» im Rahmen des Neubaus (14. November 2026, Kopf und Fuss aus b/rahmen.js); eigene Tests in tests/social-media.test.mjs", /^social-media\/(index\.html|schlagworte\/|autorinnen\/|\d+-)/],
+  ["«Spektralmenü», Referenz für eine Einstiegsseite: das Prisma als Farbwähler und Menü, eigene Oberfläche, nur per Direktlink, noindex (22. November 2026)", /^references\/webdesign\/colorpicker\//],
+  ["«Prints», Referenz für eine Einstiegsseite zu Prints (Druckbogen, acht Motive mit Lupe, Raster und Wand), eigene Oberfläche, nur per Direktlink, noindex (22. November 2026)", /^references\/webdesign\/prints\//],
   ["Der Neubau unter b/ mit eigener Kopfzeile (20. Oktober 2026, docs/superpowers/specs/2026-10-20-b-neubau-design.md); eigene Tests in tests/b.test.mjs", /^b\//],
 ];
-const ueberspringen = new Set(["node_modules", "dist", "vendor", ".git", "404.html"]);   // 404.html (20. Oktober 2026, Hostpoint): Kopf wie überall, aber absolute Verweise, weil Apache sie unter jeder Adresse ausliefert; tests/hostpoint.test.mjs
+const ueberspringen = new Set(["node_modules", "dist", "vendor", ".git", "404.html"]);   // 404.html: seit 20. November 2026 im Stil des Neubaus (tools/build-b.mjs), absolute Verweise, weil Apache sie unter jeder Adresse ausliefert; tests/hostpoint.test.mjs
 const walk = (d, vor = "") => readdirSync(d, { withFileTypes: true }).flatMap((e) =>
   ueberspringen.has(e.name) ? [] : e.isDirectory() ? walk(new URL(e.name + "/", d), vor + e.name + "/") : e.name.endsWith(".html") ? [vor + e.name] : []);
 const alle = walk(root);

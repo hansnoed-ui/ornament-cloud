@@ -3,13 +3,14 @@
 //   node --experimental-strip-types --no-warnings --test tests/teilen.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
+import { dateiZu } from "./wurzel-regeln.mjs";
 import { readFileSync, statSync, existsSync, readdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
 const lies = (p) => readFileSync(new URL(p, root), "utf8");
 const SEITEN = [
   { datei: "index.html", url: "https://ornament.cloud/", titel: "Ornament Cloud", bild: "assets/og-ornament-cloud.png", art: "png", canonical: true },
-  { datei: "masterprompts/index.html", url: "https://ornament.cloud/masterprompts/", titel: "Masterprompts", bild: "assets/og-masterprompts.png", art: "png", canonical: true },
+  { datei: "masterprompts/index.html", url: "https://ornament.cloud/masterprompts/", titel: "Masterprompts", bild: "assets/og-masterprompts.png", art: "png", canonical: false },   // seit 13. November 2026 noindex (Prüfraster nicht mehr öffentlich)
   { datei: "alpha/drittes-rad/index.html", url: "https://ornament.cloud/alpha/drittes-rad/", titel: "Das Dritte Rad", bild: "alpha/drittes-rad/og-drittes-rad.jpg", art: "jpg", canonical: false },
   { datei: "alpha/stadt/index.html", url: "https://ornament.cloud/alpha/stadt/", titel: "Die Paradoxie der Stadt", bild: "alpha/stadt/og-stadt.jpg", art: "jpg", canonical: false },   // seit 9. Oktober 2026
   { datei: "alpha/the-fictory/index.html", url: "https://ornament.cloud/alpha/the-fictory/", titel: "The Fictory", bild: "alpha/the-fictory/og-the-fictory-raster.jpg", art: "jpg", canonical: false, erzeuger: "tools/fictory-og.mjs" },   // seit 10. Oktober 2026, eigener Erzeuger
@@ -18,7 +19,7 @@ const SEITEN = [
   { datei: "alpha/bildfragmentieren/app/index.html", url: "https://ornament.cloud/alpha/bildfragmentieren/app/", titel: "PHORMA I – die App", bild: "alpha/bildfragmentieren/app/og-phorma-i.jpg", art: "jpg", canonical: false, erzeuger: "tools/phorma-bilder.mjs" },   // PHORMA I, seit 17. Oktober 2026, Kristallansicht aus der Anwendung
   { datei: "alpha/sketchory/index.html", url: "https://ornament.cloud/alpha/sketchory/", titel: "Sketchory", bild: "alpha/sketchory/og-sketchory.jpg", art: "jpg", canonical: false, erzeuger: "tools/sketchory-og.mjs" },   // seit 12. Oktober 2026, Bild aus der Anwendung selbst
   { datei: "alpha/lab/index.html", url: "https://ornament.cloud/alpha/lab/", titel: "ornament.lab", bild: "assets/kacheln/lab.png", art: "png", canonical: false, erzeuger: "tools/b-kacheln.mjs" },   // seit 25. Oktober 2026, nur per Direktlink, die Karte holen die Dienste trotzdem
-  { datei: "animations/index.html", url: "https://ornament.cloud/animations/", titel: "Animationen", bild: "animations/og-de.jpg", art: "jpg", canonical: false, erzeuger: "tools/animations-og.mjs" },   // seit 4. November 2026 («eine tolle vorschaukachel für social media»), gerechnet mit dem Motor der Seite
+  { datei: "animations/index.html", url: "https://ornament.cloud/animations/", titel: "Animationen", bild: "animations/og-mix-de.jpg", art: "jpg", canonical: false, erzeuger: "tools/animations-og.mjs" },   // seit 4. November 2026 («eine tolle vorschaukachel für social media»), gerechnet mit dem Motor der Seite
   { datei: "multiverse/index.html", url: "https://ornament.cloud/multiverse/", titel: "ornament.cloud · Multiverse", bild: "multiverse/og-multiverse.png", art: "png", canonical: false, erzeuger: "tools/b-kacheln.mjs" },   // seit 8. November 2026, vier Anwendungen zugleich
   { datei: "alpha/konstellation/index.html", url: "https://ornament.cloud/alpha/konstellation/", titel: "KONSTELLATION", bild: "alpha/konstellation/og-konstellation.png", art: "png", canonical: false, erzeuger: "tools/b-kacheln.mjs" },   // seit 8. November 2026, eine echte Konstellation aus dem Bestand
 ];
@@ -78,7 +79,9 @@ test("Teilen: The Fictory – die frühere Adresse der Vorschaukarte trägt dass
 
 test("Teilen: die Startseite steht in der Sitemap, Das Dritte Rad nicht und bleibt für Suchmaschinen gesperrt (die Vorschau holen die Dienste trotzdem)", () => {
   const sitemap = lies("sitemap.xml");
+  // seit 16. November 2026 liegt der Neubau an der Wurzel: / ist seine Startseite, /b/ nur noch eine Weiterleitung (nicht in der Sitemap)
   assert.ok(sitemap.includes("<loc>https://ornament.cloud/</loc>"));
+  assert.ok(!sitemap.includes("<loc>https://ornament.cloud/b/</loc>"), "keine Weiterleitung in der Sitemap");
   assert.ok(!sitemap.includes("drittes-rad"));
   assert.match(lies("alpha/drittes-rad/index.html"), /<meta name="robots" content="noindex/);
   assert.ok(!/Disallow/i.test(existsSync(new URL("robots.txt", root)) ? lies("robots.txt") : ""), "kein robots.txt, das die Dienste von der Vorschau aussperrt");
@@ -106,7 +109,8 @@ const ALLE_HTML = (() => {
 test("Teilen: jede Seite der Sitemap hat eine Vorschaukarte mit Bild, Titel und Beschreibung", () => {
   const locs = [...lies("sitemap.xml").matchAll(/<loc>https:\/\/ornament\.cloud\/([^<]*)<\/loc>/g)].map((m) => m[1]);
   assert.ok(locs.length > 100);
-  const ohne = locs.filter((p) => { const m = metas(lies(`${p}index.html`)); return !(m.get("og:image") && m.get("og:title") && m.get("og:description")); });
+  // die Datei hinter der Adresse: der Neubau liegt unter b/ (tests/wurzel-regeln.mjs)
+  const ohne = locs.filter((p) => { const m = metas(lies(dateiZu("/" + p))); return !(m.get("og:image") && m.get("og:title") && m.get("og:description")); });
   assert.deepEqual(ohne, [], "Seiten ohne Vorschaukarte");
 });
 
@@ -115,7 +119,7 @@ test("Teilen: jede Vorschaukarte, auf die eine Seite zeigt, liegt im Repo, 1200 
   for (const d of ALLE_HTML) {
     const m = metas(lies(d)), bild = m.get("og:image");
     if (!bild?.startsWith("https://ornament.cloud/")) continue;
-    const pfad = bild.slice("https://ornament.cloud/".length).split("?")[0];
+    const pfad = dateiZu(bild.split("?")[0]) ?? bild.slice("https://ornament.cloud/".length).split("?")[0];   // was Apache unter der Adresse ausliefert
     if (!existsSync(new URL(pfad, root))) { fehlt.push(`${d} → ${pfad}`); continue; }
     if (m.get("og:image:width") === "1200" && /\.(png|jpe?g)$/.test(pfad)) { const dm = bildmass(readFileSync(new URL(pfad, root))); if (dm.b !== 1200 || dm.h !== 630) falsch.push(`${pfad}: ${dm.b} × ${dm.h}`); }
   }

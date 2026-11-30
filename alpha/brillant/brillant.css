@@ -1,0 +1,186 @@
+/* Brillante Ideen: Titelsequenz. Inter Display liegt in /vendor/fonts (SIL Open Font License). */
+@font-face { font-family: 'Brillant Display'; font-weight: 600; font-display: block; src: url(../../vendor/fonts/inter-display-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Brillant Display'; font-weight: 500; font-display: block; src: url(../../vendor/fonts/inter-display-500-latin.woff2) format('woff2'); }
+
+:root { --grund: #0b0a1a; --text: #f3f1f8; --leise: #9c97b1; }
+html, body { margin: 0; height: 100%; background: var(--grund); color: var(--text); overflow: hidden; overscroll-behavior: none; }
+body { font: 500 15px/1.4 'Brillant Display', system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+#leinwand, .flach { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#leinwand:active, .flach:active { cursor: grabbing; }
+.unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.kopf { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 0; right: 0; text-align: center; pointer-events: none; opacity: 0; transition: opacity 1.2s ease 2.2s; }
+.kopf a { pointer-events: auto; display: inline-block; padding: 8px 14px; color: rgba(238, 235, 248, 0.92); text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: 0.05em; transition: color 0.3s; }
+.kopf a:hover { color: #fff; }
+.bereit .kopf { opacity: 1; }
+
+/* Der Stein ist der Menüknopf: eine unsichtbare Taste, die ihm folgt (die Leinwand fängt das Tippen ohnehin ab;
+   die Taste ist für Tastatur und Vorleser da) */
+.stein { position: fixed; left: 0; top: 0; width: 56px; height: 56px; border: 0; background: none; padding: 0; opacity: 0; pointer-events: none; }
+.stein:focus-visible { opacity: 1; outline: 1px solid var(--text); border-radius: 50%; }
+
+/* Die Liste der Bereiche bleibt für Tastatur und Vorleser da, sichtbar ist nur der Stein (Christian, 20.11.2026: «freistehend mittig») */
+.bereiche { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bereiche button { font: inherit; }
+
+/* Die Glasfläche, die der Stein hinauswirft: ohne Kanten, weich auslaufend */
+.projektion { position: fixed; left: 0; top: 0; width: min(80vw, 380px); box-sizing: border-box; padding: 34px 30px 36px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--text); text-decoration: none; opacity: 0; pointer-events: none;
+  transform-origin: 50% 0; will-change: transform, opacity;
+  background: linear-gradient(170deg, rgba(var(--ton, 124,108,255), 0.26), rgba(var(--ton, 124,108,255), 0.08) 60%, rgba(255,255,255,0.03));
+  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 13%, #000 87%, transparent), linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 13%, #000 87%, transparent), linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent); mask-composite: intersect; }
+.p-nr { font-size: 12px; letter-spacing: 0.14em; color: var(--hell, #b7b0ff); }
+.p-name { font-weight: 500; font-size: 36px; line-height: 1.05; letter-spacing: -0.022em; white-space: nowrap; }   /* 0.44: lange Bereiche verkleinern statt umbrechen (namenEinpassen) */
+.p-satz { font-size: 15px; line-height: 1.45; color: rgba(214, 210, 228, 0.8); max-width: 26ch; }
+.p-satz:empty { display: none; }   /* 0.45: am Stein nur der Bereich */
+.p-mehr { margin-top: 6px; font-size: 15px; color: var(--hell, #b7b0ff); }
+/* der Lichtkegel vom Stein zur Fläche: weichgezeichnet, damit er keine Kanten hat */
+.strahl { position: fixed; inset: 0; pointer-events: none; opacity: 0; filter: blur(16px); }
+.strahl > div { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(225, 220, 255, 0.0) 22%, rgba(225, 220, 255, 0.075) 42%, rgba(225, 220, 255, 0.025) 70%, rgba(225, 220, 255, 0)); }
+.bereiche button:focus-visible, .mehr:focus-visible, .kopf a:focus-visible { outline: 1px solid var(--text); outline-offset: 2px; border-radius: 6px; }
+.menu-auf .mehr { opacity: 0 !important; pointer-events: none !important; }
+
+.mehr { position: fixed; color: var(--ton, #b7b0ff); text-decoration: none; font-size: 15px; opacity: 0; pointer-events: none; transform: translateY(4px); transition: opacity 0.6s, transform 0.6s; white-space: nowrap; }
+.mehr.da { opacity: 1; pointer-events: auto; transform: none; }
+#leinwand[hidden] { display: none; }
+/* 0.9 Facette als Fenster: mit Grafikkarte steht unter dem Stein nur Schrift, ohne Scheibe */
+.fenster .projektion { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask-image: none; mask-image: none; padding-top: 18px; }
+/* 0.13: nur der Name, er selbst ist der Verweis (Christian) */
+.fenster .p-nr, .fenster .p-satz, .fenster .p-mehr { display: none; }
+
+/* 0.23 Vitrine im Raum (Christian, 20.11.2026: «dynamischer, schwebender, dreidimensionaler»). Die Karten stehen im
+   Halbkreis im Raum; Lage, Schweben, Neigung, Licht und Parallaxe setzt brillant.js je Bild. */
+.vitrine { position: fixed; inset: 0; z-index: 50; overflow: hidden; touch-action: none; --auf: 0;
+  background: radial-gradient(90% 70% at 50% 46%, rgba(30, 26, 60, 0.35), rgba(6, 5, 16, 0.0) 70%), rgba(7, 6, 18, calc(var(--auf) * 0.9));
+  }
+.vitrine[hidden] { display: none; }
+.v-raum { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 42%; cursor: grab; }
+.v-raum:active { cursor: grabbing; }
+.v-karte { position: absolute; left: 50%; top: 47%; width: min(84vw, 380px); margin-left: calc(min(84vw, 380px) / -2); translate: 0 -50%;
+  opacity: 0; -webkit-user-select: none; user-select: none; }
+/* will-change nur während der Bewegung (.vitrine.bewegt), siehe brillant.js «0.29» */
+.v-koerper { position: relative; border-radius: 22px;
+  background: linear-gradient(165deg, rgba(var(--ton), 0.2), rgba(var(--ton), 0.05) 42%, rgba(255,255,255,0.0) 70%), linear-gradient(#141230, #0d0b20);
+  box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.9), 0 30px 120px -50px rgba(var(--ton), 0.55), 0 1px 0 rgba(255,255,255,0.08) inset; }
+/* die Fassung: eine irisierende Haarlinie. 0.30: sie läuft nicht mehr um (das Neumalen in jedem Bild liess die Karten ruckeln) */
+@property --v-winkel { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.v-koerper::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 4;
+  background: conic-gradient(from var(--v-winkel), rgba(255,255,255,0.12), rgba(var(--ton), 0.8), rgba(150, 220, 255, 0.4), rgba(255, 210, 240, 0.55), rgba(255,255,255,0.12) 60%, rgba(var(--ton), 0.55), rgba(255,255,255,0.12));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.v-buehne { position: relative; aspect-ratio: 16 / 10; border-radius: 22px 22px 6px 6px; overflow: hidden; background: #07060f; }
+.v-bild { position: absolute; inset: -2%; }
+.v-bild > img, .v-bild > video, .v-bild > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.v-bild > video { opacity: 0; transition: opacity 1.4s ease; }
+.v-bild > video.laeuft { opacity: 1; }
+.v-bild.hoch > img, .v-bild.hoch > video { object-position: 50% 42%; }
+.v-buehne::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 58%, rgba(10, 9, 24, 0.6)), radial-gradient(130% 90% at 50% 40%, rgba(0,0,0,0) 60%, rgba(5, 4, 14, 0.42)); }
+.v-licht { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; z-index: 1; overflow: hidden; }
+/* 0.30: Licht und Glanz liegen fest und werden nur verschoben (brillant.js) */
+.v-licht i { position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; background: radial-gradient(40% 30% at 50% 50%, rgba(255,255,255,0.17), rgba(255,255,255,0) 52%); }
+/* einmal beim Nach-vorn-Kommen: ein schmales, irisierendes Licht zieht schräg über das Bild */
+.v-buehne::before { content: ''; position: absolute; inset: -20% -60%; z-index: 2; pointer-events: none; opacity: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.24) 48.5%, rgba(190, 225, 255, 0.17) 50%, rgba(255, 220, 190, 0.08) 51.5%, transparent 56%);
+  transform: translateX(-60%); mix-blend-mode: screen; }
+.v-karte.glanzlauf .v-buehne::before { animation: v-glanz 1.9s cubic-bezier(.3,.1,.2,1) var(--glanz-verz, 0.25s) 1 both; }
+@keyframes v-glanz { 0% { transform: translateX(-60%); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(60%); opacity: 0; } }
+/* holografischer Schimmer über der ganzen Karte, folgt der Neigung (Lage in brillant.js) */
+.v-glanz { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; mix-blend-mode: soft-light; overflow: hidden; }
+.v-glanz i { position: absolute; left: 0; top: 0; width: 260%; height: 260%;
+  background-image: linear-gradient(115deg, transparent 30%, rgba(255, 170, 210, 0.5) 42%, rgba(170, 230, 255, 0.55) 50%, rgba(255, 240, 180, 0.45) 58%, transparent 70%); }
+.v-dunkel { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 5;  background: rgba(7, 6, 18, 1); opacity: 0; }
+/* Schrift eine Ebene vor dem Glas */
+.v-text { box-sizing: border-box; padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; transition: opacity 0.26s ease; }
+/* 0.32: Sprachwechsel auf der Karte, die Schrift blendet kurz aus und wieder ein; die Sprachknöpfe bleiben stehen */
+/* 0.37 (Christian: «flackern sehr stark»): nur noch Deckkraft, ohne Unschärfe, Versatz und gleitende Höhe –
+   diese liessen die Karten im Raum bei jedem Bild neu rastern. Aus kurz, ein etwas länger, der Knopf selbst bleibt stehen. */
+.v-text > :not(.v-zeile), .v-oe-text { transition: opacity 0.42s ease-out; }
+.v-oe-text { display: inline-block; }
+.v-text.wechsel > :not(.v-zeile), .v-text.wechsel .v-oe-text { opacity: 0; transition: opacity 0.2s ease-in; }
+@media (prefers-reduced-motion: reduce) { .v-text > :not(.v-zeile), .v-oe-text { transition: none; } }
+.v-kopf { margin: 0; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hell); }
+.v-name { margin: 0; font-weight: 500; font-size: clamp(28px, 8vw, 40px); line-height: 1.02; letter-spacing: -0.024em; color: #f7f5fc; text-wrap: balance;
+  text-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+.v-satz { margin: 2px 0 0; font-size: 15px; line-height: 1.5; color: rgba(214, 210, 228, 0.82); text-wrap: pretty; }
+.v-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.v-sprachen { display: flex; gap: 0; margin-right: -7px; }
+/* 0.31: wählbar; grosse Tippfläche, kleine Schrift, die gewählte mit einer Haarlinie darunter */
+.v-sprachen button { position: relative; font: inherit; font-size: 11px; letter-spacing: 0.14em; color: rgba(214, 210, 228, 0.42); background: none; border: 0;
+  padding: 14px 7px 14px 8px; min-width: 34px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color 0.35s; }
+.v-sprachen button::after { content: ''; position: absolute; left: 8px; right: 7px; bottom: 9px; height: 1px; background: currentColor; opacity: 0; transform: scaleX(0.4); transition: opacity 0.35s, transform 0.35s; }
+.v-sprachen button.jetzt { color: rgba(246, 244, 252, 0.92); }
+.v-sprachen button.jetzt::after { opacity: 0.55; transform: none; }
+.v-sprachen button:focus-visible { outline: 1px solid var(--text); outline-offset: -4px; }
+.v-karte:not(.vorn) .v-sprachen { pointer-events: none; }
+/* 0.46 (Christian: «Angebot und alle Apps sind etwas lieblos hingepflastert»): die Links stehen als eigener Fuss der Karte,
+   über einer Haarlinie in der Farbe des Bereichs; kleine gesperrte Versalien, jeder mit einem feinen Pfeil, der beim Zeigen vorrückt. */
+.v-links { position: relative; display: flex; flex-wrap: wrap; gap: 2px 26px; margin: 18px 0 -6px; padding-top: 10px; }
+.v-links::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, rgba(var(--ton), 0.55), rgba(var(--ton), 0.18) 60%, rgba(var(--ton), 0)); }
+.v-links[hidden], .v-sprachen[hidden] { display: none; }
+.v-links a { display: inline-flex; align-items: center; gap: 9px; min-height: 36px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--hell); text-decoration: none; white-space: nowrap; opacity: 0.86; transition: opacity 0.3s, color 0.3s; -webkit-tap-highlight-color: transparent; }
+.v-links a .v-pfeil { width: 14px; height: 8px; flex: none; overflow: visible; transition: transform 0.35s cubic-bezier(.3,.1,.2,1); }
+.v-links a .v-pfeil path { fill: none; stroke: currentColor; stroke-width: 0.9; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.v-links a:hover, .v-links a:focus-visible { opacity: 1; color: #fbfaff; outline: none; }
+.v-links a:hover .v-pfeil, .v-links a:focus-visible .v-pfeil { transform: translateX(3px); }
+.v-links a:focus-visible { box-shadow: 0 1px 0 currentColor; }
+.v-karte:not(.vorn) .v-links { pointer-events: none; }
+/* 0.31: solange die Vitrine offen ist, tritt der Name unter dem Stein zurück (er schien sonst durch die erscheinende Karte) */
+.vitrine-auf .projektion { opacity: 0 !important; transition: opacity 0.35s; }
+.v-oeffnen { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px 11px 22px; border-radius: 999px; color: #fbfaff; text-decoration: none; font-size: 15px; letter-spacing: 0.02em;
+  background: linear-gradient(180deg, rgba(var(--ton), 0.36), rgba(var(--ton), 0.16)); box-shadow: 0 0 0 1px rgba(var(--ton), 0.6) inset, 0 12px 30px -12px rgba(var(--ton), 0.9);
+  transition: background 0.3s, box-shadow 0.3s; }
+.v-oeffnen:hover { background: linear-gradient(180deg, rgba(var(--ton), 0.52), rgba(var(--ton), 0.24)); box-shadow: 0 0 0 1px rgba(var(--ton), 0.85) inset, 0 14px 36px -12px rgba(var(--ton), 1); }
+.v-karte:not(.vorn) .v-oeffnen { pointer-events: none; }
+.v-karte:not(.vorn) { cursor: pointer; }
+/* Schatten auf dem Boden unter der Karte */
+.v-schatten { position: absolute; left: 8%; right: 8%; top: 100%; height: 34px; border-radius: 50%; pointer-events: none; transform-origin: 50% 0;
+  background: radial-gradient(closest-side, rgba(var(--ton), 0.32), rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0)); filter: blur(10px); }
+/* 0.30 (Christian: «Pfeile brauchts nicht», «das x feiner, sauberer eingepasst»): geblättert wird mit dem Finger; unten nur
+   drei kleine Rauten für die Lage. Das Kreuz ist eine Haarlinie, bündig mit der rechten Kante der Karte. */
+.v-steuer { position: absolute; left: 0; right: 0; bottom: max(26px, calc(env(safe-area-inset-bottom) + 14px)); display: flex; justify-content: center; opacity: var(--auf); pointer-events: none; }
+.v-marken { display: flex; gap: 12px; pointer-events: auto; padding: 14px 12px; margin: -14px -12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.v-marken i { width: 5px; height: 5px; transform: rotate(45deg); box-shadow: 0 0 0 0.75px rgba(238, 235, 248, 0.38) inset; transition: background 0.5s, box-shadow 0.5s; }
+.v-marken i.jetzt { background: linear-gradient(135deg, #fff 0%, #d9d2ff 40%, #ffd9e8 70%, #cfe9ff 100%); box-shadow: 0 0 6px rgba(220, 210, 255, 0.55); }
+.v-zu { position: absolute; z-index: 200; top: max(10px, env(safe-area-inset-top)); right: calc(50% - min(84vw, 380px) / 2 - 16px);
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  color: rgba(238, 235, 248, 0.55); opacity: var(--auf); transition: color 0.4s; }
+.v-zu svg { width: 12px; height: 12px; overflow: visible; }
+.v-zu svg path { fill: none; stroke: currentColor; stroke-width: 0.85; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.v-zu:hover, .v-zu:active { color: #fff; }
+.v-oeffnen:focus-visible, .v-zu:focus-visible { outline: 1px solid var(--text); outline-offset: 3px; }
+/* grosse Bildschirme: breite Karte, Bild links, Text rechts */
+@media (min-width: 820px) {
+  .v-karte { width: min(68vw, 860px); margin-left: calc(min(68vw, 860px) / -2); top: 46%; }
+  .v-koerper { display: grid; grid-template-columns: 1.45fr 1fr; align-items: stretch; }
+  .v-buehne { border-radius: 22px 6px 6px 22px; }
+  .v-buehne::after { background: linear-gradient(to right, rgba(0,0,0,0) 70%, rgba(10, 9, 24, 0.5)), radial-gradient(130% 90% at 50% 50%, rgba(0,0,0,0) 60%, rgba(5, 4, 14, 0.4)); }
+  .v-text { padding: 36px 36px 30px 46px; justify-content: center; }
+  .v-name { font-size: clamp(32px, 3.4vw, 48px); }
+  .v-raum { perspective: 1600px; }
+  .v-zu { top: max(18px, env(safe-area-inset-top)); right: calc(50% - min(68vw, 860px) / 2 - 16px); }
+}
+@media (prefers-reduced-motion: reduce) { .v-koerper::before { animation: none; } }
+
+/* 0.25 Sprachwahl: leise oben rechts, wie auf der Masterseite von the deleuzian scheme */
+.sprachen { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); display: flex; gap: 2px; opacity: 0; transition: opacity 1.2s ease 2.4s; z-index: 5; }
+.bereit .sprachen { opacity: 1; }
+.sprachen a { display: inline-block; padding: 9px 7px; font-size: 11.5px; letter-spacing: 0.14em; color: rgba(214, 210, 228, 0.5); text-decoration: none; transition: color 0.3s; }
+.sprachen a:hover { color: #fff; }
+.sprachen a[aria-current="true"] { color: rgba(246, 244, 252, 0.95); background: linear-gradient(currentColor, currentColor) 50% calc(100% - 6px) / 14px 1px no-repeat; }
+.sprachen a:focus-visible { outline: 1px solid var(--text); outline-offset: 0; border-radius: 4px; }
+.menu-auf .sprachen { opacity: 0.35; }
+/* am Telefon steht die Wahl unten in der Mitte, oben gehört die Mitte dem Kopf */
+@media (max-width: 640px) { .sprachen { top: auto; right: 0; left: 0; justify-content: center; bottom: max(10px, env(safe-area-inset-bottom)); } }
+/* 0.29: ohne Spiegelung (die gespiegelte Schrift war lesbar und unruhig); während der Bewegung will-change, in Ruhe nicht (brillant.js) */
+.vitrine.bewegt .v-karte, .vitrine.bewegt .v-licht i, .vitrine.bewegt .v-glanz i { will-change: transform; }
+.vitrine.bewegt .v-dunkel, .vitrine.bewegt .v-glanz { will-change: opacity; }
+.vitrine-auf .kopf { opacity: 0 !important; pointer-events: none; transition: opacity 0.4s; }
+.vitrine-auf .kopf a { pointer-events: none; }
+.vitrine-auf .sprachen { opacity: 0 !important; pointer-events: none; transition: opacity 0.3s; }
+/* 0.43: Karten still (brillant.js STILL) – kein Lichtfleck, kein Glanz, kein Lichtzug, nur das Standbild */
+.vitrine.still .v-licht, .vitrine.still .v-glanz, .vitrine.still .v-buehne::before { display: none; }
+.vitrine.still .v-bild { inset: 0; }

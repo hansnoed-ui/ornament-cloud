@@ -7,12 +7,12 @@ export { PRODUKTE };
 
 export const SEITE = {
   name: "ornament.cloud",
-  adresse: "https://ornament.cloud/b/en/",
+  adresse: "https://ornament.cloud/en/",
   claim: "Observation is an occasion for change in reality.",
-  titel: "Designing, teaching, curating.",
-  lead: "Web design, education and consulting, curatorial projects and products, made in Switzerland. Plus a Zettelkasten, seven apps and four test grids that show how work is done here.",
+  titel: "Theory you can touch.",
+  lead: "Web design, education, curating, photography and products by Christian Strickler. Plus a Zettelkasten, apps, images and music.",
   claimAlt: "Theory you can touch.",
-  beschreibung: "49 notes, seven apps, four test grids and four services, made in Switzerland: web design, education and consulting, curatorial projects, products.",
+  beschreibung: "Theory you can touch: photography, music, seven apps and 49 notes by Christian Strickler. Plus web design, education, curating, photography and products.",
   person: { name: "Christian Strickler", ort: "between Zurich, Basel and Aarau", strasse: "Rheingasse 8b", plz: "CH-5466 Kaiserstuhl", mail: "hansnoed@gmail.com" },
   sprache: "en",
 };
@@ -28,12 +28,28 @@ export const DIALOG = {
   ],
 };
 
+export const ZEIGEN_FILM = { slug: "animations", name: "Animations", kurz: "One image, 24 effects, up to three layers. At the mixing desk they become an animation like this one: a mix, twelve seconds as a loop.",
+  ziel: "/animations/", weiter: "To the mixing desk", film: "b/bilder/schau/animations.mp4", bild: "b/bilder/schau/animations.jpg", mass: [720, 900],
+  bildAlt: "Animations: a bright, fibrous figure of fine lines with coloured edges, slowly winding on a black ground" };
+// «Denken» (13 November 2026): Zettelkasten and hypertext at the top of the studio.
+export const DENKEN = [
+  { slug: "zettelkasten", name: "Zettelkasten", kurz: "49 notes in seven cycles: operation, art, society, artificial communication. Each with a lead sentence, a text and four references; threads show who names the same people.", ziel: "zettel/", bild: "b/bilder/schau/zettelkasten.jpg", bildAlt: "The Zettelkasten: title and introduction, below it the field of the 49 notes with their names", weiter: "To the Zettelkasten" },
+  { slug: "kunst-hypertext", name: "Hypertext", kurz: "2725 Facebook posts from 2013 to 2026 on art, communication, perception, psyche and society. Linked by keywords; up to four posts can be montaged into a new one, together with a note and an ORNA encounter. In German.", ziel: "/alpha/kunst/", neuesFenster: true, bild: "b/bilder/schau/kunst.jpg", bildAlt: "The hypertext: posts with topics and years on the left, the title and most frequent keywords in the centre, the local graph on the right", weiter: "To the hypertext" },
+];
+export const ZEIGEN = [
+  { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Time, form and colour turn against each other. Each spin draws a note, an encounter from ORNA and an exercise from OMNA COLOR. In German and English.",
+    ziel: "/beta/drittes-rad/?sprache=en", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: three rings on a yellow ground, signs on the outside, a colour wheel in the middle", weiter: "Spin" },
+  { slug: "omna-color", name: "OMNA COLOR", kurz: "Two colour wheels turn against each other. What they show becomes a design exercise: there are 180.",
+    ziel: "apps/omna-color/", bild: "b/bilder/schau/omna-color.jpg", bildAlt: "OMNA COLOR: two nested colour wheels with seven fields on a black ground", weiter: "To the app" },
+];
+
 export const APPS = [
   { slug: "the-fictory", name: "The Fictory", gattung: "Image and video", kurz: "An image falls apart, rearranges itself and comes back together.",
     text: "Put an image on the workbench: it falls apart into its pieces, rearranges itself, leaves traces and in the end reassembles. An animation, six stills and a video. If you like, give it a rule from ORNA; it determines the intervention.",
     fuer: "For everyone who wants to see what else an image could be.",
     url: "alpha/the-fictory/", app: "alpha/the-fictory/?installieren", bild: "b/bilder/apps/the-fictory.svg", bildDunkel: "b/bilder/apps/the-fictory-dunkel.svg", bildAlt: "The Fictory, drawn: a grid of tiles, each wandered and turned away from its origin, with traces and threads",
     beispiele: [
+      { art: "video", datei: "assets/beispiele/the-fictory-berg.mp4", bild: "assets/beispiele/the-fictory-berg.jpg", mass: [540, 720], text: "A whole run with a photograph of a mountain: the image is divided into fields and falls apart into its pieces, the pieces wander over contour lines and turn, and in the end the mountain is back. Computed from the app, without sound." },
       { art: "video", datei: "assets/beispiele/the-fictory.mp4", bild: "assets/beispiele/the-fictory.jpg", mass: [540, 720], text: "A whole run with a painting: the image falls apart into its pieces, the pieces travel as traces across contour lines, threads connect them, and at the end the image comes together again. Computed from the app, without sound." },
     ],
     bewegung: "How The Fictory works: the image falls apart into its pieces, the pieces wander, threads connect them, and in the end the image comes back together.",
@@ -43,24 +59,27 @@ export const APPS = [
     fuer: "For everyone who wants to make a reel from an image, without an editing program.",
     url: "alpha/bildfragmentieren/", app: "alpha/bildfragmentieren/?installieren", bild: "b/bilder/apps/phorma-i.svg", bildDunkel: "b/bilder/apps/phorma-i-dunkel.svg", bildAlt: "PHORMA I, drawn: a crystal of shards, triangles over a disc, one shard in blue",
     beispiele: [
+      { art: "video", datei: "assets/beispiele/phorma-i-fragmente.mp4", bild: "assets/beispiele/phorma-i-fragmente.jpg", mass: [720, 900], text: "The sequence “Fragments” in four steps: lines trace the image, shapes made of triangles fill it, the colours arrive, and in the end shards assemble the image. Computed from the app, without sound." },
       { art: "video", datei: "assets/beispiele/phorma-i.mp4", bild: "assets/beispiele/phorma-i.jpg", mass: [540, 676], text: "The sequence «Transformation» with a photo of Saturn: sparks stream, condense into a glass body, it shatters into shards, which become a mountain range of contour lines in raking light – and at the end the photo. Computed from the app, without sound." },
     ],
     bewegung: "How PHORMA I works, in three sequences: «Fragments» assembles the photo from lines, shapes and colours; «Transformation» leads through sparks, a glass body, shards, echo and mountains to the photo; the «Relief flight» flies over the shapes until the picture lies flat. The drawing shows the shards.",
     zeichen: "scherbe" },
   { slug: "phorma-ii", name: "PHORMA II", gattung: "Image and video", kurz: "Six effects for photo and video, from Physarum via the ripple tank to Montage.",
-    text: "A slime mould finds the shapes of the image, a plane of light scans the depth, the image lies under moving water, blows in the wind as a silk cloth, runs out in streaks or falls apart into rectangles in time with the beat. Each effect on its own or as a chain, from photo or video. A portrait-format video, computed on your own graphics card.",
+    text: "A growing network finds the shapes of the image, a plane of light scans the depth, the image lies under moving water, blows in the wind as a silk cloth, runs out in streaks or falls apart into rectangles in time with the beat. Each effect on its own or as a chain, from photo or video. A portrait-format video, computed on your own graphics card.",
     fuer: "For artists, galleries and museums who want to show a work in motion.",
     url: "alpha/phorma-ii/", app: "alpha/phorma-ii/?installieren", bild: "b/bilder/apps/phorma-ii.svg", bildDunkel: "b/bilder/apps/phorma-ii-dunkel.svg", bildAlt: "PHORMA II, drawn: a net of veins growing from five seeds and settling on a shape, in blue there",
     beispiele: [
-      { art: "video", datei: "assets/beispiele/phorma-ii.mp4", bild: "assets/beispiele/phorma-ii.jpg", mass: [540, 676], text: "A chain with an iridescent, mirrored image: a slime mould lays its network over the shapes (Physarum), the image blows as a silk cloth (Cloth) and breaks apart into rectangles to the beat (Montage) – up to the signet. Computed from the app, without sound." },
+      { art: "video", datei: "assets/beispiele/phorma-ii-kette.mp4", bild: "assets/beispiele/phorma-ii-kette.jpg", mass: [720, 900], text: "A chain in six steps: seeds grow into a net (Physarum), the net reveals a form, it becomes a halftone print whose plates slip, and in the end it falls apart into rectangles (Montage). Computed from the app, without sound." },
+      { art: "video", datei: "assets/beispiele/phorma-ii.mp4", bild: "assets/beispiele/phorma-ii.jpg", mass: [540, 676], text: "A chain with an iridescent, mirrored image: a growing network settles over the shapes (Physarum), the image blows as a silk cloth (Cloth) and breaks apart into rectangles to the beat (Montage) – up to the signet. Computed from the app, without sound." },
     ],
-    bewegung: "How PHORMA II works, in six effects, alone or as a chain: a slime mould finds its shapes (Physarum), a plane of light scans the depth (Depth), the image lies under calm water (Ripple tank), the photo billows as a silk cloth (Cloth), it becomes a four-colour print whose plates slip (Halftone) or it breaks into rectangles to the beat (Montage). The drawing shows a single line filling a surface.",
+    bewegung: "How PHORMA II works, in six effects, alone or as a chain: a growing network finds its shapes (Physarum), a plane of light scans the depth (Depth), the image lies under calm water (Ripple tank), the photo billows as a silk cloth (Cloth), it becomes a four-colour print whose plates slip (Halftone) or it breaks into rectangles to the beat (Montage). The drawing shows a single line filling a surface.",
     zeichen: "netz" },
   { slug: "phorma-iii", name: "PHORMA III", gattung: "Image and video", kurz: "Sound becomes image.",
     text: "To music or a voice, weaves of fine lines emerge, a thread in a cube of light or shiny pearls in a sphere of threads; a video is scratched and mangled. The result is a video with sound. The intro of the previous website was computed with it.",
     fuer: "For musicians, speakers and everyone who needs an image for a sound.",
     url: "alpha/phorma-iii/", app: "alpha/phorma-iii/?installieren", bild: "b/bilder/apps/phorma-iii.svg", bildDunkel: "b/bilder/apps/phorma-iii-dunkel.svg", bildAlt: "PHORMA III, drawn: three bands of fine lines like crumpled silk, one in blue",
     beispiele: [
+      { art: "video", datei: "assets/beispiele/phorma-iii-wuerfel.mp4", bild: "assets/beispiele/phorma-iii-wuerfel.jpg", mass: [720, 900], text: "Cube and wandering to the sound: a cube draws its edges, a glowing thread wanders inside it. With the entries it becomes three cubes, once the image flips to light. Computed from the app, with sound." },
       { art: "video", datei: "assets/beispiele/phorma-iii.mp4", bild: "assets/beispiele/phorma-iii.jpg", mass: [540, 676], text: "The weave to a piece of music: surfaces of fine lines on light paper, a new image at every strong entry, the signet at the end. Computed from the app, with sound." },
     ],
     bewegung: "How PHORMA III works, in five effects to the sound: surfaces of fine lines (Weave), a thread in a cube of light, wild or calm (Odyssey, Cube of light), beads in a ball of threads (Grape) or the video itself, scratched and fiddled (Video). Every beat moves the picture. The drawing shows the weave.",
@@ -134,10 +153,48 @@ export const ANGEBOTE = [
     text: "A website that is there in under a second and loads nothing from third parties: no cookies, no advertising, no trackers, fonts and scripts on your own server. Plus apps that run in the browser, can be placed on the home screen and keep working without a network. Designed and built from one hand, from the first conversation to publication, with everything search engines and sharing need. This site is the example, and so are the seven apps.",
     fuer: "For artists, practices, associations, galleries, museums, schools and small businesses that need an address that lasts, or a tool that does not live in an app store.",
     ablauf: ["A conversation about what the site or the app should do, and for whom.", "A draft in the browser, to touch rather than a picture; for apps a working prototype within days.", "Build, texts, images, publication at your own address; afterwards everything stays in your hands."],
+    schau: [
+      { name: "Brillante Ideen", von: "entry page with a brilliant", jahr: "2026", url: "/alpha/brillant/?lang=en", adresse: "ornament.cloud/alpha/brillant", bild: "b/bilder/schau/brillant.jpg",
+        bildAlt: "Brillante Ideen: on a night-blue ground the lettering «Brillante Ideen.», the dot on the i is a sparkling diamond sending out fine rays in spectral colours",
+        text: "An entry page where a brilliant-cut diamond is the dot on the i. At rest it turns slowly and casts fine spectral rays; tap it and turn it to leaf through websites, apps, applications, products and mediation, each with an example. In four languages." },
+      { name: "Spectral menu", von: "entry page with a prism", jahr: "2026", url: "/references/webdesign/colorpicker/", adresse: "ornament.cloud/references/webdesign/colorpicker", bild: "b/bilder/schau/spektralmenue.jpg",
+        bildAlt: "Spectral menu: a white beam strikes a glass prism and fans out into a spectrum, a colour ring around the prism picks the colour, the chosen menu item stands large below",
+        text: "An entry page with almost no text: turning the ring around the prism puts another spectral colour on the screen, and with each colour another menu item. The refraction is computed, not drawn." },
+      { name: "Prints", von: "entry page for prints", jahr: "2026", url: "/references/webdesign/prints/", adresse: "ornament.cloud/references/webdesign/prints", bild: "b/bilder/schau/prints.jpg",
+        bildAlt: "Prints: a press sheet with a woman's head in four-colour halftone dots of yellow, magenta, cyan and black, with crop marks, registration marks and a colour bar",
+        text: "An entry page for prints: the first motif is built up as a four-colour halftone, plate by plate. Below, eight motifs, each with a loupe and a view on the wall." },
+      { name: "Kaiserbühne", von: "website of a theatre", jahr: "2026", url: "https://kaiserbuehne.ch/", adresse: "kaiserbuehne.ch", bild: "b/bilder/schau/kaiserbuehne.jpg", mass: [1165, 728],
+        bildAlt: "Website of the Kaiserbühne: the programme of the 2026/27 season as coloured tiles with the titles of the plays, above it the header with news, tickets, programme, about and rental",
+        text: "The website of the Kaiserbühne theatre with the programme as coloured tiles. In German." },
+      { name: "Supervisionen", von: "exhibition website", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen-web.jpg", mass: [1158, 742],
+        bildAlt: "Website of the exhibition «Supervisionen»: yellow header with the title and «Werkdialog», below it the invitation to an opening with the picture of a reclining figure",
+        text: "The website for the exhibition in the Oberer Turm Kaiserstuhl: programme, openings, reviews and the tower as an exhibition space. Built plainly so that it can be updated quickly over six months." },
+      { name: "Principesse", von: "for Katharina Strickler", jahr: "2026", url: "https://principesse.ch/", adresse: "principesse.ch", bild: "b/bilder/schau/principesse.jpg", film: "b/bilder/schau/principesse.mp4",
+        bildAlt: "Principesse on film: three drawn princesses with crowns and a dog with a crown float as figures in space before a night sky with moon and stars",
+        text: "A one-pager that opens with a small film: the principessa leaves her drawn picture, jumps out and flies through the page as you scroll. At the end an order card with choices and a preview. In German." },
+      { name: "Das Dritte Rad", von: "website as application", jahr: "2026", url: "/beta/drittes-rad/?sprache=en", adresse: "ornament.cloud/beta/drittes-rad", bild: "b/bilder/schau/drittes-rad.jpg", film: "b/bilder/schau/drittes-rad.mp4",
+        bildAlt: "Das Dritte Rad on film: the sign of the wheel slowly builds up, a colour circle turns across the whole surface, then the application with its three rings appears",
+        text: "A website you operate rather than read: three rings turn against each other, each turn draws a note, an encounter and a design exercise. Runs in the browser, nothing to install." },
+      { name: "Multiverse", von: "website as workspace", jahr: "2026", url: "/multiverse/", adresse: "ornament.cloud/multiverse", bild: "b/bilder/schau/multiverse.jpg",
+        bildAlt: "Multiverse: four applications side by side in columns, ORNA, PHORMA III, Das Dritte Rad and The Fictory, with a bar above to switch them on and off",
+        text: "Nine applications, clearly laid out to show and hide side by side. This way of designing a website is especially popular with clients at the moment." },
+      { name: "ornament.cloud, Gamma version", von: "own site", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg", film: "b/bilder/schau/gamma.mp4",
+        bildAlt: "Gamma on film: the page rolls as a coloured band through dark space, with the fields Websites, Apps, Art and Specials and wireframe models beside it",
+        text: "The same content in a second design: dark, with the signet in motion and films as tiles. It shows how far a site can change while its content stays the same. In German." },
+    ],
     dialog: [
       { frage: "What should come into being?", wahlen: ["a website", "an app", "both", "I don't know yet"] },
       { frage: "What is already there?", wahlen: ["nothing", "an old site", "texts and images", "a logo and colours"] },
       { frage: "How big?", wahlen: ["one page or one tool", "five to ten pages", "with a shop or a database", "open"] },
+    ] },
+  { slug: "produkte", name: "Products", kurz: "Works, prints, editions and commissions, classic and digital.",
+    text: "Works on paper and canvas, prints in small editions, installations with image, motion and sound, works for rooms and screens. Plus editions from the Zettelkasten: the book, the card set, the poster and the notebooks, printed on demand. Orders by email, payment by QR invoice or TWINT; shipping within Switzerland included. Commissions for institutions, companies and private clients after a conversation.",
+    fuer: "For collectors, architects, companies, municipalities, institutions and for everyone looking for a work or a book for a particular place.",
+    ablauf: ["Choose on the «Works» page, or a conversation about the place and what it needs.", "Order by email, confirmation with invoice; for commissions a draft as a sketch or a moving preview.", "Insured shipping, or work, installation and handover with certificate."],
+    dialog: [
+      { frage: "What?", wahlen: ["a print or an original", "a book, cards, a poster", "a commission", "something for a screen"] },
+      { frage: "For which place?", wahlen: ["a home", "an office or reception", "a public space", "a gift"] },
+      { frage: "How many?", wahlen: ["one", "a small series", "an edition", "open"] },
     ] },
   { slug: "vermittlung", name: "Education and consulting", kurz: "Seminars, workshops, projects with schools and teams; consulting for institutions.",
     text: "Half days, whole days, project weeks or series: second-order observation, systems theory without hurdles, art as a tool for groups. Plus consulting for residential homes, workshops, foundations and schools that want to make art a part of their work: setting up a studio, showing clients' works, establishing art therapy as an offer. The background is 25 years of social work in institutions and training in art therapy.",
@@ -152,27 +209,32 @@ export const ANGEBOTE = [
     text: "From concept to closing: selecting works, reading rooms, writing texts, negotiating with artists and hosts, building the hanging, thinking the education along. Most recently «Supervisionen», six months in the Oberer Turm in Kaiserstuhl with nine artists, for Pro Kaiserstuhl and the municipality of Zurzach (2026), before that a year of clients' works at the Behmen in Aarau, for the BKS Aargau and the FARO Foundation (2024).",
     fuer: "For municipalities, art spaces, galleries, foundations, companies with rooms and artists who do not want to carry an exhibition alone.",
     ablauf: ["A walk through the space, with the theme in mind.", "Concept, selection and programme on paper, budget and dates included.", "Installation, opening, accompanying programme, dismantling."],
-    referenzen: [["2026", "«Supervisionen», Oberer Turm, Kaiserstuhl: six months, nine artists; for Pro Kaiserstuhl, municipality of Zurzach"], ["2024", "Exhibition of clients' works, Behmen, Aarau: one year; for the BKS Aargau and the FARO Foundation"]],
+    referenzen: [["2026", "«Supervisionen», Oberer Turm, Kaiserstuhl: six months, nine artists; for Pro Kaiserstuhl, municipality of Zurzach. Exhibition and website.", "https://www.oberer-turm.ch/", "oberer-turm.ch"], ["2024", "Exhibition of clients' works, Behmen, Aarau: one year; for the BKS Aargau and the FARO Foundation"]],
+    // Bildschirmfoto vom Handy, von Christian am 13. November 2026 geschickt («Supervisionen website smartphone»)
+    schau: [{ name: "Supervisionen", von: "Exhibition website", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen.jpg", bildAlt: "The website of the exhibition «Supervisionen» on a phone: yellow header, the title «Der Obere Turm als Ausstellungsraum» and a photo of the tower above the roofs of Kaiserstuhl", text: "The website for the exhibition: programme, openings and the tower as an exhibition space. It too was made by Christian Strickler." }],
+    fotos: "supervisionen", fotosTitel: "Views of «Supervisionen», Oberer Turm Kaiserstuhl, 2026. The works are by the exhibiting artists.",   // Ansichten der Ausstellung (src/b/fotos.mjs, AUSSTELLUNG), seit 13. November 2026
     dialog: [
       { frage: "Which space?", wahlen: ["a house with a history", "a white cube", "a public place", "an office or a business"] },
       { frage: "Who exhibits?", wahlen: ["one person", "a group", "a collection", "open"] },
       { frage: "When?", wahlen: ["in three months", "in a year", "next year", "open"] },
     ] },
-  { slug: "produkte", name: "Products", kurz: "Works, prints, editions and commissions, classic and digital.",
-    text: "Works on paper and canvas, prints in small editions, installations with image, motion and sound, works for rooms and screens. Plus editions from the Zettelkasten: the book, the card set, the poster and the notebooks, printed on demand. Orders by email, payment by QR invoice or TWINT; shipping within Switzerland included. Commissions for institutions, companies and private clients after a conversation.",
-    fuer: "For collectors, architects, companies, municipalities, institutions and for everyone looking for a work or a book for a particular place.",
-    ablauf: ["Choose on the «Works» page, or a conversation about the place and what it needs.", "Order by email, confirmation with invoice; for commissions a draft as a sketch or a moving preview.", "Insured shipping, or work, installation and handover with certificate."],
+  { slug: "fotografie", name: "Photography", kurz: "Photo commissions of every kind, from portrait to landscape.",
+    text: "Photo commissions of every kind: people, events, spaces, places, products, artworks, stage and landscape. In colour or black and white, for website, press and print. The stage photographs shown here were made for the Kaiserbühne theatre.",
+    fuer: "For companies, institutions, associations, theatres, artists and private clients: for anyone who needs good pictures.",
+    ablauf: ["A conversation about what is to be photographed, where and what for.", "The shoot, wherever it takes place: at yours, at the event, indoors or outdoors.", "A selection of edited images, in the sizes you need."],
+    fotos: "buehne", ohneJev: true,   // noch nicht in der jev-Tabelle (tools/build-b-jev.mjs)
     dialog: [
-      { frage: "What?", wahlen: ["a print or an original", "a book, cards, a poster", "a commission", "something for a screen"] },
-      { frage: "For which place?", wahlen: ["a home", "an office or reception", "a public space", "a gift"] },
-      { frage: "How many?", wahlen: ["one", "a small series", "an edition", "open"] },
+      { frage: "What?", wahlen: ["a rehearsal or performance", "an exhibition", "a space or a house", "something else"] },
+      { frage: "What for?", wahlen: ["website", "press", "print", "archive"] },
+      { frage: "How much?", wahlen: ["one session", "one day", "a series", "open"] },
     ] },
+
 ];
 
 export const UEBER = {
   text: [
     "Christian Strickler lives and works between Zurich, Basel and Aarau. He turns theory into things you can touch: a Zettelkasten, a wheel that brings artists and theorists together, colour wheels with exercises, machines that make images from photos and sounds, and test grids for questioning theories, texts and bodily events.",
-    "Four services: web design, education and consulting, curatorial projects and products. He designs and builds websites and apps, leads seminars and projects with schools and teams, advises institutions that want to make art a part of their work, curates exhibitions and sells works, prints and editions.",
+    "Five services: web design, education and consulting, curatorial projects, photography and products. He designs and builds websites and apps, leads seminars and projects with schools and teams, advises institutions that want to make art a part of their work, curates exhibitions, photographs stages, spaces and places and sells works, prints and editions.",
     "Everything on this site runs without outside services: no cookies, no advertising, no trackers. Visits are counted without cookies. The apps compute on your device; your images never leave it.",
   ],
   hintergrund: {
@@ -183,7 +245,7 @@ export const UEBER = {
       "Curatorial work most recently: a year of clients' works at the Behmen in Aarau, for the BKS Aargau and the FARO Foundation (2024), and «Supervisionen» in the Oberer Turm in Kaiserstuhl, six months, nine artists, for Pro Kaiserstuhl and the municipality of Zurzach (2026).",
     ],
   },
-  liste: { titel: "When something is finished, I write", text: "No rhythm and no announcements. A short email when a grid, an app or a text is ready to work with.", mailto: "mailto:hansnoed@gmail.com?subject=List&body=Please%20add%20me%20to%20the%20list." },
+  liste: { titel: "When something is finished, I write", text: "No rhythm and no announcements. A short email when an app, a work or a text is ready to work with.", mailto: "mailto:hansnoed@gmail.com?subject=List&body=Please%20add%20me%20to%20the%20list." },
 };
 
 export const SEO = {

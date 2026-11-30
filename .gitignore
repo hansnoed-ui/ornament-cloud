@@ -19,3 +19,12 @@ animations/werke/
 # Hörseite der EP «directer» (listen/directer/): die durchgehende WAV ist zu gross für Git und wird separat auf den Webspace geladen (docs/ep-directer.md)
 listen/directer/audio/
 *.ep-zwischen.wav
+
+# Social-Paket (tools/social-paket.mjs): Filme, Standbilder und Texte werden lokal oder im Workflow «Social-Paket» gerechnet und nicht eingecheckt
+docs/social/
+# Videoseite «the i – curiosity» (listen/curiosity/): die MP4 sind zu gross für Git und werden von Hand auf den Webspace geladen (docs/video-curiosity.md)
+listen/curiosity/video/
+
+# Ausgaben des Composer-Prüfstands (tools/composer-pruefstand.mjs)
+pruefstand/
+src/videos/src/gpu/pod.id

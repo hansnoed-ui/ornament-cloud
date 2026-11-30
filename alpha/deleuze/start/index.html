@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0b">
+<title>the deleuzian scheme</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ornament.cloud">
+<meta property="og:url" content="https://ornament.cloud/alpha/deleuze/start/">
+<meta property="og:title" content="the deleuzian scheme">
+<meta property="og:description" content="Begriffe von Gilles Deleuze als Verfahren am eigenen Bild: Kristallbild, Schichten der Zeit, Dauer, Wahrnehmung, Diagramm, Figur, Ritornell, Falte.">
+<meta property="og:image" content="https://ornament.cloud/alpha/deleuze/start/og-deleuzian-scheme.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="the deleuzian scheme: links ein achteckiger Kristall aus Bildfacetten, rechts die acht Begriffe in grossen Lettern, weiss, rot und blau auf Schwarz.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="the deleuzian scheme">
+<meta name="twitter:description" content="Begriffe von Gilles Deleuze als Verfahren am eigenen Bild: Kristallbild, Schichten der Zeit, Dauer, Wahrnehmung, Diagramm, Figur, Ritornell, Falte.">
+<meta name="twitter:image" content="https://ornament.cloud/alpha/deleuze/start/og-deleuzian-scheme.jpg">
+<link rel="stylesheet" href="../gemeinsam/zwischentitel.css?v=2">
+<link rel="stylesheet" href="start.css?v=10">
+</head>
+<body>
+<!-- Masterseite in der Gestaltung «Zwischentitel» (docs/GESTALTUNG.md):
+     der Kristall der Eingänge, daneben die Operatoren als Schnittfolge. -->
+<div class="vorne">
+<header class="zt-band kopf">
+  <b>the deleuzian scheme</b>
+  <nav class="zt-sprachen" aria-label="Sprache"><button data-lang="de">de</button><button data-lang="en">en</button><button data-lang="fr">fr</button></nav>
+</header>
+
+<main class="seite">
+  <h1 class="unsichtbar">the deleuzian scheme</h1>
+  <section class="eingang">
+    <div class="kristall-huelle">
+      <canvas id="kristall" class="kristall" role="img" data-t-aria="kristallAria"></canvas>
+    </div>
+    <p class="untertitel" id="untertitel" aria-live="polite"></p>
+  </section>
+
+  <nav class="folge-huelle" aria-labelledby="folge-titel">
+    <h2 class="zt-kennung folge-titel" id="folge-titel" data-t="folgeTitel">Phase 1 · acht Begriffe</h2>
+    <ol class="folge" id="folge"></ol>
+  </nav>
+</main>
+</div>
+
+<!-- Abspann: wie am Ende eines Films, ohne Erklärtext oben (Christian, 20.11.2026) -->
+<footer class="abspann" aria-labelledby="abspann-titel">
+  <h2 class="unsichtbar" id="abspann-titel"><span data-sprache="de">Abspann</span><span data-sprache="en">Credits</span><span data-sprache="fr">Générique</span></h2>
+  <dl class="rollen">
+    <dt><span data-sprache="de">Begriffe</span><span data-sprache="en">Concepts</span><span data-sprache="fr">Concepts</span></dt>
+    <dd>Gilles Deleuze<br>Félix Guattari</dd>
+    <dt><span data-sprache="de">mit</span><span data-sprache="en">with</span><span data-sprache="fr">avec</span></dt>
+    <dd>Henri Bergson<br>Gottfried Wilhelm Leibniz<br>Francis Bacon</dd>
+    <dt><span data-sprache="de">Bild</span><span data-sprache="en">Image</span><span data-sprache="fr">Image</span></dt>
+    <dd><span data-sprache="de">Porträt</span><span data-sprache="en">Portrait</span><span data-sprache="fr">Portrait</span> <i>Wan Pendel</i><br>ORNAMENT LAB</dd>
+    <dt><span data-sprache="de">Schrift</span><span data-sprache="en">Type</span><span data-sprache="fr">Caractères</span></dt>
+    <dd>Bodoni Moda<br>Barlow Condensed<br><small>SIL Open Font License</small></dd>
+    <dt><span data-sprache="de">ein Projekt von</span><span data-sprache="en">a project by</span><span data-sprache="fr">un projet de</span></dt>
+    <dd>ornament.cloud</dd>
+  </dl>
+  <div class="naechste">
+    <p class="zt-kennung">Phase 2</p>
+    <p class="naechste-namen"><span data-sprache="de">Rhizom</span><span data-sprache="en">Rhizome</span><span data-sprache="fr">Rhizome</span> · <span data-sprache="de">Körper ohne Organe</span><span data-sprache="en">Body without organs</span><span data-sprache="fr">Corps sans organes</span></p>
+    <p class="naechste-mit"><span data-sprache="de">dann mit</span><span data-sprache="en">then with</span><span data-sprache="fr">puis avec</span> Jacques Derrida · Vilém Flusser · Donna Haraway · Karen Barad · Hito Steyerl</p>
+  </div>
+  <p class="zt-titel suivre"><span data-sprache="de">Fortsetzung folgt<i>à suivre</i></span><span data-sprache="en">To be continued<i>à suivre</i></span><span data-sprache="fr">À suivre</span></p>
+  <p class="jahr">ornament.cloud · 2026</p>
+</footer>
+
+<!-- Tafel eines kommenden Begriffs: vom rechten Rand, mit × oder Wischen weg (tafeln.js) -->
+<aside class="glosse tafel" id="glosse" hidden aria-live="polite">
+  <p class="glosse-begriff" id="tafel-kennung"></p>
+  <p class="tafel-name" id="tafel-name"></p>
+  <p class="glosse-satz" id="tafel-satz"></p>
+  <p class="glosse-quelle" id="tafel-quelle"></p>
+</aside>
+
+<p class="meldung" id="meldung" hidden></p>
+<script type="module" src="start.js?v=24"></script>
+<script src="../gemeinsam/tafeln.js?v=3" defer></script>
+</body>
+</html>

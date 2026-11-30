@@ -1,0 +1,92 @@
+# Gemietete Grafikkarte (Runpod)
+
+Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für dieses Projekt, zum Ausprobieren.»
+
+- **Zugang:** Der Runpod-Schlüssel liegt als Netzwerk-Geheimnis in der Cloud-Umgebung (Host `mcp.runpod.io`); der Proxy setzt
+  ihn ein. Er steht nie im Repo und nie im Chat. Die Skripte hier sprechen den Runpod-MCP-Server direkt über HTTPS an.
+- **Ablauf:** Pod mieten (RTX 4090, Community, rund 0,34 Dollar pro Stunde; `create-pod`), die Pod-ID in `pod.id` schreiben
+  (nicht einchecken) oder als `POD=` setzen, Dateien mit `hoch.py` hinauf, Befehle über `exec-pod` (`rpmod.ex`), Ergebnisse mit
+  `runter.py` zurück. **Danach den Pod sofort löschen** (`delete-pod`), sonst läuft die Rechnung weiter.
+- Auf dem Pod: `nvidia/cuda:12.4.1-base-ubuntu22.04`, `NVIDIA_DRIVER_CAPABILITIES=all` (OptiX), Blender 4.2.3 LTS von
+  download.blender.org, Stoffe direkt von Poly Haven.
+
+## Werke
+
+- `kugeln.py`: Spiegelkugeln auf Stein (Blender Cycles, OptiX). Fünf Kugeln rollen auf einer Acht über den gravierten Hauptsatz,
+  in der Rotunde (HDRI). 900 Bilder, 4:5, 30 s, rund 1,6 s pro Bild auf der RTX 4090 (192 Proben, OptiX-Entrauschung).
+  Gravur: `gravur.mjs` (Marcellus, Keilschnitt) → `gravur.png`. Film: `film.sh`.
+- `kugel.py`: eine grosse Spiegelkugel um den Hauptsatz (zweite Fassung; Christian: «lesen kann man es so nicht. Eine grosse
+  Kugel», «Mit Logo unten»). Keilschnitt rot gefasst (Rubrizierung), Signet und Name gross darunter (`gravur.mjs … 1.5 1.5`).
+- `furchen.py`: Fahrt durch die Furchen, echte Geometrie. Der Hauptsatz als Keilschnitt (Tiefe aus dem Abstand zum Strichrand,
+  `keil.py`) in Marmor, darunter das Signet als Steinmetzzeichen; Cycles unterteilt beim Rechnen (adaptive Unterteilung).
+- `meisseln.py`: Kerbschnitt in Marmor. Wolfszahn-Fries aus dreiseitigen Pyramiden, je zwei Schläge, Splitter; darüber läuft
+  die Inschrift 7/1 (`inschrift.mjs`). Das Band ist ein dichtes Netz (1,4 mm), dessen Höhe jedes Bild gesetzt wird.
+- `granit.py`: schwarzer, polierter Granit mit Zettel 3/4 und Signet in Blattgold (`tafel.mjs`), die Rotunde spiegelt sich.
+
+- `garn.py`: Baustein für Garn (Zwirn aus Einzelfäden, Faserrichtung, Flaum aus Haarkurven), für Khipu, Webstuhl und Draht.
+- `khipu.py`: Khipu der Theorie (53 Schnüre, 134 Nebenschnüre, Knoten in der Zählweise der Inka, Hauptschnur als Signet). Zweite
+  Fassung 58 s: Flug an einer Schnur hinab, langsames Lesen von drei Schnüren, Spirale nach oben zum Zeichen. `--spur` schreibt die
+  Bildorte der Schnüre; `beschriften.py` legt damit die Lesehilfe über den Film. Daten: `zettel.mjs` → `daten/zettel.json`.
+  `--fassung schatten` (29.11.2026, Christian: «Khipu-Schatten»): dasselbe Khipu im hellen Raum, 42 s. Ein Sonnenlicht (gleichlaufende
+  Strahlen, Winkel 0,06 Grad) wandert von 70 Grad Neigung nach senkrecht: der Schatten geht als Aufriss von der Wand auf den Boden und
+  wird dort zum Signet. Sonne statt Strahler, weil nur gleichlaufende Strahlen den Grundriss in wahrer Grösse geben. Die Lichtdecke
+  wirft keinen Schatten (`visible_shadow = False`), das Wandlicht wächst mit dem Sonnenstand (senkrecht trifft die Sonne die Wand nicht).
+  Nah an einer schwingenden Schnur Blende 13: bei Blende 4 ist die Schärfe 5 mm tief, die Schnur war unscharf.
+  Aufruf: `EXTRA='--fassung schatten' TEILE=3 sh film2.sh khipu.py khipu2 1260 160`.
+  Gerechnet am 29.11.2026 in rund 50 Minuten (160 Proben, RTX 4090 SECURE, 0.81 Dollar samt Proben und dem defekten Pod).
+- `webstuhl.py`, `muster.py`: Schussrips, 64 Kettfäden, 392 Schüsse, Stufenmuster mit eingewobenem Satz von Zettel 3/2.
+- `schlaufen.py`: Schlaufenkörper des Signets (zu Ruth Asawa, `docs/asawa.md`): ein Draht, Reihe um Reihe zu Maschen verhängt, die
+  äussere Form geht unten in die innere über; heller Raum, der Schatten als zweites Werk.
+
+- `schlaufen2.py`: zweite Fassung nach dem Besuch (29. November 2026): ein durchgehender Draht in Spirale, Schlaufen mit Streuung,
+  Zunahmen und Abnahmen, dunkler Draht, schief gehängt; drei Wandschatten, drei überlagerte Bodenschatten auf weisser Platte, Lichtdecke.
+  44 s, 1320 Bilder, in zwei Hälften gleichzeitig gerechnet (rund 0,5 Bilder pro Sekunde auf der RTX 4090, 128 Proben).
+
+- **Runpod, günstige Maschine (29.11.2026):** Ein COMMUNITY-Pod (RTX 4090) zeigte die Karte in `nvidia-smi`, Blender brach aber mit
+  «CUDA cuInit: Unknown error» ab und fand kein OptiX. Das liegt am Rechner des Vermieters: Pod löschen, neuen nehmen (SECURE lief).
+  Vor dem Einrichten kurz prüfen, ob Blender die Karte sieht.
+
+- **Kamerabahn prüfen (29.11.2026):** Die Fahrt läuft als Catmull-Rom-Kurve durch die Stützen und schwingt zwischen zwei tiefen
+  Stützen unter sie hinaus, wenn die Nachbarn hoch liegen. In `schlaufen3` tauchte die Kamera so für gut eine Sekunde in die Platte:
+  Bild schwarz. `qc.py pops` (ein Bild) und `freeze` (ab 1,5 s) sehen das nicht. Vor dem Film die Kamerahöhe über alle Bilder
+  ausrechnen und nach dem Film die mittlere Helligkeit je Bild prüfen (ffmpeg `signalstats`, YAVG).
+
+- `schlaufen3.py`: fünf Körper, deren Schatten sich überlagern (Christian: «Mehrere Körper», «gerne mit Verengungen und Erweiterungen»).
+  Eine Familie aus dem eigenen Zeichen: das Signet und vier Säulen mit Bäuchen und Hälsen, jede endet in der Schlaufe r = a + cos t mit
+  anderem a. Zwei Strahler an der Decke, zehn Grundrisse auf der weissen Platte. 42 s, 1260 Bilder, `TEILE=3 sh film2.sh …`.
+  Erste Fassung am 29.11.2026: 112 Proben, rund 75 Minuten (RTX 4090, 1.22 Dollar). Christian: «Schatten stärker, Sekunde 25 ist schwarz».
+  Zweite Fassung: zwei Strahler statt drei (1900 und 1000 W), Fluter und Auflicht per Light Linking von der Platte ausgeschlossen
+  (`light_linking.receiver_collection`, Eintrag auf `EXCLUDE`): die Wand bleibt hell, die Schatten werden nicht gefüllt.
+  Dritte Fassung (Christian: «mehr Zoom und Kameraflug durch die Objekte durch»): Brennweiten 24–70 statt 26–35, die Kamera fliegt
+  durch die Maschen in alle fünf Körper hinein und hinaus. `frei(t)` weicht auf der Bahn aus, wenn die Kamera in einem Bild näher als
+  4 mm an einem Draht stünde. Im Körper Blende 11–13, sonst verschwimmt die nahe Masche. Der Blick bleibt beim Anflug auf dem Körper,
+  bis die Kamera in ihm ist: wandert das Ziel vorher weiter, schwenkt das Bild über die leere Wand.
+  Gerechnet in rund 80 Minuten (112 Proben, 1.50 Dollar samt Proben). Schwach: um Sekunde 34 ist das Bild fast leer (Platte und Wand).
+  Christian zur dritten Fassung: «Sehr schön, danke» (29.11.2026).
+
+## Lehren (28. November 2026)
+
+- Ein Block unter einer gravierten Platte darf nicht bis knapp unter die Oberfläche reichen: seine Deckfläche füllt jede Kerbe wie
+  ein flacher Boden. Erst wirkten Keilschnitt und Pyramiden darum flach.
+- Wer ein Netz in Python verändert, ruft danach `update_tag()` und `view_layer.update()`, sonst rechnet Cycles mit dem alten Netz.
+- Spiegelung braucht einen dunklen, glatten Stein und eine helle, gegliederte Umgebung (Rotunde); dann trägt sie auch bei steilerem Blick.
+- Schatten eines Drahtgeflechts zeigen das Maschenbild nur, wenn der Strahler sehr klein ist (Radius 2 bis 4 mm bei 3 m Abstand);
+  jedes weitere Licht auf derselben Fläche und jedes Auflicht macht alle Schatten blasser. Belichtung senken statt Lichter stärken.
+- `h ** 1.5` mit numpy wird still zu NaN, wenn h knapp unter null fällt: vorher begrenzen (sonst rechnet Blender leere Bilder).
+- Hohe Körper werfen ihre Schatten weit weg (Verschiebung = Abstand zum Strahler × Höhe / Resthöhe bis zur Decke): damit sich die
+  Schatten auf der Platte treffen, die Strahler rund um die Mitte setzen und die Körper nicht zu hoch hängen.
+- Eine einzige Wand reicht nicht: ausserhalb der Lichtkegel steht sie schwarz, der offene Raum dahinter auch. Abhilfe: Welt nur für die
+  Kamera hell (Light Path), dazu ein schwaches, grosses Auflicht von vorn; zu stark, und alle Schatten verschwinden.
+- Auf dem Pod nie `pkill -f "<muster>"` über `exec-pod`: der Befehl selbst enthält das Muster und beendet sich zuerst (Exit 143),
+  die gemeinten Prozesse laufen weiter. Prozesse mit `ps -eo pid,lstart,args` suchen und per PID beenden.
+
+## Christians Urteil (28. November 2026)
+
+- Fahrt durch die Furchen: «gefällt mir».
+- Granit: «kommt gut, Logo kleiner» (Signet von 0,13 auf 0,085 der Breite).
+- Eine Kugel: «ist gut», soll aber über die Schrift rollen und sie spiegeln (liegende Acht, `kugel.py`).
+- Meisseln (Kerbschnitt): «gefällt mir nicht, hier müsste wennschon eine Skulptur gemeisselt werden». Ruht.
+- Webstuhl mit eingewobenem Satz (`webstuhl.py`): «Sieht gut aus der Webstuhl!»
+- Khipu-Seite: «ist toll», «hübsch, scrollt gut»; Film erste Fassung: Texte «kommen zu schnell und sind so schlecht lesbar» → zweite Fassung.
+- Skulptur (`skulptur.py`, Re-entry-Knoten als Spiegel aus dem Marmorblock, non finito): «gefällt mir noch nicht, das wirkt so nicht
+  sehr interessant. Aber ich möchte das mal lassen.» Ruht.

@@ -185,3 +185,95 @@ Christian: Stopp funktioniert nicht, der Ton «überschlägt» sich bzw. verdopp
 ## Export am Handy: Knopf «Speichern» (10. November 2026)
 
 Christian (Samsung S23, Chrome): Nach «rechne … %» kam beim Export nichts. Chrome lässt einen Download nur kurz nach einem Tippen zu; nach längerem Rechnen wird er still verworfen. Liegt die letzte Geste länger als 4 s zurück, startet der Download darum nicht mehr selbst: Unter den Export-Knöpfen erscheint «Fertig: Datei (MB) · Speichern», das Tippen darauf lädt herunter. Die Leiste steht im Fluss der Seite, nicht fest am Rand (feste Elemente liegen am Handy bei breiter Seite ausserhalb des sichtbaren Bereichs). Gilt für Track (WAV), Export (ZIP), Bereich als WAV und alle anderen Downloads.
+
+## Design «Nachtpult» und Handy-Ansicht (20. November 2026)
+
+Christian wollte den Composer «zwischen ornament.cloud und Studio-Look». Drei Entwürfe (A Nachtpult, B Waldgrün, C Papier und Gerät) am echten Composer; er wählte A, dazu «fancy Knöpfe statt Schieberegler» und eine Handy-Version, «etwas reduzierter, aber perfekt bedienbar».
+
+- Nur ein Aussehen, dunkel (`color-scheme: dark`); Instrument Sans und die Blaupause bleiben wie auf ornament.cloud. Teile als Gerätefronten mit schwarzer Fuge, Takt und Lautheit in Displays, M und S als Lämpchen, Pegel als Fader.
+- Drehknöpfe (`drehknopf.js`) für Plugin-, Unterbrechungs-, Melodie- und lucerne-Regler und das Panorama. Der Schieberegler bleibt unsichtbar im Seitenbaum und trägt den Wert; app.js und lucerne-ui.js sind unverändert (input, change, dblclick, `inp.value`). Ziehen hoch/rechts = auf, Umschalt = fein, Doppelklick oder doppeltes Antippen = zurück, Pfeiltasten über den Fokus.
+- Handy (bis 820 px, `handy.js`): Erzeugen, ornament.lucerne, Messung und Urteil zugeklappt, sichtbar bleiben Stil, «Spuren erzeugen», «Track erzeugen»; Tippen auf die Überschrift klappt auf. Tempo, erste Eins und Pegelausgleich hinter «mehr» in der Wiedergabe-Leiste. Aktionen oben als Wischzeile, Tasten mindestens 34 px hoch, Tastenkürzel und Fusszeile ausgeblendet. Nichts fällt weg.
+
+## 20. November 2026: höchstens zwei Naturklänge, weniger Dropouts (Arrangement 0.2.1)
+
+Christian: «Wähle max 2 Naturgeräusche beim ersten Errechnen eines Beats, weniger Dropouts.»
+
+- «Track erzeugen» nimmt aus der Natur-Besetzung des Stils höchstens zwei Klänge, aus dem Startwert gewählt (`naturWahl`); ein anderer Startwert bringt eine andere Paarung. Ornament hatte fünf, Drum and Bass vier. «Spuren erzeugen» setzte schon vorher keine Natur.
+- Weniger Dropouts, im Schnitt rund ein Drittel weniger je Track (Ornament etwa 69 → 46, Drum and Bass etwa 49 → 35):
+  - Stocken: ein kurzes Loch je vier Takte statt zwei; die Naturklänge stocken nicht mehr mit.
+  - Sich verlieren: im letzten Takt fallen nur noch Drums und Bass weg, Flächen, Melodie und Natur tragen durch.
+  - Mischperkussion: setzt jeden vierten statt jeden zweiten Viertakt aus.
+  - Wechselnde Perkussion (Ornament): zwei statt einer Stimme je Abschnitt, in «Gas geben» und «Wiederfinden» drei statt zwei; kein doppeltes Dropout im Intro, aufeinanderfolgende Pausen einer Stimme sind ein Dropout.
+- Die Stille in Abschnitten, in denen eine Spur nicht spielt (Intro, Atmen, Outro …), bleibt: Sie ist der Aufbau des Tracks.
+
+## BPM-Knopf und Tonart bei Erzeugen (20. November 2026)
+
+Christian: «Ein Knopf "bpm" und noch eine Auswahl bitte prominent bei Erzeugen», die Auswahl: «Mach Tonart». Neben dem Stil steht ein grosser BPM-Drehknopf (40–240, fein: 600 px Ziehweg für den ganzen Bereich), verbunden mit dem Zahlenfeld «Tempo»; ein neuer Stil dreht ihn mit, doppelt antippen setzt auf das Tempo des Stils. Grundton und Tonleiter sind aus der Bass-Zeile neben den Knopf gezogen (gleiche IDs, wirken wie bisher). Beides bleibt am Handy auch zugeklappt sichtbar.
+
+## ornament.lucerne entfernt (20. November 2026)
+
+Christian: «Nimm ornament Lucerne aus dem Composer». Entfernt sind der Bereich ornament.lucerne mit Klangsammlung, Makros und Groove-Editor, der Stil «ornament.lucerne» in der Stilwahl und die Sampler-Spuren (`lucerne-ui.js` gelöscht). Alte Projekte mit Sampler-Spuren brauchen nicht mehr zu laufen (Rückwärtskompatibilität nicht nötig). Der Motor in `kern/` und seine Tests bleiben im Repo.
+
+## «Track herunterladen», dezentere Tasten, höchstens 10 Spuren je Track (20. November 2026)
+
+Christian: «Track Herunterladen würde ich hier gerade bei Spuren erzeugen, Track erzeugen», «Etwas dezentere aber deutliche Buttons», «Nicht zuviele Spuren pro Track erzeugen wegen Überlastung».
+
+- «Track herunterladen» neben «Track erzeugen», gleiche Wirkung wie «Track (WAV)» oben.
+- Tasten bei Erzeugen mit Rand statt heller Fläche; die beiden Hauptaktionen mit hellerem Rand und blauem Punkt.
+- «Track erzeugen» legt höchstens `MAX_TRACK_SPUREN = 10` Spuren an (vorher bis 15). Es fallen zuerst weitere Drums nach Kick, Snare und Hi-Hat, dann wechselnde Perkussion bis auf zwei, dann ein Naturklang; Bass und Synths bleiben. Die wechselnde Perkussion verteilt sich auf die verbliebenen Instrumente.
+
+## 21. November 2026: Handy aufgeräumt, Spuren schmaler, mehr Studio
+
+Christian: «Bitte räum das noch optimaler auf», «Spuren noch schmaler», «Gib dem Ganzen noch etwas mehr Studio-Design».
+
+- Handy-Kopf: Zurück-Pfeil neben dem Namen, Kopftasten umbrechen statt abgeschnitten; Projekt öffnen und speichern, Track (WAV) und ZIP hinter «mehr» (`#kopfMehr`).
+- Erzeugen zugeklappt: BPM und Tonart in einer Zeile, die drei Tasten nebeneinander.
+- Spuren am Handy zweizeilig (Name, ersetzen, M, S · V, Fader, Panorama), Pegel als Strich unten: 65 statt 98 px.
+- Zeitleiste: Abschnittsnamen nur so lang, wie Platz bis zum nächsten ist (sonst gekürzt mit «…»).
+- Studio: Gerätefronten mit feinem Schliff und Schrauben, Displays mit Leuchten und Zeilenraster, Pegel als LED-Kette, farbiger Streifen je Spurtyp, Spielknopf mit grünem Ring beim Abspielen.
+
+## 21. November 2026: kürzere Pausen, nochmals weniger Dropouts (Arrangement 0.2.2)
+
+Christian zu 0.2.1: «Kürzen und insgesamt nochmals etwas runtergehen.»
+
+- Intro immer vier Takte (bei langen Tracks waren es acht). Der Bass spielt schon im Aufbau, damit schweigt er nur noch im Intro.
+- Outro: Drums und Bass spielen noch zwei Takte weiter und fallen erst dann weg.
+- Melodie spielt auch im «Atmen».
+- Stocken: ein kurzes Loch je acht statt je vier Takte. «Sich verlieren»: die Drums fallen am Ende nur noch einen halben Takt weg.
+- Mischperkussion: keine Aussetzer mehr innerhalb ihrer Abschnitte.
+- Wechselnde Perkussion (Ornament): je Abschnitt schweigt nur eine Stimme, in «Gas geben» und «Wiederfinden» spielen alle.
+- Stille Spur-Takte je Track (90 s und 3 min gemittelt): Ornament 366 → 241, Drum and Bass 275 → 225; Dropouts Ornament 33 → 29, DnB 32 → 29.
+
+## 21. November 2026: Unterbrechungen und Bereiche kompakt
+
+Christian (Screenshot Filterfahrt am Handy): «Hier wird noch viel Platz verspielt». Drehknöpfe stehen jetzt nebeneinander (am Handy vier pro Zeile),
+Wahl, an, hinhören und löschen in einer Zeile, Auswahlfelder (Filter, von, bis) halb breit nebeneinander. Eine Filterfahrt-Karte ist am Handy
+rund 270 statt rund 600 px hoch.
+
+## 26. November 2026: Prüfstand
+
+Christian: «1, mach den Prüfstand». `tools/composer-pruefstand.mjs` bedient die echte App im unsichtbaren Browser («Track erzeugen»,
+«Track (WAV)», «Projekt speichern»), mit festem Zufall, damit gleicher Code bitgleiche Tracks ergibt (die App würfelt sonst die
+Startwerte der Synths). Gemessen werden Lautheit, wahrer Spitzenwert, Lautheitsumfang, Bänder, Knackser, Clipping, Löcher, Dropouts,
+stille Spur-Takte und die Rechenzeit; gemeldet wird nur, was gegenüber `tests/composer-pruefstand/basis.json` schlechter ist.
+
+Erste Basis (90 s, Startwert 1, neun Stile): alle zwischen −14,6 und −14,0 LUFS, Spitze −1 dBTP, kein Clipping, keine Löcher in der
+Mischung, 20–38 Dropouts je Track, Rechenzeit 29–55 s (Indien am längsten). Die Messung «Knackser» zählt auch harte Einsätze von
+Instrumenten (Orient 362, Minimal 322, Persisch 5); sie stehen als bekannt in der Basis, neu gemeldet werden nur zusätzliche.
+`gemini-4-hydrogen` hörte als zusätzliches Ohr vier «Aussetzer»: drei auf dem kurzen Loch im «Stocken» (alle Drums und Bass einen
+Viertel-Takt still, Minimal und House bei 67,5 s, Orient bei 64,4 s), einer im Intro ohne Drums. Alle gewollt, aber offenbar deutlich
+zu hören.
+
+Nachtrag (26.11.2026): Mit `--spuren` misst der Prüfstand jede Spur einzeln (über «Exportieren») und erkennt **Abrisse**, also Klang,
+der ohne Ausblenden in die Stille fällt. Gegenprobe: Ein harter Schnitt im «Stocken» (Rampe 1 statt 8 Abtastwerte) ging in der Mischung
+unter; mit `--spuren` meldete der Prüfstand «bass-sub: 1 neue Abrisse: 67.74 s» und brach mit Exit 1 ab. Die vielen «Knackser» der
+Mischung stammen grösstenteils vom gewollten Knistern des Naturklangs Feuer (Orient 468, Minimal 265) und von den Einsätzen der Kick.
+Abrisse in der heutigen Basis, nicht an Dropouts, also im Klang der Instrumente selbst (zum Hinhören): House E-Bass bei 50,3 s, 74,1 s,
+78,8 s; Indien Shaker bei 19,6 s, 32,6 s, 35,2 s, 61,3 s, 71,8 s, 82,2 s; Indien Tabla bei 43,0 s (90 s, Startwert 1).
+
+## 26. November 2026: Glitch weicher geschnitten (Unterbrechungen 0.1.1)
+
+Christian: «ausblenden glitch verlängern». Der Prüfstand fand in Indien bei 42,96 s einen Klick der Tabla: ein Glitch-Stück endete mitten
+in einem Schlag, und jedes Stück wurde nur 0,5 ms (24 Abtastwerte) ein- und ausgeblendet. Jetzt sind es 2 ms (`ra = 0,002 · rate`).
+Wiederholen, Umdrehen, Weglassen und Oktave bleiben, nur die Kanten der Stücke sind weicher. Gespeicherte Projekte mit Glitch klingen
+an den Kanten leicht anders.

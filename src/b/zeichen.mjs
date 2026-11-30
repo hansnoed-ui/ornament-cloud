@@ -24,6 +24,7 @@ export const ZEICHEN = {
   webdesign: svg(`<path d="M3 5h18v14H3z" ${P}/><path d="M3 9h18" ${P}/><circle cx="6" cy="7" r="0.7" fill="currentColor" ${P}/><path d="M7 13h5" ${P}/><path d="M7 16h8" ${P}/>`),
   vermittlung: svg(`<circle cx="8" cy="9" r="3" ${P}/><circle cx="16" cy="9" r="3" ${P}/><path d="M3 20c0-3 2-5 5-5s5 2 5 5" ${P}/><path d="M13 15c3 0 5 2 5 5h3" ${P}/>`),
   kuration: svg(`<path d="M3 20h18" ${P}/><path d="M4 5h5v7H4z" ${P}/><path d="M11 8h5v5h-5z" ${P}/><path d="M18 4h3v9h-3z" ${P}/>`),
+  fotografie: svg(`<path d="M3 7h4l1.5-2.5h7L17 7h4v12H3z" ${P}/><circle cx="12" cy="13" r="3.6" ${P}/>`),
   produkte: svg(`<path d="M4 4h16v16H4z" ${P}/><path d="M7 7h10v10H7z" ${P}/><path d="M7 15c2-3 4-3 6-1s3 1 4-1" ${P}/><circle cx="10.5" cy="10" r="1.2" ${P}/>`),
   // ---- Gattungen der Fäden ----
   zettel: svg(`<path d="M5 3h11l3 3v15H5z" ${P}/><path d="M16 3v3h3" ${P}/><path d="M8 10h8" ${P}/><path d="M8 13.5h8" ${P}/><path d="M8 17h5" ${P}/>`),
@@ -35,6 +36,10 @@ export const ZEICHEN = {
   // ---- Abschnitte der Startseite ----
   denken: svg(`<path d="M20.6 12a8.6 8.6 0 1 1-2.2-5.7" ${P}/><path d="M12 7a5 5 0 1 0 5 5" ${P}/><circle cx="12" cy="12" r="1.3" fill="currentColor" ${P}/>`),
   spielen: svg(`<circle cx="12" cy="12" r="9" ${P}/><path d="M12 3l0 9 6.4 6.4" ${P}/><circle cx="12" cy="12" r="1.3" fill="currentColor" ${P}/>`),
+  // Hören: fünf Striche wie eine Hüllkurve; Atelier: ein Tisch mit Winkel (seit 13. November 2026, die drei Türen des Einstiegs)
+  sehen: svg(`<path d="M2.5 12c2.6-4.4 5.8-6.6 9.5-6.6s6.9 2.2 9.5 6.6c-2.6 4.4-5.8 6.6-9.5 6.6S5.1 16.4 2.5 12z" ${P}/><circle cx="12" cy="12" r="3" ${P}/>`),
+  hoeren: svg(`<path d="M4 10v4" ${P}/><path d="M8 6v12" ${P}/><path d="M12 3v18" ${P}/><path d="M16 8v8" ${P}/><path d="M20 10.5v3" ${P}/>`),
+  atelier: svg(`<path d="M3 9h18" ${P}/><path d="M5 9v11" ${P}/><path d="M19 9v11" ${P}/><path d="M9 9V4h6" ${P}/>`),
   arbeiten: svg(`<path d="M4 20l3.5-1 11-11-2.5-2.5-11 11z" ${P}/><path d="M13.5 8l2.5 2.5" ${P}/><path d="M4 20l1-3.5" ${P}/>`),
   werke: svg(`<path d="M3 4h18v16H3z" ${P}/><path d="M6 7h12v10H6z" ${P}/><path d="M6 15l4-4 3 3 2-2 3 3" ${P}/>`),
   zuletzt: svg(`<circle cx="12" cy="12" r="9" ${P}/><path d="M12 7v5l3.5 2" ${P}/>`),

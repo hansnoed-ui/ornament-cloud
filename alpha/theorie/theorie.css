@@ -1,0 +1,182 @@
+/* ornament.cloud/alpha/theorie/ – Probeseite der neuen Kunsttheorie (26. November 2026).
+   Richtung: shanzhy.io als Anregung, Schrift «Grotesk» (Hanken Grotesk allein, aus vendor/fonts/animationen.css). */
+/* Texte (26.11.2026, «texte»): Kerntext, neun Bereiche und 46 Zettel kommen aus dem Gerüst (texte-einsetzen.py schreibt sie als Daten
+   ins Skript). Ebenen: Körper (Start), Reihe der neun Bereiche, Bereich (Einleitung und Zettel), Zettel. Die Form einer Schlaufe folgt
+   aus ihrer Stelle im Gerüst: Bereich = Zahl der Bögen und Farbe, Platz im Bereich = Ausschlag.
+   Aufbau, zweite Stufe (26.11.2026, «könnte noch etwas ambitionierter sein»): EINE Leinwand hinter allem.
+   Der Körper aus zwölf Schlaufen verschwindet nie, er entfaltet sich: Körper (Start), Reihe (Aspekte), einzelne Figur (Aspekt),
+   Hintergrund, der mitliest (Kerntext). Eine Schrift, gross gesetzt. Eine einzige dunkle Welt, bewusst ohne helle Fassung. */
+:root {
+  color-scheme: dark;
+  --grund: #121315;
+  --tinte: #efefec;
+  --grau: #85878b;
+  --linie: #2a2b2e;
+  --blau: #8fb0ff;
+  --rosa: #ffa3d1;
+  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --klein: 14px;
+  --rand: max(24px, env(safe-area-inset-left, 0px));
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--grund); color: var(--tinte); font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 1px solid var(--blau); outline-offset: 4px; }
+.ansicht[hidden] { display: none !important; }
+
+#welt { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.ansicht { position: relative; }   /* ohne eigene Ebene: nur so mischt sich die Schrift mit der Leinwand */
+.gross, .menue a, .aspekte h2, .aspekt h2, .start .satz { mix-blend-mode: difference; color: #fff; }
+.rand.fliesst { position: absolute; }
+
+/* rollender Text */
+.roll { display: inline-block; height: 1.5em; line-height: 1.5; overflow: hidden; vertical-align: bottom; }
+.roll > span { display: block; transition: transform 0.45s cubic-bezier(.7, 0, .2, 1); }
+.roll > span > span { display: block; height: 1.5em; }
+a:hover .roll > span, button:hover .roll > span, a:focus-visible .roll > span, button:focus-visible .roll > span { transform: translateY(-1.5em); }
+
+/* Rand: Schriftzug oben links, Menü oben rechts (26.11.2026: «falsch platziert, nicht schöner schrifttyp» zur kleinen grauen Zeile auf halber Höhe) */
+.rand { position: fixed; z-index: 5; pointer-events: none; inset: 0 0 auto 0; padding: calc(env(safe-area-inset-top, 0px) + 22px) max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px)); display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.rand > * { pointer-events: auto; }
+.rand .links { display: grid; gap: 5px; mix-blend-mode: difference; color: #fff; }
+.rand .links b { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.95; }
+.rand .links small { font-size: 13px; font-weight: 400; letter-spacing: 0; line-height: 1.2; opacity: 0.6; }
+.rand button { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.95; mix-blend-mode: difference; color: #fff; }
+/* «Menü» bleibt auf jeder Seite oben rechts stehen, auch wenn der Schriftzug mit dem Text wegläuft oder (Zettel) fehlt
+   (26.11.2026: «Beim durchwischen der texte kommt man nicht mehr zum menu»). */
+.rand button { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 22px); right: max(24px, env(safe-area-inset-right, 0px)); padding: 10px 0 14px 18px; margin: -10px 0 0; }
+.rand.nurmenue .links { display: none; }
+.rand .roll, .rand .roll > span > span { height: 1.02em; line-height: 1.02; }
+.rand button:hover .roll > span, .rand button:focus-visible .roll > span { transform: translateY(-1.02em); }
+
+/* ---------- Start ---------- */
+.start { position: absolute; inset: 0; cursor: grab; touch-action: none; overflow: hidden; }
+.start .satz { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-52%); margin-inline: auto; padding-inline: 20px; text-align: center; font-weight: 600; letter-spacing: -0.055em; line-height: 0.94; text-wrap: balance; transition: opacity 0.7s; font-size: clamp(2.7rem, 10vw, 8rem); max-width: 9.5em; }
+.start .satz.mittel { font-size: clamp(2.1rem, 6.6vw, 5.2rem); max-width: 13em; }
+.start .satz.lang { font-size: clamp(1.7rem, 4.8vw, 3.8rem); max-width: 17em; }
+.start .kl { position: absolute; left: 0; right: 0; bottom: 12vh; text-align: center; font-size: var(--klein); color: var(--grau); transition: opacity 0.7s; }
+@media (max-width: 700px) { .start .kl { bottom: 64px; } }
+
+/* ---------- Menü ---------- */
+.menue { position: absolute; inset: 0; display: grid; place-items: center; animation: auf 0.5s ease-out; }
+@keyframes auf { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.menue a { display: block; font-size: clamp(3.6rem, 15vw, 8rem); font-weight: 600; letter-spacing: -0.055em; line-height: 0.95; }
+.menue .roll, .menue .roll > span > span { height: 1.02em; line-height: 1.02; }
+.menue a:hover .roll > span, .menue a:focus-visible .roll > span { transform: translateY(-1.02em); }
+.menue a { transition: opacity 0.3s; }
+.menue ul:hover a:not(:hover) { opacity: 0.35; }
+.menue .nr { font-size: var(--klein); font-weight: 400; letter-spacing: 0; color: var(--grau); vertical-align: top; margin-left: 8px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Kerntext und Quellen ---------- */
+.seite { min-height: 100%; padding: 24vh max(24px, env(safe-area-inset-right, 0px)) 30vh max(24px, 9vw); }
+@media (max-width: 700px) { .seite { padding: 150px 24px 140px; } }
+.gross { font-size: clamp(2.9rem, 12.5vw, 8.5rem); font-weight: 600; letter-spacing: -0.058em; line-height: 0.92; max-width: 9.5em; text-wrap: balance; }
+.gross .z { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.gross .z > span { display: block; animation: hoch 0.9s cubic-bezier(.2, .7, .1, 1) both; }
+.gross .z:nth-child(2) > span { animation-delay: 0.09s; }
+.gross .z:nth-child(3) > span { animation-delay: 0.18s; }
+.gross .z:nth-child(4) > span { animation-delay: 0.27s; }
+.gross.these { font-size: clamp(2.1rem, 7.6vw, 5.6rem); max-width: 13em; letter-spacing: -0.052em; line-height: 0.96; }
+@keyframes hoch { from { transform: translateY(105%); } to { transform: none; } }
+.kern p { margin-top: 26vh; font-size: clamp(1.3rem, 2.9vw, 1.9rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; max-width: 19em; text-wrap: pretty; color: var(--grau); transition: color 0.5s; }
+.kern p:first-of-type { margin-top: 16vh; }
+.kern p.an { color: var(--tinte); }
+.kern p a { color: inherit; border-bottom: 1px solid currentColor; transition: color 0.3s; }
+.kern p.an a { color: var(--blau); }
+.kern p a:hover { color: var(--rosa); }
+.kern p .nr { display: block; font-size: var(--klein); font-weight: 400; letter-spacing: 0; line-height: 1.5; margin-bottom: 10px; }
+.kern p .nr a { border-bottom: 0; }
+.kern .lab, .fuss { margin-top: 30vh; font-size: var(--klein); font-weight: 400; letter-spacing: 0; line-height: 1.5; color: var(--grau); max-width: 34em; }
+.liste { margin-top: 12vh; max-width: 780px; }
+.liste li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--linie); font-size: clamp(1.25rem, 3vw, 1.9rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+.liste li:last-child { border-bottom: 1px solid var(--linie); }
+.liste a { display: block; transition: color 0.3s; }
+.liste a:hover { color: var(--blau); }
+.liste li.war a { color: var(--grau); }
+.liste li.offen a::after { content: " (noch nicht ausgearbeitet)"; font-size: var(--klein); font-weight: 400; letter-spacing: 0; color: var(--grau); }
+.fuss { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 15px; margin-top: 12vh; }
+.fuss a { color: var(--blau); border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.fuss a:hover { color: var(--rosa); }
+.bereich .unter { margin-top: 18px; font-size: clamp(1.3rem, 2.9vw, 1.9rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; color: var(--grau); }
+.bereich .einl { margin-top: 10vh; display: grid; gap: 1.1em; max-width: 34em; font-size: 17px; line-height: 1.55; }
+.bereich .liste { margin-top: 14px; }
+/* Lesetext und Sätze (26.11.2026, erste Runde): der kleine Text gross zu lesen, die Sätze einzeln und sehr gross; der Satz in der Mitte ist hell. */
+.bereich .lt { margin-top: 20vh; font-size: clamp(1.9rem, 5.4vw, 3.6rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.98; max-width: 12em; text-wrap: balance; mix-blend-mode: difference; color: #fff; }
+.bereich .lese { margin-top: 5vh; display: grid; gap: 1.15em; max-width: 31em; font-size: clamp(1.12rem, 1.5vw, 1.3rem); line-height: 1.5; text-wrap: pretty; }
+.bereich .lese p:first-child { font-size: clamp(1.3rem, 2.9vw, 1.9rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; max-width: 19em; margin-bottom: 0.5em; }
+.bereich .saetze { margin-top: 22vh; display: grid; gap: 20vh; }
+.bereich .saetze p { font-size: clamp(1.9rem, 6.2vw, 4.6rem); font-weight: 600; letter-spacing: -0.052em; line-height: 0.98; max-width: 13em; text-wrap: balance; color: #5d6068; mix-blend-mode: difference; transition: color 0.6s; }
+.bereich .saetze p.an { color: #fff; }
+.bereich .zl { margin-top: 26vh; font-size: var(--klein); color: var(--grau); }
+@media (prefers-reduced-motion: reduce) { .bereich .saetze p { color: #fff; } }
+.liste span { color: var(--grau); font-size: var(--klein); font-weight: 400; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+
+/* ---------- Aspekte: die Reihe ---------- */
+.aspekte { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; overflow: hidden; }
+.aspekte .unten { position: absolute; left: 0; right: 0; top: 66%; padding-inline: 24px; text-align: center; display: grid; justify-items: center; gap: 10px; }
+.aspekte .unter { font-size: clamp(1rem, 2.2vw, 1.25rem); color: var(--grau); margin-top: -2px; }
+.aspekte .zn { font-size: var(--klein); color: var(--grau); font-variant-numeric: tabular-nums; }
+.aspekte h2 { font-size: clamp(2rem, 7vw, 4rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.98; text-wrap: balance; max-width: 12em; }
+.aspekte .tun { display: flex; gap: 26px; font-size: var(--klein); margin-top: 6px; }
+.aspekte .tun .haupt { color: var(--blau); }
+.balken { display: flex; gap: 4px; margin-top: 12px; }
+.balken i { width: 16px; height: 2px; background: var(--linie); transition: background 0.3s; }
+.balken i.war { background: var(--blau); }
+.balken i.an { background: var(--tinte); height: 3px; }
+.aspekte .spur { font-size: var(--klein); color: var(--grau); font-variant-numeric: tabular-nums; }
+
+/* ---------- ein Zettel ---------- */
+.aspekt { min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: calc(env(safe-area-inset-top, 0px) + 28px) max(24px, env(safe-area-inset-right, 0px)) 80px max(24px, env(safe-area-inset-left, 0px)); }
+.aspekt .feld { height: 34vh; position: relative; order: -1; pointer-events: none; }
+@media (min-width: 820px) {
+  .aspekt { grid-template-columns: minmax(0, 54%) minmax(0, 1fr); gap: 0; padding-left: max(24px, 5vw); }
+  .aspekt .feld { order: 0; position: sticky; top: 0; height: 100vh; margin-block: -28px -80px; }
+}
+.aspekt .text { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.aspekt .zurueck { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1.02; align-self: flex-start; }
+.aspekt .zurueck .roll, .aspekt .zurueck .roll > span > span { height: 1.02em; line-height: 1.02; }
+.aspekt .zurueck:hover .roll > span { transform: translateY(-1.02em); }
+.aspekt .mitte { display: grid; gap: 22px; padding-block: 9vh 0; }
+.aspekt .zn { font-size: var(--klein); color: var(--grau); font-variant-numeric: tabular-nums; }
+.aspekt .zn a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; padding: 8px 0; }   /* «Im Khipu»: zurück zur Schnur dieses Zettels */
+.aspekt .zn a:hover { color: var(--tinte); }
+.aspekt h2 { font-size: clamp(2.3rem, 6.4vw, 4.6rem); font-weight: 600; letter-spacing: -0.055em; line-height: 0.96; text-wrap: balance; }
+.aspekt h2.mittel { font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -0.05em; line-height: 1; }
+.aspekt h2.lang { font-size: clamp(1.6rem, 3.3vw, 2.5rem); letter-spacing: -0.045em; line-height: 1.04; }
+.aspekt .lese { display: grid; gap: 1.15em; max-width: 31em; font-size: clamp(1.12rem, 1.5vw, 1.3rem); line-height: 1.5; text-wrap: pretty; margin-top: 3vh; }
+/* Lesetext zum Zettel (26.11.2026, «Bring mal alles»): Titel gross, darunter der Leitsatz der Theorie, drei Absätze, am Ende der Satz, der allein stehen kann. */
+.aspekt .leit { font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; max-width: 20em; text-wrap: pretty; color: var(--grau); }
+.aspekt .schluss { margin: 7vh 0 5vh; font-size: clamp(1.9rem, 4.6vw, 3.4rem); font-weight: 600; letter-spacing: -0.052em; line-height: 0.98; max-width: 13em; text-wrap: balance; mix-blend-mode: difference; color: #fff; }
+.aspekt .lese a, .aspekt .klein a { border-bottom: 1px solid var(--grau); }
+.aspekt .klein { max-width: 46em; font-size: var(--klein); line-height: 1.55; color: var(--grau); }
+.aspekt .hin { margin-top: 9vh; }
+.aspekt .klein b { display: block; font-weight: 500; color: var(--tinte); margin-bottom: 3px; }
+.aspekt .frage { margin: 4vh 0 0; font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; max-width: 20em; text-wrap: pretty; }
+.aspekt .frage small { display: block; font-size: var(--klein); font-weight: 400; letter-spacing: 0; line-height: 1.5; color: var(--grau); margin-bottom: 8px; }
+.aspekt .weiter { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 15px; margin-top: 2vh; }
+.aspekt .weiter a { color: var(--blau); border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.aspekt .weiter a:hover { color: var(--rosa); }
+.aspekt .weiter a.war { color: var(--grau); }
+.aspekt .ort { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; color: var(--grau); font-size: 13px; font-variant-numeric: tabular-nums; }
+@media (max-width: 819px) { .aspekt .ort { display: none; } }
+
+/* Am Telefon gibt es keinen Zeiger: dort blieb das Rollen der Wörter nach dem Tippen hängen und liess das Menü zappeln
+   (26.11.2026: «Das menu ist etwas nerves»). Ohne Zeiger stehen die Wörter still und das Menü blendet nur ein. */
+@media (hover: none) {
+  .roll > span { transition: none; transform: none !important; }
+  .menue ul:hover a:not(:hover) { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* der Weg zu ornament.cloud (27. November 2026, Wunsch: «noch dezent auf ornament.cloud verlinken»):
+   in den Fusszeilen von Kerntext und Quellen grau statt blau, im Menü eine kleine Zeile unten */
+.fuss a.heim { color: var(--grau); }
+.fuss a.heim:hover { color: var(--tinte); }
+.menue .heim-zeile { position: absolute; left: 0; right: 0; bottom: 12vh; margin: 0; text-align: center; font-size: var(--klein); }
+.menue .heim-zeile a { display: inline; font-size: inherit; font-weight: 400; letter-spacing: 0; line-height: 1.5; color: var(--grau); mix-blend-mode: normal; }
+.menue .heim-zeile a:hover { color: var(--tinte); }
+@media (max-width: 700px) { .menue .heim-zeile { bottom: 64px; } }

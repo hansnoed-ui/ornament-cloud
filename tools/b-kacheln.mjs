@@ -77,11 +77,12 @@ const signet = `<svg viewBox="0 0 34 24" width="48" height="34"><path d="${limac
 const W = {
   de: {
     zettel: (s) => `Zettelkasten · ${s.cycle.roman} ${s.cycle.name} · Zettel ${s.number} von 49`, app: "App", raster: "Prüfraster", angebot: "Leistung", fuss: "ornament.cloud/b",
-    start: "Webdesign, Vermittlung und Beratung, kuratorische Projekte, Produkte. 49 Zettel, sieben Apps, vier Prüfraster.",
+    start: "Theorie, die man anfassen kann. Fotografie, Musik, sieben Apps, 49 Zettel.",   // seit 13. November 2026 («Künstler zuerst»)
     apps: ["Sieben Apps im Browser", "Apps", "ORNA, ORMA, OMNA COLOR, PHORMA I bis III, The Fictory."],
     rasterSeite: ["Vier Instrumente", "Prüfraster", "Grundlagenpapiere und Anwendungsprompts zum genaueren Hinsehen."],
     angebotSeite: [", zwischen Zürich, Basel und Aarau", "Angebot", "Webdesign, Vermittlung und Beratung, kuratorische Projekte, Produkte."],
-    werke: ["Werke", "Originale, Prints in kleinen Auflagen und Arbeiten im Raum."],
+    werke: ["Werke", "Fotografie, Originale und Prints in kleinen Auflagen."],
+    sehen: ["ornament.cloud", "Sehen", "Filme, Fotografien, Bilder in Bewegung."], hoeren: ["the i", "Hören", "Musik zum Hören im Browser."], atelier: ["ornament.cloud", "Atelier", "Werkzeuge im Bau, Proben und andere Fassungen."],
     zuletzt: ["Aus Social Media", "Zuletzt", "Beiträge, gesichert mit Beleg und Schlagworten."],
     ueber: ["Zwischen Zürich, Basel und Aarau", "Webdesign, Vermittlung und Beratung, kuratorische Projekte, Produkte."],
     werkstatt: ["Werkstatt", "Print on Demand", "Produkte aus dem Bestand."],
@@ -89,11 +90,12 @@ const W = {
   },
   en: {
     zettel: (s) => `Zettelkasten · ${s.cycle.roman} ${s.cycle.name} · Note ${s.number} of 49`, app: "App", raster: "Test grid", angebot: "Service", fuss: "ornament.cloud/b/en",
-    start: "Web design, education and consulting, curatorial projects, products. 49 notes, seven apps, four test grids.",
+    start: "Theory you can touch. Photography, music, seven apps, 49 notes.",
     apps: ["Seven apps in the browser", "Apps", "ORNA, ORMA, OMNA COLOR, PHORMA I to III, The Fictory."],
     rasterSeite: ["Four instruments", "Test grids", "Background papers and application prompts for looking closer."],
     angebotSeite: [", between Zurich, Basel and Aarau", "Services", "Web design, education and consulting, curatorial projects, products."],
-    werke: ["Works", "Originals, prints in small editions and works in space."],
+    werke: ["Works", "Photography, originals and prints in small editions."],
+    sehen: ["ornament.cloud", "Look", "Films, photographs, images in motion."], hoeren: ["the i", "Listen", "Music to listen to in the browser."], atelier: ["ornament.cloud", "Studio", "Tools under construction, trials and other versions."],
     zuletzt: ["From social media", "Latest", "Posts, kept with source and keywords."],
     ueber: ["Between Zurich, Basel and Aarau", "Web design, education and consulting, curatorial projects, products."],
   },
@@ -190,6 +192,9 @@ function karte(pfad, sprache) {
     "raster/": { kicker: w.rasterSeite[0], titel: w.rasterSeite[1], satz: w.rasterSeite[2], feld: feldSvg() },
     "angebot/": { kicker: SEITE.person.name + w.angebotSeite[0], titel: w.angebotSeite[1], satz: w.angebotSeite[2], feld: feldSvg() },
     "werke/": { kicker: SEITE.person.name, titel: w.werke[0], satz: w.werke[1], feld: feldSvg() },
+    "sehen/": { kicker: w.sehen[0], titel: w.sehen[1], satz: w.sehen[2], feld: feldSvg() },     // seit 13. November 2026
+    "hoeren/": { kicker: w.hoeren[0], titel: w.hoeren[1], satz: w.hoeren[2], feld: feldSvg() },     // seit 13. November 2026
+    "atelier/": { kicker: w.atelier[0], titel: w.atelier[1], satz: w.atelier[2], feld: feldSvg() },
     "zuletzt/": { kicker: w.zuletzt[0], titel: w.zuletzt[1], satz: w.zuletzt[2], feld: feldSvg() },
     "ueber/": { kicker: w.ueber[0], titel: SEITE.person.name, satz: w.ueber[1], titelGroesse: 66, feld: feldSvg() },
     "werkstatt/": w.werkstatt ? { kicker: w.werkstatt[0], titel: w.werkstatt[1], satz: w.werkstatt[2], feld: feldSvg() } : null,
@@ -216,6 +221,12 @@ const ALT = [
   { datei: "assets/kacheln/gamma.png", kicker: "ornament.cloud · Gamma", titel: "Sechs Bereiche, ein Netz.", titelGroesse: 66, titelBreite: 22, satz: "Websites, Apps, Kunst, Specials, Zettel und Social von Christian Strickler.", fuss: "ornament.cloud/gamma", feld: feldSvg({ hier: 25, nah: [1, 7, 19, 31, 43, 49] }) },   // seit 31. Oktober 2026 (SEO-Check: Gamma hatte keine Vorschaukarte)
   { datei: "multiverse/og-multiverse.png", kicker: "ornament.cloud", titel: "Multiverse", satz: "Vier Anwendungen zugleich, nebeneinander und bedienbar.", fuss: "ornament.cloud/multiverse", feld: multiverseSvg() },   // seit 8. November 2026 (Wunsch: «Teilenkachel … Titel ‹ornament.cloud · Multiverse›»)
   { datei: "alpha/konstellation/og-konstellation.png", html: konstellationHtml() },   // seit 8. November 2026, eine echte Konstellation aus dem Bestand der Seite
+  // seit 14. November 2026 (Frage: «gibt es eigentlich stimmige vorschaukarten für social media aller anwendungen?», Antwort «1»): die drei verlinkten
+  // Anwendungen, die bis dahin keine Karte hatten
+  { datei: "alpha/composer/og-composer.png", kicker: "ORNAMENT COMPOSER · Alpha", titel: "ORNAMENT COMPOSER", titelGroesse: 66, satz: "Spuren mischen mit eigenen, versionierten Plugins, vorher und nachher hören, gegen eine Referenz messen.", fuss: "ornament.cloud/alpha/composer", feld: feldSvg({ hier: 24, nah: [10, 17, 23, 25, 31, 38] }) },
+  { datei: "alpha/kunst/og-kunst.png", kicker: "Hypertext · Facebook, 2013–2026", titel: "Kunst, Kommunikation, Gesellschaft", titelGroesse: 58, titelBreite: 22, satz: "Beiträge von Christian Strickler, verknüpft über Schlagwörter. Markieren, montieren, weiterschreiben.", fuss: "ornament.cloud/alpha/kunst", feld: feldSvg({ hier: 32, nah: [4, 19, 26, 33, 39, 45] }) },
+  { datei: "alpha/omna-color/og-omna-color.png", kicker: "App · Gestaltung", titel: "OMNA COLOR", satz: "Zwei Farbräder drehen gegeneinander. Was sie zeigen, wird eine Gestaltungsübung: 180 gibt es.", fuss: "ornament.cloud/alpha/omna-color", feld: feldSvg({ hier: 8, nah: [1, 2, 9, 15, 16, 29] }) },
+  { datei: "alpha/voice/og-voice.png", kicker: "ornament.studio · Stimme", titel: "Stimme", satz: "Texte in Christians Stimme sprechen lassen, lebhaft oder ruhig, und als WAV oder MP3 herunterladen.", fuss: "ornament.cloud/alpha/voice", feld: feldSvg({ hier: 22, nah: [15, 21, 23, 29, 8, 36] }) },   // 14. November 2026, Christian: «mach auch eine für die stimme»
   { datei: "social-media/kacheln/autorinnen.png", kicker: "Social Media · Register", titel: "Autor:innen", satz: "Die Autor:innen im Zettelkasten «Social Media»." },
 ];
 

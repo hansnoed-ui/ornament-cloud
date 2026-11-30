@@ -7,12 +7,27 @@
   <!-- Online unter /alpha/composer/ nur per Direktlink, wie das Lab: nicht verlinkt, nicht in der Suche (9. November 2026). -->
   <meta name="robots" content="noindex">
   <meta name="description" content="ORNAMENT COMPOSER: Spuren mischen mit eigenen, versionierten Plugins, vorher und nachher hören, gegen eine Referenz messen.">
+  <!-- Vorschaukarte zum Teilen (14. November 2026, tools/b-kacheln.mjs) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ornament.cloud">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:url" content="https://ornament.cloud/alpha/composer/">
+  <meta property="og:title" content="ornament.cloud · ORNAMENT COMPOSER">
+  <meta property="og:description" content="Spuren mischen mit eigenen, versionierten Plugins, vorher und nachher hören, gegen eine Referenz messen.">
+  <meta property="og:image" content="https://ornament.cloud/alpha/composer/og-composer.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ORNAMENT COMPOSER: links Titel und Satz, rechts ein Feld aus Punkten">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ornament.cloud · ORNAMENT COMPOSER">
+  <meta name="twitter:description" content="Spuren mischen mit eigenen, versionierten Plugins, vorher und nachher hören, gegen eine Referenz messen.">
+  <meta name="twitter:image" content="https://ornament.cloud/alpha/composer/og-composer.png">
   <link rel="stylesheet" href="../../vendor/fonts/fonts.css">
-  <link rel="stylesheet" href="composer.css?v=7">
+  <link rel="stylesheet" href="composer.css?v=16">
 </head>
 <body>
   <header class="kopf">
-    <p class="heimzeile"><a class="heim" href="../../">← ornament.cloud</a></p>
+    <p class="heimzeile"><a class="heim" href="../../" aria-label="zurück zu ornament.cloud">← <span class="heim-text">ornament.cloud</span></a> <select id="sprache" class="sprache" aria-label="Sprache" title="Sprache"><option value="de">DE</option></select></p>
     <div class="marke">
       <h1>ORNAMENT COMPOSER <span class="version">0.1</span></h1>
       <p class="leitsatz">Spuren · Plugins · Hören · Messen</p>
@@ -25,6 +40,7 @@
       <button class="knopf leise" id="projektSpeichern" disabled>Projekt speichern</button>
       <button class="knopf" id="trackLaden" disabled title="nur der fertige Track: die ganze Mischung als WAV, 24 Bit, wie gemastert">Track (WAV)</button>
       <button class="knopf leise" id="exportieren" disabled title="ZIP mit Track, allen Einzelspuren und dem Projekt (für das AV Studio)">Exportieren (ZIP)</button>
+      <button class="knopf mehr" id="kopfMehr" aria-expanded="false" title="Projekt öffnen und speichern, Track und ZIP herunterladen">mehr</button>
     </div>
   </header>
 
@@ -38,6 +54,7 @@
     <button class="umschalter" id="allesVorher" aria-pressed="false" title="alle Spuren ohne Kanalzug (V)">alles vorher <kbd>V</kbd></button>
     <button class="umschalter" id="referenzAn" aria-pressed="false" disabled title="die Referenz an derselben Stelle, gleich laut wie die Mischung (R)">Referenz <kbd>R</kbd></button>
     <label class="feld klein"><input type="checkbox" id="ausgleich" checked> Pegelausgleich</label>
+    <button class="umschalter mehr" id="transportMehr" aria-expanded="false" aria-controls="bpm" title="Tempo, erste Eins und Pegelausgleich zeigen">mehr</button>
     <div class="anzeige" aria-live="off">
       <span title="momentane Lautheit (400 ms)">M <b id="lufsM">–</b></span>
       <span title="kurzzeitige Lautheit (3 s)">S <b id="lufsS">–</b> LUFS</span>
@@ -68,6 +85,8 @@
   <section class="erzeugen" aria-label="Spuren erzeugen">
     <h2>Erzeugen</h2>
     <label class="feld">Stil <select id="stil"></select></label>
+    <label class="feld bpm-knopf" title="Tempo der erzeugten Spuren; doppelt antippen: zurück auf das Tempo des Stils"><span>BPM</span><input type="range" id="erzBpmKnopf" data-weg="600" min="40" max="240" step="1" value="120" aria-label="Tempo der erzeugten Spuren in BPM"><b id="erzBpmWert">120</b></label>
+    <span class="feld tonart-wahl" title="Tonart aller erzeugten Spuren: Grundton und Tonleiter; Bass, Synth und Fläche folgen ihr"><label for="tonart">Tonart</label> <select id="tonart"></select> <select id="leiter" aria-label="Tonleiter"></select></span>
     <label class="feld">Takte <select id="takte"><option>4</option><option selected>8</option><option>16</option></select></label>
     <label class="feld">Tempo <input type="number" id="erzBpm" min="40" max="240" step="1"></label>
     <label class="feld">Startwert <input type="number" id="seed" min="1" max="99999" step="1" value="1"></label>
@@ -80,8 +99,6 @@
       <label class="feld klein"><input type="checkbox" id="mitBass" checked> Bass</label>
       <label class="feld">Stimme <select id="bassStimme"></select></label>
       <label class="feld">Linie <select id="bassLinie"></select></label>
-      <label class="feld">Tonart <select id="tonart"></select></label>
-      <select id="leiter" aria-label="Tonleiter"></select>
       <button class="knopf klein" id="bassDazu" title="nur den Bass neu erzeugen, aus der Kick der vorhandenen Drums">nur Bass neu</button>
     </div>
     <div class="bass-zeile track-zeile">
@@ -89,6 +106,7 @@
       <label class="feld">Dauer <select id="trackDauer"><option value="60">1 Minute</option><option value="90" selected>90 Sekunden</option><option value="120">2 Minuten</option><option value="180">3 Minuten</option></select></label>
       <label class="feld klein"><input type="checkbox" id="trackZiel" checked> etwa −14 LUFS</label>
       <button class="knopf voll" id="trackErzeugen" title="Stil oben: Drums, Bass, Synths, Fläche und ein Arrangement mit Übergängen; danach ist alles von Hand änderbar">Track erzeugen</button>
+      <button class="knopf" id="erzTrackLaden" disabled title="den fertigen Track als WAV herunterladen, 24 Bit, wie gemastert (wie «Track (WAV)» oben)">Track herunterladen</button>
       <span class="leise-text">Atmen, Stocken, Gas geben, Sich verlieren, Wiederfinden – der Ablauf kommt aus dem Startwert («neu würfeln» = anderer Ablauf). Stilmix mit Perkussion aus einem zweiten Stil, zwei Naturschichten. Ersetzt alle erzeugten Spuren.</span>
     </div>
     <div class="bass-zeile">
@@ -115,8 +133,6 @@
       <span class="leise-text">Walchor, Delfine, Vogelschwarm, Nachtwald, Kosmos, Gezeiten und mehr. Ohne eigene Aufnahme mit synthetischer Quelle (so bezeichnet).</span>
     </div>
   </section>
-
-  <section class="lucerne" id="lucerne" aria-label="ornament.lucerne"></section>
 
   <main class="buehne" id="buehne">
     <div class="leer" id="leer">
@@ -154,12 +170,12 @@
   <section class="urteile" id="urteilBereich" hidden>
     <h2>Urteil festhalten</h2>
     <form id="urteilForm"><input type="text" id="urteilText" placeholder="z. B. Drums «staubig» klar besser als «warm», Bass zu weich" autocomplete="off"><button class="knopf klein" type="submit">festhalten</button></form>
-    <ol id="urteilListe" reversed></ol>
+    <ol id="urteilListe" reversed translate="no"></ol>
   </section>
 
   <input type="file" id="ersatzDatei" accept="audio/*,.wav,.flac,.mp3,.ogg,.m4a,.aif,.aiff" hidden>
   <div class="meldung" id="meldung" role="status" hidden></div>
-  <footer class="fuss"><p>ORNAMENT COMPOSER 0.1 · Drums, Perkussion, Bass, Synth 0.2.0 · Natur 0.3.0 · Unterbrechungen 0.2.0 · Arrangement 0.2.0 · Bereiche, Fassungen 0.1.0 · Klangsammlung, Sampler, ornament.lucerne 0.1.0 · Kanalzug, Raum, Bassfett, Echo, Glanz, Grenze 0.1.0 · Tasten: Leertaste spielen, V vorher, R Referenz, L Schleife, 1–7 Varianten, A Schlag anhören, ↑ ↓ Spur wählen · Bereich ziehen (auf der Summe oder einer Spur), dann M stumm, − leiser, + lauter, E Effekt, Esc aufheben</p></footer>
-  <script type="module" src="app.js?v=16"></script>
+  <footer class="fuss"><p>ORNAMENT COMPOSER 0.1 · Drums, Perkussion, Bass, Synth 0.2.0 · Natur 0.3.0 · Unterbrechungen 0.2.0 · Arrangement 0.2.0 · Bereiche, Fassungen 0.1.0 · Kanalzug, Raum, Bassfett, Echo, Glanz, Grenze 0.1.0 · Tasten: Leertaste spielen, V vorher, R Referenz, L Schleife, 1–7 Varianten, A Schlag anhören, ↑ ↓ Spur wählen · Bereich ziehen (auf der Summe oder einer Spur), dann M stumm, − leiser, + lauter, E Effekt, Esc aufheben</p></footer>
+  <script type="module" src="app.js?v=25"></script>
 </body>
 </html>

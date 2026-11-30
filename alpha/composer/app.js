@@ -20,14 +20,16 @@ import { ROLLEN, REGLER, REGLER_STD, sequenzErzeugen } from "./kern/sequenzen.js
 const SYNTH_NEU = "synth@0.2.0", SYNTH_MODUL = { "synth@0.1.0": SYNTH010, "synth@0.2.0": SYNTH020 };
 const { PATCHES, FAMILIEN_LISTE, CHARAKTERE } = SYNTH020;
 const synthModul = (q) => SYNTH_MODUL[q?.erzeuger] ?? SYNTH020;
-import { abschnitte as abschnitteVon, ereignisseFuer, funktionVon, BESETZUNG, wechselPerkussion, teileAus } from "./kern/arrangement.js";
+import { abschnitte as abschnitteVon, ereignisseFuer, funktionVon, BESETZUNG, wechselPerkussion, teileAus, naturWahl } from "./kern/arrangement.js";
 import { taktLesen } from "./kern/muster.js";
 import { stimmeVon, ERZEUGER } from "./erzeuger/register.js";
 import { LINIEN, LEITERN, NOTEN, linieErzeugen, kickSchritte, grundFrequenz, tonLesen } from "./kern/linien.js";
 import { wavSpuren, abtastrateLesen, mono, tempoSchaetzen, einsaetzeFinden, wavSchreiben, rateWandeln, dehnen } from "../lab/kern/klangwerk.js";
 import * as BE from "./kern/bereiche.js";
 import * as FA from "./kern/fassungen.js";
-import { lucerneEinbauen, klangPanel, istSampler, samplerRechnen } from "./lucerne-ui.js";
+import { drehknoepfe } from "./drehknopf.js?v=3";
+import { handyAnsicht, bpmKnopf } from "./handy.js?v=4";
+import { spracheStarten, t } from "./sprache.js?v=1";
 import { VORLAGEN, STIL_ZYKLEN, zyklusTakte, matraAuto } from "./kern/zyklen.js";
 import { grooveErzeugen, FAMILIEN as GROOVE_FAMILIEN, STIL_GROOVES } from "./kern/grooves.js";
 const PERK_NEU = "perkussion@0.2.0";
@@ -259,7 +261,7 @@ function regler(kurz, wert, min, max, schritt, setze, zeige) {
   inp.oninput = () => { const v = Number(inp.value); out.textContent = zeige(v); setze(v); };
   inp.ondblclick = () => { const v = min < 0 && max > 0 ? 0 : min; inp.value = v; out.textContent = zeige(v); setze(v); };
   inp.title = "Doppelklick: zurück auf 0";
-  return el("label", { className: "regler" }, el("span", { textContent: kurz }), inp, out);
+  return el("label", { className: kurz === "◐" ? "regler pan" : "regler" }, el("span", { textContent: kurz }), inp, out);
 }
 function umschalt(text, cls, an, titel, klick) { const b = el("button", { className: `mini ${cls}`, textContent: text, title: titel }); b.setAttribute("aria-pressed", String(an)); b.onclick = klick; return b; }
 
@@ -291,6 +293,7 @@ function spurenAufbauen() {
     feld.ondragleave = () => feld.classList.remove("ziel");
     feld.ondrop = (e) => { e.preventDefault(); e.stopPropagation(); feld.classList.remove("ziel"); const f = e.dataTransfer?.files?.[0]; if (f) spurErsetzen(sp, f).catch((x) => melde(`Ersetzen: ${x.message}`, 8000)); };
     const zeile = el("div", { className: `spur${z.gewaehlt === sp.id ? " gewaehlt" : ""}${still ? " still" : ""}` }, kopf, feld);
+    zeile.dataset.typ = sp.typ;
     kopf.onclick = () => waehle(sp.id);
     liste.append(zeile);
   }
@@ -379,7 +382,7 @@ function varianteWaehlen(i) {
 function stileAufbauen() {
   const sel = $("stil"), gruppen = {}, NAMEN = { ornament: "Ornament", elektronisch: "Drums, elektronisch", organisch: "Perkussion, organisch" };
   for (const s of STILE.filter((x) => !x.versteckt)) (gruppen[s.gruppe] ??= []).push(s);
-  for (const [g, liste] of Object.entries(gruppen)) sel.append(el("optgroup", { label: NAMEN[g] ?? g }, ...(g === "ornament" ? [el("option", { value: "lucerne", textContent: "ornament.lucerne · Erinnerung · 88 (eigene Aufnahmen)" })] : []), ...liste.map((s) => el("option", { value: s.key, textContent: `${s.name} · ${s.bpm}` }))));
+  for (const [g, liste] of Object.entries(gruppen)) sel.append(el("optgroup", { label: NAMEN[g] ?? g }, ...liste.map((s) => el("option", { value: s.key, textContent: `${s.name} · ${s.bpm}` }))));
   const bass = ERZEUGER["bass@0.1.0"].stimmen;
   $("bassStimme").append(...Object.values(bass).map((b) => el("option", { value: b.key, textContent: b.name })));
   $("bassLinie").append(...LINIEN.map((l) => el("option", { value: l.key, textContent: l.name, title: l.hilfe })));
@@ -389,10 +392,10 @@ function stileAufbauen() {
   $("perkZyklus").append(...vorlagenOptionen());
   $("leiter").append(...Object.entries(LEITERN).map(([k, l]) => el("option", { value: k, textContent: l.name })));
   sel.onchange = () => {
-    if (sel.value === "lucerne") { $("erzBpm").value = 88; $("lucerne")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
     const st = stilVon(sel.value); $("erzBpm").value = st.bpm;
     if (st.bass) { $("bassStimme").value = st.bass.stimme; $("bassLinie").value = st.bass.linie; $("leiter").value = st.bass.leiter; }
   };
+  sel.value = "ornament";   // Vorgabe «Ornament» statt «ornament.lucerne» (14. November 2026, Christian: «nimm beim composer nicht "lucerne" als default, sondern "ornament"»)
   sel.onchange();
 }
 
@@ -448,7 +451,6 @@ function imWorkerRoh(nachricht) {
   return new Promise((ja, nein) => { offen.set(id, { ja, nein }); w.postMessage({ ...nachricht, id }); });
 }
 function spurNeuRechnen(sp) {
-  if (istSampler(sp)) return samplerRechnen(sp);
   if (sp.quelle.flaeche || istSynth(sp)) {
     // je Spur höchstens ein Auftrag unterwegs; Änderungen während der Rechnung werden danach in einem Durchgang nachgeholt
     const st = stand.get(sp.id) ?? { laeuft: null, nochmal: false };
@@ -630,7 +632,6 @@ function spurBald(sp) {
 }
 
 async function erzeugen({ anzahlVorgabe = null, still = false } = {}) {
-  if ($("stil").value === "lucerne") return LUI.erzeugen({ studie: true });
   const stil = stilVon($("stil").value), bpm = Number($("erzBpm").value) || stil.bpm, anzahl = anzahlVorgabe ?? Number($("takte").value), seed = Math.max(1, Math.round(Number($("seed").value) || 1));
   await kontext(48000);
   if (z.laeuft) await spielen();
@@ -669,8 +670,8 @@ async function erzeugen({ anzahlVorgabe = null, still = false } = {}) {
  * Arrangement aus Unterbrechungen (Abschnitte, Übergänge, Tape-Stop am Schluss). Danach ist alles wie von Hand angelegt: jede Spur, jedes
  * Ereignis, jeder Regler lässt sich ändern. Geladene Dateien bleiben, erzeugte Spuren werden ersetzt.
  */
+const MAX_TRACK_SPUREN = 10;   // Obergrenze für «Track erzeugen», damit Handy und langsame Rechner nicht überlasten (CLAUDE.md: 18 Spuren brachen weg)
 async function trackErzeugen() {
-  if ($("stil").value === "lucerne") return LUI.erzeugen({ studie: false });
   const stil = stilVon($("stil").value), bpm = Number($("erzBpm").value) || stil.bpm, sek = Number($("trackDauer").value), seed = Math.max(1, Math.round(Number($("seed").value) || 1));
   await kontext(48000);
   if (z.laeuft) await spielen();
@@ -700,9 +701,24 @@ async function trackErzeugen() {
   for (const sp of z.projekt.spuren.filter((x) => istDrums(x) && (b.ohne ?? []).includes(x.quelle.stimme))) { post({ art: "weg", id: sp.id }); z.daten.delete(sp.id); }
   z.projekt.spuren = z.projekt.spuren.filter((x) => !(istDrums(x) && (b.ohne ?? []).includes(x.quelle.stimme)));
   for (const [s2, stimme] of b.mix ?? []) stilSpurDazu(s2, stimme, { anzahl: takte, bpm, seed, swing: stil.swing, abschnitte });
+  // höchstens MAX_TRACK_SPUREN Spuren je Track (20. November 2026, Christian: «nicht zu viele Spuren pro Track wegen Überlastung»).
+  // Es fallen in dieser Reihenfolge: weitere Drums (nach Kick, Snare, Hi-Hat), dann wechselnde Perkussion bis auf zwei, dann ein
+  // Naturklang. Bass und Synths bleiben.
+  const natur = naturWahl(b.natur, { seed });   // höchstens zwei Naturklänge
+  let zuViel = z.projekt.spuren.filter((x) => x.quelle).length + b.synths.length + natur.length - MAX_TRACK_SPUREN;
+  if (zuViel > 0) {
+    const wechselnd = (x) => (b.wechsel ?? []).includes(x.quelle.stimme);
+    const drums = z.projekt.spuren.filter(istDrums), schutz = new Set(drums.slice(0, 3));
+    const kandidaten = [...drums.filter((x) => !schutz.has(x) && !wechselnd(x)).reverse(), ...drums.filter((x) => !schutz.has(x) && wechselnd(x)).slice(2).reverse()];
+    const weg = new Set(kandidaten.slice(0, zuViel));
+    for (const sp of weg) { post({ art: "weg", id: sp.id }); z.daten.delete(sp.id); }
+    z.projekt.spuren = z.projekt.spuren.filter((x) => !weg.has(x));
+    zuViel -= weg.size;
+  }
+  while (zuViel > 0 && natur.length > 1) { natur.pop(); zuViel--; }
   const laufend = [];
   for (const syn of b.synths) laufend.push(synthDazu(syn));
-  for (const n of b.natur ?? []) laufend.push(flaecheDazu(n));
+  for (const n of natur) laufend.push(flaecheDazu(n));
   melde(`Track: Synths und Naturklänge werden gerechnet …`, 0);
   await Promise.all(laufend);
   // das Arrangement: Ereignisse je Spur, nach ihrer Funktion
@@ -712,8 +728,8 @@ async function trackErzeugen() {
   }
   // Ornament Style: die Perkussion wechselt je Abschnitt (nur ein oder zwei Instrumente spielen)
   if (b.wechsel?.length) {
-    const wechsel = wechselPerkussion(b.wechsel, abschnitte, { seed });
-    for (const sp of z.projekt.spuren.filter((x) => istDrums(x) && b.wechsel.includes(x.quelle.stimme))) { sp.ereignisse.push(...wechsel.get(sp.quelle.stimme)); spurSenden(sp); }
+    const da = b.wechsel.filter((st) => z.projekt.spuren.some((x) => istDrums(x) && x.quelle.stimme === st)), wechsel = wechselPerkussion(da, abschnitte, { seed });
+    for (const sp of z.projekt.spuren.filter((x) => istDrums(x) && da.includes(x.quelle.stimme))) { sp.ereignisse.push(...wechsel.get(sp.quelle.stimme)); spurSenden(sp); }
   }
   z.projekt.abschnitte = abschnitte;
   const L = takte * taktSek(bpm);
@@ -875,7 +891,6 @@ async function schlagHoeren(sp, art) {
 }
 
 function klangAufbauen(box, sp, wahl) {
-  if (istSampler(sp)) { klangPanel(box, sp, wahl); return; }
   const q = sp.quelle, st = stimmeVon(q.erzeuger, q.stimme), e = ERZEUGER[q.erzeuger];
   box.append(el("div", { className: "plugin-kopf" }, el("h2", { textContent: `${sp.name}: ${e.name} ${e.version}` }), wahl,
     el("span", { className: "leise-text", textContent: `Eigene Synthese, Startwert ${q.seed}. Jede Änderung rechnet die Spur neu; jeder Schlag und jeder Ton ist auf dieselbe Spitze gebracht, damit Klangfarbe nicht als Lautstärke gehört wird.` })));
@@ -1035,7 +1050,7 @@ function unterAufbauen(box, sp, wahl) {
     const weg = (alle) => {
       const a = artWahl.value, n = zaehlen(a, alle);
       if (!n) { melde(`Keine ${UNTER[a].name} ${alle ? "im Projekt" : "auf dieser Spur"}.`); return; }
-      if (n > 1 && !confirm(`${n} × ${UNTER[a].name} ${alle ? "auf allen Spuren" : "auf dieser Spur"} löschen? Das lässt sich nicht rückgängig machen (Projekt vorher speichern, wenn du zurück willst).`)) return;
+      if (n > 1 && !confirm(t(`${n} × ${UNTER[a].name} ${alle ? "auf allen Spuren" : "auf dieser Spur"} löschen? Das lässt sich nicht rückgängig machen (Projekt vorher speichern, wenn du zurück willst).`))) return;
       for (const s of alle ? z.projekt.spuren : [sp]) { const vor = s.ereignisse?.length ?? 0; s.ereignisse = (s.ereignisse ?? []).filter((e) => e.art !== a); if (s.ereignisse.length !== vor) spurSenden(s); }
       spurenAufbauen(); pluginAufbauen();
       melde(`${n} × ${UNTER[a].name} gelöscht${alle ? " (alle Spuren)" : ""}.`, 3000);
@@ -1318,7 +1333,7 @@ async function bereichAlsWav() {
  */
 async function neuerTrackAusBereich() {
   const w = auswahlTakte(); if (!w || w.bis <= w.von) return;
-  if (!confirm(`Neuer Track aus Takt ${taktText(w.von)}–${taktText(w.bis)}.\n\nDas jetzige Projekt wird dabei geschlossen und vorher als Projektdatei gespeichert (Download). Weiter?`)) return;
+  if (!confirm(t(`Neuer Track aus Takt ${taktText(w.von)}–${taktText(w.bis)}.\n\nDas jetzige Projekt wird dabei geschlossen und vorher als Projektdatei gespeichert (Download). Weiter?`))) return;
   await bisFertig();
   if (z.laeuft) await spielen();
   const alt = z.projekt, a = Math.round(z.schleife.a * z.rate), b = Math.round(z.schleife.b * z.rate), n = b - a;
@@ -1378,15 +1393,23 @@ function zeichnen() {
   schleife(g, w, h); linien(g, w, h, "rgba(244,241,234,0.25)");
   g.fillStyle = "#8a8784"; g.font = "11px Instrument Sans, system-ui"; const pxTakt = (takt / L) * w, jeder = pxTakt < 6 ? 16 : pxTakt < 14 ? 8 : pxTakt < 30 ? 4 : 1;
   for (let t = 0; ; t += jeder) { const s = tempo.beginn + t * takt; if (s > L) break; g.fillText(String(t + 1), (s / L) * w + 3, 18); }
-  for (const a of z.projekt.abschnitte ?? []) {
-    const x = ((tempo.beginn + a.von * takt) / L) * w; if (x > w) break;
-    g.fillStyle = "#f0a070"; g.fillRect(x, 0, 2, h); g.font = "500 11px Instrument Sans, system-ui"; g.fillText(a.name, x + 5, 10); g.fillStyle = "#8a8784"; g.font = "11px Instrument Sans, system-ui";
-  }
+  // Abschnittsnamen nur so weit, wie Platz bis zum nächsten Abschnitt ist (am Handy sonst übereinander): gekürzt mit «…», sonst weggelassen
+  const abs = z.projekt.abschnitte ?? [];
+  g.font = "500 11px Instrument Sans, system-ui";
+  abs.forEach((a, i) => {
+    const x = ((tempo.beginn + a.von * takt) / L) * w; if (x > w) return;
+    const naechst = i + 1 < abs.length ? ((tempo.beginn + abs[i + 1].von * takt) / L) * w : w, platz = Math.min(naechst, w) - x - 8;
+    g.fillStyle = "#f0a070"; g.fillRect(x, 0, 2, h);
+    let name = t(a.name);
+    if (g.measureText(name).width > platz) { while (name.length > 1 && g.measureText(name + "…").width > platz) name = name.slice(0, -1); name = name.length > 1 ? name.trimEnd() + "…" : ""; }
+    if (name) g.fillText(name, x + 5, 10);
+  });
+  g.fillStyle = "#8a8784"; g.font = "11px Instrument Sans, system-ui";
   // Wellen
   for (const c of document.querySelectorAll("canvas.welle")) {
     const d = z.daten.get(c.dataset.id), [g2, w2, h2] = vorbereiten(c);
     schleife(g2, w2, h2); linien(g2, w2, h2, "rgba(244,241,234,0.16)");
-    if (!d) { g2.fillStyle = "#8a8784"; g2.fillText("Datei fehlt: mit «Spuren laden» dieselbe Datei wählen", 10, h2 / 2); continue; }
+    if (!d) { g2.fillStyle = "#8a8784"; g2.fillText(t("Datei fehlt: mit «Spuren laden» dieselbe Datei wählen"), 10, h2 / 2); continue; }
     const { min, max } = d.wellen, m = h2 / 2;
     g2.fillStyle = c.closest(".spur")?.classList.contains("gewaehlt") ? "#f4f1ea" : "#c9c3b6";
     const dauerAnteil = d.kanaele[0].length / z.rate / L;
@@ -1403,7 +1426,7 @@ function zeichnen() {
         if (a > w2) break;
         g2.fillStyle = "rgba(240,160,112,0.28)"; g2.fillRect(a, 0, Math.max(2, b - a), h2);
         g2.fillStyle = "#f0a070"; g2.fillRect(a, 0, Math.max(2, b - a), 3);
-        if (r === 0 && b - a > 30) { g2.font = "10px Instrument Sans, system-ui"; g2.fillText(UNTER[e.art].name, a + 3, 14); }
+        if (r === 0 && b - a > 30) { g2.font = "10px Instrument Sans, system-ui"; g2.fillText(t(UNTER[e.art].name), a + 3, 14); }
       }
     }
     let zeile = 0;
@@ -1412,7 +1435,7 @@ function zeichnen() {
       const a = ((tempo.beginn + b.von * takt) / L) * w2, e = ((tempo.beginn + b.bis * takt) / L) * w2, farbe = b.art === "stumm" ? "#d05050" : b.art === "effekt" ? "#9ccc85" : "#8fb0ff";
       g2.globalAlpha = b.art === "stumm" ? 0.3 : 0.18; g2.fillStyle = farbe; g2.fillRect(a, 0, Math.max(2, e - a), h2); g2.globalAlpha = 1;
       g2.fillRect(a, h2 - 3, Math.max(2, e - a), 3);
-      if (e - a > 30) { g2.font = "10px Instrument Sans, system-ui"; g2.fillText(BE.beschreibung(b), a + 3, h2 - 7 - 11 * (zeile++ % 4)); }
+      if (e - a > 30) { g2.font = "10px Instrument Sans, system-ui"; g2.fillText(t(BE.beschreibung(b)), a + 3, h2 - 7 - 11 * (zeile++ % 4)); }
     }
   }
 }
@@ -1502,9 +1525,9 @@ async function spielen() {
 }
 function knoepfeAuffrischen() {
   const hat = z.daten.size > 0;
-  $("spielen").disabled = !hat; $("spielen").textContent = z.laeuft || z.startet ? "■" : "▶";
+  $("spielen").disabled = !hat; $("spielen").textContent = z.laeuft || z.startet ? "■" : "▶"; $("spielen").classList.toggle("laeuft", !!(z.laeuft || z.startet));
   for (const id of ["projektSpeichern"]) $(id).disabled = !z.projekt.spuren.length;
-  for (const id of ["exportieren", "trackLaden", "messenKnopf", "zielKnopf"]) $(id).disabled = !hat;
+  for (const id of ["exportieren", "trackLaden", "erzTrackLaden", "messenKnopf", "zielKnopf"]) $(id).disabled = !hat;
   $("schleifeAn").setAttribute("aria-pressed", String(z.schleifeAn)); $("allesVorher").setAttribute("aria-pressed", String(z.allesVorher));
   $("referenzAn").setAttribute("aria-pressed", String(z.referenzAn));
 }
@@ -1643,7 +1666,7 @@ async function exportieren() {
 
 // ---------- Projekt ----------
 function projektSpeichern() {
-  const titel = prompt("Titel des Projekts", z.projekt.titel); if (titel === null) return;
+  const titel = prompt(t("Titel des Projekts"), z.projekt.titel); if (titel === null) return;
   z.projekt.titel = titel.trim() || z.projekt.titel;
   herunterladen(new Blob([PR.schreiben(z.projekt)], { type: "application/json" }), `${dateiname(z.projekt.titel)}.composer.json`);
 }
@@ -1654,7 +1677,7 @@ async function projektOeffnen(f) {
     for (const id of z.daten.keys()) post({ art: "weg", id });
     z.projekt = p; z.daten.clear(); z.fassungRoh.clear(); z.original.clear(); z.auswahl = false; z.gewaehlt = p.spuren[0]?.id ?? null; z.schleife = p.schleife; z.schleifeAn = false; z.messungen = null;
     if (p.spuren.some((s) => s.quelle)) { await kontext(p.rate); for (const s of p.spuren) if (s.quelle) spurNeuRechnen(s); senden(); }
-    allesAufbauen(); LUI.aufbauen();
+    allesAufbauen();
     const fehlen = p.spuren.filter((s) => s.datei).map((s) => s.datei.name);
     melde(fehlen.length ? `«${p.titel}» geöffnet. Jetzt die Tondateien laden (${fehlen.join(", ")}).` : `«${p.titel}» geöffnet, alle Spuren neu gerechnet.`, 9000);
   } catch (e) { melde(String(e.message ?? e), 8000); }
@@ -1673,6 +1696,8 @@ $("projektDatei").onchange = (e) => { if (e.target.files[0]) projektOeffnen(e.ta
 $("projektSpeichern").onclick = projektSpeichern;
 $("exportieren").onclick = () => exportieren().catch((e) => melde(`Export: ${e.message}`, 8000));
 /** nur der fertige Track: die Summe als WAV 24 Bit (dieselbe Rechnung wie «Exportieren», ohne Einzelspuren) */
+// «Track herunterladen» bei Erzeugen (20. November 2026, Christian) macht dasselbe wie «Track (WAV)» oben
+$("erzTrackLaden").onclick = () => $("trackLaden").onclick();
 $("trackLaden").onclick = async () => {
   try {
     await bisFertig();
@@ -1775,6 +1800,13 @@ $("ersatzDatei").onchange = (e) => { const f = e.target.files[0], sp = spurVon(z
 zeigerAuf($("lineal"));
 stileAufbauen();
 allesAufbauen();
-// ornament.lucerne: Klangsammlung und Steuerung (eigenes Modul, bekommt nur, was es braucht)
-const LUI = await lucerneEinbauen({ z, $, el, melde, atmen, PR, post, senden, allesAufbauen, spurSenden, spurNeuRechnen, kontext, spielen, bisFertig, schnellEinpegeln, schleifeSenden, zeichnen, zeigeRechnen, herunterladen, sha256, imWorker, imWorkerRoh, tonWecken, NOTEN });
+// ornament.lucerne ist seit 20. November 2026 nicht mehr im Composer (Christian: «Nimm ornament Lucerne aus dem Composer»); Motor in kern/lucerne.js bleibt.
 requestAnimationFrame(anzeigen);
+
+// Drehknöpfe statt Schieberegler für Plugin- und Melodie-Regler und das Panorama (Nachtpult, 20. November 2026)
+drehknoepfe();
+handyAnsicht();
+bpmKnopf();
+// Sprachwahl DE, EN, ES, FR (21. November 2026): übersetzt alles beim Anzeigen, die Zeitleiste wird bei einem Wechsel neu gezeichnet
+spracheStarten();
+document.addEventListener("sprache", () => zeichnen());

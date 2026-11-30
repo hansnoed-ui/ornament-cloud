@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!-- vom 21. bis 22.11.2026 an der Wurzel / ausgeliefert; die <base> bleibt, damit alle Pfade sicher ab diesem Ordner gelten -->
+<base href="/alpha/brillant/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a1a">
+<title>Brillante Ideen · ornament.cloud</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ornament.cloud">
+<meta property="og:url" content="https://ornament.cloud/alpha/brillant/">
+<meta property="og:title" content="Brillante Ideen.">
+<meta property="og:description" content="Ein Brillant als i-Punkt: antippen, drehen und das Angebot von ornament.cloud entdecken.">
+<meta property="og:image" content="https://ornament.cloud/alpha/brillant/og-brillant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Der Schriftzug «Brillante Ideen.» auf dunklem Grund, über dem i ein kleiner funkelnder Diamant.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brillante Ideen.">
+<meta name="twitter:description" content="Ein Brillant als i-Punkt: antippen, drehen und das Angebot von ornament.cloud entdecken.">
+<meta name="twitter:image" content="https://ornament.cloud/alpha/brillant/og-brillant.jpg">
+<link rel="stylesheet" href="brillant.css?v=31">
+</head>
+<body>
+<!-- Beispiel-Website (Titelsequenz) mit dem Brillanten aus dem Kristallbild (alpha/deleuze/kristall/).
+     Der i-Punkt in «Brillante» ist der Brillant (Texte in vier Sprachen kommen aus brillant.js); dreht man ihn, legen sich die Bereiche als Glasschichten über die Seite. -->
+<canvas id="leinwand" aria-hidden="true"></canvas>
+<header class="kopf"><a href="/">ornament.cloud</a></header>
+<nav class="sprachen" id="sprachen"></nav>
+<h1 class="unsichtbar">Brillante Ideen.</h1>
+<a class="mehr" id="mehr" href="#" tabindex="-1">Mehr erfahren <span aria-hidden="true">›</span></a>
+<button class="stein" id="stein" type="button" aria-label="Menü" aria-expanded="false" aria-controls="bereiche"></button>
+<div class="strahl" id="strahl" aria-hidden="true"><div></div></div>
+<a class="projektion" id="projektion" href="#" tabindex="-1"><span class="p-nr"></span><strong class="p-name"></strong><span class="p-satz"></span><span class="p-mehr">Mehr erfahren <span aria-hidden="true">›</span></span></a>
+<div class="vitrine" id="vitrine" role="dialog" aria-modal="true" aria-label="Anwendungen" hidden>
+  <div class="v-raum"></div>
+  <div class="v-steuer"><span class="v-marken" aria-hidden="true"></span></div>
+  <button class="v-zu" type="button" aria-label="Schliessen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
+</div>
+<nav class="bereiche" id="bereiche" aria-label="Anwendungen"></nav>
+<script type="module" src="brillant.js?v=52"></script>
+</body>
+</html>

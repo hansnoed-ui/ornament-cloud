@@ -5,6 +5,7 @@
 //   node --experimental-strip-types --no-warnings --test tests/struktur.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
+import { dateiZu } from "./wurzel-regeln.mjs";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
@@ -30,7 +31,7 @@ const MENUSEITEN = {   // OMNA COLOR (alpha/omna-color/, rad/) seit 20. Oktober 
   // ORNA (portfolio/nebeneinander-nacheinander/, feld/, app/) seit 20. Oktober 2026 wie OMNA COLOR mit dem Kopf der App statt des Menüs
   "art/index.html": ["art/", "page"],                       // «Art» (19. Oktober 2026): Übersicht; Werkseiten und «Danke» darunter
   "zu-seiner-zeit/index.html": ["zu-seiner-zeit/", "page"],
-  "social-media/index.html": ["social-media/", "page"],      // Social Media (19. Oktober 2026): die Zeitleiste; alle Seiten darunter (Zettel, Register, Redaktion) unter «Social»
+  // "social-media/index.html": seit 14. November 2026 im Rahmen des Neubaus (b/rahmen.js), ohne dieses Menü; geprüft in tests/social-media.test.mjs
 };
 // seit 18. Oktober 2026 steht das Menü auf allen Seiten mit Kopf (Wunsch: «das Menü müsste überall auf der Seite sichtbar sein, auch wenn man in den
 // Beiträgen, Anwendungen etc. ist»): auch im Zettelkasten (jede Seite darin unter «Zettel»), auf den Alpha-Seiten und in OMNA COLOR – nur das Dritte Rad
@@ -261,9 +262,14 @@ test("Apps, Masterprompts, Web: eigene Seiten mit Titel, Kopfzeile, Adresse und 
     assert.match(html, new RegExp(`<title>${s.titel} – Ornament Cloud</title>`));
     assert.match(html, new RegExp(`<h1>${s.titel}</h1>`));
     assert.match(html, /<p class="lead">[^<]{5,}<\/p>/);   // «Tests» auf «Web» (Wunsch von Christian, 9. Oktober 2026) ist kurz
-    assert.match(html, new RegExp(`<link rel="canonical" href="https://ornament\\.cloud/${ordner}/">`));
+    // Masterprompts ist seit 13. November 2026 nicht mehr öffentlich (Wunsch von Christian: die Prüfraster von der Website nehmen): noindex, nicht in der Sitemap
+    if (ordner === "masterprompts") { assert.match(html, /<meta name="robots" content="noindex">/); assert.ok(!sitemap.includes("/masterprompts/")); }
+    // Apps seit 16. November 2026: unter /apps/ liefert der Server die App-Übersicht des Neubaus (b/apps/, .htaccess); die alte Seite hier
+    // ist nur noch Ablage, ihr canonical zeigt auf dieselbe Adresse
+    else if (ordner === "apps") { assert.match(html, /<link rel="canonical" href="https:\/\/ornament\.cloud\/apps\/">/); assert.equal(dateiZu("/apps/"), "b/apps/index.html"); }
+    else assert.match(html, new RegExp(`<link rel="canonical" href="https://ornament\\.cloud/${ordner}/">`));
     assert.match(html, /<meta name="description" content="[^"]{20,}">/);
-    assert.ok(sitemap.includes(`<loc>https://ornament.cloud/${ordner}/</loc>`), `${ordner}/ steht in der Sitemap`);
+    if (ordner === "web") assert.ok(sitemap.includes(`<loc>https://ornament.cloud/${ordner}/</loc>`), `${ordner}/ steht in der Sitemap`);
     assert.match(html, /<p class="back"><a href="\.\.\/">← Zur Startseite<\/a><\/p>/);
     assert.match(html, /<nav class="seitenweg" aria-label="Ornament Cloud">\s*<a href="\.\.\/" aria-current="true">Ornament Cloud<\/a>\s*<a href="\.\.\/alpha\/drittes-rad\/">Das Dritte Rad<\/a>\s*<\/nav>/);
     assert.ok(!/class="card--b|card--d/.test(html) && (ordner === "web" || !/<video/.test(html)), "Videos nur auf «Web»");
