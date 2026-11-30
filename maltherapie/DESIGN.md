@@ -61,7 +61,16 @@ Zeilen höchstens 64 Zeichen (`--mass: 34rem`).
 - **Kopf**: Wortmarke links, Ankerlinks rechts; am Handy eine Zeile, die waagrecht wischt.
 - **Platzhalter** (`.offen`): getönter Hintergrund und gestrichelte Unterlinie, damit fehlende Inhalte sofort sichtbar sind. Verschwinden, sobald echte Inhalte da sind.
 
-## Bilder
+## Das nasse Blatt (30. November 2026)
+
+Das Startbild ist ein Blatt, auf dem man malen kann (`nass.js`): Tippen setzt einen Tropfen, Ziehen malt, «Wasser» befeuchtet
+eine Stelle, in die man Farbe tropfen kann (nass in nass). Wasser, Pigment und Papierfaser sind gerechnet: der Rand trocknet
+dunkler, Farben mischen sich wie Pigmente, nach 10 bis 20 Sekunden ist das Blatt trocken und die Rechnung ruht. Die acht
+Pigmente darunter sind die Palette der Seite. Beim ersten Sichtbarwerden blühen zwei Tropfen von selbst auf (Ultramarin und
+Kadmiumgelb, die sich berühren); mit «weniger Bewegung» bleibt das Blatt leer, bis man selbst tippt. Nichts wird gespeichert.
+Ohne WebGL2 oder wenn der Grafikkontext verloren geht, steht wieder der stille Platzhalter. Das Foto «Hände mit Pinsel an einer
+Malwand» ist damit nicht mehr das Startbild; es kann weiter unten stehen, sobald es da ist.
+
 
 Noch keine Fotos. Vorgesehen: Atelier im Tageslicht, Hände mit Pinsel, Farbtöpfe; keine Bilder von
 Klient:innen oder ihren Werken ohne Einwilligung. Fotos randlos, Seitenverhältnis 4 : 5 am Handy,

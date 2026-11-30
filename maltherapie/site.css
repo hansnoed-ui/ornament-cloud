@@ -219,3 +219,16 @@ h3 { font-size: var(--t-h3); line-height: 1.3; font-weight: 400; }
 .fuss a { color: var(--grau); }
 .zeilen strong { display: block; color: var(--tinte); }
 .einstieg { padding-bottom: 0; }
+
+/* Nass in Nass (30. November 2026): das Startbild ist ein Blatt, auf dem man malen kann (nass.js). Ohne WebGL2 bleibt der Platzhalter. */
+.nass { background: #f3f5f4; }
+.nass__blatt { display: block; width: 100%; height: 100%; cursor: crosshair; }
+@media (prefers-color-scheme: dark) { .nass__blatt { filter: brightness(.86); } }
+.nass__leiste { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a2); width: min(100% - 2 * var(--rand), 1400px); margin: var(--a4) auto 0; }
+.nass__farbe { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%; background: var(--pig); cursor: pointer; }
+.nass__farbe[aria-pressed="true"] { outline: 2px solid var(--tinte); outline-offset: 3px; }
+.nass__wasser, .nass__neu { font: inherit; font-size: var(--t-klein); color: var(--tinte); background: transparent; border: 1px solid var(--linie); border-radius: 999px; padding: var(--a1) var(--a3); min-height: 32px; cursor: pointer; }
+.nass__neu { margin-left: auto; }
+.nass__farbe:focus-visible, .nass__wasser:focus-visible, .nass__neu:focus-visible { outline: 2px solid var(--primaer); outline-offset: 3px; }
+.nass__legende { width: min(100% - 2 * var(--rand), 1400px); margin: var(--a2) auto 0; font-size: var(--t-klein); color: var(--grau); }
+.bild.nass::after { content: none; }   /* die Beschriftung des Platzhalters */
