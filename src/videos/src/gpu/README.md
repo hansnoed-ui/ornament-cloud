@@ -55,6 +55,10 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   Aquarellpapier im Streiflicht; Farbe, Wasser und Wellung rechnet der Browser (`src/videos/src/nass/karten.mjs`, derselbe Kern wie das
   Startbild der Maltherapie), Blender legt sie je Bild auf ein Blatt mit 400 × 500 Punkten, das sich wellt, wo es nass war, und glänzt,
   solange es nass ist. Karten nach `/w/papier` hochladen, dann `TEILE=3 EXTRA='--karten /w/papier' sh film2.sh papier.py papierfilm 600 96`.
+  Lehren aus den Proben: die Kamera 25 bis 45 cm vom Blatt und Blende 9 bis 11 (bei 7 cm und Blende 4 war alles unscharf); die Wellen
+  dürfen das Papier nie unter die Tischplatte drücken (sonst scheint der Tisch als dunkle Ellipse durch); bei flachem Blick spiegelt
+  Wasser stark (Fresnel), ein helles Gegenlicht legt dann einen milchigen Schleier über die Farbe: Umgebung dunkel halten.
+  Die Karten: 600 Bilder in rund 7,5 Minuten im Container; hochgeladen als ein Tar (57 MB) in 2,5 Minuten.
 
 - `schlaufen3.py`: fünf Körper, deren Schatten sich überlagern (Christian: «Mehrere Körper», «gerne mit Verengungen und Erweiterungen»).
   Eine Familie aus dem eigenen Zeichen: das Signet und vier Säulen mit Bäuchen und Hälsen, jede endet in der Schlaufe r = a + cos t mit

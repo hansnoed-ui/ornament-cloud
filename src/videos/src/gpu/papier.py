@@ -3,7 +3,7 @@
 #
 # Nahaufnahme im Streiflicht: Tropfen fallen auf ein Blatt Aquarellpapier. Die Farbe breitet sich aus, wo zwei nasse Flächen sich
 # berühren, laufen sie ineinander; klares Wasser in halbtrockenes Blau lässt es aufblühen. Wo das Papier nass war, wellt es sich, und
-# solange es nass ist, glänzt es. Am Ende ist alles trocken, die Wellen bleiben.
+# solange es nass ist, glänzt es. Am Ende ist fast alles trocken (das Gelb von 12 s glänzt noch), die Wellen bleiben.
 # Wasser und Pigment rechnet derselbe Kern wie das Startbild der Maltherapie (maltherapie/nass.js) im Browser
 # (src/videos/src/nass/karten.mjs); hier kommen je Bild die Farbe (farbe/f0001.jpg) und die Karte (karte/f0001.png: rot Wasser,
 # grün Wellung) aufs Blatt. tropfen.json sagt, wann und wo ein Tropfen fällt.
@@ -35,7 +35,7 @@ sc.cycles.max_bounces = 8; sc.cycles.transmission_bounces = 8
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = a.b, a.h, 100
 sc.render.use_persistent_data = True
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 94
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Base Contrast'; sc.view_settings.exposure = -0.4
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = -0.55
 sc.frame_start, sc.frame_end = 1, BILDER
 
 def sanft(x): x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
@@ -46,7 +46,7 @@ def blatt_ort(x, y): return ((x - 0.5) * BW, (0.5 - y) * BH)   # Lage auf dem Bl
 
 # ---------- Tisch und Licht ----------
 w = bpy.data.worlds.new('raum'); sc.world = w; w.use_nodes = True
-w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.62, 0.64, 0.66, 1); w.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.18
+w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.62, 0.64, 0.66, 1); w.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.08
 bpy.ops.mesh.primitive_plane_add(size=3, location=(0, 0, -0.0006)); tisch = bpy.context.object
 mt = bpy.data.materials.new('tisch'); mt.use_nodes = True; n = mt.node_tree.nodes; bs = n['Principled BSDF']
 nz = n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 90; nz.inputs['Detail'].default_value = 6
@@ -62,7 +62,8 @@ def licht(name, art, ort, ziel, kraft, farbe, groesse=0.0, winkel=0.0):
     z = bpy.data.objects.new(name + 'ziel', None); sc.collection.objects.link(z); z.location = ziel
     c = o.constraints.new('TRACK_TO'); c.target = z; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
     return o
-licht('fenster', 'SUN', (-1.0, 0.35, 0.30), (0, 0, 0), 3.2, (1.0, 0.93, 0.84), winkel=math.radians(2.5))   # Streiflicht von links, flach
+licht('fenster', 'SUN', (-1.0, 0.35, 0.30), (0, 0, 0), 7.0, (1.0, 0.93, 0.84), winkel=math.radians(2.5))   # Streiflicht von links, flach
+licht('gegen', 'AREA', (0.0, 0.65, 0.5), (0, 0, 0), 5, (1.0, 0.98, 0.95), groesse=0.5)   # hinten oben: darin glänzt, was nass ist
 licht('decke', 'AREA', (0.25, -0.35, 0.9), (0, 0, 0), 14, (0.9, 0.95, 1.0), groesse=1.2)                     # weich, kühl, von vorn oben
 
 # ---------- das Blatt ----------
@@ -83,9 +84,9 @@ nass = n.new('ShaderNodeMath'); nass.operation = 'MULTIPLY'; nass.use_clamp = Tr
 dunkel = n.new('ShaderNodeMix'); dunkel.data_type = 'RGBA'; dunkel.blend_type = 'MULTIPLY'
 L.new(nass.outputs[0], dunkel.inputs['Factor']); L.new(tf.outputs['Color'], dunkel.inputs['A']); dunkel.inputs['B'].default_value = (0.86, 0.86, 0.87, 1)   # nasses Papier ist dunkler
 L.new(dunkel.outputs['Result'], bs.inputs['Base Color'])
-rau = n.new('ShaderNodeMapRange'); rau.inputs['To Min'].default_value = 0.78; rau.inputs['To Max'].default_value = 0.04   # trocken matt, nass glänzend
+rau = n.new('ShaderNodeMapRange'); rau.inputs['To Min'].default_value = 0.78; rau.inputs['To Max'].default_value = 0.1   # trocken matt, nass glänzend
 L.new(nass.outputs[0], rau.inputs['Value']); L.new(rau.outputs['Result'], bs.inputs['Roughness'])
-bs.inputs['Subsurface Weight'].default_value = 0.08; bs.inputs['Subsurface Radius'].default_value = (0.002, 0.002, 0.002)
+bs.inputs['Subsurface Weight'].default_value = 0.02; bs.inputs['Subsurface Radius'].default_value = (0.002, 0.002, 0.002)
 korn = n.new('ShaderNodeTexNoise'); korn.inputs['Scale'].default_value = 900; korn.inputs['Detail'].default_value = 4; korn.inputs['Roughness'].default_value = 0.6
 wolke = n.new('ShaderNodeTexNoise'); wolke.inputs['Scale'].default_value = 120; wolke.inputs['Detail'].default_value = 3
 summe = n.new('ShaderNodeMath'); summe.operation = 'ADD'; L.new(korn.outputs['Fac'], summe.inputs[0]); L.new(wolke.outputs['Fac'], summe.inputs[1])
@@ -121,7 +122,7 @@ def abtasten(m, u, v):
 def wellen(fr):
     wasser, wellung = karte(fr)
     hw = abtasten(weich(wellung, 9), U, V); ww = abtasten(weich(wasser, 2), U, V)
-    z = 0.0032 * hw * (0.55 + 0.45 * WELLE) + 0.0015 * hw * hw + 0.0012 * np.clip(ww * 2, 0, 1)
+    z = 0.0028 * hw * (0.5 + 0.5 * WELLE) + 0.00035 * np.clip(ww * 2, 0, 1)   # Wellen statt Kuppel, nie unter den Tisch; der Wasserfilm ist dünn
     rand = np.minimum(np.minimum(U, 1 - U), np.minimum(V, 1 - V)); z *= np.clip(rand / 0.04, 0, 1)   # die Ränder liegen auf
     CO[:, 2] = z; me.vertices.foreach_set('co', CO.ravel()); me.update()
 
@@ -148,14 +149,14 @@ kam = bpy.data.objects.new('kamera', cam); sc.collection.objects.link(kam); sc.c
 ziel = bpy.data.objects.new('ziel', None); sc.collection.objects.link(ziel)
 tk_ = kam.constraints.new('TRACK_TO'); tk_.target = ziel; tk_.track_axis = 'TRACK_NEGATIVE_Z'; tk_.up_axis = 'UP_Y'; cam.dof.focus_object = ziel
 def P(x, y, z=0.0): bx, by = blatt_ort(x, y); return (bx, by, z)
-STUETZEN = [   # Zeit, Ort, Ziel, Brennweite, Blende
-    (0.0,  (-0.02, -0.12, 0.07), P(0.42, 0.42), 70, 4.0),     # tief über dem leeren Blatt, das Korn im Streiflicht
-    (2.6,  (-0.035, -0.10, 0.06), P(0.42, 0.40), 80, 4.5),    # der erste Tropfen fällt
-    (5.0,  (0.03, -0.11, 0.07), P(0.52, 0.48), 75, 4.5),      # der zweite, daneben: sie laufen ineinander
-    (8.5,  (-0.06, -0.06, 0.075), P(0.42, 0.40), 85, 5.0),    # klares Wasser ins halbtrockene Blau
-    (11.5, (-0.08, -0.03, 0.06), P(0.36, 0.58), 80, 5.0),     # Gelb
-    (15.0, (0.02, -0.17, 0.13), P(0.48, 0.5), 55, 6.3),       # zurück: die Wellen im Streiflicht
-    (20.5, (0.0, -0.13, 0.30), P(0.5, 0.5), 45, 8.0),         # das ganze Blatt, trocken
+STUETZEN = [   # Zeit, Ort, Ziel, Brennweite, Blende (Blatt 20 × 25 cm; die Kamera bleibt 25 bis 45 cm entfernt)
+    (0.0,  (-0.09, -0.26, 0.20), P(0.45, 0.45), 60, 9.0),     # flach über dem leeren Blatt, das Korn im Streiflicht
+    (2.6,  (-0.07, -0.22, 0.17), P(0.42, 0.42), 70, 9.0),     # der erste Tropfen fällt
+    (5.0,  (0.03, -0.23, 0.18), P(0.50, 0.48), 65, 9.0),      # der zweite, daneben: sie laufen ineinander
+    (8.5,  (-0.12, -0.17, 0.18), P(0.42, 0.40), 75, 10.0),    # klares Wasser ins halbtrockene Blau
+    (11.5, (-0.15, -0.10, 0.17), P(0.38, 0.56), 70, 10.0),    # Gelb
+    (15.0, (0.05, -0.29, 0.20), P(0.50, 0.50), 50, 11.0),     # zurück: die Wellen im Streiflicht
+    (20.5, (0.0, -0.24, 0.42), P(0.5, 0.5), 40, 11.0),        # das ganze Blatt, trocken
 ]
 def fahrt(t):
     ts = [s_[0] for s_ in STUETZEN]; i = max(0, min(len(ts) - 2, int(np.searchsorted(ts, t, side='right')) - 1))
@@ -163,7 +164,7 @@ def fahrt(t):
     def cr(k):
         p0, p1, p2, p3 = (np.array(STUETZEN[max(0, min(len(ts) - 1, i + d))][k], float) for d in (-1, 0, 1, 2))
         return 0.5 * (2 * p1 + (p2 - p0) * f_ + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f_ * f_ + (-p0 + 3 * p1 - 3 * p2 + p3) * f_ ** 3)
-    o_ = cr(1); o_[2] = max(o_[2], 0.03)
+    o_ = cr(1); o_[2] = max(o_[2], 0.08)
     return o_, cr(2), float(cr(3)), float(cr(4))
 
 def stelle(fr):
