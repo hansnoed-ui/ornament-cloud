@@ -1120,3 +1120,43 @@ test("Drums 0.2.0: alte Stimmen gleich, Ghost-Stufen in Zeilen, Ghost klingt and
   const kz = sv("drums@0.2.0", "kreuz"), [K] = kz.rechne(std(kz), 48000, { staerke: 0.8, seed: 1 });
   assert.ok(K.every(Number.isFinite) && K.length < 48000 * 0.5);
 });
+
+// ---------- Klavier 0.1.0 (ornament.bienne, Phase 3) ----------
+test("Klavier: jede Stimme und Variante endlich, Pegel plausibel, Varianten verschieden, reproduzierbar; laut heller als leise", async () => {
+  const { stimmeVon: sv } = await c("erzeuger/register.js");
+  const std = (st) => Object.fromEntries(st.parameter.map((p) => [p.key, p.std]));
+  const hoehen = (L) => { let a = 0, d = 0; for (let i = 1; i < L.length; i++) { a += (L[i] - L[i - 1]) ** 2; d += L[i] ** 2; } return a / d; };
+  const rms = (s, a, b) => Math.sqrt(s.slice(Math.round(a * 48000), Math.round(b * 48000)).reduce((x, y) => x + y * y, 0) / ((b - a) * 48000));
+  for (const k of ["akustisch", "praepariert"]) {
+    const st = sv("klavier@0.1.0", k), klaenge = [];
+    assert.ok(st.varianten.length >= 4, k);
+    for (const v of st.varianten) for (const midi of [36, 60, 84]) {
+      const w = { ...std(st), ...v.werte }, f = 440 * 2 ** ((midi - 69) / 12);
+      const [L, R] = st.rechne(w, 48000, { frequenz: f, dauer: 1, staerke: 0.8, seed: 7 });
+      assert.ok(L.every(Number.isFinite) && R.every(Number.isFinite), `${k} ${v.name} ${midi}`);
+      let m = 0; for (const x of L) m = Math.max(m, Math.abs(x)); for (const x of R) m = Math.max(m, Math.abs(x));
+      assert.ok(m > 0.3 && m <= 1, `${k} ${v.name} ${midi}: Spitze ${m}`);
+      assert.ok(rms(L, 0.01, 0.15) > 0.03, `${k} ${v.name} ${midi}: hörbar`);
+      (klaenge[st.varianten.indexOf(v)] ??= [v.name, []])[1].push(...L.subarray(0, 19200));
+      const [L2] = st.rechne(w, 48000, { frequenz: f, dauer: 1, staerke: 0.8, seed: 7 });
+      gleich(L, L2, `${k} ${v.name} reproduzierbar`);
+    }
+    // Varianten unterscheiden sich (Abstand der ersten 0,4 s, drei Tasten: «gemischt» präpariert je Taste anders)
+    for (let i = 0; i < klaenge.length; i++) for (let j = i + 1; j < klaenge.length; j++) {
+      const [a, b] = [klaenge[i][1], klaenge[j][1]]; let d = 0, e = 0;
+      for (let x = 0; x < a.length; x++) { d += (a[x] - b[x]) ** 2; e += a[x] ** 2; }
+      assert.ok(d / e > 0.05, `${k}: ${klaenge[i][0]} ≠ ${klaenge[j][0]}`);
+    }
+  }
+  // Hammer: leise ist weicher (weniger Höhen); klingt ab; das Pedal verlängert den Ausklang nach dem Loslassen
+  const ak = sv("klavier@0.1.0", "akustisch"), w = std(ak), o = { frequenz: 220, dauer: 0.5, seed: 3 };
+  const [laut] = ak.rechne(w, 48000, { ...o, staerke: 1 }), [leise] = ak.rechne(w, 48000, { ...o, staerke: 0.25 });
+  assert.ok(hoehen(laut.slice(0, 9600)) > 1.3 * hoehen(leise.slice(0, 9600)), "laut heller als leise");
+  const [mit] = ak.rechne({ ...w, pedal: 100 }, 48000, { ...o, staerke: 0.8 }), [ohne] = ak.rechne({ ...w, pedal: 0 }, 48000, { ...o, staerke: 0.8 });
+  assert.ok(mit.length > ohne.length && rms(mit, 0.8, 1) > 5 * rms(ohne, 0.8, 1), "Pedal klingt nach");
+  assert.ok(rms(ohne, 0.02, 0.1) > rms(ohne, 0.35, 0.45), "klingt ab");
+  // Spur mit Resonanzboden: endlich, gleich bei gleichem Startwert
+  const q = { erzeuger: "klavier@0.1.0", stimme: "akustisch", werte: {}, noten: [{ t: 0, d: 0.5, midi: 48, staerke: 0.7 }, { t: 0, d: 0.5, midi: 64, staerke: 0.6, versatz: 15 }], anzahl: 1, bpm: 120, seed: 4 };
+  const s1 = spurRechnen(q, 48000), s2 = spurRechnen(q, 48000);
+  assert.ok(s1.kanaele[0].every(Number.isFinite)); gleich(s1.kanaele[0], s2.kanaele[0], "Spur reproduzierbar");
+});
