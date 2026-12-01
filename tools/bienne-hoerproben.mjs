@@ -429,4 +429,119 @@ if (modus === "harmonik") {
     liste.push({ datei: `${name}.mp3`, key: pr.key, taktart: pr.taktart, bpm: pr.bpm, modus: pr.modus, text: pr.text, sekunden: Math.round(TK * ME.taktSek(pr.bpm, a)), spuren: pr.spuren.map(([st, va, z]) => ({ stimme: st, variante: va, zeilen: z })) });
   }
   writeFileSync(join(ziel, "drums.json"), JSON.stringify(liste, null, 1));
-} else console.log("node tools/bienne-hoerproben.mjs harmonik|metrum|tuplets|poly|mensch|gitarre|bass|drums <ziel-ordner> [seed]");
+} else if (modus === "klavier") {
+  // Phase 3, Schritt d: Klavier 0.1.0. Sechs Proben, jede mit eigener Spielweise, Taktart, Tempo, Modus, Variante und Startwert. Griffe
+  // aus harmonik.js (links Grundton/Quinte/Oktave, rechts eng), Timing mit dem Profil «tasten». Leise Begleitung aus Klängen mit Urteil
+  // «gut», gestreut: Bass Muted «Schaumstoff», Muted «Filz tief» oder E-Bass «Fretless»; Drums Snare «hoch» mit Ghost-Stufen oder Cross-Stick.
+  const ME = await imp("composer/kern/metrum.js");
+  mkdirSync(ziel, { recursive: true });
+  const liste = [];
+  const PROBEN = [
+    { key: "akkorde-pedal", stimme: "akustisch", variante: "Flügel warm", werte: { pedal: 35 }, taktart: "4/4", modus: "lydisch", zentrum: 5, bpm: 66, spiel: "akkorde", bass: ["ebass", "Fretless"], drums: "kreuz",
+      text: "Flügel warm: Akkorde mit Pedal, leicht gebrochen angeschlagen, rechte Hand auf «zwei und» leise wiederholt; Pedalwechsel mit jedem Klang (4/4, F lydisch, 66 BPM)" },
+    { key: "arpeggien", stimme: "akustisch", variante: "Flügel hell", werte: { pedal: 35 }, taktart: "12/8", modus: "dorisch", zentrum: 2, bpm: 72, spiel: "arpeggien", bass: ["gedaempft", "Schaumstoff"], drums: "fell",
+      text: "Flügel hell: Arpeggien in Achteln über zwei Oktaven auf und ab, links der Bass je Takt, Pedal je Takt (12/8, D dorisch, 72 BPM)" },
+    { key: "ostinato", stimme: "akustisch", variante: "Pianino Filz", werte: {}, taktart: "7/8", modus: "aeolisch", zentrum: 9, bpm: 112, spiel: "ostinato", bass: ["gedaempft", "Filz tief"], drums: "kreuz",
+      text: "Pianino mit Filz (Moderator): Minimal-Ostinato, eine Figur aus fünf Tönen läuft in Achteln gegen den Siebener, links auf den Gruppen 2+2+3, ohne Pedal (7/8, A äolisch, 112 BPM)" },
+    { key: "einzeltoene", stimme: "akustisch", variante: "Upright", werte: { pedal: 30 }, taktart: "5/4", modus: "phrygisch", zentrum: 4, bpm: 60, spiel: "einzeltoene", bass: ["ebass", "Fretless"], drums: "fell",
+      text: "Upright: sparsame Einzeltöne mit viel Raum, ab und zu ein Zweiklang, links ein tiefer Ton bei jedem Klangwechsel (5/4, E phrygisch, 60 BPM)" },
+    { key: "praepariert-perkussiv", stimme: "praepariert", variante: "gemischt", werte: {}, taktart: "11/8", modus: "dorisch", zentrum: 7, bpm: 96, spiel: "perkussiv", bass: ["gedaempft", "Filz tief"], drums: "fell",
+      text: "präpariertes Klavier, gemischt (Schraube, Radiergummi, Papier, Münze je Taste, ein Viertel der Tasten frei): perkussives Muster auf den Gruppen 3+3+3+2 mit Antworten oben (11/8, G dorisch, 96 BPM)" },
+    { key: "wechsel", stimme: "akustisch", variante: "Flügel warm", werte: { pedal: 40 }, taktart: "6/8", modus: "mixolydisch", zentrum: 2, bpm: 84, spiel: "wechsel", bass: ["gedaempft", "Schaumstoff"], drums: "kreuz", praep: "Schraube",
+      text: "akustisch und präpariert im Wechsel: ungerade Takte Flügel warm (Klang und Achtel), gerade Takte antwortet das präparierte Klavier «Schraube» eine Oktave höher (6/8, D mixolydisch, 84 BPM)" },
+  ];
+  for (const [k, pr] of PROBEN.entries()) {
+    const TK = 8, a = ME.taktartLesen(pr.taktart), n = ME.schritte(a), anf = ME.gruppenAnfaenge(a), sd = seed * 3000 + k * 17 + 9, s16 = 1 / n, a8 = 2 * s16;
+    let x0 = sd; const rnd = () => ((x0 = (Math.imul(x0, 1664525) + 1013904223) >>> 0) / 4294967296);
+    const v = H.verlaufErzeugen({ zentrum: pr.zentrum, modus: pr.modus, seed: sd, abschnitte: [{ takte: 4, kurve: "steigt", hoehe: 0.5 }, { takte: 4, kurve: "plateau", hoehe: 0.6 }], bruch: 35, wandel: 45, wiederkehr: 55, statementTakte: 4 });
+    const griffe = H.voicingsFuer(v.ereignisse, "klavier", { bruch: 35, seed: sd, zentrum: pr.zentrum, modus: pr.modus }).filter((g) => g.midi.length);
+    const bassV = H.voicingsFuer(v.ereignisse, "bass", { bruch: 35, seed: sd, zentrum: pr.zentrum, modus: pr.modus });
+    const griffBei = (t) => griffe.find((g) => t >= g.t - 1e-6 && t < g.t + g.d - 1e-6) ?? griffe.at(-1);
+    const haende = (g) => { const nl = Number(/links (\d)/.exec(g.art)?.[1] ?? 1), m = [...g.midi]; return { links: m.slice(0, nl), rechts: m.slice(nl).sort((x, y) => x - y) }; };
+    const kl = [], pp = [];   // Noten akustisch, präpariert
+    const ton = (ziel, t, d, midi, staerke, versatz = 0) => ziel.push({ t, d: Math.max(0.02, d), midi, staerke: Math.min(1, staerke), versatz });
+    if (pr.spiel === "akkorde") {
+      for (const g of griffe) {
+        const { links, rechts } = haende(g), ende = g.t + g.d;   // Pedal hält bis zum nächsten Klang
+        links.forEach((m, j) => ton(kl, g.t, ende - g.t + 0.04, m, 0.72 - j * 0.08, j * 6));
+        rechts.forEach((m, j) => ton(kl, g.t, ende - g.t + 0.04, m, 0.6 + (j === rechts.length - 1 ? 0.08 : 0), 14 + j * 11 + rnd() * 4));
+        for (let b = Math.ceil(g.t + 1e-6); b < ende - 0.3; b++) rechts.forEach((m, j) => ton(kl, b + 0.375, ende - b - 0.375 + 0.04, m, 0.36 + (j === rechts.length - 1 ? 0.06 : 0), j * 9));
+        if (g.d >= 1) for (let b = Math.floor(g.t); b < ende - 1e-6; b++) if (b > g.t + 1e-6) ton(kl, b, ende - b + 0.04, links[0], 0.5);
+      }
+    } else if (pr.spiel === "arpeggien") {
+      for (let b = 0; b < TK; b++) {
+        const g = griffBei(b), { links, rechts } = haende(g), reihe = [...rechts, ...rechts.map((m) => m + 12)].filter((m) => m <= 91).sort((x, y) => x - y);
+        const hin = [...reihe, ...reihe.slice(1, -1).reverse()];
+        ton(kl, b, 1.04, links[0], 0.74); if (links[1]) ton(kl, b + 0.5, 0.54, links[1], 0.5);
+        for (let i = 0; i < 12; i++) { const t = b + i * a8; ton(kl, t, b + 1 - t + 0.04, hin[(i + (b % 2) * 3) % hin.length], (i % 3 === 0 ? 0.62 : 0.44) + rnd() * 0.08); }
+      }
+    } else if (pr.spiel === "ostinato") {
+      const figur = [0, 2, 1, 3, 2];   // fünf Töne gegen sieben Achtel: die Figur verschiebt sich jeden Takt
+      let z = 0;
+      for (let b = 0; b < TK; b++) {
+        for (let i = 0; i < 7; i++, z++) {
+          const t = b + i * a8, g = griffBei(t), { rechts } = haende(g), m = rechts[figur[z % 5] % rechts.length];
+          ton(kl, t, a8 * 0.8, m, (anf.includes(i * 2) ? 0.66 : 0.48) + rnd() * 0.06);
+        }
+        anf.forEach((s, j) => { const t = b + s / n, { links } = haende(griffBei(t)), l = ((anf[j + 1] ?? n) - s) / n; ton(kl, t, l * 0.92, j === 2 ? links.at(-1) : links[0], j ? 0.55 : 0.7); });
+      }
+    } else if (pr.spiel === "einzeltoene") {
+      let vorher = null;
+      for (const g of griffe) { const { links } = haende(g); ton(kl, g.t, g.d + 0.05, links[0], 0.62); }
+      for (let b = 0; b < TK; b++) {
+        const zahl = 1 + Math.floor(rnd() * 3);
+        for (let i = 0; i < zahl; i++) {
+          const t = b + Math.floor(rnd() * 10) * a8, g = griffBei(t), { rechts } = haende(g);
+          const kand = [...rechts, ...rechts.map((m) => m + 12)].filter((m) => m <= 88), m = vorher != null && rnd() < 0.6 ? kand.reduce((x, y) => (Math.abs(y - vorher) < Math.abs(x - vorher) && y !== vorher ? y : x)) : kand[Math.floor(rnd() * kand.length)];
+          ton(kl, t, 0.25 + rnd() * 0.5, m, 0.42 + rnd() * 0.2); vorher = m;
+          if (rnd() < 0.2) ton(kl, t, 0.4, kand[Math.max(0, kand.indexOf(m) - 2)] ?? m - 5, 0.34, 18);
+        }
+      }
+    } else if (pr.spiel === "perkussiv") {
+      const muster = "x . . x . . x . x . . x . . x . . x . x . .".split(" "), oben = ". . . . . x . . . . . . . . . . x . . . . x".split(" ");
+      for (let b = 0; b < TK; b++) for (let s = 0; s < n; s++) {
+        const t = b + s / n, g = griffBei(t), { links, rechts } = haende(g), gr = anf.indexOf(s);
+        if (muster[s] === "x") { const m = gr >= 0 ? links[0] + [0, 7, 12, 5][gr] : rechts[s % rechts.length] - 12; ton(pp, t, 3 * s16, m, gr === 0 ? 0.9 : gr > 0 ? 0.72 : 0.5 + rnd() * 0.1); }
+        if (oben[s] === "x" || (b % 2 && s === 13)) ton(pp, t, 2 * s16, rechts.at(-1) + 12 - (b % 4 === 3 ? 2 : 0), 0.55 + rnd() * 0.1);
+      }
+    } else if (pr.spiel === "wechsel") {
+      for (let b = 0; b < TK; b++) {
+        const g = griffBei(b), { links, rechts } = haende(g);
+        if (b % 2 === 0) {
+          links.forEach((m, j) => ton(kl, b, 1.04, m, 0.68, j * 6));
+          rechts.forEach((m, j) => ton(kl, b, 1.04, m, 0.56, 12 + j * 10));
+          [3, 4, 5].forEach((i, j) => ton(kl, b + i * a8, 1 - i * a8 + 0.04, rechts[(j + 1) % rechts.length], 0.46 + rnd() * 0.06));
+        } else {
+          const motiv = [rechts.at(-1), rechts[1] ?? rechts[0], rechts.at(-1), rechts[0], rechts[1] ?? rechts[0], rechts.at(-2) ?? rechts[0]];
+          motiv.forEach((m, i) => { if (i === 2 && b % 4 === 1) return; ton(pp, b + i * a8, a8 * 1.6, m, (i % 3 === 0 ? 0.74 : 0.55) + rnd() * 0.06); });
+          ton(kl, b, 1.04, links[0], 0.45);
+        }
+      }
+    }
+    // leise Begleitung: Bass auf den Gruppen, Drums je nach Probe
+    const bn = [];
+    for (let b = 0; b < TK; b++) anf.forEach((s, j) => {
+      if (pr.spiel === "einzeltoene" && j) return;
+      const t = b + s / n, mm = bassV.find((x) => t >= x.t - 1e-6 && t < x.t + x.d - 1e-6)?.midi ?? [];
+      if (mm.length) bn.push({ t, d: (((anf[j + 1] ?? n) - s) / n) * 0.85, midi: Math.min(...mm) + (j === 2 && pr.bass[0] === "gedaempft" ? 7 : 0), staerke: j ? 0.66 : 0.85 });
+    });
+    const zeile = (f) => Array.from({ length: n }, (_, i) => f(i) ?? ".").join(" ");
+    const drumZeilen = pr.drums === "kreuz"
+      ? [0, 1].map((v2) => zeile((i) => { const g = anf.indexOf(i); return g === anf.length - 1 || (g === 1 && anf.length > 2) ? (v2 && g === 1 ? "x_" : "x") : null; }))
+      : [0, 1].map((v2) => zeile((i) => { const g = anf.indexOf(i); if (g === 1 || (g === 3 && anf.length > 3)) return "x"; if (g === 0) return null; return i % 2 === 1 ? ((i * 7 + v2 * 3) % 5 === 0 ? "g2" : (i * 3 + v2) % 4 === 0 ? "g1" : null) : (i * 5 + v2) % 7 === 0 ? "g3" : null; }));
+    const p = PR.neuesProjekt({ rate: RATE }); p.kammerton = 440;
+    const spur = (q, opt) => { q = { anzahl: TK + 1, bpm: pr.bpm, taktart: pr.taktart, kammerton: 440, seed: sd, ...q }; const sp = PR.erzeugteSpurDazu(p, q, opt); return { id: sp.id, kanaele: spurRechnen(q, RATE).kanaele }; };
+    const hall = { anteil: 24, nachhall: 2.4 };
+    const spuren = [];
+    if (kl.length) spuren.push(spur({ erzeuger: "klavier@0.1.0", stimme: pr.stimme, werte: { ...werteVon("klavier@0.1.0", pr.stimme, pr.variante), ...pr.werte }, noten: kl, mensch: { rolle: "tasten", seed: sd, gemeinsamSeed: sd } }, { name: `Klavier · ${pr.variante}`, typ: "synth", pegel: -3, raum: hall }));
+    if (pp.length) spuren.push(spur({ erzeuger: "klavier@0.1.0", stimme: "praepariert", werte: werteVon("klavier@0.1.0", "praepariert", pr.praep ?? pr.variante), noten: pp, mensch: { rolle: "tasten", seed: sd + 5, gemeinsamSeed: sd } }, { name: `präpariert · ${pr.praep ?? pr.variante}`, typ: "synth", pegel: pr.stimme === "praepariert" ? -3 : -5, pan: pr.stimme === "praepariert" ? 0 : 0.12, raum: hall }));
+    spuren.push(spur({ erzeuger: "bass@0.2.0", stimme: pr.bass[0], werte: werteVon("bass@0.2.0", pr.bass[0], pr.bass[1]), noten: bn, mensch: { rolle: "bass", seed: sd + 1, gemeinsamSeed: sd } }, { name: `Bass · ${pr.bass[1]}`, typ: "bass", pegel: -15 }));
+    const dv = pr.drums === "kreuz" ? "Holz" : "hoch";
+    spuren.push(spur({ erzeuger: "drums@0.2.0", stimme: pr.drums, werte: werteVon("drums@0.2.0", pr.drums, dv), takte: drumZeilen, anzahl: TK, swing: 0, versatz: 0, mensch: { rolle: "snare", seed: sd + 2, gemeinsamSeed: sd } }, { name: `${pr.drums} · ${dv}`, typ: "drums", pegel: -17, pan: -0.1, raum: { anteil: 18, nachhall: 1.5 } }));
+    const name = `klavier-${pr.key}`;
+    console.log(`${pr.text}: ${kl.length} + ${pp.length} Töne\n  Drums ${drumZeilen.join(" | ")}`);
+    speichern(join(ziel, `${name}.wav`), await mischen(p, spuren));
+    liste.push({ datei: `${name}.mp3`, ...pr, sekunden: Math.round(TK * ME.taktSek(pr.bpm, a)), drumZeilen, griffe: griffe.map((g) => `T${Math.floor(g.t) + 1} ${g.art}: ${g.midi.map(H.midiName).join(" ")}`) });
+  }
+  writeFileSync(join(ziel, "klavier.json"), JSON.stringify(liste, null, 1));
+} else console.log("node tools/bienne-hoerproben.mjs harmonik|metrum|tuplets|poly|mensch|gitarre|bass|drums|klavier <ziel-ordner> [seed]");
