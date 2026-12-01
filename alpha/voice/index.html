@@ -7,7 +7,7 @@
   <title>Stimme – ornament.studio</title>
   <meta name="description" content="Texte in Christians Stimme sprechen lassen, lebhaft oder ruhig, und als WAV oder MP3 herunterladen. Nur mit Passwort.">
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="/alpha/voice/stimme.css?v=4">
+  <link rel="stylesheet" href="/alpha/voice/stimme.css?v=5">
   
   <meta name="author" content="Christian Strickler">
   <meta name="theme-color" content="#000000">
@@ -75,6 +75,16 @@
         <input type="radio" name="stil" value="g" id="stil-g"><label class="chip" for="stil-g">Ruhig</label>
       </div>
     </fieldset>
+    <fieldset class="sprechweise">
+      <legend class="klein">Sprache des Texts</legend>
+      <div class="chips">
+        <input type="radio" name="sprache" value="de" id="sprache-de" checked><label class="chip" for="sprache-de">Deutsch</label>
+        <input type="radio" name="sprache" value="en" id="sprache-en"><label class="chip" for="sprache-en" lang="en">English</label>
+        <input type="radio" name="sprache" value="fr" id="sprache-fr"><label class="chip" for="sprache-fr" lang="fr">Français</label>
+        <input type="radio" name="sprache" value="es" id="sprache-es"><label class="chip" for="sprache-es" lang="es">Español</label>
+        <input type="radio" name="sprache" value="it" id="sprache-it"><label class="chip" for="sprache-it" lang="it">Italiano</label>
+      </div>
+    </fieldset>
     <div class="reihe-knopf">
       <button class="knopf voll" id="sprechen" type="button">Sprechen</button>
       <span class="klein" id="schaetzung"></span>
@@ -91,6 +101,8 @@
     <li>Gerechnet wird in einem privaten Repository bei GitHub. Der Start dauert zwei bis drei Minuten, danach etwa eine Viertelminute Rechnen je Sekunde Sprache. Die Seite darf zu bleiben: die Aufnahme wartet hier.</li>
     <li>Download als WAV (48 kHz, 24 bit, Stereo mit Raum) und MP3 (320 kbit/s). Das Modell selbst spricht mit 24 kHz.</li>
     <li>Fremde Namen und Schreibweisen wie «Orna-ment» kommen aus einem Aussprache-Wörterbuch. Zahlen werden ausgeschrieben, Links weggelassen.</li>
+    <li>Englische Stellen im deutschen Text so markieren: [en: Machines of Loving Grace]. Sie werden englisch gesprochen und eingesetzt (auch fr, es, it).</li>
+    <li>Andere Sprache: den Text schon übersetzt eingeben und oben die Sprache wählen. Die Stimme bleibt meine, mit meinem Klang.</li>
     <li>Jede Aufnahme trägt ein unhörbares Wasserzeichen (Perth), das sie als KI-erzeugt kennzeichnet.</li>
   </ul>
 </div></section>
@@ -105,7 +117,7 @@
   </footer>
 
   <script type="module" src="/b/b.js?v=65"></script>
-  <script type="module" src="/alpha/voice/voice.js?v=4"></script>
+  <script type="module" src="/alpha/voice/voice.js?v=5"></script>
   <script data-goatcounter="https://ornament-cloud.goatcounter.com/count" async src="/vendor/goatcounter/count.js"></script>
 </body>
 </html>

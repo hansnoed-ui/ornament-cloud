@@ -8,10 +8,11 @@
 //   GET  stimme.php                                → { bereit, angemeldet, grund? }
 //   POST stimme.php  { aktion: "anmelden", passwort } → { angemeldet: true }      (Sitzungs-Cookie, 5 Fehlversuche je Viertelstunde und Adresse)
 //   POST stimme.php  { aktion: "abmelden" }
-//   POST stimme.php  { aktion: "sprechen", text, stil: "b"|"g" } → { id, doppelt? }  (startet den Workflow; derselbe Text noch unterwegs → dessen id)
+//   POST stimme.php  { aktion: "sprechen", text, stil: "b"|"g", sprache?: "de"|"en"|"fr"|"es"|"it" } → { id, doppelt? }
+//                    (startet den Workflow; derselbe Text noch unterwegs → dessen id; sprache geht nur mit, wenn nicht Deutsch)
 //   POST stimme.php  { aktion: "abbrechen", id }   → { id, status: "abgebrochen" }  (bricht den Lauf bei GitHub ab)
 //   GET  stimme.php?auftrag=ID                     → { status: "wartet"|"laeuft"|"fertig"|"fehler"|"abgebrochen", dauer? }  (holt das Ergebnis beim ersten «fertig»)
-//   GET  stimme.php?liste                          → { auftraege: [{ id, zeit, stil, anfang, status, dauer? }] }
+//   GET  stimme.php?liste                          → { auftraege: [{ id, zeit, stil, sprache, anfang, status, dauer? }] }
 //   GET  stimme.php?laden=ID&format=wav|mp3        → die Datei als Download
 declare(strict_types=1);
 
@@ -151,7 +152,7 @@ if ($methode === 'GET') {
     $liste = [];
     foreach (glob("$ordner/auftraege/*.json") ?: [] as $f) $liste[] = lesen($f);
     usort($liste, fn($x, $y) => ($y['zeit'] ?? 0) <=> ($x['zeit'] ?? 0));
-    $liste = array_map(fn($a) => ['id' => $a['id'] ?? '', 'zeit' => $a['zeit'] ?? 0, 'stil' => $a['stil'] ?? 'b', 'anfang' => mb_substr($a['text'] ?? '', 0, 80), 'status' => $a['status'] ?? 'wartet'] + (isset($a['dauer']) ? ['dauer' => $a['dauer']] : []), array_slice($liste, 0, 30));
+    $liste = array_map(fn($a) => ['id' => $a['id'] ?? '', 'zeit' => $a['zeit'] ?? 0, 'stil' => $a['stil'] ?? 'b', 'sprache' => $a['sprache'] ?? 'de', 'anfang' => mb_substr($a['text'] ?? '', 0, 80), 'status' => $a['status'] ?? 'wartet'] + (isset($a['dauer']) ? ['dauer' => $a['dauer']] : []), array_slice($liste, 0, 30));
     antwort(200, ['auftraege' => $liste]);
   }
   $id = (string)$_GET['laden'];
@@ -199,20 +200,22 @@ switch ($b['aktion'] ?? '') {
     session_write_close();
     $text = trim(str_replace("\r\n", "\n", (string)($b['text'] ?? '')));
     $stil = (string)($b['stil'] ?? 'b');
+    $sprache = (string)($b['sprache'] ?? 'de');
     if ($text === '') antwort(400, ['fehler' => 'Kein Text']);
     if (mb_strlen($text) > MAX_TEXT) antwort(400, ['fehler' => 'Höchstens ' . MAX_TEXT . ' Zeichen']);
     if (!in_array($stil, ['b', 'g'], true)) antwort(400, ['fehler' => 'Stil b oder g']);
+    if (!in_array($sprache, ['de', 'en', 'fr', 'es', 'it'], true)) antwort(400, ['fehler' => 'Sprache de, en, fr, es oder it']);
     foreach (glob("$ordner/auftraege/*.json") ?: [] as $f) {
       $alt = lesen($f);
-      if (($alt['text'] ?? '') === $text && ($alt['stil'] ?? '') === $stil && ($alt['zeit'] ?? 0) > time() - DOPPELT && in_array($alt['status'] ?? '', ['wartet', 'laeuft'], true))
+      if (($alt['text'] ?? '') === $text && ($alt['stil'] ?? '') === $stil && ($alt['sprache'] ?? 'de') === $sprache && ($alt['zeit'] ?? 0) > time() - DOPPELT && in_array($alt['status'] ?? '', ['wartet', 'laeuft'], true))
         antwort(200, ['id' => $alt['id'], 'doppelt' => true]);
     }
     $heute = array_filter(glob("$ordner/auftraege/*.json") ?: [], fn($f) => filemtime($f) > time() - 86400);
     if (count($heute) >= JE_TAG) antwort(429, ['fehler' => 'Für heute sind es genug Aufträge']);
     $id = bin2hex(random_bytes(8));
-    [$s] = github($api, $z, 'POST', '/actions/workflows/stimme.yml/dispatches', ['ref' => 'main', 'inputs' => ['id' => $id, 'text' => $text, 'stil' => $stil]]);
+    [$s] = github($api, $z, 'POST', '/actions/workflows/stimme.yml/dispatches', ['ref' => 'main', 'inputs' => ['id' => $id, 'text' => $text, 'stil' => $stil] + ($sprache === 'de' ? [] : ['sprache' => $sprache])]);
     if ($s !== 204) antwort(502, ['fehler' => "GitHub nimmt den Auftrag nicht an ($s)"]);
-    schreiben("$ordner/auftraege/$id.json", ['id' => $id, 'zeit' => time(), 'stil' => $stil, 'text' => $text, 'status' => 'wartet']);
+    schreiben("$ordner/auftraege/$id.json", ['id' => $id, 'zeit' => time(), 'stil' => $stil, 'sprache' => $sprache, 'text' => $text, 'status' => 'wartet']);
     antwort(200, ['id' => $id]);
   case 'abbrechen':
     if (!$angemeldet) antwort(401, ['fehler' => 'Bitte anmelden']);
