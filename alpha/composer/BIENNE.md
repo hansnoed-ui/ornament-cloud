@@ -13,7 +13,7 @@ synthetisch. Christians eigene Aufnahmen können später über die Klangsammlung
 |---|---|---|
 | 1 | **Harmonik 0.1.0** (`kern/harmonik.js`): Vokabular, Modi, Stimmführung, harmonischer Rhythmus, Spannung, Generator, Voicings für Fläche, Klavier, Gitarre und Bass; dazu `lydisch`/`mixolydisch` in `LEITERN` und Noten als Ereignisse in `erzeugen.js` | fertig |
 | 2 | **Metrum** (`kern/metrum.js`): zentrale Taktlänge `taktSek(tempo, taktart)` statt `240 / bpm`, Taktarten 3/4–12/8, Gruppierungen, echte Tuplets (rationale Zeiten), Polymetrik mit geplanten Treffpunkten, Humanisierung als Profil je Rolle (mit Korrelation) | fertig (a Taktarten, b Tuplets, c Polymetrik, d Humanisierung) |
-| 3 | **Instrumente** als Proben: Gitarre (sechs Saiten auf der Karplus-Strong-Saite), E-Bass und Muted Bass (Bass 0.2.0), Drums 0.2.0 (Ghost-Stufen, Cross-Stick, Besen), Klavier (akustisch, präpariert), Streicherfläche, dunkler Mono-Lead | a Gitarre, b Bass, c Drums, d Klavier fertig; **e Streicher 0.1.0 in Arbeit** (Hörproben, Urteil steht aus); Lead offen |
+| 3 | **Instrumente** als Proben: Gitarre (sechs Saiten auf der Karplus-Strong-Saite), E-Bass und Muted Bass (Bass 0.2.0), Drums 0.2.0 (Ghost-Stufen, Cross-Stick, Besen), Klavier (akustisch, präpariert), Streicherfläche, dunkler Mono-Lead | a Gitarre, b Bass, c Drums, d Klavier, e Streicher fertig; Lead offen |
 | 4 | **Interlocking** (Verteiler, Eigenständigkeit und Zusammengehörigkeit), **Echo 0.2.0** und Echos als Ereignisse im Plan | offen |
 | 5 | **`kern/bienne.js`**: Profil, Ausprägung *Schichtung*, ganzer Track, drei Startwerte, Oberfläche | offen |
 
@@ -326,4 +326,5 @@ Runde 2 (1.12.) darauf: zehn statt sechs Spielerinnen; Tonhöhe, Vibrato und Bog
 als Sinus; jedes Instrument hat eine eigene Helligkeit und Holzresonanz; der Ton ist steiler gefiltert (24 dB je Oktave) und im Ansatz
 und Ausklang dunkler; die Spielerinnen sitzen weiter auseinander, mit Laufzeitunterschied; neu der Saal und die Variante «tief».
 Gemessen an «warm liegend»: Seitenanteil −10,0 → −4,8 dB, Korrelation links/rechts 0,82 → 0,50. Der Anteil unter 160 Hz ist fast
-gleich geblieben (−8,8 → −8,3 dB). Geprüft ist nur Technisches (Tests, −16 LUFS, keine Übersteuerung); **das Urteil zu Runde 2 steht aus.**
+gleich geblieben (−8,8 → −8,3 dB). Urteil Runde 2 (1.12.): «sie sind gut so». Ein Urteil fürs Ganze, nicht je Probe. Kammer bleibt weg; die Varianten ausserhalb der
+sechs Proben (hell als Fläche, am Steg als gehaltener Klang, Tremolo leise) sind ungehört und bleiben offen.
