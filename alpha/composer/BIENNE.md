@@ -427,10 +427,10 @@ im Composer (Christian, 1.12.); Tracks entstehen mit `node tools/composer-bienne
 | Abschnitt | Wer spielt |
 |---|---|
 | Keim | die erste verzahnte Stimme allein, Streicher leise |
-| Zweite Schicht | zwei Stimmen verzahnt, Bass auf Eins und Taktmitte, Celli und Bässe |
-| Dritte Schicht | drei Stimmen und Bass verzahnt, Drums, Melodie |
+| Zweite Schicht | zwei Stimmen verzahnt, Bass auf Eins und Taktmitte, Celli und Bässe, ab der Mitte das Becken |
+| Dritte Schicht | drei Stimmen und Bass verzahnt, Drumset (Kick, Snare oder Cross-Stick, Becken), Melodie |
 | Lichtung | nur Streicher (vier Stimmen), Bass in langen Tönen, eine zweite Melodiestimme mit Echo |
-| Verdichtung | alle, mehr Eigenständigkeit, Melodie mit dem zweiten Motiv, bei manchen Tracks Kick |
+| Verdichtung | alle, mehr Eigenständigkeit, Melodie mit dem zweiten Motiv, Kick mit Auftakt, Bass dichter |
 | Gipfel | alle, enger verzahnt, Melodie höher, oberste Streicherschicht (bei manchen Tracks) |
 | Abbau | zwei Stimmen, dann eine; Schlusston |
 
@@ -446,4 +446,7 @@ Takte (A · A′ · B · A″ · A · Sequenz · B′ · A‴), am Ende jedes Ab
 
 Die ersten drei Tracks (Startwerte 1, 2, 3; nicht ausgesucht): 5/4 F äolisch 66 BPM, 12/8 A phrygisch 67 BPM, 6/8 Cis äolisch 78 BPM.
 Rechenzeit in Node sechs bis zehn Minuten je Track (bei belegtem Rechner). Geprüft ist nur Technisches (Test, −14 LUFS, −1 dBTP).
-Urteil offen.
+
+Urteil Runde 1 (1.12., über die Hörseite): Startwert 1 geht («gitarre und melodie sound eher weniger»), Startwert 2 geht («nice, aber wieso keine drums, kein zug nach vorn?»), Startwert 3 weg (ohne Notiz); Form trägt «teils». Im Chat: «gibt es kein drumset?»
+
+Runde 2 (1.12.) darauf: ein **Drumset** in jedem Track. Zur Snare oder zum Cross-Stick kommen eine Kick (`KICKS`) auf den geraden Gruppenanfängen, ab der Verdichtung mit Auftakt vor der letzten Gruppe, und ein Becken (`BECKEN`: Hi-Hat oder Ride) in Achteln, am Gipfel mit Sechzehnteln. Das Becken beginnt in der Mitte der zweiten Schicht, Kick und Snare mit der dritten; in der Lichtung schweigt das Set, im Abbau läuft es noch die halbe Zeit. Snare 3 dB lauter. Der Bass spielt ab der Verdichtung dichter (halbe statt gut ein Drittel der Pulse). Alle Tempobereiche liegen etwa 8 % höher. Gewichte (Deutung Claude): Gitarre gedämpft 20 → 14, Stahlgitarre 6 → 3, Melodie «hohl» 18 → 15. Elf oder zwölf Spuren je Track; die Grenze von zehn galt dem Composer und entfällt. Runde 2 rechnet die Startwerte 1, 2 und 4 (Startwert 3 hätte fast dieselbe Besetzung wie der Track mit Urteil «weg»). Urteil offen.

@@ -1345,7 +1345,7 @@ test("Echo 0.2.0: mit Standardwerten bitgleich mit 0.1.0; Ducken, Rechts, Leiern
 });
 
 // ---------- ornament.bienne 0.1.0 (Phase 5): Plan eines ganzen Tracks ----------
-test("ornament.bienne: Plan reproduzierbar, Abschnitte lückenlos, Töne in Zeit und Lage, höchstens zehn Spuren, Gewichte statt Filter", async () => {
+test("ornament.bienne: Plan reproduzierbar, Abschnitte lückenlos, Töne in Zeit und Lage, Drumset aus Snare, Kick und Becken, Gewichte statt Filter", async () => {
   const BI = await c("kern/bienne.js"), { spurRechnen: spurR } = await c("kern/erzeugen.js"), ME = await c("kern/metrum.js");
   const p1 = BI.planen({ seed: 7 }), p2 = BI.planen({ seed: 7 });
   assert.deepEqual(p1, p2, "gleicher Startwert, gleicher Plan");
@@ -1359,7 +1359,8 @@ test("ornament.bienne: Plan reproduzierbar, Abschnitte lückenlos, Töne in Zeit
     assert.equal(p.abschnitte[0].von, 0); assert.equal(p.abschnitte.at(-1).bis, p.takte);
     p.abschnitte.forEach((a, i) => { assert.ok(a.bis > a.von, `${s}: ${a.name}`); if (i) assert.equal(a.von, p.abschnitte[i - 1].bis); });
     assert.ok(Math.abs(p.sekunden - 150) < 16, `${s}: ${p.sekunden} s`);
-    assert.ok(p.spuren.length >= 8 && p.spuren.length <= 10, `${s}: ${p.spuren.length} Spuren`);
+    assert.ok(p.spuren.length >= 11 && p.spuren.length <= 12, `${s}: ${p.spuren.length} Spuren`);
+    for (const k of ["drums", "kick", "becken"]) assert.ok(p.spuren.find((x) => x.key === k).quelle.teile.length >= 3, `${s}: Drumset ${k}`);
     assert.deepEqual(p.hinweise, [], `Startwert ${s}`);
     for (const sp of p.spuren) {
       namen.add(`${sp.quelle.erzeuger}|${sp.quelle.stimme}|${sp.quelle.variante}`);
