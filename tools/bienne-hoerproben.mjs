@@ -714,4 +714,117 @@ if (modus === "harmonik") {
     liste.push({ datei: `${name}.mp3`, ...pr, sekunden: Math.round(TK * ME.taktSek(pr.bpm, a)), melodie: Array.from({ length: TK }, (_, b) => `T${b + 1}: ` + alle.filter((x) => Math.floor(x.t + 1e-6) === b).map((x) => H.midiName(x.midi) + (x.von != null ? "~" : "")).join(" ")) });
   }
   writeFileSync(join(ziel, "lead.json"), JSON.stringify(liste, null, 1));
-} else console.log("node tools/bienne-hoerproben.mjs harmonik|metrum|tuplets|poly|mensch|gitarre|bass|drums|klavier|streicher|lead <ziel-ordner> [seed]");
+} else if (modus === "verzahnung") {
+  // Phase 4: Interlocking (kern/verzahnung.js), Echos als Ereignisse (kern/echos.js) und Echo 0.2.0. Vier Proben mit dem Verteiler
+  // (verschiedene Besetzung, Taktart und Stellung der Regler Eigenständigkeit und Zusammengehörigkeit), dann dieselbe Phrase zweimal:
+  // mit geplanten Echos (ein anderes Instrument antwortet, folgt dem Klang, weicht aus) und mit dem Bandecho 0.2.0; zuletzt ein Klavier,
+  // dessen Echos ein gestrichener Lead eine Oktave höher spielt. Klänge mit Urteil «gut»; darunter leise Streicher warm.
+  const ME = await imp("composer/kern/metrum.js"), VZ = await imp("composer/kern/verzahnung.js"), EC = await imp("composer/kern/echos.js"), PL = await imp("composer/kern/plugin.js");
+  mkdirSync(ziel, { recursive: true });
+  const liste = [];
+  const INST = {
+    gitarre: { e: ["gitarre@0.1.0", "clean", "gedämpft"], typ: "synth", rolle: "tasten", pegel: -4, lang: 0.7, hoechstens: 0.2, raum: { anteil: 16, nachhall: 1.4 } },
+    klavier: { e: ["klavier@0.1.0", "akustisch", "Pianino Filz"], typ: "synth", rolle: "tasten", pegel: -4, lang: 0.9, hoechstens: 0.5, raum: { anteil: 22, nachhall: 2.2 } },
+    upright: { e: ["klavier@0.1.0", "akustisch", "Upright"], typ: "synth", rolle: "tasten", pegel: -4, lang: 0.9, hoechstens: 0.5, raum: { anteil: 22, nachhall: 2.2 } },
+    fluegel: { e: ["klavier@0.1.0", "akustisch", "Flügel warm"], typ: "synth", rolle: "tasten", pegel: -4, lang: 0.95, hoechstens: 0.7, raum: { anteil: 24, nachhall: 2.4 } },
+    bass: { e: ["bass@0.2.0", "gedaempft", "Schaumstoff"], typ: "bass", rolle: "bass", pegel: -7, lang: 0.85, hoechstens: 0.4 },
+    filz: { e: ["bass@0.2.0", "gedaempft", "Filz tief"], typ: "bass", rolle: "bass", pegel: -7, lang: 0.85, hoechstens: 0.4 },
+    rau: { e: ["lead@0.1.0", "dunkel", "rau"], typ: "synth", rolle: "melodie", pegel: -6, lang: 0.8, hoechstens: 0.3, raum: { anteil: 26, nachhall: 2.6 } },
+    hohl: { e: ["lead@0.1.0", "dunkel", "hohl"], typ: "synth", rolle: "melodie", pegel: -7, lang: 0.8, hoechstens: 0.3, raum: { anteil: 28, nachhall: 2.8 } },
+    snare: { e: ["drums@0.2.0", "fell", "hoch"], typ: "drums", rolle: "ghost", pegel: -9, drums: true, raum: { anteil: 16, nachhall: 1.4 } },
+  };
+  const PROBEN = [
+    { key: "drei-im-siebener", art: "verzahnt", taktart: "7/8", modus: "aeolisch", zentrum: 9, bpm: 108, einheit: 2, eigen: 35, zusammen: 85, figur: [0, 2, 1, 3, 2, 4, 1],
+      stimmen: [{ key: "Gitarre", i: "gitarre", laenge: 7, schlaege: 4, lage: [52, 69], pan: -0.3 }, { key: "Klavier", i: "klavier", laenge: 5, schlaege: 2, lage: [64, 84], pan: 0.3 }, { key: "Bass", i: "bass", laenge: 7, schlaege: 3, lage: [33, 48] }],
+      text: "Drei greifen ineinander: Gitarre gedämpft, Pianino mit Filz und Muted Bass teilen sich die Achtel des Siebeners, fast jede Achtel gehört genau einer Stimme (7/8, A äolisch, 108 BPM; Eigenständigkeit 35, Zusammengehörigkeit 85)" },
+    { key: "zwei-gitarren", art: "verzahnt", taktart: "4/4", modus: "dorisch", zentrum: 2, bpm: 92, einheit: 1, eigen: 75, zusammen: 45, figur: [0, 1, 2, 1, 3, 2], bassSchlicht: "bass",
+      stimmen: [{ key: "Gitarre links", i: "gitarre", laenge: 6, schlaege: 3, lage: [50, 67], pan: -0.55 }, { key: "Gitarre rechts", i: "gitarre", laenge: 10, schlaege: 4, lage: [57, 74], pan: 0.55 }, { key: "Snare", i: "snare", laenge: 16, schlaege: 5 }],
+      text: "Zwei Gitarren links und rechts mit eigenen Zyklen (6 und 10 Sechzehntel), dazu die Snare mit Ghost-Stufen als dritte Stimme; jede behält ihre Figur, sie treffen sich alle vier Takte (4/4, D dorisch, 92 BPM; Eigenständigkeit 75, Zusammengehörigkeit 45)" },
+    { key: "riff-im-elfer", art: "verzahnt", taktart: "11/8", modus: "dorisch", zentrum: 0, bpm: 88, einheit: 2, eigen: 55, zusammen: 65, figur: [0, 0, 2, 1, 3, 0, 2],
+      stimmen: [{ key: "Lead rau", i: "rau", laenge: 11, schlaege: 5, lage: [43, 60] }, { key: "Klavier", i: "upright", laenge: 4, schlaege: 2, lage: [60, 79], pan: 0.25 }, { key: "Bass", i: "filz", laenge: 11, schlaege: 4, lage: [31, 45] }],
+      text: "Riff im Elfer: Lead «rau» und Bass «Filz tief» verzahnen sich unten, das Upright wirft oben im Vierer-Zyklus ein (11/8, C dorisch, 88 BPM; Eigenständigkeit 55, Zusammengehörigkeit 65)" },
+    { key: "vier-dicht", art: "verzahnt", taktart: "12/8", modus: "lydisch", zentrum: 7, bpm: 66, einheit: 2, eigen: 25, zusammen: 95, figur: [0, 2, 4, 1, 3, 2, 0, 3],
+      stimmen: [{ key: "Flügel", i: "fluegel", laenge: 12, schlaege: 4, lage: [60, 81], pan: 0.2 }, { key: "Lead hohl", i: "hohl", laenge: 9, schlaege: 3, lage: [67, 86], pan: -0.15 }, { key: "Gitarre", i: "gitarre", laenge: 6, schlaege: 3, lage: [52, 69], pan: -0.4 }, { key: "Bass", i: "bass", laenge: 12, schlaege: 3, lage: [33, 47] }],
+      text: "Vier Stimmen, dicht verzahnt: Flügel, Lead «hohl», Gitarre gedämpft und Bass reichen sich eine Linie weiter, kaum ein Ton fällt doppelt (12/8, G lydisch, 66 BPM; Eigenständigkeit 25, Zusammengehörigkeit 95)" },
+    { key: "echo-geplant", art: "echo", taktart: "6/8", modus: "mixolydisch", zentrum: 2, bpm: 80, lage: [57, 76], quelle: ["lead@0.1.0", "dunkel", "Röhre"], antwort: ["lead@0.1.0", "dunkel", "fern"], abstand: 3, anzahl: 3, versetzen: [-12, -12, -12], echoLage: [43, 67],
+      text: "Geplante Echos: «Röhre» spielt kurze Phrasen, «fern» wiederholt sie eine Oktave tiefer nach je einer punktierten Achtel; jede Wiederholung rückt auf den Klang, der dann gilt, und lässt aus, wo die Phrase selbst einsetzt (6/8, D mixolydisch, 80 BPM)" },
+    { key: "echo-band", art: "echo", band: true, taktart: "6/8", modus: "mixolydisch", zentrum: 2, bpm: 80, lage: [57, 76], quelle: ["lead@0.1.0", "dunkel", "Röhre"], abstand: 3, wie: "echo-geplant",
+      text: "Zum Vergleich dieselbe Phrase mit dem Bandecho 0.2.0: punktierte Achtel links, Viertel rechts, das Band leiert, das Echo duckt sich unter die Phrase und verwischt mit jeder Wiederholung (6/8, D mixolydisch, 80 BPM)" },
+    { key: "echo-klavier", art: "echo", taktart: "5/4", modus: "phrygisch", zentrum: 4, bpm: 66, lage: [60, 79], quelle: ["klavier@0.1.0", "akustisch", "Upright"], antwort: ["lead@0.1.0", "bogen", "Glas"], abstand: 6, anzahl: 3, abfall: 0.7, versetzen: [12, 12, 12], echoLage: [69, 93], kuerzen: 1.25,
+      text: "Das Klavier spielt Einzeltöne, der gestrichene Lead «Glas» spielt die Echos eine Oktave höher, jedes drei Achtel später und länger als das vorige: ein Echo, das anschwillt statt zu verklingen (5/4, E phrygisch, 66 BPM)" },
+  ];
+  const phrasen = {};
+  for (const [k, pr] of PROBEN.entries()) {
+    const TK = 8, a = ME.taktartLesen(pr.taktart), n = ME.schritte(a), anf = ME.gruppenAnfaenge(a), sd = seed * 9000 + (pr.wie ? PROBEN.findIndex((x) => x.key === pr.wie) : k) * 29 + 5;
+    let x0 = sd; const rnd = () => ((x0 = (Math.imul(x0, 1664525) + 1013904223) >>> 0) / 4294967296);
+    const v = H.verlaufErzeugen({ zentrum: pr.zentrum, modus: pr.modus, seed: sd, abschnitte: [{ takte: 4, kurve: "steigt", hoehe: 0.5 }, { takte: 4, kurve: "plateau", hoehe: 0.6 }], bruch: 25, wandel: 40, wiederkehr: 60, statementTakte: 4 });
+    const lagen = H.voicingsFuer(v.ereignisse, "flaeche", { bruch: 25, seed: sd, zentrum: pr.zentrum, modus: pr.modus, stimmen: 4 }).filter((g) => g.midi.length).map((g) => ({ ...g, midi: [...g.midi].sort((x, y) => x - y) }));
+    const bassV = H.voicingsFuer(v.ereignisse, "bass", { bruch: 25, seed: sd, zentrum: pr.zentrum, modus: pr.modus });
+    const lageBei = (t) => lagen.find((g) => t >= g.t - 1e-6 && t < g.t + g.d - 1e-6) ?? lagen.at(-1);
+    const bassBei = (t) => Math.min(...(bassV.find((x) => t >= x.t - 1e-6 && t < x.t + x.d - 1e-6)?.midi ?? [lageBei(t).midi[0] - 24]));
+    const p = PR.neuesProjekt({ rate: RATE }); p.kammerton = 440;
+    const spur = (q, opt, kette = null) => {
+      q = { anzahl: TK + 1, bpm: pr.bpm, taktart: pr.taktart, kammerton: 440, seed: sd, ...q }; const sp = PR.erzeugteSpurDazu(p, q, opt);
+      if (kette) sp.kette.splice(opt.raum ? sp.kette.length - 1 : sp.kette.length, 0, kette);
+      return { id: sp.id, kanaele: spurRechnen(q, RATE).kanaele };
+    };
+    const noteSpur = (e, noten, rolle, k2, opt, kette) => spur({ erzeuger: e[0], stimme: e[1], werte: werteVon(e[0], e[1], e[2]), noten, mensch: { rolle, seed: sd + k2, gemeinsamSeed: sd } }, opt, kette);
+    const spuren = [], hall = { anteil: 34, nachhall: 3 }, eintrag = { datei: `verzahnung-${pr.key}.mp3`, key: pr.key, art: pr.art, text: pr.text, taktart: pr.taktart, bpm: pr.bpm };
+    const st1 = [], st3 = [];
+    for (const g of lagen) { g.midi.slice(0, 3).forEach((m, j) => st1.push({ t: g.t + j * 0.05, d: Math.min(g.d + 0.1, TK + 0.3 - g.t), midi: m, staerke: 0.5 })); st3.push({ t: g.t, d: Math.min(g.d + 0.12, TK + 0.3 - g.t), midi: g.midi[0] - 12, staerke: 0.55, versatz: 30 }); }
+    const zeile = (f) => Array.from({ length: n }, (_, i) => f(i) ?? ".").join(" ");
+    const kreuz = [0, 1].map((v2) => zeile((i) => { const g = anf.indexOf(i); return g === anf.length - 1 || (g === 1 && anf.length > 2) ? (v2 && g === 1 ? "x_" : "x") : null; }));
+    if (pr.art === "verzahnt") {
+      const vt = VZ.verteilen({ taktart: pr.taktart, takte: TK, einheit: pr.einheit, seed: sd, eigen: pr.eigen, zusammen: pr.zusammen, stimmen: pr.stimmen.map((s) => ({ key: s.key, laenge: s.laenge, schlaege: s.schlaege })) });
+      const ton = pr.stimmen.filter((s) => !INST[s.i].drums);
+      const toene = VZ.toeneGeben({ stimmen: Object.fromEntries(ton.map((s) => [s.key, vt.stimmen[s.key]])) }, { klangBei: (t) => lageBei(t).midi, figur: pr.figur, ende: TK, lagen: Object.fromEntries(ton.map((s) => [s.key, s.lage])), laengen: Object.fromEntries(ton.map((s) => [s.key, INST[s.i].lang])), hoechstens: Object.fromEntries(ton.map((s) => [s.key, INST[s.i].hoechstens])) });
+      pr.stimmen.forEach((s, j) => {
+        const I = INST[s.i], opt = { name: `${s.key} · ${I.e[2]}`, typ: I.typ, pegel: I.pegel, pan: s.pan ?? 0, raum: I.raum ?? null };
+        if (I.drums) spuren.push(spur({ erzeuger: I.e[0], stimme: I.e[1], werte: werteVon(...I.e), takte: VZ.alsMuster(vt.stimmen[s.key], pr.taktart, TK), anzahl: TK, swing: 0, versatz: 0, mensch: { rolle: I.rolle, seed: sd + 2, gemeinsamSeed: sd } }, opt));
+        else spuren.push(noteSpur(I.e, toene[s.key], I.rolle, j * 3, opt));
+      });
+      if (pr.bassSchlicht) { const bn = []; for (let b = 0; b < TK; b++) anf.forEach((s, j) => { if (j % 2 === 0) bn.push({ t: b + s / n, d: 0.4, midi: bassBei(b + s / n), staerke: j ? 0.66 : 0.85 }); }); spuren.push(noteSpur(INST[pr.bassSchlicht].e, bn, "bass", 1, { name: "Bass · Schaumstoff", typ: "bass", pegel: -8 })); }
+      spuren.push(noteSpur(["streicher@0.1.0", "ensemble", "warm"], st1, "flaeche", 7, { name: "Streicher · warm", typ: "synth", pegel: -15, raum: hall }));
+      if (!pr.stimmen.some((s) => INST[s.i].drums)) spuren.push(spur({ erzeuger: "drums@0.2.0", stimme: "kreuz", werte: werteVon("drums@0.2.0", "kreuz", "Holz"), takte: kreuz, anzahl: TK, swing: 0, versatz: 0, mensch: { rolle: "snare", seed: sd + 2, gemeinsamSeed: sd } }, { name: "kreuz · Holz", typ: "drums", pegel: -16, pan: -0.1, raum: { anteil: 18, nachhall: 1.5 } }));
+      Object.assign(eintrag, { eigen: pr.eigen, zusammen: pr.zusammen, masse: vt.masse, stimmen: pr.stimmen.map((s) => `${s.key}: ${s.schlaege} Schläge auf ${s.laenge} Pulse, ${vt.stimmen[s.key].length} Töne`),
+        takt1: pr.stimmen.map((s) => `${s.key.padEnd(15)} ${Array.from({ length: vt.pulse }, (_, i) => (vt.stimmen[s.key].some((e) => e.takt === 0 && e.puls === i) ? "x" : ".")).join(" ")}`) });
+      console.log(`${pr.text}\n  Deckung ${vt.masse.deckung}, Überlappung ${vt.masse.ueberlappung}, Treffpunkte ${vt.masse.treffpunkte}\n  ${eintrag.takt1.join("\n  ")}`);
+    } else {
+      // Phrase: in den ungeraden Takten zwei bis vier Töne, in den geraden Raum für die Echos
+      const stufen = H.MODI[pr.modus].stufen, leiter = []; for (let m = pr.lage[0]; m <= pr.lage[1]; m++) if (stufen.includes((((m - pr.zentrum) % 12) + 12) % 12)) leiter.push(m);
+      const zuKlang = (i, t) => { const pk = new Set(lageBei(t).midi.map((m) => m % 12)); for (let d = 0; d < leiter.length; d++) for (const j of [i + d, i - d]) if (leiter[j] != null && pk.has(leiter[j] % 12)) return j; return i; };
+      let nt = phrasen[pr.wie];
+      if (!nt) {
+        nt = []; let idx = Math.floor(leiter.length / 2);
+        for (let b = 0; b < TK; b += 2) anf.forEach((s, j) => {
+          const l = (anf[j + 1] ?? n) - s, t = b + s / n;
+          idx = Math.max(0, Math.min(leiter.length - 1, idx + [-2, -1, 1, 1, 2][Math.floor(rnd() * 5)])); if (j === 0) idx = zuKlang(idx, t);
+          nt.push({ t, d: (l / n) * 0.55, midi: leiter[idx], staerke: j ? 0.72 : 0.86 });
+          if (rnd() < 0.55) { idx = Math.max(0, Math.min(leiter.length - 1, idx + (rnd() < 0.5 ? -1 : 1))); nt.push({ t: b + (s + l - 2) / n, d: (2 / n) * 0.8, midi: leiter[idx], staerke: 0.6 }); }
+        });
+        phrasen[pr.key] = nt;
+      }
+      const abstand = pr.abstand / n, q = pr.quelle, optQ = { name: `${q[1]} · ${q[2]}`, typ: "synth", pegel: -3, raum: { anteil: 26, nachhall: 2.6 } };
+      if (pr.band) {
+        const def = PLUGINS["echo@0.2.0"], zeit = Math.round(abstand * ME.taktSek(pr.bpm, a) * 1000);
+        spuren.push(noteSpur(q, nt, "melodie", 0, optQ, { plugin: "echo@0.2.0", parameter: { ...PL.standardWerte(def), anteil: 55, zeit, rueck: 58, rechts: 133, ducken: 70, leiern: 45, verwischen: 40, dunkel: 2600, duenn: 220 } }));
+        Object.assign(eintrag, { echo: `Echo 0.2.0: ${zeit} ms links, ${Math.round(zeit * 1.33)} ms rechts, Rückkopplung 58 %, Ducken 70, Leiern 45, Verwischen 40` });
+      } else {
+        const echos = EC.echosPlanen(nt, { abstand, anzahl: pr.anzahl, abfall: pr.abfall ?? 0.62, kuerzen: pr.kuerzen ?? 0.9, versetzen: pr.versetzen, klangBei: (t) => lageBei(t).midi, lage: pr.echoLage, belegt: nt.map((x) => x.t), ende: TK });
+        spuren.push(noteSpur(q, nt, pr.quelle[0].startsWith("klavier") ? "tasten" : "melodie", 0, optQ));
+        spuren.push(noteSpur(pr.antwort, echos, "melodie", 5, { name: `Echo · ${pr.antwort[2]}`, typ: "synth", pegel: -5, pan: 0.25, raum: { anteil: 46, nachhall: 3.8 } }));
+        Object.assign(eintrag, { echo: `${echos.length} geplante Echos zu ${nt.length} Tönen, Abstand ${pr.abstand} Sechzehntel, ${nt.length * pr.anzahl - echos.length} ausgelassen (Phrase setzt dort ein oder Ende)`,
+          verlauf: Array.from({ length: TK }, (_, b) => `T${b + 1}: ` + [...nt.map((x) => ({ ...x, e: 0 })), ...echos.map((x) => ({ ...x, e: x.echo }))].filter((x) => Math.floor(x.t + 1e-6) === b).sort((x, y) => x.t - y.t).map((x) => H.midiName(x.midi) + (x.e ? `·${x.e}` : "")).join(" ")) });
+      }
+      const bn = []; for (let b = 0; b < TK; b++) bn.push({ t: b, d: 0.85, midi: bassBei(b), staerke: 0.8 });
+      spuren.push(noteSpur(["streicher@0.1.0", "ensemble", "warm"], st1, "flaeche", 7, { name: "Streicher · warm", typ: "synth", pegel: -12, raum: hall }));
+      spuren.push(noteSpur(["streicher@0.1.0", "ensemble", "tief"], st3, "flaeche", 8, { name: "Celli und Bässe · tief", typ: "synth", pegel: -13, raum: hall }));
+      spuren.push(noteSpur(["bass@0.2.0", "ebass", "Fretless"], bn, "bass", 1, { name: "Bass · Fretless", typ: "bass", pegel: -13 }));
+      spuren.push(spur({ erzeuger: "drums@0.2.0", stimme: "kreuz", werte: werteVon("drums@0.2.0", "kreuz", "Holz"), takte: kreuz, anzahl: TK, swing: 0, versatz: 0, mensch: { rolle: "snare", seed: sd + 2, gemeinsamSeed: sd } }, { name: "kreuz · Holz", typ: "drums", pegel: -19, pan: -0.1, raum: { anteil: 18, nachhall: 1.5 } }));
+      console.log(`${pr.text}\n  ${eintrag.echo}`);
+    }
+    speichern(join(ziel, `verzahnung-${pr.key}.wav`), await mischen(p, spuren));
+    liste.push({ ...eintrag, sekunden: Math.round(TK * ME.taktSek(pr.bpm, a)) });
+  }
+  writeFileSync(join(ziel, "verzahnung.json"), JSON.stringify(liste, null, 1));
+} else console.log("node tools/bienne-hoerproben.mjs harmonik|metrum|tuplets|poly|mensch|gitarre|bass|drums|klavier|streicher|lead|verzahnung <ziel-ordner> [seed]");
