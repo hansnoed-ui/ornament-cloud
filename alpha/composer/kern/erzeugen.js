@@ -140,7 +140,7 @@ export function flaechenSpurRechnen(q, rate, bezug = q.bezug ?? {}) {
 
 // ---------- Noten als Ereignisse (seit Harmonik 0.1.0) ----------
 /**
- * q: { erzeuger, stimme, werte, noten: [{ t (Takte ab 0), d (Takte), midi, staerke }], anzahl, bpm, kammerton, seed }. Für Klänge, die
+ * q: { erzeuger, stimme, werte, noten: [{ t (Takte ab 0), d (Takte), midi, staerke, von? (MIDI der vorigen Note: gebunden, der Ton gleitet von dort) }], anzahl, bpm, kammerton, seed }. Für Klänge, die
  * nicht als Stufen einer Leiter zu schreiben sind (geliehene Akkorde, Medianten, Voicings mit festen Lagen). Jede Note klingt ihren Ausklang
  * zu Ende (mehrstimmig); die Spur ist so lang wie anzahl Takte, was darüber hinausragt, wird abgeschnitten (kein Umlauf an den Anfang).
  */
@@ -151,7 +151,7 @@ export function notenEreignisseRechnen(q, rate) {
   q.noten.forEach((no, k) => {
     const roh = no.t * takt, hu = q.mensch ? mensch(q.mensch, roh) : null;
     const frequenz = kammer * 2 ** ((no.midi - 69) / 12), beginn = roh + ((no.versatz ?? 0) + (hu?.ms ?? 0)) / 1000;
-    const [hl, hr] = st.rechne(werte, rate, { frequenz, dauer: Math.max(0.02, no.d * takt), staerke: (no.staerke ?? 0.8) * (hu?.faktor ?? 1), seed: hash(q.seed ?? 1, k), beginn, bpm: q.bpm });
+    const [hl, hr] = st.rechne(werte, rate, { frequenz, dauer: Math.max(0.02, no.d * takt), staerke: (no.staerke ?? 0.8) * (hu?.faktor ?? 1), seed: hash(q.seed ?? 1, k), beginn, bpm: q.bpm, gleitVon: no.von != null ? kammer * 2 ** ((no.von - 69) / 12) : null });
     const i0 = Math.round(beginn * rate);
     for (let i = 0; i < hl.length; i++) { const j = i0 + i; if (j < 0) continue; if (j >= n) break; L[j] += hl[i]; R[j] += hr[i]; }
   });

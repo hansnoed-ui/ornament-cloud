@@ -1209,3 +1209,53 @@ test("Streicher: jede Stimme und Variante endlich, Pegel plausibel, Varianten ve
   const s1 = spurRechnen(q, 48000), s2 = spurRechnen(q, 48000);
   assert.ok(s1.kanaele[0].every(Number.isFinite)); gleich(s1.kanaele[0], s2.kanaele[0], "Spur reproduzierbar");
 });
+
+// ---------- Lead 0.1.0 (ornament.bienne, Phase 3) ----------
+test("Lead: jede Stimme und Variante endlich, Pegel plausibel, Varianten verschieden, reproduzierbar; dunkel, gleitet gebunden, Bogen schwillt an", async () => {
+  const { stimmeVon: sv } = await c("erzeuger/register.js");
+  const std = (st) => Object.fromEntries(st.parameter.map((p) => [p.key, p.std]));
+  const hoehen = (L) => { let a = 0, d = 0; for (let i = 1; i < L.length; i++) { a += (L[i] - L[i - 1]) ** 2; d += L[i] ** 2; } return a / d; };
+  const rms = (s, a, b) => Math.sqrt(s.slice(Math.round(a * 48000), Math.round(b * 48000)).reduce((x, y) => x + y * y, 0) / ((b - a) * 48000));
+  // Tonhöhe aus den Nulldurchgängen nach oben (der Klang ist dunkel: der Grundton trägt)
+  const hz = (s, a, b) => { let z = 0; for (let i = Math.round(a * 48000) + 1; i < Math.round(b * 48000); i++) if (s[i - 1] < 0 && s[i] >= 0) z++; return z / (b - a); };
+  for (const [k, mind] of [["dunkel", 4], ["bogen", 2]]) {
+    const st = sv("lead@0.1.0", k), klaenge = [];
+    assert.ok(st.varianten.length >= mind, k);
+    for (const v of st.varianten) for (const midi of [45, 62, 76]) {
+      const w = { ...std(st), ...v.werte }, f = 440 * 2 ** ((midi - 69) / 12);
+      const [L, R] = st.rechne(w, 48000, { frequenz: f, dauer: 1.2, staerke: 0.8, seed: 7 });
+      assert.ok(L.every(Number.isFinite) && R.every(Number.isFinite), `${k} ${v.name} ${midi}`);
+      let m = 0; for (const x of L) m = Math.max(m, Math.abs(x));
+      assert.ok(m > 0.3 && m <= 1, `${k} ${v.name} ${midi}: Spitze ${m}`);
+      assert.ok(rms(L, 0.6, 1.1) > 0.1, `${k} ${v.name} ${midi}: der Ton hält`);
+      (klaenge[st.varianten.indexOf(v)] ??= [v.name, []])[1].push(hoehen(L.subarray(28800, 52800)), rms(L, 0, 0.04) / rms(L, 0.6, 1.1));
+      const [L2] = st.rechne(w, 48000, { frequenz: f, dauer: 1.2, staerke: 0.8, seed: 7 });
+      gleich(L, L2, `${k} ${v.name} reproduzierbar`);
+    }
+    for (let i = 0; i < klaenge.length; i++) for (let j = i + 1; j < klaenge.length; j++) {
+      const [a, b] = [klaenge[i][1], klaenge[j][1]];
+      assert.ok(a.some((x, n) => Math.abs(Math.log(x / b[n])) > 0.15), `${k}: ${klaenge[i][0]} ≠ ${klaenge[j][0]}`);
+    }
+  }
+  const du = sv("lead@0.1.0", "dunkel"), w = std(du), o = { frequenz: 220, dauer: 1, seed: 3 };
+  // laut öffnet das Filter; ein tiefer gestelltes Filter ist dunkler
+  const [laut] = du.rechne(w, 48000, { ...o, staerke: 1 }), [leise] = du.rechne(w, 48000, { ...o, staerke: 0.25 });
+  assert.ok(hoehen(laut.slice(2400, 24000)) > 1.2 * hoehen(leise.slice(2400, 24000)), "laut heller als leise");
+  const [zu] = du.rechne({ ...w, filter: 200 }, 48000, { ...o, staerke: 0.8 }), [offen] = du.rechne({ ...w, filter: 2000 }, 48000, { ...o, staerke: 0.8 });
+  assert.ok(hoehen(offen.slice(24000, 43200)) > 3 * hoehen(zu.slice(24000, 43200)), "Filter tief = dunkel");
+  // gebunden: der Ton beginnt bei der vorigen Tonhöhe und kommt an (ohne Vibrato und Wandern gemessen)
+  const gerade = { ...w, vibrato: 0, wandern: 0, gleiten: 200, verstimmt: 0, mischung: 0, unten: 0 };
+  const [gl] = du.rechne(gerade, 48000, { ...o, staerke: 0.8, gleitVon: 330 }), [neu] = du.rechne(gerade, 48000, { ...o, staerke: 0.8 });
+  assert.ok(hz(gl, 0.01, 0.07) > 270 && Math.abs(hz(gl, 0.7, 0.95) - 220) < 6, `gleitet von oben her: ${hz(gl, 0.01, 0.07)} → ${hz(gl, 0.7, 0.95)}`);
+  assert.ok(Math.abs(hz(neu, 0.3, 0.9) - 220) < 5, "neu angesetzt steht auf dem Ton");
+  // gestrichen schwillt an; nach dem Loslassen endet der Ton
+  const bo = sv("lead@0.1.0", "bogen"), [sw] = bo.rechne(std(bo), 48000, { ...o, staerke: 0.8 });
+  assert.ok(rms(sw, 0, 0.05) < 0.4 * rms(sw, 0.5, 0.9), "Bogen schwillt an");
+  assert.ok(rms(laut, 1.3, 1.4) < 0.1 * rms(laut, 0.5, 0.9), "klingt aus");
+  // Spur: «von» erreicht den Erzeuger, ohne «von» bleibt alles wie zuvor; reproduzierbar
+  const q = { erzeuger: "lead@0.1.0", stimme: "dunkel", werte: {}, noten: [{ t: 0, d: 0.25, midi: 57, staerke: 0.7 }, { t: 0.25, d: 0.5, midi: 64, staerke: 0.7, von: 57 }], anzahl: 1, bpm: 120, seed: 4 };
+  const s1 = spurRechnen(q, 48000), s2 = spurRechnen(q, 48000), s3 = spurRechnen({ ...q, noten: q.noten.map(({ von, ...x }) => x) }, 48000);
+  assert.ok(s1.kanaele[0].every(Number.isFinite)); gleich(s1.kanaele[0], s2.kanaele[0], "Spur reproduzierbar");
+  let ab = 0; for (let i = 0; i < s1.kanaele[0].length; i++) ab += (s1.kanaele[0][i] - s3.kanaele[0][i]) ** 2;
+  assert.ok(ab > 1e-3, "gebunden klingt anders als neu angesetzt");
+});
