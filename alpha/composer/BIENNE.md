@@ -14,7 +14,7 @@ synthetisch. Christians eigene Aufnahmen können später über die Klangsammlung
 | 1 | **Harmonik 0.1.0** (`kern/harmonik.js`): Vokabular, Modi, Stimmführung, harmonischer Rhythmus, Spannung, Generator, Voicings für Fläche, Klavier, Gitarre und Bass; dazu `lydisch`/`mixolydisch` in `LEITERN` und Noten als Ereignisse in `erzeugen.js` | fertig |
 | 2 | **Metrum** (`kern/metrum.js`): zentrale Taktlänge `taktSek(tempo, taktart)` statt `240 / bpm`, Taktarten 3/4–12/8, Gruppierungen, echte Tuplets (rationale Zeiten), Polymetrik mit geplanten Treffpunkten, Humanisierung als Profil je Rolle (mit Korrelation) | fertig (a Taktarten, b Tuplets, c Polymetrik, d Humanisierung) |
 | 3 | **Instrumente** als Proben: Gitarre (sechs Saiten auf der Karplus-Strong-Saite), E-Bass und Muted Bass (Bass 0.2.0), Drums 0.2.0 (Ghost-Stufen, Cross-Stick, Besen), Klavier (akustisch, präpariert), Streicherfläche, dunkler Mono-Lead | fertig (a Gitarre, b Bass, c Drums, d Klavier, e Streicher, f Lead) |
-| 4 | **Interlocking** (Verteiler, Eigenständigkeit und Zusammengehörigkeit), **Echo 0.2.0** und Echos als Ereignisse im Plan | gebaut, Urteil offen |
+| 4 | **Interlocking** (Verteiler, Eigenständigkeit und Zusammengehörigkeit), **Echo 0.2.0** und Echos als Ereignisse im Plan | fertig |
 | 5 | **`kern/bienne.js`**: Profil, Ausprägung *Schichtung*, ganzer Track, drei Startwerte, Oberfläche | offen |
 
 Ändert ein gemeinsamer Umbau (etwa die Taktlänge in Phase 2) den Klang alter Projekte, ist das erlaubt (Christian, 10.11.). Es wird
@@ -411,4 +411,6 @@ einer Stimme Musterzeilen für die Drums (Ghost-Stufen nach Betonung).
 - dieselbe Phrase mit dem Bandecho 0.2.0 (Leiern, Ducken, Verwischen, rechts 133 %)
 - Klavier mit Echos vom gestrichenen Lead «Glas», eine Oktave höher, jedes länger als das vorige (5/4, E phrygisch)
 
-Geprüft ist nur Technisches (Tests, −16 LUFS, keine Übersteuerung). Urteil offen.
+Geprüft ist nur Technisches (Tests, −16 LUFS, keine Übersteuerung).
+
+Urteil (1.12., über die Hörseite): gut Riff im Elfer («gute sounds»), vier Stimmen dicht («gute klänge»), Bandecho 0.2.0 («spannender als das vorher»); geht drei im Siebener («pianino halt wieder etwas synthie fiipsig»), zwei Gitarren und Snare, geplante Echos («gute flächen, etwas künstlliche melodie»); keine weg. Klavier mit Echo vom Lead und die Frage «welches Echo» ohne Urteil.
