@@ -636,4 +636,82 @@ if (modus === "harmonik") {
     liste.push({ datei: `${name}.mp3`, ...pr, variante: erste ?? pr.variante, sekunden: Math.round(TK * ME.taktSek(pr.bpm, a)), lagen: lagen.map((g) => `T${Math.floor(g.t) + 1} ${g.art ?? ""}: ${g.midi.map(H.midiName).join(" ")}`) });
   }
   writeFileSync(join(ziel, "streicher.json"), JSON.stringify(liste, null, 1));
-} else console.log("node tools/bienne-hoerproben.mjs harmonik|metrum|tuplets|poly|mensch|gitarre|bass|drums|klavier|streicher <ziel-ordner> [seed]");
+} else if (modus === "lead") {
+  // Phase 3, Schritt f: Lead 0.1.0. Sechs Proben, jede mit eigener Melodie, Taktart, Tempo, Modus, Variante und Startwert. Die Melodie
+  // entsteht aus einem Motiv (Rhythmus aus Zellen je Gruppe, Tonschritte in der Leiter, selten ein Sprung mit Gegenbewegung), das über
+  // acht Takte wiederkehrt und sich wandelt: A · A′ · B · A″ · A · Sequenz · B′ · Schluss. Auf Gruppenanfängen zieht es die Linie zu
+  // Tönen des Klangs. Gebundene Töne gleiten («von»). Begleitung: Streicher warm und tief, Bass und Drums mit Urteil «gut», alles leise.
+  const ME = await imp("composer/kern/metrum.js");
+  mkdirSync(ziel, { recursive: true });
+  const liste = [];
+  const PROBEN = [
+    { key: "roehre-linie", stimme: "dunkel", variante: "Röhre", taktart: "4/4", modus: "dorisch", zentrum: 2, bpm: 76, lage: [57, 76], dichte: 0.6, sprung: 0.18, gebunden: 0.6, lang: 0.3, bass: ["ebass", "Fretless"], drums: "kreuz",
+      text: "Lead dunkel «Röhre»: singende Linie in der Mittellage, meist Schritte, gebunden mit Gleiten (4/4, D dorisch, 76 BPM)" },
+    { key: "hohl-sieben", stimme: "dunkel", variante: "hohl", taktart: "7/8", modus: "aeolisch", zentrum: 9, bpm: 104, lage: [60, 81], dichte: 0.8, sprung: 0.25, gebunden: 0.3, lang: 0.1, bass: ["gedaempft", "Filz tief"], drums: "fell",
+      text: "Lead dunkel «hohl»: kurze, bewegte Motive gegen den Siebener, abgesetzt gespielt (7/8, A äolisch, 104 BPM)" },
+    { key: "bogen-singend", stimme: "bogen", variante: "singend", taktart: "12/8", modus: "lydisch", zentrum: 7, bpm: 60, lage: [62, 84], dichte: 0.35, sprung: 0.35, gebunden: 0.85, lang: 0.6, bass: ["ebass", "Fretless"], drums: "kreuz",
+      text: "Lead gestrichen «singend»: lange Töne, die anschwellen, weite Sprünge mit Gegenbewegung, fast alles gebunden (12/8, G lydisch, 60 BPM)" },
+    { key: "rau-riff", stimme: "dunkel", variante: "rau", taktart: "11/8", modus: "dorisch", zentrum: 0, bpm: 88, lage: [45, 64], dichte: 0.75, sprung: 0.3, gebunden: 0.25, lang: 0.05, riff: true, bass: ["gedaempft", "Filz tief"], drums: "fell",
+      text: "Lead dunkel «rau»: tiefes Riff auf den Gruppen 3+3+3+2, das Motiv bleibt und wandert mit den Klängen (11/8, C dorisch, 88 BPM)" },
+    { key: "glas-hoch", stimme: "bogen", variante: "Glas", taktart: "5/4", modus: "phrygisch", zentrum: 4, bpm: 66, lage: [69, 91], dichte: 0.3, sprung: 0.3, gebunden: 0.7, lang: 0.5, bass: ["ebass", "Fretless"], drums: "kreuz",
+      text: "Lead gestrichen «Glas»: wenige hohe Töne mit viel Raum dazwischen (5/4, E phrygisch, 66 BPM)" },
+    { key: "fern-antwort", stimme: "dunkel", variante: "fern", taktart: "6/8", modus: "mixolydisch", zentrum: 2, bpm: 80, lage: [55, 79], dichte: 0.95, sprung: 0.22, gebunden: 0.5, lang: 0.12, antwort: true, bass: ["gedaempft", "Schaumstoff"], drums: "fell",
+      text: "Frage und Antwort: «Röhre» fragt in den ungeraden Takten, «fern» antwortet in den geraden eine Oktave tiefer aus dem Raum (6/8, D mixolydisch, 80 BPM)" },
+  ];
+  for (const [k, pr] of PROBEN.entries()) {
+    const TK = 8, a = ME.taktartLesen(pr.taktart), n = ME.schritte(a), anf = ME.gruppenAnfaenge(a), sd = seed * 7000 + k * 23 + 11;
+    let x0 = sd; const rnd = () => ((x0 = (Math.imul(x0, 1664525) + 1013904223) >>> 0) / 4294967296);
+    const v = H.verlaufErzeugen({ zentrum: pr.zentrum, modus: pr.modus, seed: sd, abschnitte: [{ takte: 4, kurve: "steigt", hoehe: 0.5 }, { takte: 4, kurve: "plateau", hoehe: 0.6 }], bruch: 25, wandel: 40, wiederkehr: 55, statementTakte: 4 });
+    const lagen = H.voicingsFuer(v.ereignisse, "flaeche", { bruch: 25, seed: sd, zentrum: pr.zentrum, modus: pr.modus, stimmen: 4 }).filter((g) => g.midi.length).map((g) => ({ ...g, midi: [...g.midi].sort((x, y) => x - y) }));
+    const bassV = H.voicingsFuer(v.ereignisse, "bass", { bruch: 25, seed: sd, zentrum: pr.zentrum, modus: pr.modus });
+    const lageBei = (t) => lagen.find((g) => t >= g.t - 1e-6 && t < g.t + g.d - 1e-6) ?? lagen.at(-1);
+    // Leiter als Töne in der Lage; die Linie geht in Stufen dieser Liste
+    const stufen = H.MODI[pr.modus].stufen, leiter = []; for (let m = pr.lage[0]; m <= pr.lage[1]; m++) if (stufen.includes((((m - pr.zentrum) % 12) + 12) % 12)) leiter.push(m);
+    const zuKlang = (i, t) => { const pk = new Set(lageBei(t).midi.map((m) => m % 12)); for (let d = 0; d < leiter.length; d++) for (const j of [i + d, i - d]) if (leiter[j] != null && pk.has(leiter[j] % 12)) return j; return i; };
+    // Rhythmus: je Gruppe eine Zelle (Dauern in Schritten, negativ = Pause)
+    const zelle = (l) => { const r = rnd(); if (rnd() > pr.dichte + 0.25) return [-l]; if (rnd() < pr.lang) return [l]; if (l === 2) return r < 0.5 ? [2] : [1, 1]; if (l === 3) return r < 0.3 ? [3] : r < 0.6 ? [2, 1] : r < 0.8 ? [1, 2] : [1, 1, 1]; if (l === 4) return r < 0.25 ? [3, 1] : r < 0.5 ? [2, 2] : r < 0.7 ? [-1, 1, 2] : r < 0.85 ? [2, 1, 1] : [1, 1, 2]; return r < 0.5 ? [4, l - 4] : [3, l - 3]; };
+    const motiv = () => { const m = []; let letzter = 0; anf.forEach((s, j) => { const l = (anf[j + 1] ?? n) - s; let pos = s; for (const d of zelle(l)) { if (d > 0) { const sp = rnd() < pr.sprung ? (rnd() < 0.5 ? -1 : 1) * (2 + Math.floor(rnd() * 3)) : letzter > 1 ? -1 : letzter < -1 ? 1 : rnd() < 0.5 ? -1 : 1; m.push({ pos, len: d, delta: sp, anfang: pos === s }); letzter = sp; } pos += Math.abs(d); } }); if (!m.length) m.push({ pos: 0, len: Math.min(n, 4), delta: 0, anfang: true }); return m; };
+    const wandel = (m) => m.map((x, i) => (i === m.length - 1 || rnd() < 0.25 ? { ...x, delta: x.delta + (rnd() < 0.5 ? 1 : -1) } : { ...x }));
+    const A = motiv(), B = motiv(), form = [A, wandel(A), B, wandel(A), A, A.map((x) => ({ ...x })), wandel(B), [{ pos: 0, len: Math.min(n, pr.lang > 0.4 ? n : anf[1] ?? 4), delta: 0, anfang: true, schluss: true }]];
+    const mitte = Math.floor(leiter.length / 2), nt = [], nt2 = [];   // Noten Lead, Noten der antwortenden Stimme
+    let idx = zuKlang(mitte, 0), vorher = null;
+    form.forEach((m, b) => {
+      if (b === 5) idx = Math.min(leiter.length - 1, idx + 2);   // Sequenz: dasselbe Motiv zwei Stufen höher
+      if (b === 2 || b === 6) idx = Math.min(leiter.length - 2, Math.max(idx, mitte + 1));   // B liegt höher
+      if (pr.riff && b < 7) idx = zuKlang(Math.max(0, Math.min(3, idx)), b);   // Riff: beginnt jeden Takt unten beim Klang
+      const zielL = pr.antwort && b % 2 === 1 ? nt2 : nt;
+      m.forEach((x, i) => {
+        const t = b + x.pos / n;
+        idx += idx + x.delta < 0 || idx + x.delta > leiter.length - 1 ? -x.delta : x.delta; idx = Math.max(0, Math.min(leiter.length - 1, idx));   // am Rand der Lage kehrt die Linie um
+        if (x.anfang && rnd() < 0.7 || x.schluss) idx = zuKlang(idx, t);
+        const nae = m[i + 1], luecke = nae ? nae.pos - x.pos - x.len : 99, bind = nae && luecke === 0 && rnd() < pr.gebunden;
+        const midi = leiter[idx] - (zielL === nt2 ? 12 : 0), von = vorher?.bind && vorher.ziel === zielL ? vorher.midi : undefined;
+        zielL.push({ t, d: (x.len / n) * (x.schluss ? 1 : bind ? 1.02 : x.len >= 3 ? 0.88 : 0.72), midi, staerke: Math.min(1, (x.anfang ? 0.82 : 0.66) + (x.pos === 0 ? 0.08 : 0) + rnd() * 0.08 - (x.schluss ? 0.1 : 0)), ...(von != null ? { von } : {}) });
+        vorher = { midi, bind, ziel: zielL };
+      });
+      vorher = null;   // über den Taktstrich wird neu angesetzt
+    });
+    // Begleitung: Streicher liegend (warm und tief), Bass auf den Gruppen, Drums
+    const st1 = [], st3 = [], bn = [];
+    for (const g of lagen) { g.midi.slice(0, 3).forEach((m, j) => st1.push({ t: g.t + j * 0.05, d: Math.min(g.d + 0.1, TK + 0.3 - g.t), midi: m, staerke: 0.5 })); st3.push({ t: g.t, d: Math.min(g.d + 0.12, TK + 0.3 - g.t), midi: g.midi[0] - 12, staerke: 0.55, versatz: 30 }); }
+    for (let b = 0; b < TK; b++) anf.forEach((s, j) => { const t = b + s / n, mm = bassV.find((x) => t >= x.t - 1e-6 && t < x.t + x.d - 1e-6)?.midi ?? []; if (mm.length && !(pr.riff && j % 2)) bn.push({ t, d: (((anf[j + 1] ?? n) - s) / n) * 0.85, midi: Math.min(...mm) + (j === 2 && pr.bass[0] === "gedaempft" ? 7 : 0), staerke: j ? 0.66 : 0.85 }); });
+    const zeile = (f) => Array.from({ length: n }, (_, i) => f(i) ?? ".").join(" ");
+    const drumZeilen = pr.drums === "kreuz"
+      ? [0, 1].map((v2) => zeile((i) => { const g = anf.indexOf(i); return g === anf.length - 1 || (g === 1 && anf.length > 2) ? (v2 && g === 1 ? "x_" : "x") : null; }))
+      : [0, 1].map((v2) => zeile((i) => { const g = anf.indexOf(i); if (g === 1 || (g === 3 && anf.length > 3)) return "x"; if (g === 0) return null; return i % 2 === 1 ? ((i * 7 + v2 * 3) % 5 === 0 ? "g2" : (i * 3 + v2) % 4 === 0 ? "g1" : null) : (i * 5 + v2) % 7 === 0 ? "g3" : null; }));
+    const p = PR.neuesProjekt({ rate: RATE }); p.kammerton = 440;
+    const spur = (q, opt) => { q = { anzahl: TK + 1, bpm: pr.bpm, taktart: pr.taktart, kammerton: 440, seed: sd, ...q }; const sp = PR.erzeugteSpurDazu(p, q, opt); return { id: sp.id, kanaele: spurRechnen(q, RATE).kanaele }; };
+    const hall = { anteil: 36, nachhall: 3.2 }, erste = pr.antwort ? "Röhre" : pr.variante, dv = pr.drums === "kreuz" ? "Holz" : "hoch";
+    const spuren = [spur({ erzeuger: "lead@0.1.0", stimme: pr.stimme, werte: werteVon("lead@0.1.0", pr.stimme, erste), noten: nt, mensch: { rolle: "melodie", seed: sd, gemeinsamSeed: sd } }, { name: `Lead · ${erste}`, typ: "synth", pegel: -3, raum: hall })];
+    if (nt2.length) spuren.push(spur({ erzeuger: "lead@0.1.0", stimme: "dunkel", werte: werteVon("lead@0.1.0", "dunkel", "fern"), noten: nt2, mensch: { rolle: "melodie", seed: sd + 5, gemeinsamSeed: sd } }, { name: "Lead · fern", typ: "synth", pegel: -4, pan: 0.2, raum: { anteil: 48, nachhall: 4 } }));
+    spuren.push(spur({ erzeuger: "streicher@0.1.0", stimme: "ensemble", werte: werteVon("streicher@0.1.0", "ensemble", "warm"), noten: st1, mensch: { rolle: "flaeche", seed: sd + 3, gemeinsamSeed: sd } }, { name: "Streicher · warm", typ: "synth", pegel: -12, raum: hall }));
+    spuren.push(spur({ erzeuger: "streicher@0.1.0", stimme: "ensemble", werte: werteVon("streicher@0.1.0", "ensemble", "tief"), noten: st3, mensch: { rolle: "flaeche", seed: sd + 6, gemeinsamSeed: sd } }, { name: "Celli und Bässe · tief", typ: "synth", pegel: -13, raum: hall }));
+    spuren.push(spur({ erzeuger: "bass@0.2.0", stimme: pr.bass[0], werte: werteVon("bass@0.2.0", pr.bass[0], pr.bass[1]), noten: bn, mensch: { rolle: "bass", seed: sd + 1, gemeinsamSeed: sd } }, { name: `Bass · ${pr.bass[1]}`, typ: "bass", pegel: -12 }));
+    spuren.push(spur({ erzeuger: "drums@0.2.0", stimme: pr.drums, werte: werteVon("drums@0.2.0", pr.drums, dv), takte: drumZeilen, anzahl: TK, swing: 0, versatz: 0, mensch: { rolle: "snare", seed: sd + 2, gemeinsamSeed: sd } }, { name: `${pr.drums} · ${dv}`, typ: "drums", pegel: -17, pan: -0.1, raum: { anteil: 18, nachhall: 1.5 } }));
+    const name = `lead-${pr.key}`, alle = [...nt, ...nt2].sort((x, y) => x.t - y.t);
+    console.log(`${pr.text}: ${nt.length} + ${nt2.length} Töne, davon ${alle.filter((x) => x.von != null).length} gebunden`);
+    speichern(join(ziel, `${name}.wav`), await mischen(p, spuren));
+    liste.push({ datei: `${name}.mp3`, ...pr, sekunden: Math.round(TK * ME.taktSek(pr.bpm, a)), melodie: Array.from({ length: TK }, (_, b) => `T${b + 1}: ` + alle.filter((x) => Math.floor(x.t + 1e-6) === b).map((x) => H.midiName(x.midi) + (x.von != null ? "~" : "")).join(" ")) });
+  }
+  writeFileSync(join(ziel, "lead.json"), JSON.stringify(liste, null, 1));
+} else console.log("node tools/bienne-hoerproben.mjs harmonik|metrum|tuplets|poly|mensch|gitarre|bass|drums|klavier|streicher|lead <ziel-ordner> [seed]");

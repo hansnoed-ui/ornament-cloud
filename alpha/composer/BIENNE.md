@@ -13,7 +13,7 @@ synthetisch. Christians eigene Aufnahmen können später über die Klangsammlung
 |---|---|---|
 | 1 | **Harmonik 0.1.0** (`kern/harmonik.js`): Vokabular, Modi, Stimmführung, harmonischer Rhythmus, Spannung, Generator, Voicings für Fläche, Klavier, Gitarre und Bass; dazu `lydisch`/`mixolydisch` in `LEITERN` und Noten als Ereignisse in `erzeugen.js` | fertig |
 | 2 | **Metrum** (`kern/metrum.js`): zentrale Taktlänge `taktSek(tempo, taktart)` statt `240 / bpm`, Taktarten 3/4–12/8, Gruppierungen, echte Tuplets (rationale Zeiten), Polymetrik mit geplanten Treffpunkten, Humanisierung als Profil je Rolle (mit Korrelation) | fertig (a Taktarten, b Tuplets, c Polymetrik, d Humanisierung) |
-| 3 | **Instrumente** als Proben: Gitarre (sechs Saiten auf der Karplus-Strong-Saite), E-Bass und Muted Bass (Bass 0.2.0), Drums 0.2.0 (Ghost-Stufen, Cross-Stick, Besen), Klavier (akustisch, präpariert), Streicherfläche, dunkler Mono-Lead | a Gitarre, b Bass, c Drums, d Klavier, e Streicher fertig; Lead offen |
+| 3 | **Instrumente** als Proben: Gitarre (sechs Saiten auf der Karplus-Strong-Saite), E-Bass und Muted Bass (Bass 0.2.0), Drums 0.2.0 (Ghost-Stufen, Cross-Stick, Besen), Klavier (akustisch, präpariert), Streicherfläche, dunkler Mono-Lead | a Gitarre, b Bass, c Drums, d Klavier, e Streicher fertig; **f Lead 0.1.0 in Arbeit** (Hörproben, Urteil steht aus) |
 | 4 | **Interlocking** (Verteiler, Eigenständigkeit und Zusammengehörigkeit), **Echo 0.2.0** und Echos als Ereignisse im Plan | offen |
 | 5 | **`kern/bienne.js`**: Profil, Ausprägung *Schichtung*, ganzer Track, drei Startwerte, Oberfläche | offen |
 
@@ -328,3 +328,37 @@ und Ausklang dunkler; die Spielerinnen sitzen weiter auseinander, mit Laufzeitun
 Gemessen an «warm liegend»: Seitenanteil −10,0 → −4,8 dB, Korrelation links/rechts 0,82 → 0,50. Der Anteil unter 160 Hz ist fast
 gleich geblieben (−8,8 → −8,3 dB). Urteil Runde 2 (1.12.): «sie sind gut so». Ein Urteil fürs Ganze, nicht je Probe. Kammer bleibt weg; die Varianten ausserhalb der
 sechs Proben (hell als Fläche, am Steg als gehaltener Klang, Tremolo leise) sind ungehört und bleiben offen.
+
+## Lead 0.1.0 (Phase 3, Schritt f)
+
+`erzeuger/lead-0.1.0.js`: ein dunkler, einstimmiger Melodieklang. Nur Synthese, kein Sample.
+
+- **Schwingung:** Sägezahn und Puls (bandbegrenzt), leicht gegeneinander verstimmt, darunter ein Sinus eine Oktave tiefer. Die
+  Pulsbreite wandert langsam.
+- **Filter:** 24 dB je Oktave, tief angesetzt. Anschlag und Stärke öffnen es; es folgt der Tonhöhe nur zum Teil, hohe Töne bleiben weich.
+- **Führung:** Gebundene Töne gleiten vom vorigen her. Dafür kennt eine Note jetzt `von` (MIDI der vorigen Note); `erzeugen.js` reicht es
+  als `gleitVon` an den Erzeuger. Ohne `von` rechnet alles wie bisher. Neu angesetzte Töne beginnen einen Hauch daneben. Wandern und
+  Vibrato (spät, Tempo und Tiefe schwanken) sind unregelmässig, wie bei den Streichern.
+- **Röhre:** leichte, ungleiche Sättigung nach dem Filter.
+- **Raum:** einmal für die ganze Spur (`nach`): Korpus in den Mitten, Glanz, erste Rückwürfe eines Saals. Lehre aus den Streichern:
+  Tiefe und Breite von Anfang an.
+
+Stimmen:
+
+- **dunkel** mit den Varianten Röhre, hohl (fast nur Rechteck), rau (mehr Röhre und Resonanz) und fern (sehr dunkel, viel Saal)
+- **bogen** (der Ton schwillt an, mit Luft im Ansatz) mit den Varianten singend und Glas
+
+`node tools/bienne-hoerproben.mjs lead <ziel>`: sechs Proben mit eigener Melodie, Taktart, Tempo, Modus und Startwert. Die Melodie
+entsteht aus einem Motiv (Rhythmus aus Zellen je Gruppe, Schritte in der Leiter, selten ein Sprung mit Gegenbewegung), das über acht
+Takte wiederkehrt und sich wandelt (A · A′ · B · A″ · A · Sequenz · B′ · Schluss). Das antwortet auf das Urteil vom 11.11. («die Melodie
+zu langweilig»: drei absteigende Akkordtöne).
+
+- Röhre, singende Linie, gebunden, 4/4, D dorisch
+- hohl, kurze bewegte Motive, 7/8, A äolisch
+- gestrichen singend, lange Töne und weite Sprünge, 12/8, G lydisch
+- rau, tiefes Riff auf 3+3+3+2, 11/8, C dorisch
+- Glas, wenige hohe Töne, 5/4, E phrygisch
+- Frage und Antwort: Röhre fragt, fern antwortet eine Oktave tiefer, 6/8, D mixolydisch
+
+Begleitung leise: Streicher warm und tief (Urteil «gut»), Bass und Drums wie bei den anderen Proben. Geprüft ist nur Technisches (Tests,
+−16 LUFS, keine Übersteuerung). **Gehört hat es noch niemand; das Urteil zu Klang und Melodien steht aus.**
