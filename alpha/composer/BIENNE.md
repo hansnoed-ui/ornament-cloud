@@ -13,7 +13,7 @@ synthetisch. Christians eigene Aufnahmen können später über die Klangsammlung
 |---|---|---|
 | 1 | **Harmonik 0.1.0** (`kern/harmonik.js`): Vokabular, Modi, Stimmführung, harmonischer Rhythmus, Spannung, Generator, Voicings für Fläche, Klavier, Gitarre und Bass; dazu `lydisch`/`mixolydisch` in `LEITERN` und Noten als Ereignisse in `erzeugen.js` | fertig |
 | 2 | **Metrum** (`kern/metrum.js`): zentrale Taktlänge `taktSek(tempo, taktart)` statt `240 / bpm`, Taktarten 3/4–12/8, Gruppierungen, echte Tuplets (rationale Zeiten), Polymetrik mit geplanten Treffpunkten, Humanisierung als Profil je Rolle (mit Korrelation) | fertig (a Taktarten, b Tuplets, c Polymetrik, d Humanisierung) |
-| 3 | **Instrumente** als Proben: Gitarre (sechs Saiten auf der Karplus-Strong-Saite), E-Bass und Muted Bass (Bass 0.2.0), Drums 0.2.0 (Ghost-Stufen, Cross-Stick, Besen), Klavier (akustisch, präpariert), Streicherfläche, dunkler Mono-Lead | a Gitarre, b Bass, c Drums, d Klavier fertig; Streicher, Lead offen |
+| 3 | **Instrumente** als Proben: Gitarre (sechs Saiten auf der Karplus-Strong-Saite), E-Bass und Muted Bass (Bass 0.2.0), Drums 0.2.0 (Ghost-Stufen, Cross-Stick, Besen), Klavier (akustisch, präpariert), Streicherfläche, dunkler Mono-Lead | a Gitarre, b Bass, c Drums, d Klavier, e Streicher fertig; Lead offen |
 | 4 | **Interlocking** (Verteiler, Eigenständigkeit und Zusammengehörigkeit), **Echo 0.2.0** und Echos als Ereignisse im Plan | offen |
 | 5 | **`kern/bienne.js`**: Profil, Ausprägung *Schichtung*, ganzer Track, drei Startwerte, Oberfläche | offen |
 
@@ -285,3 +285,46 @@ leise und gestreut, aus Klängen mit Urteil «gut»: Bass Muted «Schaumstoff»,
 mit Ghost-Stufen oder Cross-Stick «Holz».
 
 Urteil (1.12.), drei Runden am selben Tag: Runde 1 klang nach Orgel und Synthie, präpariert perkussiv weg; Runde 2 «hohe töne noch sehr künstlich»; Runde 3 (Diskant natürlicher): «klavier gut jetzt für den moment». Ein Urteil fürs Ganze, nicht je Probe; die Varianten ausserhalb der fünf Proben (Radiergummi, Papier, Münze, gemischt) sind ungehört und bleiben offen.
+
+## Streicher 0.1.0 (Phase 3, Schritt e)
+
+`erzeuger/streicher-0.1.0.js`: jede Note ein Pult aus mehreren Spielerinnen, jede mit eigener gestrichener Saite (Sägezahn, bandbegrenzt).
+Nur Synthese, kein Sample.
+
+- **Ensemble:** Jede Spielerin greift um ein paar Cent anders und wandert langsam, setzt etwas später ein und sitzt an ihrem Platz im
+  Stereobild. Daraus entsteht der Ensembleklang, kein Chorus-Effekt.
+- **Vibrato:** setzt nach einem Moment ein, je Spielerin in eigenem Tempo und eigener Tiefe; kurze Töne bleiben fast gerade.
+- **Bogen:** «Ansatz» (weich bis schwellend), «Absetzen», «Bogendruck» (leicht = dunkel, fest = hell; laut ist immer heller) und das
+  Rauschen der Bogenhaare. «Strichstelle» von 0 (am Griffbrett, flautando) bis 100 (am Steg, sul ponticello).
+- **Tremolo:** kurze Striche, je Spielerin in eigenem Tempo: die Fläche flirrt, statt zu rattern.
+- **Korpus:** einmal für die ganze Spur (`nach`). Luft- und Deckenresonanzen und der Steghügel um 2,5–3,5 kHz; «Grösse» verschiebt sie
+  von Geige zu Cello. «Dämpfer» (con sordino) nimmt den Steghügel und die Höhen weg.
+- **Saal:** die ersten Rückwürfe eines Saals, links und rechts verschieden und über Kreuz: Tiefe und Breite, bevor der Hall der
+  Mischung dazukommt.
+
+Stimmen:
+
+- **ensemble** mit den Varianten warm (zehn Spielerinnen), tief (Celli und Bässe), hell, Kammer (drei Spielerinnen), Dämpfer, Flautando und am Steg
+- **tremolo** mit den Varianten dicht, am Steg und leise
+
+`node tools/bienne-hoerproben.mjs streicher <ziel>`: sechs Proben, jede mit eigener Spielweise, Taktart, Tempo, Modus und Startwert:
+
+- warm, liegende Klänge, die Stimmen wechseln nacheinander, 4/4, D dorisch
+- drei Stimmen liegen warm, darüber singt eine helle Oberstimme (fünf Spielerinnen), 12/8, A äolisch
+- warm, weit gesetzt (Oberstimme eine Oktave höher), 7/8, G mixolydisch
+- Dämpfer, jeder Klang schwillt aus dem Nichts an und setzt ab, 5/4, E phrygisch
+- Flautando, eine Oktave höher, zwei Stimmen wiegen im Dreier, 6/8, F lydisch
+- Tremolo dicht, ab Takt 5 antwortet oben ein Tremolo am Steg über dem warmen Ensemble, 11/8, C dorisch
+
+Lagen aus `harmonik.js` (Fläche, vier Stimmen), Timing mit dem Profil «flaeche». Ausser beim Flautando liegt unter jeder Probe die
+Variante «tief» eine Oktave unter der tiefsten Stimme. Die Begleitung ist leise, aus Klängen mit Urteil «gut» wie beim Klavier.
+
+Urteil Runde 1 (1.12.): am besten «warm liegend»; Kammer mit kurzen Strichen «geht gar nicht» (**weg**, nicht mehr in den Hörproben);
+zu allen: «könnten noch etwas mehr tiefe und breite haben, sie klingen alle stark nach synthesizer».
+
+Runde 2 (1.12.) darauf: zehn statt sechs Spielerinnen; Tonhöhe, Vibrato und Bogendruck jeder Spielerin wandern unregelmässig statt
+als Sinus; jedes Instrument hat eine eigene Helligkeit und Holzresonanz; der Ton ist steiler gefiltert (24 dB je Oktave) und im Ansatz
+und Ausklang dunkler; die Spielerinnen sitzen weiter auseinander, mit Laufzeitunterschied; neu der Saal und die Variante «tief».
+Gemessen an «warm liegend»: Seitenanteil −10,0 → −4,8 dB, Korrelation links/rechts 0,82 → 0,50. Der Anteil unter 160 Hz ist fast
+gleich geblieben (−8,8 → −8,3 dB). Urteil Runde 2 (1.12.): «sie sind gut so». Ein Urteil fürs Ganze, nicht je Probe. Kammer bleibt weg; die Varianten ausserhalb der
+sechs Proben (hell als Fläche, am Steg als gehaltener Klang, Tremolo leise) sind ungehört und bleiben offen.
