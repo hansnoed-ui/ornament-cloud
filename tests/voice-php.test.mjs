@@ -102,6 +102,7 @@ test("stimme.php: Auftrag geht als workflow_dispatch ans private Repository, Sta
   assert.equal((await schicken({ aktion: "sprechen", text: "", stil: "b" })).status, 400);
   assert.equal((await schicken({ aktion: "sprechen", text: "x".repeat(5001), stil: "b" })).status, 400);
   assert.equal((await schicken({ aktion: "sprechen", text: "Hallo", stil: "z" })).status, 400);
+  assert.equal((await schicken({ aktion: "sprechen", text: "Hallo", stil: "g", sprache: "xx" })).status, 400, "nur de, en, fr, es, it");
   const r = await schicken({ aktion: "sprechen", text: "Ein Ornament ist keine Verzierung.", stil: "g" });
   assert.equal(r.status, 200);
   const id = r.json.id;
@@ -136,7 +137,7 @@ test("stimme.php: Auftrag geht als workflow_dispatch ans private Repository, Sta
   assert.match(mp3.headers.get("content-disposition"), /^inline;/);
 
   const liste = await holen("?liste").then((x) => x.json());
-  assert.deepEqual(liste.auftraege.map((a) => [a.id, a.status, a.stil, a.anfang, a.dauer]), [[id, "fertig", "g", "Ein Ornament ist keine Verzierung.", 12.5]]);
+  assert.deepEqual(liste.auftraege.map((a) => [a.id, a.status, a.stil, a.sprache, a.anfang, a.dauer]), [[id, "fertig", "g", "de", "Ein Ornament ist keine Verzierung.", 12.5]]);
   assert.equal((await holen("?laden=../../stimme")).status, 400, "nur echte Kennungen");
 });
 
@@ -164,6 +165,15 @@ test("stimme.php: derselbe Text zweimal startet nur einen Lauf; Stoppen bricht b
   const dritt = await schicken({ aktion: "sprechen", text: "Fünfter Text.", stil: "b" });
   gh.lauf = { id: 4711, display_title: `Stimme ${dritt.json.id}`, status: "completed", conclusion: "cancelled" };
   assert.equal((await holen(`?auftrag=${dritt.json.id}`).then((x) => x.json())).status, "abgebrochen");
+});
+
+test("stimme.php: andere Sprache geht als Feld «sprache» mit, Deutsch ohne (1. Dezember 2026)", { skip: ohnePhp && "kein php" }, async () => {
+  const r = await schicken({ aktion: "sprechen", text: "A boundary does not lie between finished systems.", stil: "g", sprache: "en" });
+  assert.equal(r.status, 200);
+  assert.deepEqual(gesendet.at(-1).body, { ref: "main", inputs: { id: r.json.id, text: "A boundary does not lie between finished systems.", stil: "g", sprache: "en" } });
+  const de = await schicken({ aktion: "sprechen", text: "A boundary does not lie between finished systems.", stil: "g", sprache: "de" });
+  assert.notEqual(de.json.id, r.json.id, "gleicher Text, andere Sprache: eigener Auftrag");
+  assert.equal(gesendet.at(-1).body.inputs.sprache, undefined, "Deutsch ohne Feld, wie bisher");
 });
 
 test("stimme.php: fehlgeschlagener Lauf wird zu «fehler»; abmelden schliesst die Sitzung", { skip: ohnePhp && "kein php" }, async () => {

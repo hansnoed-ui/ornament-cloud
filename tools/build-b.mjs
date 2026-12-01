@@ -913,7 +913,7 @@ export const FUSS = ${JSON.stringify(fuss)};
      design anpassen?», dann: «nur neues design, nichts frei geben»): weiter nur per Direktlink, noindex, mit Passwort; Ablauf in voice.js und
      stimme.php unverändert. In der Navigation gehört die Seite zum Atelier. ---------- */
   if (istDe) {
-    const STIMME_V = 4;
+    const STIMME_V = 5;
     const body = `
 <section class="stueck-kopf"><div class="spalte">
   <p class="gattung">ornament.studio · Werkzeug im Atelier</p>
@@ -946,6 +946,16 @@ export const FUSS = ${JSON.stringify(fuss)};
         <input type="radio" name="stil" value="g" id="stil-g"><label class="chip" for="stil-g">Ruhig</label>
       </div>
     </fieldset>
+    <fieldset class="sprechweise">
+      <legend class="klein">Sprache des Texts</legend>
+      <div class="chips">
+        <input type="radio" name="sprache" value="de" id="sprache-de" checked><label class="chip" for="sprache-de">Deutsch</label>
+        <input type="radio" name="sprache" value="en" id="sprache-en"><label class="chip" for="sprache-en" lang="en">English</label>
+        <input type="radio" name="sprache" value="fr" id="sprache-fr"><label class="chip" for="sprache-fr" lang="fr">Français</label>
+        <input type="radio" name="sprache" value="es" id="sprache-es"><label class="chip" for="sprache-es" lang="es">Español</label>
+        <input type="radio" name="sprache" value="it" id="sprache-it"><label class="chip" for="sprache-it" lang="it">Italiano</label>
+      </div>
+    </fieldset>
     <div class="reihe-knopf">
       <button class="knopf voll" id="sprechen" type="button">Sprechen</button>
       <span class="klein" id="schaetzung"></span>
@@ -962,6 +972,8 @@ export const FUSS = ${JSON.stringify(fuss)};
     <li>Gerechnet wird in einem privaten Repository bei GitHub. Der Start dauert zwei bis drei Minuten, danach etwa eine Viertelminute Rechnen je Sekunde Sprache. Die Seite darf zu bleiben: die Aufnahme wartet hier.</li>
     <li>Download als WAV (48 kHz, 24 bit, Stereo mit Raum) und MP3 (320 kbit/s). Das Modell selbst spricht mit 24 kHz.</li>
     <li>Fremde Namen und Schreibweisen wie «Orna-ment» kommen aus einem Aussprache-Wörterbuch. Zahlen werden ausgeschrieben, Links weggelassen.</li>
+    <li>Englische Stellen im deutschen Text so markieren: [en: Machines of Loving Grace]. Sie werden englisch gesprochen und eingesetzt (auch fr, es, it).</li>
+    <li>Andere Sprache: den Text schon übersetzt eingeben und oben die Sprache wählen. Die Stimme bleibt meine, mit meinem Klang.</li>
     <li>Jede Aufnahme trägt ein unhörbares Wasserzeichen (Perth), das sie als KI-erzeugt kennzeichnet.</li>
   </ul>
 </div></section>`;

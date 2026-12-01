@@ -667,12 +667,18 @@ Maltherapie-Website zu entwickeln», dann «ok» zum Vorschlag (ein Rechenkern, 
   (kein Wasser, kein Pigment geht unterwegs verloren), dünne Kante verdunstet schneller, darum der dunkle Trockenrand; Pigmente als
   optische Dichte, also Mischung wie Farbe und nicht wie Licht. Ruht, sobald das Blatt trocken ist.
 - **Web: «Nass in Nass»**, Startbild des Malraums (`maltherapie/`, Entwurf, noindex). Tippen, ziehen, «Wasser», acht Pigmente,
-  «Neues Blatt». Stand: **offen**.
+  «Neues Blatt». Live seit 30. November 2026 («Maltherapie live»); Christian: «die Seite ist ein guter Anfang, ich komme darauf
+  zurück». Stand: **verfolgt**.
 - **Video: «Einziehen»** (`src/videos/src/nass/einziehen.mjs`), verdünnte Farbe auf roher Leinwand, zu 7/2. Rinnende Läufe kann
   der Kern nicht (das Wasser wird zum Schleier statt zur Bahn); was trägt: Pfützen, die ineinanderlaufen, und der nasse Hof, der beim
   Trocknen zurückweicht. Stand: **offen**.
 - **Video: «Papier wellt sich»** (`src/videos/src/gpu/papier.py`, Karten aus `src/videos/src/nass/karten.mjs`): Tropfen fallen auf
-  Aquarellpapier im Streiflicht, das Papier wellt sich, wo es nass war, nasse Stellen glänzen. Stand: **offen**.
+  Aquarellpapier im Streiflicht, das Papier wellt sich, wo es nass war, nasse Stellen glänzen. Christian: «noch nicht sehr interessant»; Stand: **ruht**.
+- **Video: «Impasto»** (`src/videos/src/gpu/impasto.py`, `pastos.py`; Christian: «eher Richtung Acryl / Ölfarbe, kräftiger,
+  spektakulärere Kamera, mehr Kunst und Material»): ein Bild entsteht in dicker Farbe, Spachtel und Pinsel sichtbar, das Zeichen als
+  roter Zug, am Ende von oben. Christian: «Pinsel gefällt mir, ist aber zu schnell und hektisch und keine schöne Kamerafahrt.
+  Spachtel kann weg.» Zweite Fassung: nur Pinsel, sechs langsame Züge, geplante Kamerabahn. Dritte («mehr Züge, kürzere Pausen,
+  matter (Acryl)»): 13 Züge, matte Farbe, der Pinsel wechselt die Farbe ausserhalb des Bilds. Stand: **offen**.
 
 ## Nächste Skizzen (Vorschlag)
 

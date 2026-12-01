@@ -51,6 +51,28 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   Bild schwarz. `qc.py pops` (ein Bild) und `freeze` (ab 1,5 s) sehen das nicht. Vor dem Film die Kamerahöhe über alle Bilder
   ausrechnen und nach dem Film die mittlere Helligkeit je Bild prüfen (ffmpeg `signalstats`, YAVG).
 
+- `impasto.py` mit `pastos.py`: «Impasto» (30.11.2026, Christian zu «Papier wellt sich»: «noch nicht sehr interessant. Hier bitte eher
+  Richtung Acryl / Ölfarbe, kräftiger, spektakulärere Kamera, mehr Kunst und Material»). Ein Bild entsteht in dicker Farbe auf grundierter
+  Leinwand: Spachtelgründe, Pinselzüge um die Mitte, das Zeichen r = 0,45 + cos t als ein dicker roter Zug, weisse Tupfer. `pastos.py`
+  rechnet die Farbe als Höhenfeld in numpy (Werkzeug schiebt, füllt, nimmt Farbe auf und gibt sie weiter; Bahnen je Borste, darum
+  Schlieren), probierbar ohne Grafikkarte (`vorschau()`). Blender: Gitter 1200 × 1500 (0,25 mm), Ölglanz, Streiflicht, Spachtel und
+  Pinsel mit 260 biegsamen Haaren, Kamera schräg vor dem Werkzeug, am Ende von oben. `TEILE=3 sh film2.sh impasto.py impasto 990 96`.
+  Lehren: Stempel alle 0,3 mm und nur knapp hinter der Kante, sonst entstehen Perlen; Borstenrillen stetig über die Breite rechnen,
+  sonst wird es Frottee; Kamera vor das Werkzeug, nicht dahinter (sonst steht der Griff im Bild); polierter Stahl spiegelt den dunklen
+  Raum schwarz (Rauheit 0,3).
+  Gerechnet am 30.11.2026 auf einer RTX 4090 SECURE in rund 40 Minuten samt Proben (96 Proben, 990 Bilder, 0.41 Dollar).
+  Christian dazu: «Pinsel gefällt mir, ist aber zu schnell und hektisch und keine schöne Kamerafahrt. Spachtel kann weg.» Darum die
+  zweite Fassung `--fassung pinsel` (jetzt Vorgabe; die erste mit `--fassung alle`): sechs langsame Pinselzüge von 2 bis 8,5 s mit
+  Pausen, das Zeichen in 8,5 s; die Kamera folgt nicht mehr dem Werkzeug, sondern einer geplanten Bahn (je Zug zwei Stützen seitlich
+  vor dem Zug, Catmull-Rom), nur der Blick folgt dem Pinsel weich. 38 s, `TEILE=3 sh film2.sh impasto.py pinsel 1152 96`.
+  Gerechnet am 30.11.2026 in rund 30 Minuten samt Proben (0.40 Dollar).
+  Christian: «mehr Züge, kürzere Pausen, matter (Acryl)», dann «Der ‹magische› Farbwechsel des Pinsels muss nicht gezeigt werden».
+  Dritte Fassung `--fassung acryl` (jetzt Vorgabe): 13 Züge von oben nach unten, Pausen 0,8 s, matte Farbe (Rauheit 0,62, ohne Firnis);
+  eine Kamerastütze je Zug (bei kurzen Pausen sonst hastig); zwischen den Zügen hebt sich der Pinsel 19 cm aus dem Bild und wechselt
+  dort die Farbe, der Blick wartet beim nächsten Ansatz. 44 s, `TEILE=3 sh film2.sh impasto.py acryl 1317 96`.
+  Keine RTX 4090 frei (weder COMMUNITY noch SECURE, auch keine L40S): gerechnet auf einer A40 SECURE (0.59 Dollar/h), rund 2,7 s je Bild;
+  der ganze Film in gut einer Stunde, 0.57 Dollar samt Proben.
+
 - `papier.py`: «Papier wellt sich» (30.11.2026, Christian: «Richtung Papier und Flüssigfarbe, Web und Video»). Tropfen fallen auf
   Aquarellpapier im Streiflicht; Farbe, Wasser und Wellung rechnet der Browser (`src/videos/src/nass/karten.mjs`, derselbe Kern wie das
   Startbild der Maltherapie), Blender legt sie je Bild auf ein Blatt mit 400 × 500 Punkten, das sich wellt, wo es nass war, und glänzt,
@@ -59,6 +81,7 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   dürfen das Papier nie unter die Tischplatte drücken (sonst scheint der Tisch als dunkle Ellipse durch); bei flachem Blick spiegelt
   Wasser stark (Fresnel), ein helles Gegenlicht legt dann einen milchigen Schleier über die Farbe: Umgebung dunkel halten.
   Die Karten: 600 Bilder in rund 7,5 Minuten im Container; hochgeladen als ein Tar (57 MB) in 2,5 Minuten.
+  Gerechnet am 30.11.2026 auf einer RTX 4090 COMMUNITY (0.34 Dollar pro Stunde) in rund 20 Minuten, 96 Proben, 0.16 Dollar samt Proben.
 
 - `schlaufen3.py`: fünf Körper, deren Schatten sich überlagern (Christian: «Mehrere Körper», «gerne mit Verengungen und Erweiterungen»).
   Eine Familie aus dem eigenen Zeichen: das Signet und vier Säulen mit Bäuchen und Hälsen, jede endet in der Schlaufe r = a + cos t mit

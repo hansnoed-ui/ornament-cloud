@@ -28,7 +28,7 @@ function eintrag(a) {
   const kopf = document.createElement("div"); kopf.className = "reihe-knopf";
   const marke = document.createElement("span"); marke.className = `zustand ${a.status}`; marke.textContent = STATUS[a.status] ?? a.status;
   const info = document.createElement("span"); info.className = "klein";
-  info.textContent = `${zeit(a.zeit)} · ${a.stil === "g" ? "ruhig" : "lebhaft"}${a.dauer ? " · " + sek(a.dauer) : ""}`;
+  info.textContent = `${zeit(a.zeit)} · ${a.stil === "g" ? "ruhig" : "lebhaft"}${a.sprache && a.sprache !== "de" ? " · " + a.sprache.toUpperCase() : ""}${a.dauer ? " · " + sek(a.dauer) : ""}`;
   kopf.append(marke, info);
   const anfang = document.createElement("p"); anfang.className = "anfang"; anfang.textContent = a.anfang + (a.anfang.length >= 80 ? " …" : "");
   li.append(kopf, anfang);
@@ -115,7 +115,8 @@ $("datei")?.addEventListener("change", async (e) => {
 $("sprechen")?.addEventListener("click", async () => {
   const knopf = $("sprechen"); knopf.disabled = true;
   const stil = document.querySelector('input[name="stil"]:checked')?.value ?? "b";
-  const r = await schicken({ aktion: "sprechen", text: $("text").value, stil });
+  const sprache = document.querySelector('input[name="sprache"]:checked')?.value ?? "de";
+  const r = await schicken({ aktion: "sprechen", text: $("text").value, stil, sprache });
   if (r.status === 401) return anmelden();
   if (r.status !== 200) { zeige(r.json.fehler ?? "Der Auftrag ging nicht durch.", true); knopf.disabled = false; return; }
   zeige(r.json.doppelt ? "Dieser Text ist schon unterwegs, siehe unten." : `Auftrag ist unterwegs. ${$("schaetzung").textContent}. Du kannst die Seite schliessen.`);
