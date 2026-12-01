@@ -1160,3 +1160,52 @@ test("Klavier: jede Stimme und Variante endlich, Pegel plausibel, Varianten vers
   const s1 = spurRechnen(q, 48000), s2 = spurRechnen(q, 48000);
   assert.ok(s1.kanaele[0].every(Number.isFinite)); gleich(s1.kanaele[0], s2.kanaele[0], "Spur reproduzierbar");
 });
+
+// ---------- Streicher 0.1.0 (ornament.bienne, Phase 3) ----------
+test("Streicher: jede Stimme und Variante endlich, Pegel plausibel, Varianten verschieden, reproduzierbar; Ton hält, setzt ab, Tremolo flirrt", async () => {
+  const { stimmeVon: sv } = await c("erzeuger/register.js");
+  const std = (st) => Object.fromEntries(st.parameter.map((p) => [p.key, p.std]));
+  const hoehen = (L) => { let a = 0, d = 0; for (let i = 1; i < L.length; i++) { a += (L[i] - L[i - 1]) ** 2; d += L[i] ** 2; } return a / d; };
+  const rms = (s, a, b) => Math.sqrt(s.slice(Math.round(a * 48000), Math.round(b * 48000)).reduce((x, y) => x + y * y, 0) / ((b - a) * 48000));
+  for (const [k, mind] of [["ensemble", 6], ["tremolo", 3]]) {
+    const st = sv("streicher@0.1.0", k), klaenge = [];
+    assert.ok(st.varianten.length >= mind, k);
+    for (const v of st.varianten) for (const midi of [48, 64, 79]) {
+      const w = { ...std(st), ...v.werte }, f = 440 * 2 ** ((midi - 69) / 12);
+      const [L, R] = st.rechne(w, 48000, { frequenz: f, dauer: 1.5, staerke: 0.8, seed: 7 });
+      assert.ok(L.every(Number.isFinite) && R.every(Number.isFinite), `${k} ${v.name} ${midi}`);
+      let m = 0; for (const x of L) m = Math.max(m, Math.abs(x)); for (const x of R) m = Math.max(m, Math.abs(x));
+      assert.ok(m > 0.3 && m <= 1, `${k} ${v.name} ${midi}: Spitze ${m}`);
+      assert.ok(rms(L, 0.9, 1.4) > 0.05, `${k} ${v.name} ${midi}: der Ton hält`);
+      assert.ok(rms(L, 0, 0.02) < rms(L, 0.9, 1.4), `${k} ${v.name} ${midi}: weicher Ansatz`);
+      (klaenge[st.varianten.indexOf(v)] ??= [v.name, []])[1].push(hoehen(L.subarray(43200, 67200)), rms(L, 0.05, 0.15) / rms(L, 0.9, 1.4));
+      const [L2] = st.rechne(w, 48000, { frequenz: f, dauer: 1.5, staerke: 0.8, seed: 7 });
+      gleich(L, L2, `${k} ${v.name} reproduzierbar`);
+    }
+    // Varianten unterscheiden sich in Helligkeit oder Ansatz (die Phasen der Spielerinnen sind zufällig: Abtastwerte zu vergleichen sagt nichts)
+    for (let i = 0; i < klaenge.length; i++) for (let j = i + 1; j < klaenge.length; j++) {
+      const [a, b] = [klaenge[i][1], klaenge[j][1]];
+      assert.ok(a.some((x, n) => Math.abs(Math.log(x / b[n])) > 0.18), `${k}: ${klaenge[i][0]} ≠ ${klaenge[j][0]}`);
+    }
+  }
+  const en = sv("streicher@0.1.0", "ensemble"), w = std(en), o = { frequenz: 220, dauer: 1, seed: 3 };
+  // Bogendruck: laut ist heller; am Steg heller als am Griffbrett
+  const [laut] = en.rechne(w, 48000, { ...o, staerke: 1 }), [leise] = en.rechne(w, 48000, { ...o, staerke: 0.25 });
+  assert.ok(hoehen(laut.slice(24000, 43200)) > 1.2 * hoehen(leise.slice(24000, 43200)), "laut heller als leise");
+  const [steg] = en.rechne({ ...w, steg: 100 }, 48000, { ...o, staerke: 0.8 }), [griff] = en.rechne({ ...w, steg: 0 }, 48000, { ...o, staerke: 0.8 });
+  assert.ok(hoehen(steg.slice(24000, 43200)) > 2 * hoehen(griff.slice(24000, 43200)), "am Steg heller als am Griffbrett");
+  // nach dem Absetzen klingt der Ton aus und endet
+  assert.ok(rms(laut, 1.25, 1.4) < 0.25 * rms(laut, 0.6, 0.9) && laut.length < 1.7 * 48000, "setzt ab");
+  // ein langer Ansatz lässt den Ton anschwellen
+  const [schwell] = en.rechne({ ...w, ansatz: 1500 }, 48000, { ...o, dauer: 2, staerke: 0.8 });
+  assert.ok(rms(schwell, 0.1, 0.3) < 0.35 * rms(schwell, 1.6, 1.9), "langer Ansatz schwillt an");
+  // Tremolo: die Hülle schwankt schneller und stärker als im gehaltenen Ton (Solo, damit sich die Striche nicht mitteln)
+  const tr = sv("streicher@0.1.0", "tremolo"), wt = { ...std(tr), pult: 1, tremolo: 100 };
+  const schwankung = (s) => { const b = []; for (let i = 24000; i + 480 <= 43200; i += 480) { let e = 0; for (let j = 0; j < 480; j++) e += s[i + j] ** 2; b.push(Math.sqrt(e / 480)); } const mw = b.reduce((x, y) => x + y) / b.length; return Math.sqrt(b.reduce((x, y) => x + (y - mw) ** 2, 0) / b.length) / mw; };
+  const [flirr] = tr.rechne(wt, 48000, { ...o, staerke: 0.8 }), [glatt] = tr.rechne({ ...wt, tremolo: 0 }, 48000, { ...o, staerke: 0.8 });
+  assert.ok(schwankung(flirr) > 2 * schwankung(glatt) && schwankung(flirr) > 0.2, "Tremolo flirrt");
+  // Spur mit Korpus: endlich, gleich bei gleichem Startwert
+  const q = { erzeuger: "streicher@0.1.0", stimme: "ensemble", werte: {}, noten: [{ t: 0, d: 0.5, midi: 55, staerke: 0.7 }, { t: 0, d: 0.5, midi: 62, staerke: 0.6, versatz: 15 }], anzahl: 1, bpm: 120, seed: 4 };
+  const s1 = spurRechnen(q, 48000), s2 = spurRechnen(q, 48000);
+  assert.ok(s1.kanaele[0].every(Number.isFinite)); gleich(s1.kanaele[0], s2.kanaele[0], "Spur reproduzierbar");
+});
