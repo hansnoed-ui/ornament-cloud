@@ -544,4 +544,99 @@ if (modus === "harmonik") {
     liste.push({ datei: `${name}.mp3`, ...pr, sekunden: Math.round(TK * ME.taktSek(pr.bpm, a)), drumZeilen, griffe: griffe.map((g) => `T${Math.floor(g.t) + 1} ${g.art}: ${g.midi.map(H.midiName).join(" ")}`) });
   }
   writeFileSync(join(ziel, "klavier.json"), JSON.stringify(liste, null, 1));
-} else console.log("node tools/bienne-hoerproben.mjs harmonik|metrum|tuplets|poly|mensch|gitarre|bass|drums|klavier <ziel-ordner> [seed]");
+} else if (modus === "streicher") {
+  // Phase 3, Schritt e: Streicher 0.1.0. Sechs Proben, jede mit eigener Spielweise, Taktart, Tempo, Modus, Variante und Startwert.
+  // Lagen aus harmonik.js (Fläche, vier Stimmen), Timing mit dem Profil «flaeche». Leise Begleitung aus Klängen mit Urteil «gut»:
+  // Bass Muted «Schaumstoff», Muted «Filz tief» oder E-Bass «Fretless»; Drums Snare «hoch» mit Ghost-Stufen oder Cross-Stick «Holz».
+  const ME = await imp("composer/kern/metrum.js");
+  mkdirSync(ziel, { recursive: true });
+  const liste = [];
+  const PROBEN = [
+    { key: "warm-liegend", stimme: "ensemble", variante: "warm", werte: {}, taktart: "4/4", modus: "dorisch", zentrum: 2, bpm: 60, spiel: "liegend", bass: ["ebass", "Fretless"], drums: "kreuz",
+      text: "Ensemble warm: liegende Klänge, die Stimmen wechseln nacheinander (erst unten, dann oben), jeder Ton reicht in den nächsten (4/4, D dorisch, 60 BPM)" },
+    { key: "hell-oberstimme", stimme: "ensemble", variante: "hell", werte: {}, taktart: "12/8", modus: "aeolisch", zentrum: 9, bpm: 66, spiel: "oberstimme", bass: ["gedaempft", "Schaumstoff"], drums: "fell",
+      text: "Ensemble hell: drei Stimmen liegen, die oberste singt eine Linie in punktierten Vierteln durch die Töne des Klangs (12/8, A äolisch, 66 BPM)" },
+    { key: "kammer-puls", stimme: "ensemble", variante: "Kammer", werte: { ansatz: 45, ab: 130 }, taktart: "7/8", modus: "mixolydisch", zentrum: 7, bpm: 108, spiel: "puls", bass: ["gedaempft", "Filz tief"], drums: "kreuz",
+      text: "Kammer, drei Spielerinnen: kurze Striche in Achteln, betont auf den Gruppen 2+2+3, die Mittelstimmen wechseln sich ab (7/8, G mixolydisch, 108 BPM)" },
+    { key: "daempfer-schwellen", stimme: "ensemble", variante: "Dämpfer", werte: { ansatz: 1500 }, taktart: "5/4", modus: "phrygisch", zentrum: 4, bpm: 56, spiel: "schwellen", bass: ["ebass", "Fretless"], drums: "kreuz",
+      text: "mit Dämpfer: jeder Klang schwillt langsam aus dem Nichts an und setzt wieder ab, dazwischen Stille (5/4, E phrygisch, 56 BPM)" },
+    { key: "flautando-hoch", stimme: "ensemble", variante: "Flautando", werte: {}, taktart: "6/8", modus: "lydisch", zentrum: 5, bpm: 72, spiel: "hoch", bass: ["gedaempft", "Schaumstoff"], drums: "fell",
+      text: "Flautando am Griffbrett: die Klänge eine Oktave höher, zwei Stimmen liegen, zwei wiegen im Dreier (6/8, F lydisch, 72 BPM)" },
+    { key: "tremolo-steg", stimme: "tremolo", variante: "dicht", werte: {}, taktart: "11/8", modus: "dorisch", zentrum: 0, bpm: 84, spiel: "tremolo", bass: ["gedaempft", "Filz tief"], drums: "fell", steg: "am Steg",
+      text: "Tremolo: Takte 1–4 dicht, Takte 5–8 antwortet oben ein Tremolo am Steg, unten bleibt das Ensemble warm liegen (11/8, C dorisch, 84 BPM)" },
+  ];
+  for (const [k, pr] of PROBEN.entries()) {
+    const TK = 8, a = ME.taktartLesen(pr.taktart), n = ME.schritte(a), anf = ME.gruppenAnfaenge(a), sd = seed * 5000 + k * 19 + 3, a8 = 2 / n;
+    let x0 = sd; const rnd = () => ((x0 = (Math.imul(x0, 1664525) + 1013904223) >>> 0) / 4294967296);
+    const v = H.verlaufErzeugen({ zentrum: pr.zentrum, modus: pr.modus, seed: sd, abschnitte: [{ takte: 4, kurve: "steigt", hoehe: 0.5 }, { takte: 4, kurve: "plateau", hoehe: 0.6 }], bruch: 25, wandel: 40, wiederkehr: 55, statementTakte: 4 });
+    const lagen = H.voicingsFuer(v.ereignisse, "flaeche", { bruch: 25, seed: sd, zentrum: pr.zentrum, modus: pr.modus, stimmen: 4 }).filter((g) => g.midi.length).map((g) => ({ ...g, midi: [...g.midi].sort((x, y) => x - y) }));
+    const bassV = H.voicingsFuer(v.ereignisse, "bass", { bruch: 25, seed: sd, zentrum: pr.zentrum, modus: pr.modus });
+    const lageBei = (t) => lagen.find((g) => t >= g.t - 1e-6 && t < g.t + g.d - 1e-6) ?? lagen.at(-1);
+    const st1 = [], st2 = [];   // Noten der Hauptstimme und einer zweiten Stimme (andere Variante)
+    const ton = (ziel2, t, d, midi, staerke, versatz = 0) => { if (t < TK) ziel2.push({ t, d: Math.max(0.03, Math.min(d, TK + 0.4 - t)), midi, staerke: Math.min(1, staerke), versatz }); };
+    if (pr.spiel === "liegend") {
+      // jede Stimme wechselt etwas später als die darunter; jeder Ton überlappt den nächsten (Bogenwechsel ohne Loch)
+      for (const g of lagen) g.midi.forEach((m, j) => ton(st1, g.t + j * 0.06, g.d + 0.1, m, 0.62 + (j === g.midi.length - 1 ? 0.1 : 0) - (j === 0 ? 0 : 0.04), rnd() * 20));
+    } else if (pr.spiel === "oberstimme") {
+      for (const g of lagen) g.midi.slice(0, -1).forEach((m, j) => ton(st1, g.t, g.d + 0.06, m, 0.52, j * 18));
+      let vorher = null;
+      for (let b = 0; b < TK; b++) for (let i = 0; i < 4; i++) {
+        const t = b + i * 0.25, g = lageBei(t), kand = [...g.midi.slice(1), ...g.midi.slice(1).map((m) => m + 12)].filter((m) => m >= 64 && m <= 88);
+        if (i === 3 && rnd() < 0.45) continue;   // Atem
+        const m = vorher == null ? kand[Math.floor(kand.length / 2)] : kand.filter((x) => x !== vorher).reduce((x, y) => (Math.abs(y - vorher) + rnd() * 2 < Math.abs(x - vorher) + rnd() * 2 ? y : x));
+        ton(st2, t, i === 2 && rnd() < 0.4 ? 0.5 : 0.27, m, (i === 0 ? 0.78 : 0.62) + rnd() * 0.08); vorher = m;
+      }
+    } else if (pr.spiel === "puls") {
+      for (let b = 0; b < TK; b++) for (let i = 0; i < 7; i++) {
+        const t = b + i * a8, g = lageBei(t), gr = anf.includes(i * 2), m = g.midi;
+        ton(st1, t, a8 * 0.62, m[0], gr ? 0.85 : 0.5 + rnd() * 0.08);
+        ton(st1, t, a8 * 0.62, m[1 + ((i + b) % 2)] ?? m[1], gr ? 0.74 : 0.46 + rnd() * 0.08, 6);
+        if (gr) ton(st1, t, a8 * 1.5, m.at(-1), 0.66, 10);
+      }
+    } else if (pr.spiel === "schwellen") {
+      // je Takt höchstens ein Klang: an, halten, absetzen, dann Stille bis zum nächsten Takt
+      for (let b = 0; b < TK; b++) { const g = lageBei(b), lang = b % 4 === 3 ? 0.9 : 0.62; g.midi.forEach((m, j) => ton(st1, b + j * 0.03, lang, m, 0.5 + 0.06 * j + rnd() * 0.05)); }
+    } else if (pr.spiel === "hoch") {
+      for (const g of lagen) g.midi.slice(0, 2).forEach((m, j) => ton(st1, g.t, g.d + 0.08, m + 12, 0.5, j * 22));
+      for (let b = 0; b < TK; b++) { const g = lageBei(b), o = g.midi.slice(2).map((m) => m + 12); [0, 3].forEach((i, j) => { ton(st1, b + i * a8, 2.6 * a8, o[j % o.length], 0.58 + rnd() * 0.06); ton(st1, b + (i + 2) * a8, 1.1 * a8, o[(j + 1) % o.length], 0.44 + rnd() * 0.06); }); }
+    } else if (pr.spiel === "tremolo") {
+      for (const g of lagen) {
+        if (g.t < 4) g.midi.forEach((m, j) => ton(st1, g.t, Math.min(g.d, 4 - g.t) + 0.04, m, 0.6 + 0.05 * j, j * 12));
+        else { g.midi.slice(0, 2).forEach((m, j) => ton(st2, g.t, g.d + 0.08, m, 0.55, j * 20)); }
+      }
+      // ab Takt 5: oben antwortet das Tremolo am Steg in kurzen Einwürfen auf den Gruppen
+      for (let b = 4; b < TK; b++) anf.forEach((s, j) => { if (j % 2 === b % 2) return; const t = b + s / n, g = lageBei(t), l = ((anf[j + 1] ?? n) - s) / n; g.midi.slice(2).forEach((m, i) => ton(st1, t, l * 0.9, m + 12, 0.7 + rnd() * 0.08, i * 9)); });
+    }
+    // leise Begleitung: Bass auf den Gruppen, Drums je nach Probe
+    const bn = [];
+    for (let b = 0; b < TK; b++) anf.forEach((s, j) => {
+      if ((pr.spiel === "schwellen" || pr.spiel === "liegend") && j) return;
+      const t = b + s / n, mm = bassV.find((x) => t >= x.t - 1e-6 && t < x.t + x.d - 1e-6)?.midi ?? [];
+      if (mm.length) bn.push({ t, d: (pr.spiel === "liegend" ? 0.9 : ((anf[j + 1] ?? n) - s) / n * 0.85), midi: Math.min(...mm) + (j === 2 && pr.bass[0] === "gedaempft" ? 7 : 0), staerke: j ? 0.66 : 0.85 });
+    });
+    const zeile = (f) => Array.from({ length: n }, (_, i) => f(i) ?? ".").join(" ");
+    const drumZeilen = pr.drums === "kreuz"
+      ? [0, 1].map((v2) => zeile((i) => { const g = anf.indexOf(i); return g === anf.length - 1 || (g === 1 && anf.length > 2) ? (v2 && g === 1 ? "x_" : "x") : null; }))
+      : [0, 1].map((v2) => zeile((i) => { const g = anf.indexOf(i); if (g === 1 || (g === 3 && anf.length > 3)) return "x"; if (g === 0) return null; return i % 2 === 1 ? ((i * 7 + v2 * 3) % 5 === 0 ? "g2" : (i * 3 + v2) % 4 === 0 ? "g1" : null) : (i * 5 + v2) % 7 === 0 ? "g3" : null; }));
+    const p = PR.neuesProjekt({ rate: RATE }); p.kammerton = 440;
+    const spur = (q, opt) => { q = { anzahl: TK + 1, bpm: pr.bpm, taktart: pr.taktart, kammerton: 440, seed: sd, ...q }; const sp = PR.erzeugteSpurDazu(p, q, opt); return { id: sp.id, kanaele: spurRechnen(q, RATE).kanaele }; };
+    const hall = { anteil: 30, nachhall: 2.8 };
+    const zweite = pr.spiel === "oberstimme" ? ["ensemble", "Kammer", { pult: 2, vibrato: 22, ansatz: 70 }, "Oberstimme · Kammer"] : ["ensemble", "warm", {}, "Ensemble · warm"];
+    const erste = pr.spiel === "tremolo" ? pr.steg : pr.variante;
+    const spuren = [];
+    if (pr.spiel === "tremolo") {
+      // Takte 1–4 «dicht» (st1 bis Takt 4), ab Takt 5 «am Steg» oben: zwei Spuren mit derselben Stimme, verschiedene Variante
+      spuren.push(spur({ erzeuger: "streicher@0.1.0", stimme: "tremolo", werte: werteVon("streicher@0.1.0", "tremolo", "dicht"), noten: st1.filter((x) => x.t < 4), mensch: { rolle: "flaeche", seed: sd, gemeinsamSeed: sd } }, { name: "Tremolo · dicht", typ: "synth", pegel: -4, raum: hall }));
+      spuren.push(spur({ erzeuger: "streicher@0.1.0", stimme: "tremolo", werte: werteVon("streicher@0.1.0", "tremolo", "am Steg"), noten: st1.filter((x) => x.t >= 4), mensch: { rolle: "flaeche", seed: sd + 4, gemeinsamSeed: sd } }, { name: "Tremolo · am Steg", typ: "synth", pegel: -5, pan: 0.15, raum: hall }));
+    } else spuren.push(spur({ erzeuger: "streicher@0.1.0", stimme: pr.stimme, werte: { ...werteVon("streicher@0.1.0", pr.stimme, pr.variante), ...pr.werte }, noten: st1, mensch: { rolle: "flaeche", seed: sd, gemeinsamSeed: sd } }, { name: `Streicher · ${pr.variante}`, typ: "synth", pegel: -4, raum: hall }));
+    if (st2.length) spuren.push(spur({ erzeuger: "streicher@0.1.0", stimme: zweite[0], werte: { ...werteVon("streicher@0.1.0", zweite[0], zweite[1]), ...zweite[2] }, noten: st2, mensch: { rolle: pr.spiel === "oberstimme" ? "melodie" : "flaeche", seed: sd + 5, gemeinsamSeed: sd } }, { name: zweite[3], typ: "synth", pegel: pr.spiel === "oberstimme" ? -3 : -7, pan: pr.spiel === "oberstimme" ? 0.1 : -0.1, raum: hall }));
+    spuren.push(spur({ erzeuger: "bass@0.2.0", stimme: pr.bass[0], werte: werteVon("bass@0.2.0", pr.bass[0], pr.bass[1]), noten: bn, mensch: { rolle: "bass", seed: sd + 1, gemeinsamSeed: sd } }, { name: `Bass · ${pr.bass[1]}`, typ: "bass", pegel: -13 }));
+    const dv = pr.drums === "kreuz" ? "Holz" : "hoch";
+    if (pr.spiel !== "schwellen") spuren.push(spur({ erzeuger: "drums@0.2.0", stimme: pr.drums, werte: werteVon("drums@0.2.0", pr.drums, dv), takte: drumZeilen, anzahl: TK, swing: 0, versatz: 0, mensch: { rolle: "snare", seed: sd + 2, gemeinsamSeed: sd } }, { name: `${pr.drums} · ${dv}`, typ: "drums", pegel: -18, pan: -0.1, raum: { anteil: 18, nachhall: 1.5 } }));
+    const name = `streicher-${pr.key}`;
+    console.log(`${pr.text}: ${st1.length} + ${st2.length} Töne`);
+    speichern(join(ziel, `${name}.wav`), await mischen(p, spuren));
+    liste.push({ datei: `${name}.mp3`, ...pr, variante: erste ?? pr.variante, sekunden: Math.round(TK * ME.taktSek(pr.bpm, a)), lagen: lagen.map((g) => `T${Math.floor(g.t) + 1} ${g.art ?? ""}: ${g.midi.map(H.midiName).join(" ")}`) });
+  }
+  writeFileSync(join(ziel, "streicher.json"), JSON.stringify(liste, null, 1));
+} else console.log("node tools/bienne-hoerproben.mjs harmonik|metrum|tuplets|poly|mensch|gitarre|bass|drums|klavier|streicher <ziel-ordner> [seed]");
