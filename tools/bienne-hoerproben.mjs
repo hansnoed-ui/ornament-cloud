@@ -513,7 +513,7 @@ if (modus === "harmonik") {
           [3, 4, 5].forEach((i, j) => ton(kl, b + i * a8, 1 - i * a8 + 0.04, rechts[(j + 1) % rechts.length], 0.46 + rnd() * 0.06));
         } else {
           const motiv = [rechts.at(-1), rechts[1] ?? rechts[0], rechts.at(-1), rechts[0], rechts[1] ?? rechts[0], rechts.at(-2) ?? rechts[0]];
-          motiv.forEach((m, i) => { if (i === 2 && b % 4 === 1) return; ton(pp, b + i * a8, a8 * 1.6, m + 12, (i % 3 === 0 ? 0.74 : 0.55) + rnd() * 0.06); });
+          motiv.forEach((m, i) => { if (i === 2 && b % 4 === 1) return; ton(pp, b + i * a8, a8 * 1.6, m, (i % 3 === 0 ? 0.74 : 0.55) + rnd() * 0.06); });
           ton(kl, b, 1.04, links[0], 0.45);
         }
       }

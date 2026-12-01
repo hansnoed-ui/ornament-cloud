@@ -24,6 +24,9 @@ const abk = (t60, rate) => Math.exp(-6.907755 / Math.max(1e-4, t60 * rate));
 /** fester Wert 0–1 je Taste (und Teilton): Präparate hängen an der Taste */
 const taste = (...teile) => hash("klavier", ...teile) / 4294967296;
 
+/** hohe Töne sind am Klavier leiser als mittlere (kurze Saite, wenig Masse): bis −4 dB bei c⁗ */
+const diskantPegel = (f) => 1 - 0.37 * Math.min(1, Math.max(0, (69 + 12 * Math.log2(f / 440) - 72) / 24));
+
 function fertig(L, R, staerke, aus) {
   const m = spitze(L, R) || 1, g = (0.9 * Math.min(1.2, staerke)) / m, n = L.length;
   aus = Math.min(n, aus);
@@ -64,7 +67,8 @@ function saiten(w, rate, o, prep = null) {
   const hell = hart * (0.25 + 0.75 * st ** 1.3);
   const fc = 300 * 2 ** (hell * 5) + f0 * (1 + 5 * hell), kontakt = 0.0007 + 0.0032 * (1 - hell) + 0.002 * (w.moderator / 100);
   // Steifheit, Abklang, Dämpfer
-  const B = (w.steif / 100) * 0.00032 * 2 ** ((midi - 48) / 13);
+  // im Diskant sind die Saiten kurz und steif: dort wächst B schneller (bei c⁗ etwa 0,007)
+  const B = (w.steif / 100) * 0.00032 * 2 ** ((midi - 48) / 13 + Math.max(0, midi - 72) / 24);
   const lage = Math.min(2.2, Math.max(0.09, 2 ** (-(midi - 60) / 16)));
   const t60lang = Math.min(24, w.nachklang * lage), anteilSofort = w.zweistufig / 100, pedal = w.pedal / 100;
   const ohneDaempfer = midi >= 91, tDaempfer = w.daempfer / 1000;
@@ -119,6 +123,9 @@ function saiten(w, rate, o, prep = null) {
   const schlag = summeA * st ** 1.5 * (0.5 + 0.8 * hell) * (1 + Math.max(0, (midi - 60) / 20)) * (1 - 0.5 * (w.moderator / 100));
   const KNOCK = [[72, 0.9, 0.05], [118, 0.6, 0.045], [176, 0.55, 0.04], [262, 0.5, 0.034], [395, 0.42, 0.028], [590, 0.34, 0.022], [880, 0.26, 0.018], [1310, 0.2, 0.014], [1960, 0.14, 0.011], [2900, 0.09, 0.009]];
   moden(stoss, rate, KNOCK.map(([f, a, t60], j) => ({ f: f * (0.92 + 0.16 * taste(km, "knock", j)), a: a * 0.045 * schlag * (j > 4 ? 0.4 + hell : 1), t60, phase: TAU * taste(km, "kp", j) })), { anschlag: 0.0008 + 0.0015 * (1 - hell) });
+  // Diskant: der Hammer trifft eine kurze, harte Saite; ein heller, sehr kurzer Tick (Holz und Filzkern) gehört zum Ton
+  const disk = Math.min(1, Math.max(0, (midi - 70) / 20));
+  if (disk > 0) moden(stoss, rate, [[3900, 0.5, 0.007], [5300, 0.38, 0.006], [7100, 0.25, 0.005], [2600, 0.45, 0.01]].map(([f, a, t60], j) => ({ f: f * (0.94 + 0.12 * taste(km, "tick", j)), a: a * 0.05 * schlag * disk * (0.5 + hell), t60, phase: TAU * taste(km, "tp", j) })), { anschlag: 0.00025 });
   for (let i = 0; i < stoss.length; i++) { L[i] += stoss[i]; R[i] += stoss[i]; }
   // Dämpfer fällt: ein leiser, tiefer Filzton
   if (!ohneDaempfer && pedal < 0.6 && ende < n - Math.round(0.08 * rate)) {
@@ -173,7 +180,7 @@ const akustisch = {
     V("Pianino Filz", "Moderator: Filz vor den Hämmern, gedämpft und nah", { moderator: 80, haerte: 42, steif: 140, schweben: 1.6, nachklang: 6, groesse: 0.72, glanz: 5600, koerper: 62, daempfer: 140 }),
     V("Upright", "kurze, steife Saiten, enger Kasten, mehr Schweben", { haerte: 55, steif: 175, schweben: 2, nachklang: 7, zweistufig: 74, groesse: 0.68, koerper: 66, glanz: 10000 }),
   ],
-  rechne(w, rate, o) { const s = saiten(w, rate, o); return fertig(s.L, s.R, o.staerke ?? 0.8, s.gekappt ? Math.round(0.25 * rate) : 192); },
+  rechne(w, rate, o) { const s = saiten(w, rate, o); return fertig(s.L, s.R, (o.staerke ?? 0.8) * diskantPegel(o.frequenz), s.gekappt ? Math.round(0.25 * rate) : 192); },
   nach(k, rate, w) { return resonanzboden(k, rate, w); },
 };
 
@@ -188,8 +195,9 @@ const PRAEPARATE = {
       return { ...t, f: t.f * (1 + e * Math.min(1, k / 2)), a: t.a * (k === 1 ? 1 - 0.65 * m : 1 + 0.4 * m * taste(Math.round(i.midi), "sa", k)), tl: t.tl * (0.75 + 0.35 * taste(Math.round(i.midi), "st", k)), verstimmt: 1 + 5 * m };
     },
     danach(L, R, rate, i) {
-      const fb = 1500 + 2300 * taste(Math.round(i.midi), "bolzen"), s = new Float32Array(Math.min(L.length, Math.round(1.6 * rate))), a = 0.22 * m;
-      moden(s, rate, [{ f: fb * 0.47, a: a * 0.7, t60: 1.1 }, { f: fb, a, t60: 0.85 }, { f: fb * 2.43, a: a * 0.55, t60: 0.6 }, { f: fb * 3.91, a: a * 0.35, t60: 0.4 }], { anschlag: 0.0004 });
+      // Metall der Schraube: kurz und leise, sonst klingt es nach Synthie-Glocke
+      const fb = 1500 + 2300 * taste(Math.round(i.midi), "bolzen"), s = new Float32Array(Math.min(L.length, Math.round(0.8 * rate))), a = 0.13 * m;
+      moden(s, rate, [{ f: fb * 0.47, a: a * 0.7, t60: 0.5 }, { f: fb, a, t60: 0.4 }, { f: fb * 2.43, a: a * 0.45, t60: 0.25 }, { f: fb * 3.91, a: a * 0.25, t60: 0.15 }], { anschlag: 0.0004 });
       const pk = spitze(L) || 1;
       for (let j = 0; j < s.length; j++) { L[j] += s[j] * pk * 0.9; R[j] += s[j] * pk * 1.05; }
     },
@@ -259,7 +267,7 @@ const praepariert = {
     const frei = taste(midi, "anteil") * 100 >= w.anteil || m <= 0;
     const art = w.praeparat === "gemischt" ? ARTEN[Math.floor(taste(midi, "art") * 4) % 4] : w.praeparat;
     const s = saiten(w, rate, o, frei ? null : (PRAEPARATE[art] ?? PRAEPARATE.schraube)(m));
-    return fertig(s.L, s.R, o.staerke ?? 0.8, s.gekappt ? Math.round(0.2 * rate) : 192);
+    return fertig(s.L, s.R, (o.staerke ?? 0.8) * diskantPegel(o.frequenz), s.gekappt ? Math.round(0.2 * rate) : 192);
   },
   nach(k, rate, w) { return resonanzboden(k, rate, w); },
 };
