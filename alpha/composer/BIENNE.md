@@ -13,7 +13,7 @@ synthetisch. Christians eigene Aufnahmen können später über die Klangsammlung
 |---|---|---|
 | 1 | **Harmonik 0.1.0** (`kern/harmonik.js`): Vokabular, Modi, Stimmführung, harmonischer Rhythmus, Spannung, Generator, Voicings für Fläche, Klavier, Gitarre und Bass; dazu `lydisch`/`mixolydisch` in `LEITERN` und Noten als Ereignisse in `erzeugen.js` | fertig |
 | 2 | **Metrum** (`kern/metrum.js`): zentrale Taktlänge `taktSek(tempo, taktart)` statt `240 / bpm`, Taktarten 3/4–12/8, Gruppierungen, echte Tuplets (rationale Zeiten), Polymetrik mit geplanten Treffpunkten, Humanisierung als Profil je Rolle (mit Korrelation) | fertig (a Taktarten, b Tuplets, c Polymetrik, d Humanisierung) |
-| 3 | **Instrumente** als Proben: Gitarre (sechs Saiten auf der Karplus-Strong-Saite), E-Bass und Muted Bass (Bass 0.2.0), Drums 0.2.0 (Ghost-Stufen, Cross-Stick, Besen), Klavier (akustisch, präpariert), Streicherfläche, dunkler Mono-Lead | a Gitarre, b Bass, c Drums fertig; **d Klavier 0.1.0 in Arbeit**; Streicher, Lead offen |
+| 3 | **Instrumente** als Proben: Gitarre (sechs Saiten auf der Karplus-Strong-Saite), E-Bass und Muted Bass (Bass 0.2.0), Drums 0.2.0 (Ghost-Stufen, Cross-Stick, Besen), Klavier (akustisch, präpariert), Streicherfläche, dunkler Mono-Lead | a Gitarre, b Bass, c Drums, d Klavier fertig; Streicher, Lead offen |
 | 4 | **Interlocking** (Verteiler, Eigenständigkeit und Zusammengehörigkeit), **Echo 0.2.0** und Echos als Ereignisse im Plan | offen |
 | 5 | **`kern/bienne.js`**: Profil, Ausprägung *Schichtung*, ganzer Track, drei Startwerte, Oberfläche | offen |
 
@@ -270,15 +270,18 @@ Stimmen:
 Ein Präparat hängt an der Taste, nicht am Startwert: Dieselbe Taste klingt immer gleich. Akkorde schlägt das Arrangement an, je Ton eine
 Note mit kleinem Versatz.
 
-`node tools/bienne-hoerproben.mjs klavier <ziel>`: sechs Proben, jede mit eigener Spielweise, Taktart, Tempo, Modus und Startwert:
+`node tools/bienne-hoerproben.mjs klavier <ziel>`: fünf Proben, jede mit eigener Spielweise, Taktart, Tempo, Modus und Startwert:
 
 - Akkorde mit Pedal, 4/4, F lydisch
 - Arpeggien, 12/8, D dorisch
 - Minimal-Ostinato, 7/8, A äolisch
 - sparsame Einzeltöne, 5/4, E phrygisch
-- präpariert perkussiv, 11/8, G dorisch
 - akustisch und präpariert im Wechsel, 6/8, D mixolydisch
+
+Die sechste Probe der ersten Runde (präpariert perkussiv, 11/8, G dorisch) ist seit Runde 2 nicht mehr dabei (Urteil «weg»).
 
 Griffe aus `harmonik.js` (Klavier: links Grundton, Quinte oder Oktave, rechts eng), Timing mit dem Profil «tasten». Die Begleitung ist
 leise und gestreut, aus Klängen mit Urteil «gut»: Bass Muted «Schaumstoff», Muted «Filz tief» oder E-Bass «Fretless», dazu Snare «hoch»
 mit Ghost-Stufen oder Cross-Stick «Holz».
+
+Urteil (1.12.), drei Runden am selben Tag: Runde 1 klang nach Orgel und Synthie, präpariert perkussiv weg; Runde 2 «hohe töne noch sehr künstlich»; Runde 3 (Diskant natürlicher): «klavier gut jetzt für den moment». Ein Urteil fürs Ganze, nicht je Probe; die Varianten ausserhalb der fünf Proben (Radiergummi, Papier, Münze, gemischt) sind ungehört und bleiben offen.
