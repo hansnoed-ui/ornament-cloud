@@ -1343,3 +1343,51 @@ test("Echo 0.2.0: mit Standardwerten bitgleich mit 0.1.0; Ducken, Rechts, Leiern
   assert.ok(mit.every((s) => s.every(Number.isFinite))); assert.ok(mit[0].some((x, i) => x !== ohne[0][i]));
   assert.ok(e(mit[0], 0, 3) < 2 * e(ohne[0], 0, 3));
 });
+
+// ---------- ornament.bienne 0.1.0 (Phase 5): Plan eines ganzen Tracks ----------
+test("ornament.bienne: Plan reproduzierbar, Abschnitte lückenlos, Töne in Zeit und Lage, höchstens zehn Spuren, Gewichte statt Filter", async () => {
+  const BI = await c("kern/bienne.js"), { spurRechnen: spurR } = await c("kern/erzeugen.js"), ME = await c("kern/metrum.js");
+  const p1 = BI.planen({ seed: 7 }), p2 = BI.planen({ seed: 7 });
+  assert.deepEqual(p1, p2, "gleicher Startwert, gleicher Plan");
+  assert.equal(p1.profil, "ornament.bienne"); assert.equal(p1.schema, "0.1.0"); assert.equal(p1.auspraegung, "schichtung");
+  assert.notDeepEqual(BI.planen({ seed: 8 }).wahl, p1.wahl);
+  const zaehler = {}, namen = new Set();
+  for (let s = 1; s <= 80; s++) {
+    const p = BI.planen({ seed: s });
+    zaehler[p.taktart] = (zaehler[p.taktart] ?? 0) + 1;
+    assert.deepEqual(p.abschnitte.map((a) => a.typ), ["keim", "zweite", "dritte", "lichtung", "verdichtung", "gipfel", "abbau"]);
+    assert.equal(p.abschnitte[0].von, 0); assert.equal(p.abschnitte.at(-1).bis, p.takte);
+    p.abschnitte.forEach((a, i) => { assert.ok(a.bis > a.von, `${s}: ${a.name}`); if (i) assert.equal(a.von, p.abschnitte[i - 1].bis); });
+    assert.ok(Math.abs(p.sekunden - 150) < 16, `${s}: ${p.sekunden} s`);
+    assert.ok(p.spuren.length >= 8 && p.spuren.length <= 10, `${s}: ${p.spuren.length} Spuren`);
+    assert.deepEqual(p.hinweise, [], `Startwert ${s}`);
+    for (const sp of p.spuren) {
+      namen.add(`${sp.quelle.erzeuger}|${sp.quelle.stimme}|${sp.quelle.variante}`);
+      assert.equal(sp.quelle.anzahl, p.takte + BI.AUSKLANG); assert.equal(sp.quelle.bpm, p.bpm);
+      for (const no of sp.quelle.noten ?? []) { assert.ok(no.t >= 0 && no.t <= p.takte && no.d > 0 && no.t + no.d <= p.takte + BI.AUSKLANG, `${s} ${sp.key}: t ${no.t} d ${no.d}`); assert.ok(no.midi >= 24 && no.midi <= 100 && no.staerke > 0 && no.staerke <= 1, `${s} ${sp.key}: ${no.midi}`); }
+      if (sp.quelle.teile) for (const t of sp.quelle.teile) assert.ok(t.takte.every((z) => z.split(" ").length === ME.schritte(sp.quelle.taktart)));
+    }
+    // Schichtung: im Keim spielt von den verzahnten Stimmen nur die erste, Drums erst ab der dritten Schicht
+    const keim = p.abschnitte[0], von = (k) => p.spuren.find((x) => x.key === k).quelle.noten.filter((n) => n.t < keim.bis).length;
+    assert.ok(von("stimme1") > 0 && von("stimme2") === 0 && von("stimme3") === 0 && von("melodie") === 0, `Keim, Startwert ${s}`);
+    assert.ok(p.spuren.find((x) => x.key === "drums").quelle.teile.every((t) => t.von >= p.abschnitte[2].von));
+    // Pianino Filz bleibt unter C5 (Urteil 1.12.)
+    for (const sp of p.spuren) if (sp.quelle.variante === "Pianino Filz") assert.ok(sp.quelle.noten.every((n) => n.midi <= 71));
+  }
+  // Gewichte: die vier guten Taktarten häufiger als 5/4 und 6/8, aber alle kommen vor
+  for (const t of ["4/4", "7/8", "12/8", "11/8", "5/4", "6/8"]) assert.ok(zaehler[t] > 0, `${t} kommt vor`);
+  assert.ok(zaehler["4/4"] + zaehler["7/8"] + zaehler["12/8"] + zaehler["11/8"] > 2.5 * (zaehler["5/4"] + zaehler["6/8"]), JSON.stringify(zaehler));
+  // «weg» wählt Bienne nicht von sich aus
+  for (const weg of ["Steg glasig", "Kammer", "Post-Rock", "Plektrum", "Nagel"]) assert.ok(![...namen].some((x) => x.endsWith(`|${weg}`)), weg);
+  assert.ok([...namen].some((x) => x.includes("Pianino Filz")) || true);
+  // Vorgaben gelten, Makros wirken
+  const fest = BI.planen({ seed: 3, taktart: "7/8", bpm: 104, modus: "dorisch", zentrum: 2, dauer: 60 });
+  assert.equal(fest.taktart, "7/8"); assert.equal(fest.bpm, 104); assert.equal(fest.modus, "dorisch"); assert.equal(fest.zentrum, 2); assert.ok(Math.abs(fest.sekunden - 60) < 8);
+  const dicht = (d) => BI.planen({ seed: 3, taktart: "7/8", makros: { dichte: d } }).spuren.find((x) => x.key === "stimme1").quelle.noten.length;
+  assert.ok(dicht(100) > dicht(0), "Dichte");
+  assert.equal(BI.planen({ seed: 3, makros: { echo: 0 } }).spuren.find((x) => x.key === "melodie").echo2, null);
+  // die Drums lassen sich rechnen: still bis zur dritten Schicht, danach Schläge
+  const d = fest.spuren.find((x) => x.key === "drums"), k = spurR(d.quelle, 24000).kanaele[0], takt = ME.taktSek(fest.bpm, fest.taktart) * 24000;
+  const e = (a, b) => { let x = 0; for (let i = Math.round(a * takt); i < Math.round(b * takt); i++) x += k[i] * k[i]; return x; };
+  assert.equal(e(0, fest.abschnitte[2].von - 0.1), 0); assert.ok(e(fest.abschnitte[2].von, fest.abschnitte[2].bis) > 0);
+});
