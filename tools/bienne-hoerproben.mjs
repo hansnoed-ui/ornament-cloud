@@ -437,7 +437,7 @@ if (modus === "harmonik") {
   mkdirSync(ziel, { recursive: true });
   const liste = [];
   const PROBEN = [
-    { key: "akkorde-pedal", stimme: "akustisch", variante: "Flügel warm", werte: { pedal: 55 }, taktart: "4/4", modus: "lydisch", zentrum: 5, bpm: 66, spiel: "akkorde", bass: ["ebass", "Fretless"], drums: "kreuz",
+    { key: "akkorde-pedal", stimme: "akustisch", variante: "Flügel warm", werte: { pedal: 35 }, taktart: "4/4", modus: "lydisch", zentrum: 5, bpm: 66, spiel: "akkorde", bass: ["ebass", "Fretless"], drums: "kreuz",
       text: "Flügel warm: Akkorde mit Pedal, leicht gebrochen angeschlagen, rechte Hand auf «zwei und» leise wiederholt; Pedalwechsel mit jedem Klang (4/4, F lydisch, 66 BPM)" },
     { key: "arpeggien", stimme: "akustisch", variante: "Flügel hell", werte: { pedal: 35 }, taktart: "12/8", modus: "dorisch", zentrum: 2, bpm: 72, spiel: "arpeggien", bass: ["gedaempft", "Schaumstoff"], drums: "fell",
       text: "Flügel hell: Arpeggien in Achteln über zwei Oktaven auf und ab, links der Bass je Takt, Pedal je Takt (12/8, D dorisch, 72 BPM)" },

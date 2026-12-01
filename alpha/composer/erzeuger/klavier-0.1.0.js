@@ -36,13 +36,16 @@ function fertig(L, R, staerke, aus) {
  * Ein gedämpfter Schwinger als rotierender Zeiger (zwei Multiplikationen je Achse statt Math.sin): Amplitude a, Abklingzeit t60 bis
  * «ende», danach t60ab (Dämpfer). Beginnt bei null (Sinus), bricht ab, sobald er unter «schwelle» (Amplitude) gefallen ist.
  */
-function schwinger(L, R, rate, f, a, t60, t60ab, ende, gL, gR, schwelle) {
+function schwinger(L, R, rate, f, a, t60, t60ab, ende, gL, gR, schwelle, gleit = 0) {
   if (!a || !(f > 0) || f >= rate * 0.45) return;
-  const w = (TAU * f) / rate, c = Math.cos(w), s = Math.sin(w), r2 = abk(Math.min(t60, t60ab), rate), n = L.length;
+  // gleit: Tonhöhe zu Beginn um diesen Bruchteil höher (Saitenspannung nach hartem Anschlag), fällt in ~60 ms zurück
+  const w = (TAU * f) / rate, r2 = abk(Math.min(t60, t60ab), rate), n = L.length, gk = Math.exp(-64 / (0.06 * rate));
+  let c = Math.cos(w * (1 + gleit)), s = Math.sin(w * (1 + gleit)), g = gleit;
   let r = abk(t60, rate), re = a, im = 0;
   const s2 = schwelle * schwelle;
   for (let i = 0; i < n; i++) {
     if (i === ende) r = r2;
+    if (g && (i & 63) === 0 && i) { g *= gk; if (Math.abs(g) < 1e-6) g = 0; c = Math.cos(w * (1 + g)); s = Math.sin(w * (1 + g)); }
     const x = (re * c - im * s) * r; im = (re * s + im * c) * r; re = x;
     L[i] += im * gL; R[i] += im * gR;
     if ((i & 511) === 0 && re * re + im * im < s2) break;
@@ -77,6 +80,8 @@ function saiten(w, rate, o, prep = null) {
   const fmax = Math.min(rate * 0.45, 15500), N = Math.min(52, Math.floor(fmax / f0)), stelle = 0.117 + 0.012 * taste(Math.round(midi), "stelle");
   const info = { f0, midi, st, dauer, ende, n, rate, B, t60lang, pedal };
   let summeA = 0;
+  // harter Anschlag dehnt die Saite: der Ton beginnt bis ~3 Cent zu hoch (tiefe Saiten mehr)
+  const gleit = 0.0018 * st ** 2 * hart * Math.min(1.5, lage);
   // unhörbar: 80 dB unter dem stärksten Teilton (der Ausklang endet dort, wo man ihn nicht mehr hört)
   const schwelle = 1e-4 / (1 + (f0 / fc) ** 2);
   for (let k = 1; k <= N; k++) {
@@ -84,28 +89,36 @@ function saiten(w, rate, o, prep = null) {
     if (t.f > fmax) break;
     // Hammer: Anschlagstelle (Kamm, nie ganz null: der Hammer ist breit), Neigung 1/n, weicher Tiefpass aus der Härte
     t.a = ((0.22 + 0.78 * Math.abs(Math.sin(Math.PI * k * stelle))) / k ** 0.7) / (1 + (t.f / fc) ** 2);
-    t.tl = t60lang / (1 + (t.f / 1900) ** 1.35);
-    t.tk = Math.max(0.03, t.tl * 0.1);
+    // Verluste in Saite und Luft wachsen mit f²: hohe Teiltöne sind nach Sekundenbruchteilen weg (sonst klingt es nach Orgel)
+    t.tl = 1 / (1 / t60lang + (t.f / 3000) ** 2);
+    t.tk = Math.max(0.03, t.tl * (0.12 + 0.3 * Math.min(1, Math.max(0, (midi - 72) / 24))));
     if (prep?.teilton) { t = prep.teilton(k, t, info); if (!t) continue; }
     if (t.a < 1e-5 || t.f > fmax) continue;
     summeA += t.a;
     const trel = ohneDaempfer ? t.tl : (tDaempfer / (1 + t.f / 2600)) * (1 - pedal) + t.tl * pedal;
+    // der Nachklang trägt fast nur die tiefen Teiltöne; der Rest gehört dem Sofortklang
+    const nachA = (t.a * (1 - anteilSofort) * 0.7) / (1 + 0.4 * (k - 1));
     for (let j = 0; j < chor; j++) {
-      // j = 0: der Sofortklang (alle Saiten gleichphasig), j ≥ 1: der lange Nachklang der verstimmten Saiten
-      const a = j === 0 ? t.a * anteilSofort : (t.a * (1 - anteilSofort)) / (chor - 1);
-      const f = t.f * 2 ** ((verstimmt[j] * t.verstimmt) / 1200), x = lage3[j] * breite * 0.45;
-      schwinger(L, R, rate, f, a, j === 0 ? t.tk : t.tl, j === 0 ? Math.min(t.tk, trel) : trel, ende, (1 - pan) * (1 + x), (1 + pan) * (1 - x), schwelle);
+      // j = 0: der Sofortklang (alle Saiten gleichphasig), j ≥ 1: der lange Nachklang der verstimmten Saiten. Jede Saite schwebt je
+      // Teilton etwas anders (sonst wirkt das Schweben wie ein Chorus-Effekt) und klingt etwas anders lang.
+      const a = j === 0 ? t.a - nachA : (nachA / (chor - 1)) * (0.8 + 0.4 * taste(Math.round(midi), "sa", j, k));
+      const cent = j === 0 ? 0 : verstimmt[j] * (0.6 + 0.8 * taste(Math.round(midi), "v", j, k)) + (taste(Math.round(midi), "w", j, k) - 0.5) * 0.3 * sch;
+      const f = t.f * 2 ** ((cent * t.verstimmt) / 1200), x = lage3[j] * breite * 0.45, tl = t.tl * (0.85 + 0.3 * taste(Math.round(midi), "tl", j, k));
+      schwinger(L, R, rate, f, a, j === 0 ? t.tk : tl, j === 0 ? Math.min(t.tk, trel) : Math.min(tl, trel), ende, (1 - pan) * (1 + x), (1 + pan) * (1 - x), schwelle, gleit);
     }
     // Mitschwingen: mit Pedal regen die tiefen Teiltöne ungedämpfte Saiten an (Zeiger +A lang, −A kurz: schwillt in ~50 ms an)
-    if (pedal > 0 && k <= 6) {
-      const fs = t.f * (1 + (taste(Math.round(midi), "mit", k) - 0.5) * 0.0011), A = t.a * 0.16 * pedal;
+    if (pedal > 0 && k <= 4) {
+      const fs = t.f * (1 + (taste(Math.round(midi), "mit", k) - 0.5) * 0.0011), A = t.a * 0.06 * pedal;
       schwinger(L, R, rate, fs, A, t.tl * 1.4, t.tl * 1.4, n, 1 - 0.5 * breite * 0.3, 1 + 0.5 * breite * 0.3, schwelle);
       schwinger(L, R, rate, fs, -A, 0.11, 0.11, n, 1 - 0.5 * breite * 0.3, 1 + 0.5 * breite * 0.3, schwelle);
     }
   }
-  // Tastenstoss und Hammerkopf: kurz, tief, ohne Rauschen
-  const stoss = new Float32Array(Math.min(n, Math.round(0.12 * rate)));
-  moden(stoss, rate, [{ f: 72 + 30 * taste(Math.round(midi), "bett"), a: 0.05 * summeA * st, t60: 0.05 }, { f: 410, a: 0.012 * summeA * st * hell, t60: 0.025 }], { anschlag: 0.002 });
+  // Anschlag: Tastenstoss, Hammerkopf und der Schlag in Steg und Boden, als dichte Folge kurzer Moden (kein Rauschen). Oben im
+  // Diskant ist dieser Schlag ein grosser Teil des Tons: ohne ihn klingen hohe Töne wie Flöte oder Orgel.
+  const stoss = new Float32Array(Math.min(n, Math.round(0.12 * rate))), km = Math.round(midi);
+  const schlag = summeA * st ** 1.5 * (0.5 + 0.8 * hell) * (1 + Math.max(0, (midi - 60) / 20)) * (1 - 0.5 * (w.moderator / 100));
+  const KNOCK = [[72, 0.9, 0.05], [118, 0.6, 0.045], [176, 0.55, 0.04], [262, 0.5, 0.034], [395, 0.42, 0.028], [590, 0.34, 0.022], [880, 0.26, 0.018], [1310, 0.2, 0.014], [1960, 0.14, 0.011], [2900, 0.09, 0.009]];
+  moden(stoss, rate, KNOCK.map(([f, a, t60], j) => ({ f: f * (0.92 + 0.16 * taste(km, "knock", j)), a: a * 0.045 * schlag * (j > 4 ? 0.4 + hell : 1), t60, phase: TAU * taste(km, "kp", j) })), { anschlag: 0.0008 + 0.0015 * (1 - hell) });
   for (let i = 0; i < stoss.length; i++) { L[i] += stoss[i]; R[i] += stoss[i]; }
   // Dämpfer fällt: ein leiser, tiefer Filzton
   if (!ohneDaempfer && pedal < 0.6 && ende < n - Math.round(0.08 * rate)) {
@@ -156,7 +169,7 @@ const akustisch = {
   parameter: KLAVIER({ haerte: 40, nachklang: 12, groesse: 1.15, glanz: 9500, koerper: 55 }),
   varianten: [
     V("Flügel warm", "weicher Hammer, langer Nachklang, grosser Boden", {}),
-    V("Flügel hell", "harter Hammer, klar und brillant", { haerte: 74, nachklang: 11, zweistufig: 76, glanz: 14500, koerper: 45 }),
+    V("Flügel hell", "harter Hammer, klar und brillant", { haerte: 78, steif: 80, schweben: 0.8, nachklang: 11, zweistufig: 76, glanz: 14500, koerper: 45 }),
     V("Pianino Filz", "Moderator: Filz vor den Hämmern, gedämpft und nah", { moderator: 80, haerte: 42, steif: 140, schweben: 1.6, nachklang: 6, groesse: 0.72, glanz: 5600, koerper: 62, daempfer: 140 }),
     V("Upright", "kurze, steife Saiten, enger Kasten, mehr Schweben", { haerte: 55, steif: 175, schweben: 2, nachklang: 7, zweistufig: 74, groesse: 0.68, koerper: 66, glanz: 10000 }),
   ],
