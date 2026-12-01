@@ -1259,3 +1259,87 @@ test("Lead: jede Stimme und Variante endlich, Pegel plausibel, Varianten verschi
   let ab = 0; for (let i = 0; i < s1.kanaele[0].length; i++) ab += (s1.kanaele[0][i] - s3.kanaele[0][i]) ** 2;
   assert.ok(ab > 1e-3, "gebunden klingt anders als neu angesetzt");
 });
+
+// ---------- Verzahnung, Echos als Ereignisse, Echo 0.2.0 (ornament.bienne, Phase 4) ----------
+test("Verzahnung: reproduzierbar, Regler wirken, Treffpunkte gemeinsam, Töne aus dem Klang in der Lage, Muster für Drums", async () => {
+  const VZ = await c("kern/verzahnung.js");
+  assert.deepEqual(VZ.euklid(3, 8).map(Number), [0, 0, 1, 0, 0, 1, 0, 1]);
+  assert.equal(VZ.euklid(5, 11, 3).filter(Boolean).length, 5);
+  const st = [{ key: "a", laenge: 7, schlaege: 4 }, { key: "b", laenge: 5, schlaege: 2 }, { key: "c", laenge: 7, schlaege: 3 }];
+  const o = { taktart: "7/8", takte: 16, einheit: 2, seed: 4, stimmen: st };
+  const v1 = VZ.verteilen({ ...o, eigen: 40, zusammen: 80 }), v2 = VZ.verteilen({ ...o, eigen: 40, zusammen: 80 });
+  assert.deepEqual(v1, v2, "gleicher Startwert, gleiche Verteilung");
+  assert.notDeepEqual(VZ.verteilen({ ...o, seed: 5, eigen: 40, zusammen: 80 }).stimmen, v1.stimmen);
+  assert.equal(v1.pulse, 7);
+  // über mehrere Startwerte: «zusammen» verzahnt (weniger Überlappung, mehr Deckung), «eigen» lässt die Zellen stehen
+  let dz = 0, de = 0, zellen = 0, gesamt = 0;
+  for (let s = 1; s <= 12; s++) {
+    const z = VZ.verteilen({ ...o, seed: s, eigen: 10, zusammen: 95 }), e = VZ.verteilen({ ...o, seed: s, eigen: 95, zusammen: 0 });
+    dz += z.masse.deckung - e.masse.deckung; de += e.masse.ueberlappung - z.masse.ueberlappung;
+    for (const x of Object.values(z.stimmen).flat()) { assert.ok(x.t >= 0 && x.t < 16 && x.schritt % 2 === 0); }
+    // geplanter Treffpunkt alle vier Takte: alle drei Stimmen auf der Eins
+    for (const b of [0, 4, 8, 12]) for (const k of "abc") assert.ok(z.stimmen[k].some((x) => x.takt === b && x.puls === 0 && x.treff), `Treffpunkt Takt ${b + 1}, Stimme ${k}`);
+    // volle Eigenständigkeit ohne Zusammengehörigkeit: jede Stimme spielt genau ihre Zelle
+    for (const s2 of st) { const zelle = VZ.euklid(s2.schlaege, s2.laenge); gesamt += e.stimmen[s2.key].length; zellen += zelle.filter(Boolean).length; }
+  }
+  assert.ok(dz / 12 > 0.1, `Deckung steigt mit Zusammengehörigkeit (${(dz / 12).toFixed(3)})`);
+  assert.ok(de / 12 > 0.05, `Überlappung sinkt (${(de / 12).toFixed(3)})`);
+  assert.ok(gesamt > 0 && zellen > 0);
+  const klang2 = [50, 53, 57, 60], lagen = { a: [52, 69], b: [64, 84], c: [33, 48] };
+  const tn = VZ.toeneGeben(v1, { klangBei: () => klang2, lagen, ende: 16 }), pk = new Set(klang2.map((m) => m % 12));
+  for (const k of "abc") {
+    assert.equal(tn[k].length, v1.stimmen[k].length);
+    for (const x of tn[k]) { assert.ok(x.midi >= lagen[k][0] && x.midi <= lagen[k][1] && pk.has(x.midi % 12), `${k}: ${x.midi}`); assert.ok(x.d > 0 && x.d <= 1 && x.staerke > 0.3 && x.staerke <= 1); }
+  }
+  const m = VZ.alsMuster(v1.stimmen.a, "7/8", 16);
+  assert.equal(m.length, 16); assert.ok(m.every((z) => z.split(" ").length === 14)); assert.ok(m[0].startsWith("x"));
+  assert.equal(m.join(" ").split(" ").filter((x) => x !== ".").length, v1.stimmen.a.length);
+  assert.throws(() => VZ.verteilen({ taktart: "7/8", einheit: 4, stimmen: st }));
+});
+
+test("Echos als Ereignisse: Abstand und Abfall, folgen dem Klang, weichen aus, enden am Abschnitt", async () => {
+  const EC = await c("kern/echos.js");
+  const noten = [{ t: 0, d: 0.2, midi: 62, staerke: 0.8 }, { t: 0.5, d: 0.2, midi: 65, staerke: 0.8 }];
+  const e = EC.echosPlanen(noten, { abstand: 0.25, anzahl: 3, abfall: 0.5 });
+  // die zweite Note liegt bei 0,5: ihre Echos fallen mit denen der ersten zusammen nur zeitlich, nicht im Ton
+  assert.deepEqual(e.filter((x) => x.quelle === 0).map((x) => [x.t, x.midi, x.echo]), [[0.25, 62, 1], [0.5, 62, 2], [0.75, 62, 3]]);
+  assert.ok(Math.abs(e.find((x) => x.quelle === 0 && x.echo === 2).staerke - 0.2) < 1e-9);
+  assert.ok(e.find((x) => x.echo === 2).d < e.find((x) => x.echo === 1).d);
+  // ausweichen: wo die Phrase selbst einsetzt, fällt das Echo weg; mit «spaeter» rückt es
+  const w = EC.echosPlanen(noten, { abstand: 0.25, anzahl: 3, abfall: 0.5, belegt: [0, 0.5] });
+  assert.ok(!w.some((x) => x.t === 0.5) && w.some((x) => x.t === 0.75 && x.quelle === 0));
+  const sp = EC.echosPlanen(noten, { abstand: 0.25, anzahl: 3, abfall: 0.5, belegt: [0, 0.5], ausweichen: "spaeter", schritt: 0.0625 });
+  assert.ok(sp.some((x) => x.t === 0.5625 && x.quelle === 0));
+  // Klang: bis Takt 0,6 D-Moll, danach E-Dur → das Echo von D rückt auf E oder H
+  const kl = EC.echosPlanen([noten[0]], { abstand: 0.4, anzahl: 2, abfall: 0.7, klangBei: (t) => (t < 0.6 ? [50, 53, 57] : [52, 56, 59]), versetzen: [12, 12], lage: [60, 84] });
+  assert.equal(kl[0].midi, 74); assert.ok([4, 8, 11].includes(kl[1].midi % 12)); assert.ok(kl.every((x) => x.midi >= 60 && x.midi <= 84));
+  // Ende des Abschnitts und leiseste Stärke
+  assert.ok(EC.echosPlanen(noten, { abstand: 0.25, anzahl: 8, abfall: 0.9, ende: 1 }).every((x) => x.t < 1 && x.t + x.d <= 1 + 1e-9));
+  assert.equal(EC.echosPlanen(noten, { abstand: 0.25, anzahl: 8, abfall: 0.3 }).filter((x) => x.quelle === 0).length, 1);
+  assert.equal(EC.echosPlanen(noten, { abstand: 0.25, nur: (_, i) => i === 1 }).every((x) => x.quelle === 1), true);
+});
+
+test("Echo 0.2.0: mit Standardwerten bitgleich mit 0.1.0; Ducken, Rechts, Leiern und Verwischen wirken und bleiben endlich", () => {
+  const alt = PLUGINS["echo@0.1.0"], neu = PLUGINS["echo@0.2.0"];
+  const lauf = (def, werte, q) => { const k = q.map((x) => Float32Array.from(x)), n = k[0].length, i = def.erzeuge(RATE); i.setze(bereinigeWerte(def, werte)); for (let o = 0; o < n; o += BLOCK) i.prozess([k[0].subarray(o), k[1].subarray(o)], Math.min(BLOCK, n - o)); return k; };
+  const q = klang(3);
+  for (const w of [{}, { anteil: 60, zeit: 333, rueck: 70, pingpong: 0 }, { anteil: 100, zeit: 1900, rueck: 90, saettigung: 80 }]) {
+    const a = lauf(alt, w, q), b = lauf(neu, w, q); gleich(b[0], a[0], `links ${JSON.stringify(w)}`); gleich(b[1], a[1], `rechts ${JSON.stringify(w)}`);
+  }
+  gleich(lauf(neu, { anteil: 0, leiern: 80, ducken: 80 }, q)[0], q[0], "Anteil 0");
+  const e = (s, von, bis) => { let x = 0; for (let i = Math.round(von * RATE); i < Math.round(bis * RATE); i++) x += s[i] * s[i]; return x; };
+  // Ducken: ein Ton von 1 s, dann Stille – das Echo ist während des Tons leiser, danach fast gleich laut
+  const n = RATE * 3, ton = [new Float32Array(n), new Float32Array(n)]; for (let i = 0; i < RATE; i++) ton[0][i] = ton[1][i] = 0.5 * Math.sin((2 * Math.PI * 330 * i) / RATE) * (i % 12000 < 4000 ? 1 : 0);
+  const basis = { anteil: 100, zeit: 180, rueck: 50, pingpong: 0 }, frei = lauf(neu, basis, ton), ged = lauf(neu, { ...basis, ducken: 100 }, ton);
+  const nur = (k) => k[0].map((x, i) => x - ton[0][i]);
+  assert.ok(e(nur(ged), 0.1, 0.33) < 0.4 * e(nur(frei), 0.1, 0.33), "Echo während des Tons geduckt");
+  assert.ok(e(nur(ged), 1.4, 2.5) > 0.5 * e(nur(frei), 1.4, 2.5), "Echo in der Pause wieder da");
+  // Rechts: eigene Zeit auf der rechten Seite
+  const imp = [new Float32Array(RATE), new Float32Array(RATE)]; imp[0][0] = imp[1][0] = 1;
+  const r = lauf(neu, { anteil: 100, zeit: 200, rechts: 150, pingpong: 0, dunkel: 16000, duenn: 20, rueck: 0 }, imp), spitze = (s) => { let m = 0, wo = 0; for (let i = 100; i < s.length; i++) if (Math.abs(s[i]) > m) { m = Math.abs(s[i]); wo = i; } return wo / RATE; };
+  assert.ok(Math.abs(spitze(r[0]) - 0.2) < 0.01 && Math.abs(spitze(r[1]) - 0.3) < 0.01, `links ${spitze(r[0])}, rechts ${spitze(r[1])}`);
+  // Leiern und Verwischen: anderes Ergebnis, endlich, nicht lauter als das Doppelte
+  const ohne = lauf(neu, { anteil: 60, rueck: 80 }, q), mit = lauf(neu, { anteil: 60, rueck: 80, leiern: 100, verwischen: 100, ducken: 50, rechts: 133 }, q);
+  assert.ok(mit.every((s) => s.every(Number.isFinite))); assert.ok(mit[0].some((x, i) => x !== ohne[0][i]));
+  assert.ok(e(mit[0], 0, 3) < 2 * e(ohne[0], 0, 3));
+});

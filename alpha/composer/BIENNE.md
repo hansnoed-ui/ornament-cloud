@@ -14,7 +14,7 @@ synthetisch. Christians eigene Aufnahmen können später über die Klangsammlung
 | 1 | **Harmonik 0.1.0** (`kern/harmonik.js`): Vokabular, Modi, Stimmführung, harmonischer Rhythmus, Spannung, Generator, Voicings für Fläche, Klavier, Gitarre und Bass; dazu `lydisch`/`mixolydisch` in `LEITERN` und Noten als Ereignisse in `erzeugen.js` | fertig |
 | 2 | **Metrum** (`kern/metrum.js`): zentrale Taktlänge `taktSek(tempo, taktart)` statt `240 / bpm`, Taktarten 3/4–12/8, Gruppierungen, echte Tuplets (rationale Zeiten), Polymetrik mit geplanten Treffpunkten, Humanisierung als Profil je Rolle (mit Korrelation) | fertig (a Taktarten, b Tuplets, c Polymetrik, d Humanisierung) |
 | 3 | **Instrumente** als Proben: Gitarre (sechs Saiten auf der Karplus-Strong-Saite), E-Bass und Muted Bass (Bass 0.2.0), Drums 0.2.0 (Ghost-Stufen, Cross-Stick, Besen), Klavier (akustisch, präpariert), Streicherfläche, dunkler Mono-Lead | fertig (a Gitarre, b Bass, c Drums, d Klavier, e Streicher, f Lead) |
-| 4 | **Interlocking** (Verteiler, Eigenständigkeit und Zusammengehörigkeit), **Echo 0.2.0** und Echos als Ereignisse im Plan | offen |
+| 4 | **Interlocking** (Verteiler, Eigenständigkeit und Zusammengehörigkeit), **Echo 0.2.0** und Echos als Ereignisse im Plan | gebaut, Urteil offen |
 | 5 | **`kern/bienne.js`**: Profil, Ausprägung *Schichtung*, ganzer Track, drei Startwerte, Oberfläche | offen |
 
 Ändert ein gemeinsamer Umbau (etwa die Taktlänge in Phase 2) den Klang alter Projekte, ist das erlaubt (Christian, 10.11.). Es wird
@@ -364,3 +364,51 @@ Begleitung leise: Streicher warm und tief (Urteil «gut»), Bass und Drums wie b
 −16 LUFS, keine Übersteuerung). 
 
 Urteil (1.12., über die Hörseite): gut hohl (7/8), gestrichen singend (12/8), rau als Riff (11/8), Glas hoch (5/4), Frage und Antwort mit «fern» (6/8); geht Röhre als singende Linie (4/4); keine weg, keine Notizen. Zu den Melodien: «kommt gut».
+
+## Verzahnung 0.1.0, Echos als Ereignisse, Echo 0.2.0 (Phase 4)
+
+**Verteiler** (`kern/verzahnung.js`, nur Ereignisse, kein Klang). `verteilen()` gibt die Pulse eines Takts (Achtel oder Sechzehntel) an
+mehrere Stimmen. Jede Stimme hat eine eigene Zelle: eine Zahl von Schlägen, gleichmässig auf eine eigene Zykluslänge verteilt (Euklid).
+Der Zyklus läuft über die Taktstriche weiter. Zwei Regler ziehen gegeneinander:
+
+- **Eigenständigkeit** (0–100): Fallen zwei Stimmen auf denselben Puls, behalten beide ihre Zelle. Jede bleibt für sich eine erkennbare
+  Figur.
+- **Zusammengehörigkeit** (0–100): Die Stimmen ergänzen sich. Bei einem Zusammenfall spielt nur die, die am längsten gewartet hat;
+  leere Pulse füllt sie ebenfalls. Auf Gruppenanfängen dürfen sie gemeinsam betonen.
+
+Alle `neustart` Takte (Standard 4) ist ein **geplanter Treffpunkt**: alle Zyklen beginnen neu, alle Stimmen spielen die Eins.
+`masse()` sagt, was herauskam: Deckung (Anteil der Pulse mit Ton), Überlappung je Stimmenpaar, Treffpunkte.
+
+`toeneGeben()` legt eine gemeinsame Figur (Stufen im Klang) über alle Ereignisse in der Reihenfolge der Zeit. Jede Stimme spielt ihren
+Ton in der eigenen Lage, nah am vorigen. Zusammen ergeben die Stimmen eine Linie, die keine allein spielt. `alsMuster()` macht aus
+einer Stimme Musterzeilen für die Drums (Ghost-Stufen nach Betonung).
+
+**Echos als Ereignisse** (`kern/echos.js`). `echosPlanen()` macht aus Noten Echo-Noten. Anders als ein Plugin weiss ein geplantes Echo,
+
+- welcher Klang zur Zeit der Wiederholung gilt: es rückt auf den nächsten Ton dieses Klangs,
+- wo andere einsetzen (`belegt`): es fällt dort aus oder rückt um einen Schritt,
+- wo der Abschnitt endet (`ende`): danach kommt keines mehr,
+- und es kann von einem anderen Instrument gespielt werden, in anderer Oktave (`versetzen`, `lage`), auch länger statt kürzer
+  (`kuerzen` über 1).
+
+**Echo 0.2.0** (`plugins/echo-0.2.0.js`): das Echo 0.1.0 mit vier neuen Reglern. Stehen sie auf dem Standard, rechnet es bitgleich wie
+0.1.0 (Test). Der Composer selbst nimmt weiter 0.1.0; alte Projekte und der Prüfstand sind nicht berührt.
+
+| Regler | Wirkung |
+|---|---|
+| Leiern | die Bandgeschwindigkeit schwankt, jede Wiederholung schwimmt in der Tonhöhe |
+| Ducken | das Echo tritt zurück, solange das Signal spielt, und kommt in den Pausen hervor |
+| Verwischen | Allpässe im Rückkopplungsweg: jede Wiederholung weicher, am Ende fast Hall |
+| Rechts | eigene Zeit der rechten Seite in Prozent der linken (133 = punktierte Achtel gegen Viertel) |
+
+`node tools/bienne-hoerproben.mjs verzahnung <ziel>`: sieben Proben, je acht Takte, Klänge mit Urteil «gut», darunter leise Streicher.
+
+- drei im Siebener: Gitarre gedämpft, Pianino Filz, Muted Bass (7/8, A äolisch; Eigenständigkeit 35, Zusammengehörigkeit 85)
+- zwei Gitarren links und rechts mit Zyklen von 6 und 10 Sechzehnteln, die Snare mit Ghost-Stufen als dritte Stimme (4/4, D dorisch; 75 / 45)
+- Riff im Elfer: Lead «rau» und Bass «Filz tief» unten, Upright oben im Vierer-Zyklus (11/8, C dorisch; 55 / 65)
+- vier Stimmen dicht: Flügel, Lead «hohl», Gitarre, Bass (12/8, G lydisch; 25 / 95)
+- geplante Echos: «Röhre» spielt Phrasen, «fern» wiederholt sie eine Oktave tiefer nach je einer punktierten Achtel (6/8, D mixolydisch)
+- dieselbe Phrase mit dem Bandecho 0.2.0 (Leiern, Ducken, Verwischen, rechts 133 %)
+- Klavier mit Echos vom gestrichenen Lead «Glas», eine Oktave höher, jedes länger als das vorige (5/4, E phrygisch)
+
+Geprüft ist nur Technisches (Tests, −16 LUFS, keine Übersteuerung). Urteil offen.
