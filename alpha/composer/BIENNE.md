@@ -454,3 +454,9 @@ Runde 2 (1.12.) darauf: ein **Drumset** in jedem Track. Zur Snare oder zum Cross
 Die drei Tracks der Runde 2 (2.12.): 5/4 F äolisch 74 BPM, 12/8 A phrygisch 74 BPM, 4/4 H lydisch 87 BPM.
 
 Urteil Runde 2 (2.12., über die Hörseite): Startwert 1 **weg**, Startwert 2 **weg**, Startwert 4 **geht** («ab 0:34 etwas interessanter», also ab der dritten Schicht); «Zug nach vorn» ohne Antwort. Im Chat: «es ist alles viel zu wenig druckvoll und komplex. ich dachte mal wir gehen in richtung radiohead kid a und in rainbowns». Die Ausprägung «Schichtung» ist in dieser Form damit nicht gelungen: ein Drumset allein genügt nicht. Die Richtung (als Verfahren, nicht als Stücke) wird neu vorgeschlagen, gebaut wird erst nach Christians OK.
+
+### Ausprägung «Druck», Kurzproben (2.12.)
+
+Vorschlag, von Christian mit «los» freigegeben: Drums tragen (Sechzehntel-Hi-Hat, Ghost-Schläge, versetzte Kick, parallel komprimiert und angezerrt), eine Maschinen-Schicht läuft in eigener Zykluslänge dagegen, der Bass ist ein durchgehendes gesättigtes Riff mit Unteroktave, drei Arpeggio-Stimmen verzahnen sich in verschiedenen Zykluslängen, eine Störspur setzt zerschnittene, rückwärts laufende und stotternde Schnipsel des Gespielten, in der Mitte ein Abriss mit hartem Einsatz, Summe mit Bus-Kompression auf −10 LUFS. Tempo 126 bis 138.
+
+Zuerst drei Proben von 30 Sekunden statt ganzer Tracks (`tools/bienne-druck.mjs`, noch nicht in `kern/bienne.js`): «warm» (4/4, E dorisch, 132 BPM, Band mit zwei Gitarren und Upright), «kalt» (5/4, A phrygisch, 138 BPM, Maschine und Synthesizer), «gemischt» (7/8, D äolisch, 126 BPM, Set gegen 808-Tom). Kompression und Sättigung kommen aus dem Kanalzug und Bassfett, es gibt keine neuen Plugins. Geprüft ist nur Technisches (−10 LUFS, −1 dBTP; bei «kalt» war der Bass unter 120 Hz gemessen zu stark und ist zurückgenommen). Urteil offen.
