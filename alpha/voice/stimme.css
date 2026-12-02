@@ -16,6 +16,8 @@
 .stimme .knopf:disabled:hover { background: transparent; color: inherit; }
 .stimme .knopf.voll:disabled:hover { background: var(--tinte); color: var(--papier); }
 .stimme .sprechweise { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.stimme .schalter { display: flex; align-items: center; gap: 10px; margin: 4px 0 0; cursor: pointer; }
+.stimme .schalter input { width: 18px; height: 18px; accent-color: currentColor; margin: 0; }
 .stimme .unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .stimme .aufnahmen { list-style: none; margin: 0; padding: 0; display: grid; }
 .stimme .aufnahmen li { display: grid; gap: 10px; padding: 18px 0; border-top: 1px solid var(--linie); min-width: 0; }

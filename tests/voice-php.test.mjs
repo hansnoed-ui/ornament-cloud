@@ -174,6 +174,12 @@ test("stimme.php: andere Sprache geht als Feld «sprache» mit, Deutsch ohne (1.
   const de = await schicken({ aktion: "sprechen", text: "A boundary does not lie between finished systems.", stil: "g", sprache: "de" });
   assert.notEqual(de.json.id, r.json.id, "gleicher Text, andere Sprache: eigener Auftrag");
   assert.equal(gesendet.at(-1).body.inputs.sprache, undefined, "Deutsch ohne Feld, wie bisher");
+  const ohne = await schicken({ aktion: "sprechen", text: "Ohne Höhen bitte.", stil: "g", hoehen: "nein" });
+  assert.equal(ohne.status, 200);
+  assert.equal(gesendet.at(-1).body.inputs.hoehen, "nein", "abgeschaltete Höhen gehen mit");
+  assert.equal((await schicken({ aktion: "sprechen", text: "Mit Höhen.", stil: "g", hoehen: "ja" })).status, 200);
+  assert.equal(gesendet.at(-1).body.inputs.hoehen, undefined, "Höhen an: kein Feld, der Workflow ergänzt sie von selbst");
+  assert.equal((await schicken({ aktion: "sprechen", text: "x", stil: "g", hoehen: "vielleicht" })).status, 400);
 });
 
 test("stimme.php: fehlgeschlagener Lauf wird zu «fehler»; abmelden schliesst die Sitzung", { skip: ohnePhp && "kein php" }, async () => {
