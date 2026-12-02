@@ -53,6 +53,9 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
   öffnet, sperrt, verlinkt oder neu anlegt, trägt es dort nach (`tests/register.test.mjs`).
 - **Musik:** `"oeffentlich"` in `listen/<slug>/ep.json` steuert `/b/hoeren/`, Startseite und
   Sitemap; die Hörseite selbst (kanonisch oder `noindex`) von Hand passend setzen.
+- **Werke zum Kaufen (seit 2.12.2026):** Daten in `src/art/werke.json`, Seiten aus `tools/b-werke.mjs` (`/werke/<slug>/`, Register
+  `/werke/echtheit/<nummer>/`), Anfrage und Reservation `b/werke/anfrage.php` (Daten in `b/werke/anfragen/`, vom Deploy ausgenommen),
+  Zertifikat `tools/werke-zertifikat.mjs`. Muster nur mit `WERKE_MUSTER=1` als Vorschau bauen, so nie committen.
 - Vorschaukarten gezielt rechnen (`tools/b-kacheln.mjs de hoeren`), nie alle: ein Lauf ohne
   Namen ändert rund 250 PNG ohne sichtbaren Unterschied (13.11.2026).
 

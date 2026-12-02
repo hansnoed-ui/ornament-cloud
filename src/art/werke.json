@@ -1,7 +1,13 @@
 {
   "_hinweis": "Die Werke der Seite «Art» (art/). Nach jeder Änderung: node tools/build-art.mjs (Seiten) und, wenn Bilder dazukommen, NODE_PATH=$(npm root -g) node tools/art-bilder.mjs. Felder: README, Abschnitt «art/». Nie eine Bildbeschreibung im Text (Wunsch vom 19. Oktober 2026): nur sachliche Angaben wie «Signiert und nummeriert.». Solange \"ankuendigung\" gesetzt ist, zeigt die Übersicht nur diesen Text und die Werke darunter (ohne Filter, Zusagen, Ablauf und Fragen). Solange ein Werk \"muster\": true trägt, sind Angaben und Preis Platzhalter: Die Seite sagt es, die Werkseite ist für Suchmaschinen gesperrt, und statt «Bestellen» steht «Interesse melden». Mit \"zahlungslink\" (etwa ein Zahlungslink von Stripe oder Payrexx) wird «Bestellen» zu «Kaufen», die Rechnung per Mail bleibt als zweiter Weg.",
+  "_verkauf": "Seit 2. Dezember 2026 auch Werkseiten im Neubau (tools/b-werke.mjs): /werke/<slug>/ und /werke/echtheit/<inventar>/. Neue Felder: \"art\" (\"original\" oder \"print\"), \"inventar\" (Werknummer, CS-JJJJ-NNN, steht auf Zertifikat, Etikett und im Register), \"jahr\", \"masse\" mit \"t\" (Tiefe in cm), \"rahmen\", \"signatur\", \"status\" (\"verfuegbar\", \"reserviert\", \"verkauft\"), \"en\" (englische Fassung von technik, rahmen, signatur, text, details). \"kurse\": Umrechnung CHF → EUR/USD für die Angabe «ca.», von Hand nachführen. Zertifikat: node tools/werke-zertifikat.mjs <slug> [exemplar].",
   "kontakt": "hansnoed@gmail.com",
   "stand": "2026-10-19",
+  "kurse": {
+    "stand": "2026-12-02",
+    "EUR": 1.07,
+    "USD": 1.25
+  },
   "ankuendigung": {
     "titel": "Demnächst mehr",
     "text": "Hier entstehen in den nächsten Tagen Originale und Prints zum Kaufen. Ein erstes Beispiel zeigt schon, wie es aussehen wird.",
@@ -45,7 +51,20 @@
           "Fine-Art-Labor in der Schweiz"
         ]
       ],
-      "muster": true
+      "muster": true,
+      "inventar": "CS-2026-001",
+      "signatur": "Vorderseite unten rechts, nummeriert",
+      "en": {
+        "technik": "Giclée on Hahnemühle Photo Rag 308 g",
+        "signatur": "front, lower right, numbered",
+        "text": "Signed and numbered.",
+        "details": [
+          [
+            "Print",
+            "fine art lab in Switzerland"
+          ]
+        ]
+      }
     }
   ]
 }
