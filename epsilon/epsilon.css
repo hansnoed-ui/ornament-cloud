@@ -22,7 +22,7 @@ h1, h2 { font-weight: 500; margin: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .kopf, .projekte, .fuss {
-  max-width: 1080px; margin: 0 auto;
+  max-width: 1240px; margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
@@ -55,4 +55,143 @@ h1, h2 { font-weight: 500; margin: 0; }
 @media (max-width: 720px) {
   .projekt { grid-template-columns: minmax(0, 1fr); }
   .pillen { grid-column: 1; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Bildregie (2. Dezember 2026): zwei Prints, «Fragmente» und «Kopf pink», ausgeschnitten und neu gesetzt
+   (tools/epsilon/bilder.py). Keine Bewegung, keine Filter: Wirkung kommt aus Ausschnitt, Grösse und Stellung. */
+figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+
+/* Kopf: die vier Teile der «Fragmente» liegen um den Titel, das grosse läuft rechts aus dem Bild wie im Print */
+.kopf { padding-bottom: 0; }
+.buehne-kopf { position: relative; min-height: clamp(520px, 62vw, 760px); }
+.teil { position: absolute; height: auto; }
+.teil-gross { right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); top: 0; width: clamp(220px, 44vw, 560px); }
+.teil-klein { left: 44%; bottom: 16%; width: clamp(80px, 10vw, 140px); }
+.teil-rosa { left: 6%; top: 6%; width: clamp(110px, 19vw, 250px); }
+.buehne-kopf .marke { position: absolute; left: 0; bottom: 4%; z-index: 1; }
+.marke h1 { font-size: clamp(3.4rem, 15vw, 11rem); letter-spacing: -0.055em; line-height: .85; mix-blend-mode: normal; }
+html { overflow-x: hidden; }
+body { overflow-x: clip; }
+
+.projekte { gap: 0; }
+.projekt { padding-block: clamp(48px, 8vw, 112px); border-top: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: center; }
+.projekt:last-child { border-bottom: 0; }
+.satz { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.satz .pillen { grid-column: auto; }
+.nr { margin: 0 0 6px; font-family: var(--mono); font-size: 12px; color: var(--accent); }
+
+/* 01 Formen: Teil links, Text rechts daneben, leicht tiefer */
+.formen .bild { grid-column: 1 / span 6; }
+.formen .satz { grid-column: 8 / span 5; padding-top: 12%; }
+
+/* 02 Theorie: die Augen als Band über die ganze Breite, Text darunter eingerückt */
+.theorie .band { grid-column: 1 / -1; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
+.theorie .band img { width: 100%; }
+.theorie .satz { grid-column: 3 / span 7; }
+
+/* 03 Stimme: Text links, rechts der Mund vor dem Streifen der Ringe */
+.stimme .satz { grid-column: 1 / span 5; grid-row: 1; }
+.stimme .paar { grid-column: 7 / -1; grid-row: 1; position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; }
+.stimme .ringe { grid-column: 4 / span 3; grid-row: 1; }
+.stimme .mund { grid-column: 1 / span 4; grid-row: 1; z-index: 1; }
+
+/* 04 Hochrendern: kleiner ganzer Print mit Rahmen, daneben der Ausschnitt gross */
+.hochrendern .lupe { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px; align-items: end; }
+.hochrendern .klein { grid-row: 1; grid-column: 1; position: relative; align-self: end; }
+.hochrendern .gross { grid-row: 1; grid-column: 2; }
+.hochrendern .gross { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: #fff; }
+.hochrendern .gross img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hochrendern .gross .ganz { display: none; height: auto; aspect-ratio: 1; transform-origin: 0 0; }
+.bewegt .hochrendern .gross .ganz { display: block; }
+.bewegt .hochrendern .gross .spitze { opacity: 0; }
+.rahmen { position: absolute; left: 30%; top: 80%; width: 32%; height: 16%; outline: 1.5px solid var(--accent); outline-offset: 0; }
+.klein figcaption { margin-top: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.vorlage { position: relative; display: block; }
+.hochrendern .satz { grid-column: 4 / span 6; }
+
+/* Schluss: der Kopf durch die rosa Form gesehen, daneben das kleine Teil */
+.schluss { position: relative; display: flex; align-items: flex-end; gap: 8%; margin-bottom: 40px; }
+.fenster, .fenster-maske { width: clamp(220px, 42vw, 520px); }
+.fenster-maske { display: none; }
+.teil-schluss { width: clamp(70px, 10vw, 130px); margin-bottom: 6%; }
+.fuss p + p { margin-top: 6px; }
+
+/* Ruhige Fassung (ohne Skript, mit prefers-reduced-motion): die Hüllen der Szenen tragen nichts zum Satz bei */
+.szene, .halt, .druck { display: contents; }
+.nur-bewegt { display: none; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Scroll-Szenen (2. Dezember 2026 abends, Christian: «noch viel zu wenig Bewegung»). Mit epsilon.js bekommt <html>
+   die Klasse «bewegt»: jede Szene ist mehrere Bildschirme hoch, ihr Inhalt bleibt stehen (sticky), und das Skript
+   spielt die Bilder über die ganze Strecke durch. Der Text steht zwischen den Szenen im normalen Fluss. */
+.bewegt .szene { display: block; position: relative; height: 260vh; }
+.bewegt .halt { display: block; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.bewegt .szene img { will-change: transform; }
+.bewegt .projekt { display: block; padding-block: 0 clamp(56px, 10vw, 120px); }
+.bewegt .projekt .satz { max-width: 40em; margin-inline: auto; padding-top: 24px; }
+.bewegt .projekte, .bewegt .kopf, .bewegt .fuss { max-width: none; }
+.bewegt .satz, .bewegt .heimzeile, .bewegt .fuss > p { max-width: 1240px; }
+.bewegt .projekt .satz { width: min(100%, 40em); }
+
+/* Kopf: «Fragmente» liegt zuerst als ganzer Print da und bricht dann auseinander; der Titel wächst dahinter */
+.bewegt .buehne-kopf { min-height: 0; height: 300vh; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
+.bewegt .druck {
+  display: block; position: absolute; left: 50%; top: 50%; z-index: 1;
+  width: min(92vw, calc(84svh * 1374 / 1465)); aspect-ratio: 1374 / 1465; transform: translate(-50%, -50%);
+}
+.bewegt .druck .teil { position: absolute; right: auto; bottom: auto; }
+.bewegt .nur-bewegt { display: block; }
+.bewegt .druck .teil-links { left: 0; top: 28.05%; width: 43.45%; }
+.bewegt .druck .teil-gross { left: 48.03%; top: 16.86%; width: 51.97%; }
+.bewegt .druck .teil-klein { left: 15.36%; top: 68.46%; width: 22.85%; }
+.bewegt .druck .teil-rosa { left: 40.9%; top: 65.19%; width: 26.49%; }
+.bewegt .buehne-kopf .marke {
+  position: absolute; left: 0; right: 0; top: 50%; bottom: auto; z-index: 0; text-align: center;
+  transform: translateY(-50%) scale(var(--titel, .4)); padding-inline: 16px;
+}
+.bewegt .buehne-kopf .marke h1 { font-size: clamp(4rem, 21vw, 17rem); }
+
+/* Bühnen der Projekte: Bild in der Mitte, frei bewegt */
+.bewegt .projekt .halt > *, .bewegt .schluss-szene .halt > * { position: absolute; inset: 0; margin: 0; }
+.bewegt .formen .bild { display: grid; place-items: center; width: auto; }
+.bewegt .formen .bild img { width: min(80vw, 70svh); }
+
+/* Kopf-Szenen: eine Kamera fährt über «Kopf pink» in voller Auflösung (2400 px), damit am Telefon nichts grob
+   vergrössert wird; die fertigen Ausschnitte bleiben für die ruhige Fassung */
+.bewegt .theorie .band, .bewegt .stimme .paar, .bewegt .hochrendern .gross { display: none; }
+.bewegt .kamera { display: block; position: absolute; inset: 0; overflow: hidden; background: #f6f5f1; }
+.bewegt .kamera img { position: absolute; left: 0; top: 0; width: 1000px; max-width: none; height: auto; transform-origin: 0 0; }
+.bewegt .hochrendern .lupe { display: block; }
+.bewegt .hochrendern .klein { position: absolute; left: max(16px, 3vw); bottom: max(16px, 4svh); width: clamp(84px, 22vw, 180px); z-index: 1; outline: 1px solid rgba(0, 0, 0, .15); background: #f6f5f1; }
+.bewegt .hochrendern .klein figcaption { display: none; }
+
+.bewegt .schluss-szene { height: 280vh; }
+.bewegt .schluss { display: block; margin: 0; }
+.bewegt .teil-schluss { position: absolute; right: 10vw; bottom: 12svh; }
+.bewegt .fenster { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+@supports ((mask-image: url(x)) or (-webkit-mask-image: url(x))) {
+  .bewegt .fenster { display: none; }
+  .bewegt .fenster-maske {
+    display: block; position: absolute; left: 50%; top: 50%; width: min(46vw, 40svh); aspect-ratio: 364 / 398; overflow: hidden;
+    -webkit-mask: url(bilder/teil-rosa.webp?v=1) center / contain no-repeat; mask: url(bilder/teil-rosa.webp?v=1) center / contain no-repeat;
+  }
+  .bewegt .fenster-maske img { position: absolute; left: 50%; top: 50%; width: max(100vw, 100svh); max-width: none; }
+}
+
+@media (max-width: 720px) {
+  .buehne-kopf { min-height: 118vw; }
+  .teil-gross { width: 62vw; top: 0; }
+  .teil-rosa { width: 30vw; top: 22vw; left: 0; }
+  .teil-klein { width: 16vw; left: auto; right: 6vw; bottom: 16vw; }
+  .buehne-kopf .marke { bottom: 0; }
+  .projekt { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .projekt > *, .stimme .paar, .stimme .satz, .hochrendern .lupe { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .formen .satz { padding-top: 0; }
+  .formen .bild { width: 82%; }
+  .stimme .paar { order: -1; }
+  .hochrendern .lupe { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 12px; }
+  .hochrendern .klein { grid-column: 1 !important; }
+  .hochrendern .gross { grid-column: 2 !important; }
 }
