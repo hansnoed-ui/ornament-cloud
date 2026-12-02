@@ -40,6 +40,10 @@ AddDefaultCharset UTF-8
   #    Wurzel (werke/reentry/, werke/stellenfeld/, werke/formen-der-zeit/).
   RewriteRule ^((?:en/)?(?:angebot|apps|atelier|hoeren|lab|raster|redaktion|sehen|ueber|werkstatt|zettel|zuletzt)(?:/.*)?)$ /b/$1 [L]
   RewriteRule ^((?:en/)?werke/)$ /b/$1index.html [L]
+  #    Werke zum Kaufen (2. Dezember 2026, tools/b-werke.mjs): /werke/<slug>/, /werke/echtheit/<nummer>/ und die Anfrage /werke/anfrage.php liegen in b/werke/;
+  #    die drei älteren Werke an der Wurzel bleiben ausgenommen.
+  RewriteRule ^((?:en/)?werke/(?!reentry/|stellenfeld/|formen-der-zeit/|anfragen/)[a-z0-9-]+(?:/[a-z0-9-]+)?/)$ /b/$1index.html [L]
+  RewriteRule ^werke/anfrage\.php$ /b/werke/anfrage.php [L]
 </IfModule>
 
 # ---- Fehler und Verzeichnisse ----

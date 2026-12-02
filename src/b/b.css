@@ -737,3 +737,77 @@ body[data-bereich="sehen"] .schau-film { margin-bottom: 0; }
 .bildansicht .vor[data-s="1"] { right: 4px; }
 .bildansicht.einzeln .vor { display: none; }
 .fotos .foto a { cursor: zoom-in; }
+
+/* ---------- Werke zum Kaufen (2. Dezember 2026, tools/b-werke.mjs): Werkseite, Im Raum, Anfrage, Echtheitsregister ----------
+   Wie eine Galerie: das Bild gross auf ruhigem Grund, die Angaben schmal daneben, Preis sichtbar, keine Shop-Anmutung. */
+.werk-reihe { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 40px 28px; margin-top: 8px; }
+.werk-kachel .bild { aspect-ratio: auto; background: var(--flaeche); padding: 9%; display: flex; align-items: center; justify-content: center; }
+.werk-kachel .bild img { height: auto; object-fit: contain; box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 8px 22px rgba(0, 0, 0, .10); }
+.werk-kachel h3 a { text-decoration: none; }
+.werk-marke { color: var(--grau); font-size: 0.9rem; margin-left: 6px; }
+.werk-marke::before { content: "· "; }
+
+.werk-seite { padding: 28px 0 8px; }
+.werk-muster { border: 1px solid var(--linie); padding: 10px 14px; color: var(--grau); font-size: 0.92rem; margin-bottom: 20px; }
+.werk-pfad { color: var(--grau); font-size: 0.95rem; margin-bottom: 18px; }
+.werk-pfad a { text-decoration: none; }
+.werk-raster { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 901px) { .werk-raster { grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 56px; } .werk-angaben { position: sticky; top: 24px; } }
+.werk-bilder { background: var(--flaeche); padding: clamp(20px, 7%, 64px); display: grid; gap: 18px; justify-items: center; }
+.werk-bilder img { height: auto; max-height: 78vh; width: auto; box-shadow: 0 1px 2px rgba(0, 0, 0, .14), 0 14px 36px rgba(0, 0, 0, .12); }
+.werk-haupt { display: block; cursor: zoom-in; }
+.werk-daumen { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.werk-daumen button { width: 56px; height: 56px; padding: 0; border: 1px solid transparent; background: none; cursor: pointer; }
+.werk-daumen button[aria-current="true"] { border-color: var(--tinte); }
+.werk-daumen img { width: 100%; height: 100%; object-fit: cover; box-shadow: none; max-height: none; }
+.werk-titel { font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; font-size: clamp(2rem, 4.4vw, 3.2rem); }
+.werk-titel small { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; font-size: 1.15rem; color: var(--grau); margin-top: 10px; }
+.werk-preis { margin-top: 22px; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.werk-ca { display: block; font-size: 0.9rem; color: var(--grau); margin-top: 2px; }
+.werk-status { margin-top: 8px; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+.werk-noch { color: var(--grau); }
+.werk-status .punkt { width: 8px; height: 8px; border-radius: 50%; background: #2f7d4f; flex: none; }
+.werk-status[data-status="reserviert"] .punkt { background: #b8862b; }
+.werk-status[data-status="verkauft"] .punkt { background: #b23a3a; }
+.werk-angaben .knopfreihe { margin-top: 20px; }
+.werk-angaben .klein { margin-top: 12px; color: var(--grau); font-size: 0.92rem; }
+.werk-daten { margin: 26px 0 0; border-top: 1px solid var(--linie); }
+.werk-daten div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--linie); font-size: 0.95rem; }
+.werk-daten dt { color: var(--grau); }
+.werk-daten dd { margin: 0; }
+.werk-text { margin-top: 22px; font-family: var(--serif); font-size: 1.15rem; line-height: 1.5; }
+
+.werk-raum { max-width: 860px; }
+.werk-raum svg { width: 100%; height: auto; background: var(--flaeche); }
+.werk-raum .linie { fill: none; stroke: var(--grau); stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
+.werk-raum .kante { fill: none; stroke: rgba(0, 0, 0, .18); stroke-width: 0.4; }
+.werk-raum text { fill: var(--grau); font-size: 7.5px; font-family: var(--sans); }
+@media (max-width: 600px) { .werk-raum text { font-size: 12px; } }
+.werk-raum figcaption { margin-top: 10px; color: var(--grau); font-size: 0.92rem; }
+
+.werk-anfrage { display: grid; gap: 16px; max-width: 560px; }
+.werk-anfrage label { display: grid; gap: 6px; font-size: 0.95rem; }
+.werk-anfrage input:not([type="checkbox"]), .werk-anfrage textarea { font: inherit; font-size: 1rem; color: var(--tinte); background: transparent; border: 0; border-bottom: 1px solid var(--linie); padding: 8px 0; border-radius: 0; min-height: 44px; }
+.werk-anfrage textarea { resize: vertical; line-height: 1.45; }
+.werk-anfrage input:focus, .werk-anfrage textarea:focus { outline: none; border-bottom-color: var(--faden); }
+.werk-anfrage .werk-wahl { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; cursor: pointer; }
+.werk-anfrage .werk-wahl input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--tinte); }
+.werk-anfrage .werk-wahl small { display: block; color: var(--grau); font-size: 0.88rem; }
+.werk-anfrage .klein { color: var(--grau); font-size: 0.88rem; }
+.werk-honig { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.werk-antwort:empty { display: none; }
+.werk-antwort { border-left: 2px solid var(--faden); padding: 4px 0 4px 12px; }
+.werk-hinweis { color: var(--grau); }
+.werk-anfrage button[disabled] { opacity: .5; cursor: progress; }
+
+.werk-fragen { max-width: 760px; border-top: 1px solid var(--linie); }
+.werk-fragen details { border-bottom: 1px solid var(--linie); }
+.werk-fragen summary { cursor: pointer; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.werk-fragen summary::-webkit-details-marker { display: none; }
+.werk-fragen summary::after { content: "+"; color: var(--grau); }
+.werk-fragen details[open] summary::after { content: "–"; }
+.werk-fragen p { padding: 0 0 16px; max-width: 62ch; color: var(--grau); }
+.werk-fragen + .knopfreihe { margin-top: 28px; }
+
+.werk-echt .werk-nummer { font-variant-numeric: tabular-nums; letter-spacing: 0.06em; color: var(--grau); margin-bottom: 10px; }
+.werk-bestaetigt { margin-top: 20px; padding: 12px 14px; border: 1px solid var(--linie); font-size: 0.95rem; }
