@@ -23,7 +23,8 @@
   <meta name="twitter:image" content="https://ornament.cloud/epsilon/og-epsilon.png">
   <link rel="icon" href="../b/bilder/signet/signet.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../vendor/fonts/fonts.css">
-  <link rel="stylesheet" href="epsilon.css?v=1">
+  <link rel="stylesheet" href="epsilon.css?v=2">
+  <script src="epsilon.js?v=1" defer></script>
 </head>
 <body>
   <header class="kopf">
@@ -34,8 +35,21 @@
     </div>
   </header>
 
-  <main class="projekte">
-    <article class="projekt">
+  <!-- Seit 2. Dezember 2026: Scroll-Flug (Wunsch: «aufpeppen», Bilder aus Christians Prints, «auch verändern fürs Webdesign»).
+       Die Bühne spult beim Scrollen 240 Einzelbilder aus epsilon/flug/ (gerechnet mit tools/epsilon/flug.py); ohne Skript bleibt die Liste. -->
+  <main class="projekte flug" id="flug">
+    <div class="buehne" aria-hidden="true">
+      <div class="leinwand-rahmen"><canvas class="leinwand"></canvas>
+        <p class="kapitelname"><span class="nr">00</span> <span class="name">Auftakt</span></p>
+        <span class="fortschritt"></span>
+      </div>
+    </div>
+
+    <div class="auftakt" data-kapitel="auftakt">
+      <p>Scrollen und durch die Projekte fliegen. Die Bilder sind Prints aus dem Atelier, für diese Seite verwandelt.</p>
+    </div>
+
+    <article class="projekt" data-kapitel="formen" data-nr="01">
       <div class="projekt-kopf">
         <h2>Formen</h2>
         <p class="angabe">ORNAMENT FORMEN 0.1 · 3D im Browser</p>
@@ -48,7 +62,7 @@
       </nav>
     </article>
 
-    <article class="projekt">
+    <article class="projekt" data-kapitel="theorie" data-nr="02">
       <div class="projekt-kopf">
         <h2>Theorie</h2>
         <p class="angabe">Theorie der Kunst · Probeseite</p>
@@ -60,7 +74,7 @@
       </nav>
     </article>
 
-    <article class="projekt">
+    <article class="projekt" data-kapitel="stimme" data-nr="03">
       <div class="projekt-kopf">
         <h2>Meine Stimme</h2>
         <p class="angabe">Stimme · mit Passwort</p>
@@ -71,7 +85,7 @@
       </nav>
     </article>
 
-    <article class="projekt">
+    <article class="projekt" data-kapitel="hochrendern" data-nr="04">
       <div class="projekt-kopf">
         <h2>Hochrendern</h2>
         <p class="angabe">Upscaler · auf der eigenen Grafikkarte</p>
@@ -85,6 +99,7 @@
 
   <footer class="fuss">
     <p>Alle Projekte sind in Arbeit: nirgends verlinkt, nicht in der Suche.</p>
+    <p>Bilder im Flug: die Prints «Fragmente», «Schwarzweiss», «Linien», «Kopf pink» und «Kopf blau», dazu der Ornamentkörper und das Khipu aus den Seiten selbst. In «Kopf pink» schwingen die Ringe im Takt von «Neuland Primo».</p>
   </footer>
 </body>
 </html>
