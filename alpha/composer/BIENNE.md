@@ -15,7 +15,7 @@ synthetisch. Christians eigene Aufnahmen können später über die Klangsammlung
 | 2 | **Metrum** (`kern/metrum.js`): zentrale Taktlänge `taktSek(tempo, taktart)` statt `240 / bpm`, Taktarten 3/4–12/8, Gruppierungen, echte Tuplets (rationale Zeiten), Polymetrik mit geplanten Treffpunkten, Humanisierung als Profil je Rolle (mit Korrelation) | fertig (a Taktarten, b Tuplets, c Polymetrik, d Humanisierung) |
 | 3 | **Instrumente** als Proben: Gitarre (sechs Saiten auf der Karplus-Strong-Saite), E-Bass und Muted Bass (Bass 0.2.0), Drums 0.2.0 (Ghost-Stufen, Cross-Stick, Besen), Klavier (akustisch, präpariert), Streicherfläche, dunkler Mono-Lead | fertig (a Gitarre, b Bass, c Drums, d Klavier, e Streicher, f Lead) |
 | 4 | **Interlocking** (Verteiler, Eigenständigkeit und Zusammengehörigkeit), **Echo 0.2.0** und Echos als Ereignisse im Plan | fertig |
-| 5 | **`kern/bienne.js`**: Profil, Ausprägung *Schichtung*, ganzer Track, drei Startwerte, Oberfläche | offen |
+| 5 | **`kern/bienne.js`**: Profil, Ausprägung *Schichtung*, ganzer Track, drei Startwerte; **keine Oberfläche**: Bienne kommt nicht in den Composer (Christian, 1.12.) | gebaut; Urteil Runde 2 (2.12.): zu wenig Druck und Komplexität, Richtung wird neu vorgeschlagen |
 
 Ändert ein gemeinsamer Umbau (etwa die Taktlänge in Phase 2) den Klang alter Projekte, ist das erlaubt (Christian, 10.11.). Es wird
 dann in `DECISIONS.md` vermerkt.
@@ -414,3 +414,43 @@ einer Stimme Musterzeilen für die Drums (Ghost-Stufen nach Betonung).
 Geprüft ist nur Technisches (Tests, −16 LUFS, keine Übersteuerung).
 
 Urteil (1.12., über die Hörseite): gut Riff im Elfer («gute sounds»), vier Stimmen dicht («gute klänge»), Bandecho 0.2.0 («spannender als das vorher»); geht drei im Siebener («pianino halt wieder etwas synthie fiipsig»), zwei Gitarren und Snare, geplante Echos («gute flächen, etwas künstlliche melodie»); keine weg. Klavier mit Echo vom Lead und die Frage «welches Echo» ohne Urteil.
+
+## ornament.bienne 0.1.0, Ausprägung «Schichtung» (Phase 5)
+
+`kern/bienne.js`: `planen({ seed, dauer, makros, taktart?, bpm?, modus?, zentrum? })` macht aus einem Startwert den Plan eines ganzen
+Tracks: Abschnitte, Klänge, alle Noten jeder Spur in Takten. Gerechnet wird jede Spur mit `spurRechnen()`. Bienne hat keine Oberfläche
+im Composer (Christian, 1.12.); Tracks entstehen mit `node tools/composer-bienne.mjs track <ziel> [startwerte …]` (Standard 1 2 3,
+150 s, −14 LUFS; `plan [startwert]` zeigt nur die Wahl).
+
+**Form.** Sieben Abschnitte, Längen nach Anteil, in Vielfachen von vier (bei langen Takten zwei) Takten:
+
+| Abschnitt | Wer spielt |
+|---|---|
+| Keim | die erste verzahnte Stimme allein, Streicher leise |
+| Zweite Schicht | zwei Stimmen verzahnt, Bass auf Eins und Taktmitte, Celli und Bässe, ab der Mitte das Becken |
+| Dritte Schicht | drei Stimmen und Bass verzahnt, Drumset (Kick, Snare oder Cross-Stick, Becken), Melodie |
+| Lichtung | nur Streicher (vier Stimmen), Bass in langen Tönen, eine zweite Melodiestimme mit Echo |
+| Verdichtung | alle, mehr Eigenständigkeit, Melodie mit dem zweiten Motiv, Kick mit Auftakt, Bass dichter |
+| Gipfel | alle, enger verzahnt, Melodie höher, oberste Streicherschicht (bei manchen Tracks) |
+| Abbau | zwei Stimmen, dann eine; Schlusston |
+
+**Wahl nach Gewicht** (Tabellen `TAKTARTEN`, `VERZAHNT`, `BAESSE`, `TROMMELN`, `MELODIEN`, `OBEN` in der Datei): «gut» 14–20, «geht» 6–10,
+Ungehörtes 3–5, «weg» fehlt. Die drei verzahnten Stimmen kommen aus drei Klangfarben (Tasten, Saite, Linie). Die erste hat einen Zyklus
+von einem Takt, die anderen eigene Längen gegen den Takt; alle vier Takte ist ein Treffpunkt. Pianino Filz bleibt unter C5.
+
+**Melodie.** Der Generator aus den Hörproben des Lead (Urteil «kommt gut»): zwei Motive aus Rhythmuszellen je Gruppe, Form über acht
+Takte (A · A′ · B · A″ · A · Sequenz · B′ · A‴), am Ende jedes Abschnitts ein Schlusston. Auf der Melodie liegt das Bandecho 0.2.0
+(punktierte Achtel, rechts 133 %, Ducken, Leiern, Verwischen); bei jedem vierten Track bekommt die Lichtung zusätzlich geplante Echos.
+
+**Makros** (0–100): Dichte, Eigenständigkeit, Zusammengehörigkeit, harmonischer Bruch, Wiederkehr, Raum, Echo.
+
+Die ersten drei Tracks (Startwerte 1, 2, 3; nicht ausgesucht): 5/4 F äolisch 66 BPM, 12/8 A phrygisch 67 BPM, 6/8 Cis äolisch 78 BPM.
+Rechenzeit in Node sechs bis zehn Minuten je Track (bei belegtem Rechner). Geprüft ist nur Technisches (Test, −14 LUFS, −1 dBTP).
+
+Urteil Runde 1 (1.12., über die Hörseite): Startwert 1 geht («gitarre und melodie sound eher weniger»), Startwert 2 geht («nice, aber wieso keine drums, kein zug nach vorn?»), Startwert 3 weg (ohne Notiz); Form trägt «teils». Im Chat: «gibt es kein drumset?»
+
+Runde 2 (1.12.) darauf: ein **Drumset** in jedem Track. Zur Snare oder zum Cross-Stick kommen eine Kick (`KICKS`) auf den geraden Gruppenanfängen, ab der Verdichtung mit Auftakt vor der letzten Gruppe, und ein Becken (`BECKEN`: Hi-Hat oder Ride) in Achteln, am Gipfel mit Sechzehnteln. Das Becken beginnt in der Mitte der zweiten Schicht, Kick und Snare mit der dritten; in der Lichtung schweigt das Set, im Abbau läuft es noch die halbe Zeit. Snare 3 dB lauter. Der Bass spielt ab der Verdichtung dichter (halbe statt gut ein Drittel der Pulse). Alle Tempobereiche liegen etwa 8 % höher. Gewichte (Deutung Claude): Gitarre gedämpft 20 → 14, Stahlgitarre 6 → 3, Melodie «hohl» 18 → 15. Elf oder zwölf Spuren je Track; die Grenze von zehn galt dem Composer und entfällt. Runde 2 rechnet die Startwerte 1, 2 und 4 (Startwert 3 hätte fast dieselbe Besetzung wie der Track mit Urteil «weg»).
+
+Die drei Tracks der Runde 2 (2.12.): 5/4 F äolisch 74 BPM, 12/8 A phrygisch 74 BPM, 4/4 H lydisch 87 BPM.
+
+Urteil Runde 2 (2.12., über die Hörseite): Startwert 1 **weg**, Startwert 2 **weg**, Startwert 4 **geht** («ab 0:34 etwas interessanter», also ab der dritten Schicht); «Zug nach vorn» ohne Antwort. Im Chat: «es ist alles viel zu wenig druckvoll und komplex. ich dachte mal wir gehen in richtung radiohead kid a und in rainbowns». Die Ausprägung «Schichtung» ist in dieser Form damit nicht gelungen: ein Drumset allein genügt nicht. Die Richtung (als Verfahren, nicht als Stücke) wird neu vorgeschlagen, gebaut wird erst nach Christians OK.
