@@ -114,7 +114,8 @@ def main():
     S = kp.shape[0]
     for name, (x0, y0, x1, y1) in AUSSCHNITTE.items():
         aus = kp[int(y0 * S):int(y1 * S), int(x0 * S):int(x1 * S)]
-        speichern(aus, name, breite=1600 if name != 'kopf-ganz' else 1200)
+        # der ganze Kopf in voller Auflösung: über ihn fährt am Telefon die Kamera (Theorie, Stimme, Hochrendern)
+        speichern(aus, name, breite=1600 if name != 'kopf-ganz' else 2400, q=82 if name != 'kopf-ganz' else 72)
 
     # Fenster: der Kopf, gesehen durch die Form des rosa Teils
     a = masken['teil-rosa']

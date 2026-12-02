@@ -41,41 +41,52 @@
     setze($(el, 'img'), `translate3d(${x.toFixed(2)}vw, ${y.toFixed(2)}vh, 0) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`);
   }
 
-  // ------------------------------------------------------------------ Theorie: Kamerafahrt durch die Augen, dann Band
-  function theorie(el, p) {
-    const img = $(el, 'img');
-    if (!img || !img.naturalWidth) return;
-    const vw = el.clientWidth, vh = el.clientHeight, verh = img.naturalWidth / img.naturalHeight;
-    const hGross = Math.min(vh * 0.62, img.naturalHeight * 2.4), hBand = vw / verh;   // erst gross, am Ende ein Band
-    const z = ab(p, 0.62, 0.92);
-    const h = mix(hGross, hBand, z), w = h * verh;
-    const fahrt = ab(p, 0.02, 0.62);
-    const x = mix(mix(0, vw - w, fahrt), 0, z);
-    const y = -h / 2 + mix(Math.sin(p * 7) * vh * 0.04, 0, z);
-    img.style.height = h.toFixed(1) + 'px';
-    setze(img, `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`);
+  // ------------------------------------------------------------------ Kamera über «Kopf pink» (Theorie, Stimme, Hochrendern)
+  // Ein Fenster (Mitte cx, cy und Breite w als Bruchteil des Prints) gleitet zwischen Haltepunkten; das Bild ist 2400 px
+  // gross, darum wird es auch am Telefon kaum über seine eigene Auflösung hinaus vergrössert (Christian: am Handy
+  // «funzt nicht so recht», vorher waren kleine Ausschnitte bis fünffach aufgeblasen).
+  function fenster(punkte, p) {
+    let i = 0;
+    while (i < punkte.length - 2 && p > punkte[i + 1].p) i++;
+    const a = punkte[i], b = punkte[i + 1], t = glatt((p - a.p) / (b.p - a.p));
+    return { cx: mix(a.cx, b.cx, t), cy: mix(a.cy, b.cy, t), w: Math.exp(mix(Math.log(a.w), Math.log(b.w), t)) };
   }
-
-  // ------------------------------------------------------------------ Stimme: der Mund aus der Nähe, die Ringe drehen sich auf
-  function stimme(el, p) {
-    const e = ab(p, 0, 0.6), n = ab(p, 0.6, 1);
-    const sm = mix(3, 1, e), ym = mix(0, 4, e) - 10 * n;
-    setze($(el, '.mund'), `translate(-50%, -50%) translate3d(${mix(0, -6, e).toFixed(2)}vw, ${ym.toFixed(2)}vh, 0) scale(${sm.toFixed(3)})`);
-    const rr = mix(-90, 0, ab(p, 0.1, 0.7)) + 8 * n, xr = mix(60, 10, ab(p, 0.05, 0.6)), yr = mix(30, 0, e) - 14 * n;
-    setze($(el, '.ringe'), `translate(-50%, -50%) translate3d(${xr.toFixed(2)}vw, ${yr.toFixed(2)}vh, 0) rotate(${rr.toFixed(2)}deg)`);
+  function kamera(el, f) {
+    const k = $(el, '.kamera'), img = k && $(k, 'img');
+    if (!img) return null;
+    const W = k.clientWidth, H = k.clientHeight;
+    const masstab = Math.min(W, H) / (f.w * 1000);        // w gilt für die kürzere Seite; Bild ist im CSS 1000 px breit
+    const tx = W / 2 - f.cx * 1000 * masstab, ty = H / 2 - f.cy * 1000 * masstab;
+    setze(img, `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${masstab.toFixed(4)})`);
+    const bw = W / (masstab * 1000), bh = H / (masstab * 1000);
+    return { x: f.cx - bw / 2, y: f.cy - bh / 2, w: bw, h: bh };
   }
-
-  // ------------------------------------------------------------------ Hochrendern: Fahrt vom ganzen Kopf in den Kragen
-  const A = { x: 0, y: 0.25, w: 1 }, E = { x: 0.30, y: 0.80, w: 0.32 };
+  // Theorie: vom linken Auge zum rechten, dann zurück auf beide Augen
+  const THEORIE = [
+    { p: 0, cx: 0.37, cy: 0.415, w: 0.2 }, { p: 0.2, cx: 0.37, cy: 0.415, w: 0.22 },
+    { p: 0.55, cx: 0.6, cy: 0.42, w: 0.22 }, { p: 0.9, cx: 0.48, cy: 0.44, w: 0.6 }, { p: 1, cx: 0.48, cy: 0.44, w: 0.62 },
+  ];
+  // Stimme: der Mund ganz nah, dann zurück zu den pinken Ringen links
+  const STIMME = [
+    { p: 0, cx: 0.485, cy: 0.64, w: 0.19 }, { p: 0.3, cx: 0.485, cy: 0.64, w: 0.22 },
+    { p: 0.75, cx: 0.16, cy: 0.56, w: 0.4 }, { p: 1, cx: 0.13, cy: 0.6, w: 0.44 },
+  ];
+  // Hochrendern: der ganze Kopf, dann hinein in den Spitzenkragen
+  const LUPE = [
+    { p: 0, cx: 0.5, cy: 0.5, w: 1 }, { p: 0.18, cx: 0.5, cy: 0.5, w: 1 },
+    { p: 0.8, cx: 0.46, cy: 0.88, w: 0.3 }, { p: 1, cx: 0.46, cy: 0.88, w: 0.3 },
+  ];
+  const theorie = (el, p) => kamera(el, fenster(THEORIE, p));
+  const stimme = (el, p) => kamera(el, fenster(STIMME, p));
   function lupe(el, p) {
-    const z = ab(p, 0.12, 0.78);
-    const x = mix(A.x, E.x, z), y = mix(A.y, E.y, z), w = mix(A.w, E.w, z);
-    setze($(el, '.ganz'), `scale(${(1 / w).toFixed(4)}) translate(${(-x * 100).toFixed(3)}%, ${(-y * 100).toFixed(3)}%)`);
-    const sp = $(el, '.spitze'); if (sp) sp.style.opacity = glatt((z - 0.85) / 0.15).toFixed(3);
+    const r = kamera(el, fenster(LUPE, p));
     const ra = $(el, '.rahmen');
-    if (ra) { ra.style.left = `${x * 100}%`; ra.style.top = `${y * 100}%`; ra.style.width = `${w * 100}%`; ra.style.height = `${w * 50}%`; }
-    const k = $(el, '.klein');
-    setze(k, `translate3d(0, ${mix(30, 0, ab(p, 0, 0.2)).toFixed(1)}vh, 0)`);
+    if (r && ra) {
+      const x0 = klemm(r.x), y0 = klemm(r.y), x1 = klemm(r.x + r.w), y1 = klemm(r.y + r.h);
+      ra.style.left = `${x0 * 100}%`; ra.style.top = `${y0 * 100}%`;
+      ra.style.width = `${(x1 - x0) * 100}%`; ra.style.height = `${(y1 - y0) * 100}%`;
+    }
+    setze($(el, '.klein'), `translate3d(0, ${mix(30, 0, ab(p, 0, 0.15)).toFixed(1)}vh, 0)`);
   }
 
   // ------------------------------------------------------------------ Schluss: das Fenster in Form des rosa Teils öffnet sich
@@ -85,8 +96,11 @@
     const s = mix(1, 9, e * e);
     if (m) {
       setze(m, `translate(-50%, -50%) rotate(${mix(-18, 0, e).toFixed(2)}deg) scale(${s.toFixed(3)})`);
-      const y = mix(18, 0, ab(p, 0, 0.6));
-      setze($(m, 'img'), `translate(-50%, -50%) scale(${(1 / s).toFixed(4)}) rotate(${mix(18, 0, e).toFixed(2)}deg) translate3d(0, ${y.toFixed(2)}%, 0)`);
+      // der Kopf ist von Anfang an ganz im Fenster zu sehen und wächst mit, bis er den Schirm füllt
+      const img = $(m, 'img');
+      const k0 = img && img.offsetWidth ? (m.offsetWidth * 1.25) / img.offsetWidth : 0.3;
+      const k = mix(k0, 1, e);
+      setze(img, `translate(-50%, -50%) scale(${(k / s).toFixed(4)}) rotate(${mix(18, 0, e).toFixed(2)}deg) translate3d(0, ${mix(-4, 0, e).toFixed(2)}%, 0)`);
     }
     setze($(el, '.teil-schluss'), `translate3d(${mix(0, 40, e).toFixed(1)}vw, ${mix(0, -70, e).toFixed(1)}vh, 0) rotate(${mix(0, 160, e).toFixed(1)}deg)`);
   }

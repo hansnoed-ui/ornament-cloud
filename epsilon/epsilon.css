@@ -158,19 +158,14 @@ body { overflow-x: clip; }
 .bewegt .formen .bild { display: grid; place-items: center; width: auto; }
 .bewegt .formen .bild img { width: min(80vw, 70svh); }
 
-.bewegt .theorie .band { margin: 0; overflow: visible; }
-.bewegt .theorie .band img { position: absolute; left: 0; top: 50%; width: auto; max-width: none; height: 100svh; transform-origin: 0 0; }
-
-.bewegt .stimme .paar { display: block; }
-.bewegt .stimme .ringe, .bewegt .stimme .mund { position: absolute; left: 50%; top: 50%; }
-.bewegt .stimme .ringe img { height: 86svh; width: auto; max-width: none; }
-.bewegt .stimme .mund img { width: min(70vw, 520px); max-width: none; }
-
+/* Kopf-Szenen: eine Kamera fährt über «Kopf pink» in voller Auflösung (2400 px), damit am Telefon nichts grob
+   vergrössert wird; die fertigen Ausschnitte bleiben für die ruhige Fassung */
+.bewegt .theorie .band, .bewegt .stimme .paar, .bewegt .hochrendern .gross { display: none; }
+.bewegt .kamera { display: block; position: absolute; inset: 0; overflow: hidden; background: #f6f5f1; }
+.bewegt .kamera img { position: absolute; left: 0; top: 0; width: 1000px; max-width: none; height: auto; transform-origin: 0 0; }
 .bewegt .hochrendern .lupe { display: block; }
-.bewegt .hochrendern .gross { position: absolute; left: 50%; top: 50%; width: min(96vw, 160svh); transform: translate(-50%, -50%); }
-.bewegt .hochrendern .klein { position: absolute; left: max(16px, 3vw); bottom: max(16px, 4svh); width: clamp(84px, 16vw, 180px); z-index: 1; }
-.bewegt .hochrendern .gross .ganz { display: block; }
-.bewegt .hochrendern .gross .spitze { opacity: 0; }
+.bewegt .hochrendern .klein { position: absolute; left: max(16px, 3vw); bottom: max(16px, 4svh); width: clamp(84px, 22vw, 180px); z-index: 1; outline: 1px solid rgba(0, 0, 0, .15); background: #f6f5f1; }
+.bewegt .hochrendern .klein figcaption { display: none; }
 
 .bewegt .schluss-szene { height: 280vh; }
 .bewegt .schluss { display: block; margin: 0; }
