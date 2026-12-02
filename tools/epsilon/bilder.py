@@ -9,6 +9,7 @@ Form eines Fragments (Collage aus beiden Prints).
 Aufruf (aus dem Repo): python3 tools/epsilon/bilder.py   → epsilon/bilder/*.webp
 """
 import os
+import sys
 import numpy as np
 from PIL import Image, ImageFilter
 
@@ -134,5 +135,47 @@ def main():
     speichern(np.dstack([kopf, form]), 'fenster', breite=1200)
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and 'farben' not in sys.argv:
     main()
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Druckfarben von «Kopf pink» (2. Dezember 2026 abends, Christian: «mehr mit der Struktur des Bildes spielen»).
+# Der Print ist aus flachen Farben gebaut: Gelb und Magenta als Scheiben mit weissen Ringlinien, Schwarz für das
+# Gesicht in Linien, die Lippen in Pink. Jede Farbe wird eine eigene Schicht (Farbe voll, Form als Alpha); auf der
+# Seite liegen sie mit «multiply» übereinander wie Druckgänge und können sich gegeneinander bewegen.
+def druckfarben():
+    S = 2400
+    kp = np.asarray(Image.open(os.path.join(FOTOS, 'print-kopf-pink.jpg')).convert('RGB'), float) / 255
+    r, g, b = kp[..., 0], kp[..., 1], kp[..., 2]
+    hell = (r + g + b) / 3
+    mag = (r > .6) & (b > .5) & (g < .45)
+    gel = (r > .7) & (g > .65) & (b < .4)
+    sch = hell < .3
+
+    def bild(m):
+        return Image.fromarray(m.astype(np.uint8) * 255)
+
+    def unter_schwarz(farbe):
+        # Unter den schwarzen Linien läuft die Farbe weiter: Lücken schliessen, aber nur im Schwarz
+        nah = np.asarray(bild(farbe).resize((S // 4, S // 4), Image.BOX).filter(ImageFilter.MaxFilter(5)).resize((S, S), Image.NEAREST)) > 0
+        return farbe | (sch & nah)
+
+    lippen = np.zeros_like(mag)
+    y0, y1, x0, x1 = int(.585 * S), int(.70 * S), int(.39 * S), int(.585 * S)
+    lippen[y0:y1, x0:x1] = mag[y0:y1, x0:x1]
+    mag_ohne = mag & ~lippen
+    farben = {
+        'kopf-gelb': (unter_schwarz(gel), np.median(kp[gel], axis=0), 1200),
+        'kopf-magenta': (unter_schwarz(mag_ohne), np.median(kp[mag_ohne], axis=0), 1200),
+        'kopf-schwarz': (sch, np.array([0.05, 0.05, 0.06]), 2400),
+        'kopf-lippen': (lippen, np.median(kp[lippen], axis=0), 2400),
+    }
+    for name, (m, farbe, breite) in farben.items():
+        a = np.asarray(bild(m).filter(ImageFilter.GaussianBlur(0.6)), float) / 255
+        rgba = np.dstack([np.broadcast_to(farbe, (S, S, 3)), a])
+        speichern(rgba, name, breite=breite, q=80)
+
+
+if __name__ == '__main__' and 'farben' in sys.argv:
+    druckfarben()

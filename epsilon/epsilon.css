@@ -138,8 +138,8 @@ body { overflow-x: clip; }
 /* Kopf: «Fragmente» liegt zuerst als ganzer Print da und bricht dann auseinander; der Titel wächst dahinter */
 .bewegt .buehne-kopf { min-height: 0; height: 300vh; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
 .bewegt .druck {
-  display: block; position: absolute; left: 50%; top: 50%; z-index: 1;
-  width: min(92vw, calc(84svh * 1374 / 1465)); aspect-ratio: 1374 / 1465; transform: translate(-50%, -50%);
+  display: block; position: absolute; left: 50%; top: 58%; z-index: 1;
+  width: min(92vw, calc(64svh * 1374 / 1465)); aspect-ratio: 1374 / 1465; transform: translate(-50%, -50%);
 }
 .bewegt .druck .teil { position: absolute; right: auto; bottom: auto; }
 .bewegt .nur-bewegt { display: block; }
@@ -148,10 +148,13 @@ body { overflow-x: clip; }
 .bewegt .druck .teil-klein { left: 15.36%; top: 68.46%; width: 22.85%; }
 .bewegt .druck .teil-rosa { left: 40.9%; top: 65.19%; width: 26.49%; }
 .bewegt .buehne-kopf .marke {
-  position: absolute; left: 0; right: 0; top: 50%; bottom: auto; z-index: 0; text-align: center;
-  transform: translateY(-50%) scale(var(--titel, .4)); padding-inline: 16px;
+  /* Titel steht über dem Print und über den fliegenden Teilen, immer ganz lesbar (Christian: «Das sieht nicht gut aus
+     mit der schrift», als er hinter den Teilen lag) */
+  position: absolute; left: 0; right: 0; top: max(56px, 7svh); bottom: auto; z-index: 2; text-align: center;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); pointer-events: none;
 }
-.bewegt .buehne-kopf .marke h1 { font-size: clamp(4rem, 21vw, 17rem); }
+.bewegt .buehne-kopf .marke h1 { font-size: clamp(3.6rem, 19vw, 9rem); }
+.bewegt .buehne-kopf .leitsatz { margin-top: 12px; }
 
 /* Bühnen der Projekte: Bild in der Mitte, frei bewegt */
 .bewegt .projekt .halt > *, .bewegt .schluss-szene .halt > * { position: absolute; inset: 0; margin: 0; }
@@ -162,7 +165,10 @@ body { overflow-x: clip; }
    vergrössert wird; die fertigen Ausschnitte bleiben für die ruhige Fassung */
 .bewegt .theorie .band, .bewegt .stimme .paar, .bewegt .hochrendern .gross { display: none; }
 .bewegt .kamera { display: block; position: absolute; inset: 0; overflow: hidden; background: #f6f5f1; }
-.bewegt .kamera img { position: absolute; left: 0; top: 0; width: 1000px; max-width: none; height: auto; transform-origin: 0 0; }
+/* «Kopf pink» als Druckgänge: jede Farbe eine Schicht, übereinander gedruckt (multiply) wie auf Papier */
+.bewegt .kamera .stapel { position: absolute; left: 0; top: 0; width: 1000px; height: 1000px; transform-origin: 0 0; isolation: isolate; }
+.bewegt .kamera .stapel img { position: absolute; left: 0; top: 0; width: 1000px; height: 1000px; max-width: none;
+  transform-origin: 0 0; mix-blend-mode: multiply; }
 .bewegt .hochrendern .lupe { display: block; }
 .bewegt .hochrendern .klein { position: absolute; left: max(16px, 3vw); bottom: max(16px, 4svh); width: clamp(84px, 22vw, 180px); z-index: 1; outline: 1px solid rgba(0, 0, 0, .15); background: #f6f5f1; }
 .bewegt .hochrendern .klein figcaption { display: none; }

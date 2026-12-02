@@ -17,8 +17,8 @@
 
   // ------------------------------------------------------------------ Kopf: der Print bricht auf
   const TEILE = {
-    'teil-gross': { x: 40, y: -30, r: 16, s: 1.35 },
-    'teil-links': { x: -46, y: 6, r: -28, s: 1.25 },
+    'teil-gross': { x: 44, y: 16, r: 16, s: 1.35 },
+    'teil-links': { x: -48, y: 14, r: -28, s: 1.25 },
     'teil-klein': { x: -30, y: 46, r: 64, s: 1.6 },
     'teil-rosa': { x: 14, y: 52, r: -48, s: 2.1 },
   };
@@ -31,7 +31,6 @@
     }
     const druck = $(el, '.druck');
     setze(druck, `translate(-50%, -50%) scale(${mix(1, 1.08, e).toFixed(3)})`);
-    el.style.setProperty('--titel', mix(0.35, 1, ab(p, 0.1, 0.75)).toFixed(3));
   }
 
   // ------------------------------------------------------------------ Formen: das Teil fliegt ein und dreht sich ein
@@ -41,10 +40,12 @@
     setze($(el, 'img'), `translate3d(${x.toFixed(2)}vw, ${y.toFixed(2)}vh, 0) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`);
   }
 
-  // ------------------------------------------------------------------ Kamera über «Kopf pink» (Theorie, Stimme, Hochrendern)
-  // Ein Fenster (Mitte cx, cy und Breite w als Bruchteil des Prints) gleitet zwischen Haltepunkten; das Bild ist 2400 px
-  // gross, darum wird es auch am Telefon kaum über seine eigene Auflösung hinaus vergrössert (Christian: am Handy
-  // «funzt nicht so recht», vorher waren kleine Ausschnitte bis fünffach aufgeblasen).
+  // ------------------------------------------------------------------ «Kopf pink» als Druckgänge (Theorie, Stimme, Hochrendern)
+  // Christian: «mehr mit der Struktur des Bildes spielen». Der Print ist aus flachen Farben gebaut; tools/epsilon/bilder.py
+  // (Aufruf mit «farben») trennt ihn in Gelb, Magenta, Schwarz und die Lippen. In .kamera liegen sie als .stapel
+  // übereinander (multiply) und können sich gegeneinander bewegen: einpassen, schwingen, auseinandertreten.
+  // Eine Kamera (Mitte cx, cy und Breite w als Bruchteil des Prints, w für die kürzere Seite) gleitet zwischen
+  // Haltepunkten; der Stapel ist 1000 Einheiten gross, Schwarz liegt in 2400 px vor, darum bleibt es auch nah scharf.
   function fenster(punkte, p) {
     let i = 0;
     while (i < punkte.length - 2 && p > punkte[i + 1].p) i++;
@@ -52,34 +53,72 @@
     return { cx: mix(a.cx, b.cx, t), cy: mix(a.cy, b.cy, t), w: Math.exp(mix(Math.log(a.w), Math.log(b.w), t)) };
   }
   function kamera(el, f) {
-    const k = $(el, '.kamera'), img = k && $(k, 'img');
-    if (!img) return null;
+    const k = $(el, '.kamera'), st = k && $(k, '.stapel');
+    if (!st) return null;
     const W = k.clientWidth, H = k.clientHeight;
-    const masstab = Math.min(W, H) / (f.w * 1000);        // w gilt für die kürzere Seite; Bild ist im CSS 1000 px breit
+    const masstab = Math.min(W, H) / (f.w * 1000);
+    // nah am Bild nie über den Rand hinaus (am hohen Telefon sonst leeres Papier unter dem Kragen)
+    const hw = W / (masstab * 2000), hh = H / (masstab * 2000);
+    if (hw < 0.5) f.cx = klemm(f.cx, hw, 1 - hw);
+    if (hh < 0.5) f.cy = klemm(f.cy, hh, 1 - hh);
     const tx = W / 2 - f.cx * 1000 * masstab, ty = H / 2 - f.cy * 1000 * masstab;
-    setze(img, `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${masstab.toFixed(4)})`);
+    setze(st, `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${masstab.toFixed(4)})`);
     const bw = W / (masstab * 1000), bh = H / (masstab * 1000);
     return { x: f.cx - bw / 2, y: f.cy - bh / 2, w: bw, h: bh };
   }
-  // Theorie: vom linken Auge zum rechten, dann zurück auf beide Augen
+  // Schicht um einen Punkt (in Einheiten des Stapels) verschieben, drehen, skalieren
+  const MITTE = { gelb: [700, 320], magenta: [400, 600], schwarz: [500, 600], lippen: [492, 655] };
+  function schicht(el, name, { x = 0, y = 0, r = 0, s = 1, sy = s } = {}) {
+    const [cx, cy] = MITTE[name];
+    setze($(el, '.stapel .' + name), `translate(${(x + cx).toFixed(1)}px, ${(y + cy).toFixed(1)}px) rotate(${r.toFixed(2)}deg) ` +
+      `scale(${s.toFixed(4)}, ${sy.toFixed(4)}) translate(${-cx}px, ${-cy}px)`);
+  }
+  const buckel = (p, von, bis) => { const t = klemm((p - von) / (bis - von)); return Math.sin(Math.PI * t); };
+
+  // Theorie: der Druck setzt sich zusammen (die Farben kommen von aussen und passen sich ein), dann zu den Augen;
+  // dort verrutschen die Druckgänge kurz (Passer) und finden wieder zusammen.
   const THEORIE = [
-    { p: 0, cx: 0.37, cy: 0.415, w: 0.2 }, { p: 0.2, cx: 0.37, cy: 0.415, w: 0.22 },
-    { p: 0.55, cx: 0.6, cy: 0.42, w: 0.22 }, { p: 0.9, cx: 0.48, cy: 0.44, w: 0.6 }, { p: 1, cx: 0.48, cy: 0.44, w: 0.62 },
+    { p: 0, cx: 0.5, cy: 0.52, w: 1.05 }, { p: 0.36, cx: 0.5, cy: 0.5, w: 1 },
+    { p: 0.6, cx: 0.37, cy: 0.415, w: 0.24 }, { p: 0.82, cx: 0.6, cy: 0.42, w: 0.24 }, { p: 1, cx: 0.48, cy: 0.44, w: 0.5 },
   ];
-  // Stimme: der Mund ganz nah, dann zurück zu den pinken Ringen links
+  function theorie(el, p) {
+    kamera(el, fenster(THEORIE, p));
+    const a = 1 - ab(p, 0.02, 0.36), m = buckel(p, 0.62, 0.95) * Math.sin(p * 30);
+    schicht(el, 'gelb', { x: 340 * a + 7 * m, y: -280 * a - 4 * m, r: 24 * a });
+    schicht(el, 'magenta', { x: -320 * a - 6 * m, y: 260 * a + 5 * m, r: -20 * a });
+    schicht(el, 'lippen', { x: 90 * a, y: 200 * a });
+    schicht(el, 'schwarz', { y: 40 * a, s: 1 + 0.5 * a });
+  }
+
+  // Stimme: ganz nah am Mund, die Lippen sprechen; zurück, und die pinken Ringe gehen wie Schall nach aussen,
+  // die gelbe Scheibe dreht sich mit.
   const STIMME = [
-    { p: 0, cx: 0.485, cy: 0.64, w: 0.19 }, { p: 0.3, cx: 0.485, cy: 0.64, w: 0.22 },
-    { p: 0.75, cx: 0.16, cy: 0.56, w: 0.4 }, { p: 1, cx: 0.13, cy: 0.6, w: 0.44 },
+    { p: 0, cx: 0.49, cy: 0.655, w: 0.2 }, { p: 0.35, cx: 0.49, cy: 0.655, w: 0.24 },
+    { p: 0.75, cx: 0.42, cy: 0.58, w: 0.95 }, { p: 1, cx: 0.42, cy: 0.58, w: 1.05 },
   ];
-  // Hochrendern: der ganze Kopf, dann hinein in den Spitzenkragen
+  function stimme(el, p) {
+    kamera(el, fenster(STIMME, p));
+    const sprechen = buckel(p, 0, 0.45) * Math.abs(Math.sin(p * 48));
+    schicht(el, 'lippen', { sy: 1 + 0.32 * sprechen, s: 1 + 0.04 * sprechen });
+    const w = ab(p, 0.3, 1);
+    schicht(el, 'magenta', { s: 1 + 0.18 * w, r: -10 * w });
+    schicht(el, 'gelb', { r: 16 * w, s: 1 - 0.05 * w });
+    schicht(el, 'schwarz', {});
+  }
+
+  // Hochrendern: der ganze Kopf, dann hinein in den Spitzenkragen; unterwegs treten die Druckgänge auseinander
+  // (jede Farbe in ihrer eigenen Tiefe) und liegen am Ziel wieder genau aufeinander.
   const LUPE = [
     { p: 0, cx: 0.5, cy: 0.5, w: 1 }, { p: 0.18, cx: 0.5, cy: 0.5, w: 1 },
     { p: 0.8, cx: 0.46, cy: 0.88, w: 0.3 }, { p: 1, cx: 0.46, cy: 0.88, w: 0.3 },
   ];
-  const theorie = (el, p) => kamera(el, fenster(THEORIE, p));
-  const stimme = (el, p) => kamera(el, fenster(STIMME, p));
   function lupe(el, p) {
     const r = kamera(el, fenster(LUPE, p));
+    const t = buckel(p, 0.12, 0.86);
+    schicht(el, 'gelb', { x: 110 * t, y: -150 * t, s: 1 - 0.12 * t, r: 6 * t });
+    schicht(el, 'magenta', { x: -120 * t, y: -60 * t, s: 1 + 0.1 * t, r: -5 * t });
+    schicht(el, 'lippen', { x: -40 * t, y: -90 * t });
+    schicht(el, 'schwarz', { y: 30 * t, s: 1 + 0.04 * t });
     const ra = $(el, '.rahmen');
     if (r && ra) {
       const x0 = klemm(r.x), y0 = klemm(r.y), x1 = klemm(r.x + r.w), y1 = klemm(r.y + r.h);
