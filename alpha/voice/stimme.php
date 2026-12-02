@@ -9,7 +9,8 @@
 //   POST stimme.php  { aktion: "anmelden", passwort } → { angemeldet: true }      (Sitzungs-Cookie, 5 Fehlversuche je Viertelstunde und Adresse)
 //   POST stimme.php  { aktion: "abmelden" }
 //   POST stimme.php  { aktion: "sprechen", text, stil: "b"|"g", sprache?: "de"|"en"|"fr"|"es"|"it" } → { id, doppelt? }
-//                    (startet den Workflow; derselbe Text noch unterwegs → dessen id; sprache geht nur mit, wenn nicht Deutsch)
+//                    (startet den Workflow; derselbe Text noch unterwegs → dessen id; sprache geht nur mit, wenn nicht Deutsch;
+//                    hoehen: "ja"|"nein", geht nur bei "nein" mit – der Workflow ergänzt die Höhen sonst von selbst, bis 150 s Stimme)
 //   POST stimme.php  { aktion: "abbrechen", id }   → { id, status: "abgebrochen" }  (bricht den Lauf bei GitHub ab)
 //   GET  stimme.php?auftrag=ID                     → { status: "wartet"|"laeuft"|"fertig"|"fehler"|"abgebrochen", dauer? }  (holt das Ergebnis beim ersten «fertig»)
 //   GET  stimme.php?liste                          → { auftraege: [{ id, zeit, stil, sprache, anfang, status, dauer? }] }
@@ -201,10 +202,12 @@ switch ($b['aktion'] ?? '') {
     $text = trim(str_replace("\r\n", "\n", (string)($b['text'] ?? '')));
     $stil = (string)($b['stil'] ?? 'b');
     $sprache = (string)($b['sprache'] ?? 'de');
+    $hoehen = (string)($b['hoehen'] ?? 'ja');
     if ($text === '') antwort(400, ['fehler' => 'Kein Text']);
     if (mb_strlen($text) > MAX_TEXT) antwort(400, ['fehler' => 'Höchstens ' . MAX_TEXT . ' Zeichen']);
     if (!in_array($stil, ['b', 'g'], true)) antwort(400, ['fehler' => 'Stil b oder g']);
     if (!in_array($sprache, ['de', 'en', 'fr', 'es', 'it'], true)) antwort(400, ['fehler' => 'Sprache de, en, fr, es oder it']);
+    if (!in_array($hoehen, ['ja', 'nein'], true)) antwort(400, ['fehler' => 'Höhen ja oder nein']);
     foreach (glob("$ordner/auftraege/*.json") ?: [] as $f) {
       $alt = lesen($f);
       if (($alt['text'] ?? '') === $text && ($alt['stil'] ?? '') === $stil && ($alt['sprache'] ?? 'de') === $sprache && ($alt['zeit'] ?? 0) > time() - DOPPELT && in_array($alt['status'] ?? '', ['wartet', 'laeuft'], true))
@@ -213,7 +216,7 @@ switch ($b['aktion'] ?? '') {
     $heute = array_filter(glob("$ordner/auftraege/*.json") ?: [], fn($f) => filemtime($f) > time() - 86400);
     if (count($heute) >= JE_TAG) antwort(429, ['fehler' => 'Für heute sind es genug Aufträge']);
     $id = bin2hex(random_bytes(8));
-    [$s] = github($api, $z, 'POST', '/actions/workflows/stimme.yml/dispatches', ['ref' => 'main', 'inputs' => ['id' => $id, 'text' => $text, 'stil' => $stil] + ($sprache === 'de' ? [] : ['sprache' => $sprache])]);
+    [$s] = github($api, $z, 'POST', '/actions/workflows/stimme.yml/dispatches', ['ref' => 'main', 'inputs' => ['id' => $id, 'text' => $text, 'stil' => $stil] + ($sprache === 'de' ? [] : ['sprache' => $sprache]) + ($hoehen === 'ja' ? [] : ['hoehen' => 'nein'])]);
     if ($s !== 204) antwort(502, ['fehler' => "GitHub nimmt den Auftrag nicht an ($s)"]);
     schreiben("$ordner/auftraege/$id.json", ['id' => $id, 'zeit' => time(), 'stil' => $stil, 'sprache' => $sprache, 'text' => $text, 'status' => 'wartet']);
     antwort(200, ['id' => $id]);
