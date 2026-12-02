@@ -118,35 +118,71 @@ body { overflow-x: clip; }
 .teil-schluss { width: clamp(70px, 10vw, 130px); margin-bottom: 6%; }
 .fuss p + p { margin-top: 6px; }
 
-/* Scroll-Bewegung (nur mit epsilon.js und ohne prefers-reduced-motion; --p 0 → 1 beim Durchscrollen, 0,5 = Ruhe) */
-.bewegt [data-szene] { --p: .5; --t: calc(var(--p) - .5); }
-.bewegt .teil { will-change: transform; }
-.bewegt .teil-gross { transform: translate3d(calc(var(--t) * 12vw), calc(var(--t) * -38vh), 0) rotate(calc(var(--t) * 6deg)); }
-.bewegt .teil-rosa { transform: translate3d(calc(var(--t) * -10vw), calc(var(--t) * -70vh), 0) rotate(calc(var(--t) * -24deg)); }
-.bewegt .teil-klein { transform: translate3d(0, calc(var(--t) * -110vh), 0) rotate(calc(var(--t) * 30deg)); }
-.bewegt .buehne-kopf .marke { transform: translate3d(0, calc(var(--t) * 14vh), 0); }
+/* Ruhige Fassung (ohne Skript, mit prefers-reduced-motion): die Hüllen der Szenen tragen nichts zum Satz bei */
+.szene, .halt, .druck { display: contents; }
+.nur-bewegt { display: none; }
 
-.bewegt .formen .bild img { transform: translate3d(calc(var(--t) * -36%), calc(var(--t) * 10%), 0) rotate(calc(var(--t) * -14deg)); }
-.bewegt .formen .satz { transform: translate3d(0, calc(var(--t) * -8vh), 0); }
+/* ---------------------------------------------------------------------------------------------------------------
+   Scroll-Szenen (2. Dezember 2026 abends, Christian: «noch viel zu wenig Bewegung»). Mit epsilon.js bekommt <html>
+   die Klasse «bewegt»: jede Szene ist mehrere Bildschirme hoch, ihr Inhalt bleibt stehen (sticky), und das Skript
+   spielt die Bilder über die ganze Strecke durch. Der Text steht zwischen den Szenen im normalen Fluss. */
+.bewegt .szene { display: block; position: relative; height: 260vh; }
+.bewegt .halt { display: block; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.bewegt .szene img { will-change: transform; }
+.bewegt .projekt { display: block; padding-block: 0 clamp(56px, 10vw, 120px); }
+.bewegt .projekt .satz { max-width: 40em; margin-inline: auto; padding-top: 24px; }
+.bewegt .projekte, .bewegt .kopf, .bewegt .fuss { max-width: none; }
+.bewegt .satz, .bewegt .heimzeile, .bewegt .fuss > p { max-width: 1240px; }
+.bewegt .projekt .satz { width: min(100%, 40em); }
 
-.bewegt .theorie .band { overflow: hidden; }
-.bewegt .theorie .band img { width: 135%; max-width: none; transform: translate3d(calc(-13% + var(--t) * 30%), 0, 0); }
+/* Kopf: «Fragmente» liegt zuerst als ganzer Print da und bricht dann auseinander; der Titel wächst dahinter */
+.bewegt .buehne-kopf { min-height: 0; height: 300vh; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
+.bewegt .druck {
+  display: block; position: absolute; left: 50%; top: 50%; z-index: 1;
+  width: min(92vw, calc(84svh * 1374 / 1465)); aspect-ratio: 1374 / 1465; transform: translate(-50%, -50%);
+}
+.bewegt .druck .teil { position: absolute; right: auto; bottom: auto; }
+.bewegt .nur-bewegt { display: block; }
+.bewegt .druck .teil-links { left: 0; top: 28.05%; width: 43.45%; }
+.bewegt .druck .teil-gross { left: 48.03%; top: 16.86%; width: 51.97%; }
+.bewegt .druck .teil-klein { left: 15.36%; top: 68.46%; width: 22.85%; }
+.bewegt .druck .teil-rosa { left: 40.9%; top: 65.19%; width: 26.49%; }
+.bewegt .buehne-kopf .marke {
+  position: absolute; left: 0; right: 0; top: 50%; bottom: auto; z-index: 0; text-align: center;
+  transform: translateY(-50%) scale(var(--titel, .4)); padding-inline: 16px;
+}
+.bewegt .buehne-kopf .marke h1 { font-size: clamp(4rem, 21vw, 17rem); }
 
-.bewegt .stimme .mund { transform: translate3d(calc(var(--t) * -90%), calc(var(--t) * 40%), 0); }
-.bewegt .stimme .ringe { transform: translate3d(calc(var(--t) * 30%), calc(var(--t) * -50%), 0); }
+/* Bühnen der Projekte: Bild in der Mitte, frei bewegt */
+.bewegt .projekt .halt > *, .bewegt .schluss-szene .halt > * { position: absolute; inset: 0; margin: 0; }
+.bewegt .formen .bild { display: grid; place-items: center; width: auto; }
+.bewegt .formen .bild img { width: min(80vw, 70svh); }
 
-.rahmen { transition: none; }
+.bewegt .theorie .band { margin: 0; overflow: visible; }
+.bewegt .theorie .band img { position: absolute; left: 0; top: 50%; width: auto; max-width: none; height: 100svh; transform-origin: 0 0; }
 
+.bewegt .stimme .paar { display: block; }
+.bewegt .stimme .ringe, .bewegt .stimme .mund { position: absolute; left: 50%; top: 50%; }
+.bewegt .stimme .ringe img { height: 86svh; width: auto; max-width: none; }
+.bewegt .stimme .mund img { width: min(70vw, 520px); max-width: none; }
+
+.bewegt .hochrendern .lupe { display: block; }
+.bewegt .hochrendern .gross { position: absolute; left: 50%; top: 50%; width: min(96vw, 160svh); transform: translate(-50%, -50%); }
+.bewegt .hochrendern .klein { position: absolute; left: max(16px, 3vw); bottom: max(16px, 4svh); width: clamp(84px, 16vw, 180px); z-index: 1; }
+.bewegt .hochrendern .gross .ganz { display: block; }
+.bewegt .hochrendern .gross .spitze { opacity: 0; }
+
+.bewegt .schluss-szene { height: 280vh; }
+.bewegt .schluss { display: block; margin: 0; }
+.bewegt .teil-schluss { position: absolute; right: 10vw; bottom: 12svh; }
+.bewegt .fenster { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 @supports ((mask-image: url(x)) or (-webkit-mask-image: url(x))) {
   .bewegt .fenster { display: none; }
   .bewegt .fenster-maske {
-    display: block; position: relative; aspect-ratio: 364 / 398; overflow: hidden;
+    display: block; position: absolute; left: 50%; top: 50%; width: min(46vw, 40svh); aspect-ratio: 364 / 398; overflow: hidden;
     -webkit-mask: url(bilder/teil-rosa.webp?v=1) center / contain no-repeat; mask: url(bilder/teil-rosa.webp?v=1) center / contain no-repeat;
   }
-  .bewegt .fenster-maske img {
-    position: absolute; width: 175%; max-width: none; left: -40%;
-    top: calc(-38% + var(--t) * -60%); transform: rotate(calc(var(--t) * 10deg));
-  }
+  .bewegt .fenster-maske img { position: absolute; left: 50%; top: 50%; width: max(100vw, 100svh); max-width: none; }
 }
 
 @media (max-width: 720px) {
