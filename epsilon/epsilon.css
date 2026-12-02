@@ -101,7 +101,11 @@ body { overflow-x: clip; }
 .hochrendern .lupe { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px; align-items: end; }
 .hochrendern .klein { grid-row: 1; grid-column: 1; position: relative; align-self: end; }
 .hochrendern .gross { grid-row: 1; grid-column: 2; }
-.hochrendern .gross img { width: 100%; }
+.hochrendern .gross { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: #fff; }
+.hochrendern .gross img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hochrendern .gross .ganz { display: none; height: auto; aspect-ratio: 1; transform-origin: 0 0; }
+.bewegt .hochrendern .gross .ganz { display: block; }
+.bewegt .hochrendern .gross .spitze { opacity: 0; }
 .rahmen { position: absolute; left: 30%; top: 80%; width: 32%; height: 16%; outline: 1.5px solid var(--accent); outline-offset: 0; }
 .klein figcaption { margin-top: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .vorlage { position: relative; display: block; }
@@ -109,9 +113,41 @@ body { overflow-x: clip; }
 
 /* Schluss: der Kopf durch die rosa Form gesehen, daneben das kleine Teil */
 .schluss { position: relative; display: flex; align-items: flex-end; gap: 8%; margin-bottom: 40px; }
-.fenster { width: clamp(220px, 42vw, 520px); }
+.fenster, .fenster-maske { width: clamp(220px, 42vw, 520px); }
+.fenster-maske { display: none; }
 .teil-schluss { width: clamp(70px, 10vw, 130px); margin-bottom: 6%; }
 .fuss p + p { margin-top: 6px; }
+
+/* Scroll-Bewegung (nur mit epsilon.js und ohne prefers-reduced-motion; --p 0 → 1 beim Durchscrollen, 0,5 = Ruhe) */
+.bewegt [data-szene] { --p: .5; --t: calc(var(--p) - .5); }
+.bewegt .teil { will-change: transform; }
+.bewegt .teil-gross { transform: translate3d(calc(var(--t) * 12vw), calc(var(--t) * -38vh), 0) rotate(calc(var(--t) * 6deg)); }
+.bewegt .teil-rosa { transform: translate3d(calc(var(--t) * -10vw), calc(var(--t) * -70vh), 0) rotate(calc(var(--t) * -24deg)); }
+.bewegt .teil-klein { transform: translate3d(0, calc(var(--t) * -110vh), 0) rotate(calc(var(--t) * 30deg)); }
+.bewegt .buehne-kopf .marke { transform: translate3d(0, calc(var(--t) * 14vh), 0); }
+
+.bewegt .formen .bild img { transform: translate3d(calc(var(--t) * -36%), calc(var(--t) * 10%), 0) rotate(calc(var(--t) * -14deg)); }
+.bewegt .formen .satz { transform: translate3d(0, calc(var(--t) * -8vh), 0); }
+
+.bewegt .theorie .band { overflow: hidden; }
+.bewegt .theorie .band img { width: 135%; max-width: none; transform: translate3d(calc(-13% + var(--t) * 30%), 0, 0); }
+
+.bewegt .stimme .mund { transform: translate3d(calc(var(--t) * -90%), calc(var(--t) * 40%), 0); }
+.bewegt .stimme .ringe { transform: translate3d(calc(var(--t) * 30%), calc(var(--t) * -50%), 0); }
+
+.rahmen { transition: none; }
+
+@supports ((mask-image: url(x)) or (-webkit-mask-image: url(x))) {
+  .bewegt .fenster { display: none; }
+  .bewegt .fenster-maske {
+    display: block; position: relative; aspect-ratio: 364 / 398; overflow: hidden;
+    -webkit-mask: url(bilder/teil-rosa.webp?v=1) center / contain no-repeat; mask: url(bilder/teil-rosa.webp?v=1) center / contain no-repeat;
+  }
+  .bewegt .fenster-maske img {
+    position: absolute; width: 175%; max-width: none; left: -40%;
+    top: calc(-38% + var(--t) * -60%); transform: rotate(calc(var(--t) * 10deg));
+  }
+}
 
 @media (max-width: 720px) {
   .buehne-kopf { min-height: 118vw; }
