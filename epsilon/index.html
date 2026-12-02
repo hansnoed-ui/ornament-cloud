@@ -23,83 +23,103 @@
   <meta name="twitter:image" content="https://ornament.cloud/epsilon/og-epsilon.png">
   <link rel="icon" href="../b/bilder/signet/signet.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../vendor/fonts/fonts.css">
-  <link rel="stylesheet" href="epsilon.css?v=2">
-  <script src="epsilon.js?v=1" defer></script>
+  <link rel="stylesheet" href="epsilon.css?v=3">
 </head>
 <body>
+  <!-- Seit 2. Dezember 2026 gebaut aus zwei Prints, «Fragmente» und «Kopf pink» (Christian: «mit diesen beiden arbeiten und
+       etwas mehr Kreativität walten lassen (mit diesen Bildern, nicht mit den Effekten)»). Die Teile und Ausschnitte rechnet
+       tools/epsilon/bilder.py nach epsilon/bilder/. Keine Bewegung, nur Bildregie: ausschneiden, ausschnitten, zusammensetzen. -->
   <header class="kopf">
     <p class="heimzeile"><a class="heim" href="../">← ornament.cloud</a></p>
-    <div class="marke">
-      <h1>Epsilon</h1>
-      <p class="leitsatz">Aktuelle Projekte · Stand 28. November 2026</p>
+    <div class="buehne-kopf">
+      <img class="teil teil-gross" src="bilder/teil-gross.webp?v=1" width="714" height="918" alt="">
+      <img class="teil teil-klein" src="bilder/teil-klein.webp?v=1" width="314" height="462" alt="">
+      <img class="teil teil-rosa" src="bilder/teil-rosa.webp?v=1" width="364" height="398" alt="">
+      <div class="marke">
+        <h1>Epsilon</h1>
+        <p class="leitsatz">Aktuelle Projekte · Stand 2. Dezember 2026</p>
+      </div>
     </div>
   </header>
 
-  <!-- Seit 2. Dezember 2026: Scroll-Flug (Wunsch: «aufpeppen», Bilder aus Christians Prints, «auch verändern fürs Webdesign»).
-       Die Bühne spult beim Scrollen 240 Einzelbilder aus epsilon/flug/ (gerechnet mit tools/epsilon/flug.py); ohne Skript bleibt die Liste. -->
-  <main class="projekte flug" id="flug">
-    <div class="buehne" aria-hidden="true">
-      <div class="leinwand-rahmen"><canvas class="leinwand"></canvas>
-        <p class="kapitelname"><span class="nr">00</span> <span class="name">Auftakt</span></p>
-        <span class="fortschritt"></span>
+  <main class="projekte">
+    <article class="projekt formen">
+      <figure class="bild"><img src="bilder/teil-links.webp?v=1" width="597" height="562" loading="lazy" alt="Ein Teil aus dem Print «Fragmente»: gestrichelte Flächen in Ocker, Grau und Gelb über einer rosa Form"></figure>
+      <div class="satz">
+        <div class="projekt-kopf">
+          <p class="nr">01</p>
+          <h2>Formen</h2>
+          <p class="angabe">ORNAMENT FORMEN 0.1 · 3D im Browser</p>
+        </div>
+        <p class="text">Generative Ornamente in drei Dimensionen. Der Katalog zeigt 16 Formfamilien, geordnet nach Ordnung, Element und Verfahren. Im Ornamentkörper lassen sich Ringe um einen gedrechselten Kern einstellen. In der Eigenzeit schreiten Ringe ohne gemeinsame Uhr, ziehen aneinander und bauen eine Spur, die sich als Körper exportieren und drucken lässt.</p>
+        <nav class="pillen" aria-label="Formen">
+          <a class="knopf" href="../alpha/formen/">Katalog</a>
+          <a class="knopf" href="../alpha/formen/koerper/">Ornamentkörper</a>
+          <a class="knopf" href="../alpha/formen/eigenzeit/">Eigenzeit</a>
+        </nav>
       </div>
-    </div>
-
-    <div class="auftakt" data-kapitel="auftakt">
-      <p>Scrollen und durch die Projekte fliegen. Die Bilder sind Prints aus dem Atelier, für diese Seite verwandelt.</p>
-    </div>
-
-    <article class="projekt" data-kapitel="formen" data-nr="01">
-      <div class="projekt-kopf">
-        <h2>Formen</h2>
-        <p class="angabe">ORNAMENT FORMEN 0.1 · 3D im Browser</p>
-      </div>
-      <p class="text">Generative Ornamente in drei Dimensionen. Der Katalog zeigt 16 Formfamilien, geordnet nach Ordnung, Element und Verfahren. Im Ornamentkörper lassen sich Ringe um einen gedrechselten Kern einstellen. In der Eigenzeit schreiten Ringe ohne gemeinsame Uhr, ziehen aneinander und bauen eine Spur, die sich als Körper exportieren und drucken lässt.</p>
-      <nav class="pillen" aria-label="Formen">
-        <a class="knopf" href="../alpha/formen/">Katalog</a>
-        <a class="knopf" href="../alpha/formen/koerper/">Ornamentkörper</a>
-        <a class="knopf" href="../alpha/formen/eigenzeit/">Eigenzeit</a>
-      </nav>
     </article>
 
-    <article class="projekt" data-kapitel="theorie" data-nr="02">
-      <div class="projekt-kopf">
-        <h2>Theorie</h2>
-        <p class="angabe">Theorie der Kunst · Probeseite</p>
+    <article class="projekt theorie">
+      <figure class="band"><img src="bilder/kopf-augen.webp?v=1" width="1104" height="288" loading="lazy" alt="Die Augen aus dem Print «Kopf pink», in Linien gerastert, eine feine pinke Linie quer darüber"></figure>
+      <div class="satz">
+        <div class="projekt-kopf">
+          <p class="nr">02</p>
+          <h2>Theorie</h2>
+          <p class="angabe">Theorie der Kunst · Probeseite</p>
+        </div>
+        <p class="text">Die neue Kunsttheorie als Ornament in der Mitte: ein Kerntext, neun Bereiche und 57 verknüpfte Zettel, die sich durch alle Ansichten entfalten. Im Khipu hängt jeder Zettel als Schnur, die Knoten tragen seine Nummer, die Nebenschnüre seine Verweise; Antippen öffnet ihn.</p>
+        <nav class="pillen" aria-label="Theorie">
+          <a class="knopf" href="../alpha/theorie/">Probeseite</a>
+          <a class="knopf" href="../alpha/theorie/khipu/">Khipu</a>
+        </nav>
       </div>
-      <p class="text">Die neue Kunsttheorie als Ornament in der Mitte: ein Kerntext, neun Bereiche und 57 verknüpfte Zettel, die sich durch alle Ansichten entfalten. Im Khipu hängt jeder Zettel als Schnur, die Knoten tragen seine Nummer, die Nebenschnüre seine Verweise; Antippen öffnet ihn.</p>
-      <nav class="pillen" aria-label="Theorie">
-        <a class="knopf" href="../alpha/theorie/">Probeseite</a>
-        <a class="knopf" href="../alpha/theorie/khipu/">Khipu</a>
-      </nav>
     </article>
 
-    <article class="projekt" data-kapitel="stimme" data-nr="03">
-      <div class="projekt-kopf">
-        <h2>Meine Stimme</h2>
-        <p class="angabe">Stimme · mit Passwort</p>
+    <article class="projekt stimme">
+      <div class="paar">
+        <figure class="mund"><img src="bilder/kopf-mund.webp?v=1" width="480" height="312" loading="lazy" alt="Der Mund aus dem Print «Kopf pink»"></figure>
+        <figure class="ringe"><img src="bilder/kopf-ringe.webp?v=1" width="612" height="1560" loading="lazy" alt="Die pinken Ringe am linken Rand von «Kopf pink»"></figure>
       </div>
-      <p class="text">Einen Text eingeben und in der eigenen, geklonten Stimme sprechen lassen, lebhaft oder ruhig. Die Aufnahme kommt als WAV und MP3.</p>
-      <nav class="pillen" aria-label="Meine Stimme">
-        <a class="knopf" href="../alpha/voice/">Stimme</a>
-      </nav>
+      <div class="satz">
+        <div class="projekt-kopf">
+          <p class="nr">03</p>
+          <h2>Meine Stimme</h2>
+          <p class="angabe">Stimme · mit Passwort</p>
+        </div>
+        <p class="text">Einen Text eingeben und in der eigenen, geklonten Stimme sprechen lassen, lebhaft oder ruhig. Die Aufnahme kommt als WAV und MP3.</p>
+        <nav class="pillen" aria-label="Meine Stimme">
+          <a class="knopf" href="../alpha/voice/">Stimme</a>
+        </nav>
+      </div>
     </article>
 
-    <article class="projekt" data-kapitel="hochrendern" data-nr="04">
-      <div class="projekt-kopf">
-        <h2>Hochrendern</h2>
-        <p class="angabe">Upscaler · auf der eigenen Grafikkarte</p>
+    <article class="projekt hochrendern">
+      <div class="lupe">
+        <figure class="gross"><img src="bilder/kopf-spitze.webp?v=1" width="768" height="384" loading="lazy" alt="Ausschnitt aus «Kopf pink»: der Spitzenkragen, stark vergrössert"></figure>
+        <figure class="klein"><span class="vorlage"><img src="bilder/kopf-ganz.webp?v=1" width="1200" height="1200" loading="lazy" alt="Der ganze Print «Kopf pink», klein; ein Rahmen zeigt, woher der Ausschnitt stammt"><span class="rahmen" aria-hidden="true"></span></span><figcaption>Kopf pink · Ausschnitt</figcaption></figure>
       </div>
-      <p class="text">Ein Video mit KI (Real-ESRGAN) auf doppelte oder vierfache Auflösung hochrechnen und Schrift darüberlegen. Gerechnet wird im Browser auf der Grafikkarte des eigenen Geräts, heraus kommt ein MP4 mit Ton.</p>
-      <nav class="pillen" aria-label="Hochrendern">
-        <a class="knopf" href="../alpha/hochrendern/">Hochrendern</a>
-      </nav>
+      <div class="satz">
+        <div class="projekt-kopf">
+          <p class="nr">04</p>
+          <h2>Hochrendern</h2>
+          <p class="angabe">Upscaler · auf der eigenen Grafikkarte</p>
+        </div>
+        <p class="text">Ein Video mit KI (Real-ESRGAN) auf doppelte oder vierfache Auflösung hochrechnen und Schrift darüberlegen. Gerechnet wird im Browser auf der Grafikkarte des eigenen Geräts, heraus kommt ein MP4 mit Ton.</p>
+        <nav class="pillen" aria-label="Hochrendern">
+          <a class="knopf" href="../alpha/hochrendern/">Hochrendern</a>
+        </nav>
+      </div>
     </article>
   </main>
 
   <footer class="fuss">
+    <div class="schluss">
+      <img class="fenster" src="bilder/fenster.webp?v=1" width="1059" height="1161" loading="lazy" alt="Collage: «Kopf pink», gesehen durch die Form des rosa Teils aus «Fragmente»">
+      <img class="teil-schluss" src="bilder/teil-klein.webp?v=1" width="314" height="462" loading="lazy" alt="">
+    </div>
+    <p>Bilder: zwei Prints aus dem Atelier, «Fragmente» und «Kopf pink», zerschnitten und neu gesetzt.</p>
     <p>Alle Projekte sind in Arbeit: nirgends verlinkt, nicht in der Suche.</p>
-    <p>Bilder im Flug: die Prints «Fragmente», «Schwarzweiss», «Linien», «Kopf pink» und «Kopf blau», dazu der Ornamentkörper und das Khipu aus den Seiten selbst. In «Kopf pink» schwingen die Ringe im Takt von «Neuland Primo».</p>
   </footer>
 </body>
 </html>
