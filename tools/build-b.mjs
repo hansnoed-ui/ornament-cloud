@@ -913,7 +913,7 @@ export const FUSS = ${JSON.stringify(fuss)};
      design anpassen?», dann: «nur neues design, nichts frei geben»): weiter nur per Direktlink, noindex, mit Passwort; Ablauf in voice.js und
      stimme.php unverändert. In der Navigation gehört die Seite zum Atelier. ---------- */
   if (istDe) {
-    const STIMME_V = 6;
+    const STIMME_V = 7;
     const body = `
 <section class="stueck-kopf"><div class="spalte">
   <p class="gattung">ornament.studio · Werkzeug im Atelier</p>
@@ -956,7 +956,7 @@ export const FUSS = ${JSON.stringify(fuss)};
         <input type="radio" name="sprache" value="it" id="sprache-it"><label class="chip" for="sprache-it" lang="it">Italiano</label>
       </div>
     </fieldset>
-    <label class="klein schalter"><input type="checkbox" id="hoehen" checked> Höhen ergänzen: klarer, dauert länger (nur bis etwa 2½ Minuten Stimme)</label>
+    <label class="klein schalter"><input type="checkbox" id="hoehen" checked> Höhen ergänzen: klarer, dauert etwas länger</label>
     <div class="reihe-knopf">
       <button class="knopf voll" id="sprechen" type="button">Sprechen</button>
       <span class="klein" id="schaetzung"></span>
@@ -970,12 +970,12 @@ export const FUSS = ${JSON.stringify(fuss)};
   </section>
 
   <ul class="hinweise klein">
-    <li>Gerechnet wird in einem privaten Repository bei GitHub. Der Start dauert zwei bis drei Minuten, danach etwa eine Viertelminute Rechnen je Sekunde Sprache. Die Seite darf zu bleiben: die Aufnahme wartet hier.</li>
+    <li>Gerechnet wird auf einer Grafikkarte bei Runpod, gesteuert aus einem privaten Repository bei GitHub: meist nach wenigen Minuten fertig, nach einer längeren Pause einige Minuten mehr. Fällt Runpod aus, rechnet GitHub selbst, dann dauert es deutlich länger. Die Seite darf zu bleiben: die Aufnahme wartet hier.</li>
     <li>Download als WAV (48 kHz, 24 bit, Stereo mit Raum) und MP3 (320 kbit/s). Das Modell selbst spricht mit 24 kHz.</li>
     <li>Fremde Namen und Schreibweisen wie «Orna-ment» kommen aus einem Aussprache-Wörterbuch. Zahlen werden ausgeschrieben, Links weggelassen.</li>
     <li>Englische Stellen im deutschen Text so markieren: [en: Machines of Loving Grace]. Sie werden englisch gesprochen und eingesetzt (auch fr, es, it).</li>
     <li>Andere Sprache: den Text schon übersetzt eingeben und oben die Sprache wählen. Die Stimme bleibt meine, mit meinem Klang.</li>
-    <li>Höhen ergänzen: Das Modell spricht mit 24 kHz; darüber rekonstruiert Resemble Enhance die fehlenden Höhen. Das braucht etwa elfmal so lange wie die Stimme selbst, bei längeren Texten entfällt es von selbst.</li>
+    <li>Höhen ergänzen: Das Modell spricht mit 24 kHz; darüber rekonstruiert Resemble Enhance die fehlenden Höhen.</li>
     <li>Jede Aufnahme trägt ein unhörbares Wasserzeichen (Perth), das sie als KI-erzeugt kennzeichnet.</li>
   </ul>
 </div></section>`;

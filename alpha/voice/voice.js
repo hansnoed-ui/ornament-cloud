@@ -11,12 +11,13 @@ const holen = (pfad = "") => fetch(API + pfad, { credentials: "same-origin" }).t
 const schicken = (daten) => fetch(API, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(daten) })
   .then(async (r) => ({ status: r.status, json: await r.json().catch(() => ({})) }));
 
-/** grobe Schätzung: 2,4 Wörter je Sekunde Sprache; Start 2,5 min, dann 15 s Rechnen je Sekunde Sprache (2 Kerne bei GitHub);
- *  mit Höhen (bis 150 s Sprache) noch einmal etwa elfmal die Sprechdauer (Probe 2. Dezember 2026: 69 s → 13 min) */
+/** grobe Schätzung: 2,4 Wörter je Sekunde Sprache. Seit 3. Dezember 2026 rechnet eine Grafikkarte bei Runpod: Einrichten und Mischen
+ *  bei GitHub rund 2,5 min, dazu etwa 1,2 s je Sekunde Sprache, mit Höhen 0,3 s mehr (Probe: 43 s Stimme mit Höhen → 101 s).
+ *  Nach einer Pause startet die Grafikkarte kalt: einige Minuten mehr. Fällt Runpod aus, rechnet GitHub (viel langsamer). */
 export function schaetzen(text, hoehen = false) {
   const woerter = (text.match(/\S+/g) || []).length;
   const sprache = Math.round(woerter / 2.4);
-  const rechnen = Math.round((150 + sprache * 15 + (hoehen && sprache <= 150 ? sprache * 11 : 0)) / 60);
+  const rechnen = Math.max(3, Math.round((150 + sprache * (hoehen ? 1.5 : 1.2)) / 60));
   return { woerter, sprache, rechnen };
 }
 
@@ -88,7 +89,7 @@ function arbeiten() {
 function zaehlen() {
   const t = $("text").value, s = schaetzen(t, $("hoehen")?.checked !== false);
   $("zaehler").textContent = `${t.length} / ${MAX} Zeichen`;
-  $("schaetzung").textContent = s.woerter ? `etwa ${sek(s.sprache)} Sprache, fertig in rund ${s.rechnen} min` : "";
+  $("schaetzung").textContent = s.woerter ? `etwa ${sek(s.sprache)} Sprache, fertig in rund ${s.rechnen} min (nach einer Pause einige Minuten mehr)` : "";
   $("sprechen").disabled = !t.trim();
 }
 
