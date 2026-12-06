@@ -50,6 +50,12 @@ a:hover .roll > span, button:hover .roll > span, a:focus-visible .roll > span, b
    (26.11.2026: «Beim durchwischen der texte kommt man nicht mehr zum menu»). */
 .rand button { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 22px); right: max(24px, env(safe-area-inset-right, 0px)); padding: 10px 0 14px 18px; margin: -10px 0 0; }
 .rand.nurmenue .links { display: none; }
+/* Sprachwahl DE · EN fest unter «Menü» (6.12.2026, Christian: «bei englisch sehe ich die rückkehr zu deutsch nicht. mach die sprachwahl etwas besser ersichtlich») */
+.rand .sprache { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 54px); right: max(24px, env(safe-area-inset-right, 0px)); margin: 0; display: flex; gap: 2px; font-size: 14px; line-height: 1; mix-blend-mode: difference; color: #fff; }
+.rand .sprache b, .rand .sprache a { padding: 8px 0 8px 10px; font-weight: 600; letter-spacing: 0.02em; }
+.rand .sprache a { color: inherit; opacity: 0.45; text-decoration: none; }
+.rand .sprache a:hover, .rand .sprache a:focus-visible { opacity: 1; }
+.rand .sprache b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .rand .roll, .rand .roll > span > span { height: 1.02em; line-height: 1.02; }
 .rand button:hover .roll > span, .rand button:focus-visible .roll > span { transform: translateY(-1.02em); }
 

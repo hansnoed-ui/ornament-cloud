@@ -34,3 +34,9 @@ body.ohne .liste { position: static; width: auto; height: auto; clip-path: none;
 .liste a { display: block; color: var(--tinte); text-decoration: none; padding: 7px 0; border-bottom: 1px solid rgba(239,239,236,.1); font-size: 16px; }
 .liste a span { color: var(--grau); margin-right: 8px; }
 @media (prefers-reduced-motion: reduce) { .hinweis { transition: none; } }
+
+/* Sprachwahl DE · EN neben dem Rückweg (6.12.2026) */
+.heim .sprache { margin-left: 14px; }
+.heim .sprache b, .heim .sprache a { padding: 6px 0 6px 8px; font-weight: 600; }
+.heim .sprache a { opacity: 0.6; }
+.heim .sprache b { color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }

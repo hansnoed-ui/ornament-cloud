@@ -372,6 +372,10 @@
     if (e.key === "ArrowRight") gehe(1); if (e.key === "ArrowLeft") gehe(-1);
   });
 
+  // Sprachwahl oben rechts: der Link in die andere Sprache führt an dieselbe Stelle (Zettel, Bereich, Kerntext)
+  var andere = document.querySelector(".sprache a[data-ziel]");
+  function sprachziel() { if (andere) andere.href = andere.getAttribute("data-ziel") + (location.hash || ""); }
+  sprachziel(); window.addEventListener("hashchange", sprachziel);
   window.addEventListener("hashchange", route);
   route();
   requestAnimationFrame(bild);

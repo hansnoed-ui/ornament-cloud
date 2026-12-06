@@ -16,3 +16,9 @@ main { position: fixed; inset: 0; pointer-events: none; }
 body.ohne #stein { display: none; }
 body.ohne .satz { position: static; width: auto; height: auto; clip-path: none; margin: 30vh 24px 0; font-size: clamp(1.6rem, 6vw, 2.6rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
 body.ohne main { position: static; pointer-events: auto; }
+
+/* Sprachwahl DE · EN neben dem Rückweg (6.12.2026) */
+.heim .sprache { margin-left: 14px; }
+.heim .sprache b, .heim .sprache a { padding: 6px 0 6px 8px; font-weight: 600; }
+.heim .sprache a { opacity: 0.6; }
+.heim .sprache b { color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
