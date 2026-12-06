@@ -11,11 +11,13 @@ const holen = (pfad = "") => fetch(API + pfad, { credentials: "same-origin" }).t
 const schicken = (daten) => fetch(API, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(daten) })
   .then(async (r) => ({ status: r.status, json: await r.json().catch(() => ({})) }));
 
-/** grobe Schätzung: 2,4 Wörter je Sekunde Sprache; Start 2,5 min, dann 15 s Rechnen je Sekunde Sprache (2 Kerne bei GitHub) */
-export function schaetzen(text) {
+/** grobe Schätzung: 2,4 Wörter je Sekunde Sprache. Seit 3. Dezember 2026 rechnet eine Grafikkarte bei Runpod: Einrichten und Mischen
+ *  bei GitHub rund 2,5 min, dazu etwa 1,2 s je Sekunde Sprache, mit Höhen 0,3 s mehr (Probe: 43 s Stimme mit Höhen → 101 s).
+ *  Nach einer Pause startet die Grafikkarte kalt: einige Minuten mehr. Fällt Runpod aus, rechnet GitHub (viel langsamer). */
+export function schaetzen(text, hoehen = false) {
   const woerter = (text.match(/\S+/g) || []).length;
   const sprache = Math.round(woerter / 2.4);
-  const rechnen = Math.round((150 + sprache * 15) / 60);
+  const rechnen = Math.max(3, Math.round((150 + sprache * (hoehen ? 1.5 : 1.2)) / 60));
   return { woerter, sprache, rechnen };
 }
 
@@ -85,9 +87,9 @@ function arbeiten() {
 }
 
 function zaehlen() {
-  const t = $("text").value, s = schaetzen(t);
+  const t = $("text").value, s = schaetzen(t, $("hoehen")?.checked !== false);
   $("zaehler").textContent = `${t.length} / ${MAX} Zeichen`;
-  $("schaetzung").textContent = s.woerter ? `etwa ${sek(s.sprache)} Sprache, fertig in rund ${s.rechnen} min` : "";
+  $("schaetzung").textContent = s.woerter ? `etwa ${sek(s.sprache)} Sprache, fertig in rund ${s.rechnen} min (nach einer Pause einige Minuten mehr)` : "";
   $("sprechen").disabled = !t.trim();
 }
 
@@ -108,6 +110,7 @@ $("anmeldeform")?.addEventListener("submit", async (e) => {
 
 $("abmelden")?.addEventListener("click", async () => { await schicken({ aktion: "abmelden" }); clearTimeout(warten); anmelden(); });
 $("text")?.addEventListener("input", zaehlen);
+$("hoehen")?.addEventListener("change", zaehlen);
 $("datei")?.addEventListener("change", async (e) => {
   const f = e.target.files?.[0]; if (!f) return;
   $("text").value = (await f.text()).slice(0, MAX); zaehlen(); e.target.value = "";
@@ -116,7 +119,8 @@ $("sprechen")?.addEventListener("click", async () => {
   const knopf = $("sprechen"); knopf.disabled = true;
   const stil = document.querySelector('input[name="stil"]:checked')?.value ?? "b";
   const sprache = document.querySelector('input[name="sprache"]:checked')?.value ?? "de";
-  const r = await schicken({ aktion: "sprechen", text: $("text").value, stil, sprache });
+  const hoehen = $("hoehen")?.checked === false ? "nein" : "ja";
+  const r = await schicken({ aktion: "sprechen", text: $("text").value, stil, sprache, hoehen });
   if (r.status === 401) return anmelden();
   if (r.status !== 200) { zeige(r.json.fehler ?? "Der Auftrag ging nicht durch.", true); knopf.disabled = false; return; }
   zeige(r.json.doppelt ? "Dieser Text ist schon unterwegs, siehe unten." : `Auftrag ist unterwegs. ${$("schaetzung").textContent}. Du kannst die Seite schliessen.`);
