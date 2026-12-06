@@ -20,6 +20,8 @@ CNAME
 logs/
 # Animationen: die gesicherten Werke (Bilder und Mischungen der Besucher) entstehen auf dem Server (animations/werke.php) und bleiben dort.
 animations/werke/
+# Werke zum Kaufen: Anfragen und Reservationen entstehen auf dem Server (b/werke/anfrage.php, 2. Dezember 2026) und bleiben dort.
+b/werke/anfragen/
 # ORNAMENT LAB (alpha/lab/): online sind die Oberfläche und die jev-Zwischenstelle jev/wahl.php; Dokumentation, Startskript und Werkzeuge bleiben im Repository.
 alpha/lab/docs/
 alpha/lab/werkzeuge/
