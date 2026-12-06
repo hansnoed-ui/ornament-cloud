@@ -13,7 +13,7 @@
   // Englische Fassung (6. Dezember 2026, Christian: «ja» zur englischen Theorie): en/index.html lädt vorher en/daten.js mit window.THEORIE_EN.
   // Dort stehen nur die Texte; Aufbau, Ids und Querverweise kommen weiter aus DATEN. Fehlt ein Zettel in der Übersetzung, bleibt er deutsch
   // (tests/theorie-en.test.mjs meldet das). Wer hier einen Zettel ändert oder neu anlegt, trägt die englische Fassung in en/daten.js nach.
-  var EN = window.THEORIE_EN || null, KHIPU = EN ? "../khipu/" : "khipu/";
+  var EN = window.THEORIE_EN || null, KHIPU = "khipu/";
   function sp(de, en) { return EN ? en : de; }
   if (EN) {
     DATEN.B.forEach(function (b) { var e = EN.B[b.n]; if (e) ["name", "sub", "lt", "lese", "saetze"].forEach(function (k) { if (e[k] != null) b[k] = e[k]; }); });

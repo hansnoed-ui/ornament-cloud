@@ -8,6 +8,13 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { BEREICHE, ZETTEL } from './daten.js?v=3';
+// Englische Fassung (6. Dezember 2026, alpha/theorie/en/khipu/): die Seite lädt vorher ../daten.js (window.THEORIE_EN); Bereichsnamen,
+// Kurztitel und Leitsätze kommen dann von dort, Aufbau und Verweise weiter aus daten.js.
+const EN = window.THEORIE_EN, rein = (t) => String(t).replace(/<[^>]+>/g, '');
+if (EN) {
+  for (const b of BEREICHE) if (EN.B[b.n]) b.name = EN.B[b.n].name;
+  for (const z of ZETTEL) { const e = EN.Z[z.id]; if (e) { z.kurz = rein(e.kurz || e.lt); z.satz = rein(e.satz); } }
+}
 
 const $ = (id) => document.getElementById(id);
 const FARBE = { 1: '#cfc4b3', 2: '#ad9e87', 3: '#9c665e', 4: '#617082', 5: '#b09e73', 6: '#78826b', 7: '#5a4d46', 8: '#85707a', 9: '#a88066' };   // dezente Naturtöne
