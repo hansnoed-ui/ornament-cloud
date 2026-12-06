@@ -811,3 +811,80 @@ body[data-bereich="sehen"] .schau-film { margin-bottom: 0; }
 
 .werk-echt .werk-nummer { font-variant-numeric: tabular-nums; letter-spacing: 0.06em; color: var(--grau); margin-bottom: 10px; }
 .werk-bestaetigt { margin-top: 20px; padding: 12px 14px; border: 1px solid var(--linie); font-size: 0.95rem; }
+
+/* ---------- Werke erfassen (/werke/erfassen/, 6. Dezember 2026, src/b/erfassen.js) ---------- */
+.erfassen [hidden] { display: none !important; }   /* grid und flex hebeln hidden sonst aus */
+.erfassen .werk-titel { margin-bottom: 28px; }
+.ef-zugang, .ef-formular { display: grid; gap: 22px; max-width: 640px; }
+.ef-feld { display: grid; gap: 6px; font-size: 0.95rem; min-width: 0; }
+.ef-feld input, .ef-feld select, .ef-feld textarea { font: inherit; font-size: 1rem; color: var(--tinte); background: transparent; border: 0; border-bottom: 1px solid var(--linie); padding: 8px 0; border-radius: 0; min-height: 44px; width: 100%; }
+.ef-feld select { appearance: none; background: linear-gradient(45deg, transparent 50%, var(--grau) 50%) calc(100% - 10px) 55% / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, var(--grau) 50%) calc(100% - 5px) 55% / 5px 5px no-repeat; }
+.ef-feld select option { background: var(--papier); color: var(--tinte); }
+.ef-feld input:focus, .ef-feld select:focus, .ef-feld textarea:focus { outline: none; border-bottom-color: var(--faden); }
+.ef-feld small { color: var(--grau); font-size: 0.86rem; }
+.ef-gruppe { border: 0; border-top: 1px solid var(--linie); margin: 0; padding: 18px 0 0; display: grid; gap: 16px; min-width: 0; }
+.ef-gruppe legend, .ef-englisch summary { font-weight: 500; font-size: 1.1rem; padding: 0; }
+.ef-englisch summary { cursor: pointer; }
+.ef-englisch > :not(summary) { margin-top: 14px; }
+.ef-drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ef-zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ef-chips { display: flex; gap: 8px; }
+.ef-chips label { position: relative; }
+.ef-kopf { font-weight: 500; font-size: 1.5rem; }
+.ef-liste { display: grid; gap: 0; margin-top: 24px; max-width: 640px; border-top: 1px solid var(--linie); }
+.ef-liste button { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--linie); padding: 12px 0; cursor: pointer; }
+.ef-liste img { width: 64px; height: 64px; object-fit: contain; background: var(--flaeche); }
+.ef-liste b { font-weight: 500; display: block; }
+.ef-liste small { color: var(--grau); font-size: 0.88rem; }
+.ef-fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.ef-fotos:empty { display: none; }
+.ef-foto { margin: 0; background: var(--flaeche); padding: 10px; display: grid; gap: 8px; align-content: start; }
+.ef-foto canvas, .ef-foto img { width: 100%; height: auto; max-height: 220px; object-fit: contain; }
+.ef-foto figcaption { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.85rem; }
+.ef-foto figcaption span { color: var(--grau); width: 100%; }
+.ef-foto figcaption button { background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; min-height: 32px; }
+label.knopf { cursor: pointer; }
+.ef-vorschau { border-top: 1px solid var(--linie); padding-top: 18px; display: grid; gap: 12px; }
+.ef-vorschau .werk-kachel { max-width: 280px; }
+.ef-fehler { border-left-color: #b23a3a; }
+.ef-exemplar { width: 7em; }
+.ef-knoepfe { position: sticky; bottom: 0; background: var(--papier); padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linie); }
+.ef-ecken { position: fixed; inset: 0; z-index: 50; background: var(--papier); padding: 16px max(16px, env(safe-area-inset-left, 0px)); display: grid; align-content: start; justify-items: center; gap: 14px; overflow: auto; }
+body.ef-modal { overflow: hidden; }
+.ef-ecken-flaeche { position: relative; touch-action: none; }
+.ef-ecken-flaeche canvas, .ef-ecken-flaeche svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ef-ecken-flaeche polygon { fill: rgba(143, 176, 255, .12); stroke: var(--faden); stroke-width: 1.5; }
+.ef-punkt { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 2px solid var(--faden); background: rgba(255, 255, 255, .25); touch-action: none; cursor: grab; padding: 0; }
+.ef-punkt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--faden); }
+
+/* Zertifikat: nur beim Drucken sichtbar */
+.ef-zertifikat { display: none; }
+@media print {
+  @page { size: A5; margin: 0; }
+  body.ef-druck { background: #fff; color: #111; font-size: 8.4pt; line-height: 1.4; }
+  body.ef-druck > :not(.ef-zertifikat) { display: none !important; }
+  body.ef-druck .ef-zertifikat { display: block; }
+  .zt-blatt { width: 148mm; height: 210mm; padding: 13mm 14mm 12mm; display: flex; flex-direction: column; position: relative; page-break-after: always; break-after: page; }
+  .zt-kopf { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 0.3pt solid #111; padding-bottom: 2.5mm; }
+  .zt-kopf b { font-weight: 500; } .zt-kopf span { color: #666; }
+  .zt-nr { position: absolute; right: 14mm; top: 23mm; font-size: 7.6pt; letter-spacing: .08em; color: #555; }
+  .zt-werk { display: grid; grid-template-columns: 46mm 1fr; gap: 6mm; margin-top: 10mm; align-items: start; }
+  .zt-bild { background: #f3f3f1; padding: 4mm; height: 54mm; display: flex; align-items: center; justify-content: center; }
+  .zt-bild img { max-width: 100%; max-height: 46mm; }
+  .zt-titel { font-family: var(--serif); font-size: 17pt; line-height: 1.05; }
+  .zt-titel small { display: block; font-family: var(--sans); font-size: 8.4pt; color: #555; margin-top: 1.5mm; }
+  .zt-werk table { border-collapse: collapse; width: 100%; margin-top: 4mm; }
+  .zt-werk td { border-top: 0.3pt solid #cfcfcf; padding: 1.4mm 0; vertical-align: top; }
+  .zt-werk td.k { color: #666; width: 24mm; }
+  .zt-werk td span { display: block; color: #777; }
+  .zt-text { margin-top: 7mm; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .zt-text p { font-family: var(--serif); font-size: 9.6pt; line-height: 1.38; } .zt-text .en { font-style: italic; color: #444; }
+  .zt-fuss { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr 22mm; gap: 6mm; align-items: end; }
+  .zt-linie { border-top: 0.3pt solid #111; padding-top: 1.2mm; color: #555; font-size: 7.2pt; }
+  .zt-qr svg { width: 22mm; height: 22mm; } .zt-qr span { display: block; font-size: 6pt; color: #666; margin-top: 1mm; white-space: pre-line; }
+  .zt-zwei { padding: 14mm; }
+  .zt-hinweis { color: #777; font-size: 7pt; }
+  .zt-etikett { width: 70mm; height: 40mm; border: 0.3pt dashed #999; margin-top: 8mm; padding: 4mm; display: grid; grid-template-columns: 1fr 24mm; gap: 3mm; align-items: center; }
+  .zt-etikett b { font-weight: 500; font-size: 8pt; letter-spacing: .06em; } .zt-etikett p { font-family: var(--serif); font-size: 11pt; margin: 1.5mm 0; }
+  .zt-etikett small { display: block; color: #555; font-size: 6.4pt; } .zt-etikett svg { width: 24mm; height: 24mm; }
+}

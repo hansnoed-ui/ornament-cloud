@@ -24,7 +24,7 @@ export function webpMass(pfad) {
 
 /** Die Werke, die der Neubau zeigt: echte Werke, mit WERKE_MUSTER=1 auch Muster */
 export function verkaufsWerke(daten) {
-  return daten.werke.filter((w) => !w.muster || MUSTER_VORSCHAU).map((w) => ({ ...w, nummer: w.inventar || w.slug }));
+  return daten.werke.filter((w) => (!w.muster || MUSTER_VORSCHAU) && w.status !== "entwurf").map((w) => ({ ...w, nummer: w.inventar || w.slug }));
 }
 
 /** Ein Werk in der Sprache: englische Felder aus w.en überschreiben die deutschen */
@@ -191,4 +191,87 @@ ${kaufbar ? `<section class="abschnitt" id="anfrage" aria-labelledby="anfrage-ti
       return `<article class="werk werk-kachel" id="${attr(w.slug)}"><a href="${B}werke/${w.slug}/"><span class="bild"><img src="/${bildPfad(w, 0, 800)}" alt="${attr(w.bilder?.[0]?.alt || w.titel)}" loading="lazy" width="${b.b}" height="${b.h}"></span></a><h3><a href="${B}werke/${w.slug}/">${esc(w.titel)}</a></h3><p class="klein">${esc(artName(w))}${w.jahr ? `, ${w.jahr}` : ""} · ${esc(W.masseText(w.masse))}</p><p class="preis">${w.preis ? esc(W.preis(w.preis)) : esc(W.aufAnfrage)}${z.s !== "verfuegbar" ? ` <span class="werk-marke" data-status="${z.s}">${esc(W[z.s])}</span>` : ""}</p></article>`;
     }).join(""),
   };
+}
+
+/* ---------- Erfassen (2. Schritt, 6. Dezember 2026, Christian: «bauen») ----------
+   /werke/erfassen/ (noindex, nicht verlinkt, nur deutsch): Werke am Handy anlegen und ändern. Fotos aufnehmen oder wählen, im Browser
+   gerade ziehen (vier Ecken), verkleinern und als WebP schreiben; Angaben eintragen; Speichern ist ein Commit auf main über die Git-API
+   (derselbe Schlüssel wie in der Redaktion, social-media/js/redaktion/). Der Workflow «Neubau nach neuem Zettel» baut danach die Seiten.
+   Status «entwurf» bleibt unsichtbar. Das Zertifikat druckt der Browser (A5, mit QR-Code aus b/qr.mjs). Verhalten: src/b/erfassen.js. */
+export const TECHNIKEN = ["Acryl auf Leinwand", "Öl auf Leinwand", "Mischtechnik auf Leinwand", "Acryl auf Papier", "Mischtechnik auf Papier", "Tusche auf Papier", "Giclée auf Hahnemühle Photo Rag 308 g", "Siebdruck auf Papier"];
+
+export function baueErfassen({ esc, veroeffentliche }) {
+  const feld = (name, text, extra = "", hilfe = "") => `<label class="ef-feld">${esc(text)}<input name="${name}"${extra}>${hilfe ? `<small>${esc(hilfe)}</small>` : ""}</label>`;
+  const body = `
+<section class="werk-seite erfassen"><div class="spalte">
+  <h1 class="werk-titel">Werke erfassen<small>Fotos, Angaben, Preis. Gespeichert wird direkt auf ornament.cloud.</small></h1>
+  <noscript><p class="werk-muster">Diese Seite braucht JavaScript.</p></noscript>
+
+  <form class="ef-zugang" data-zugang hidden>
+    <p>Einmal den GitHub-Schlüssel eintragen, derselbe wie in der Redaktion. Er bleibt nur in diesem Browser.</p>
+    ${feld("schluessel", "GitHub-Schlüssel", ' type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required')}
+    <label class="werk-wahl"><input type="checkbox" name="merken" checked> <span>Auf diesem Gerät merken</span></label>
+    <p class="knopfreihe"><button class="knopf voll" type="submit">Verbinden</button></p>
+  </form>
+
+  <div class="ef-liste-teil" data-liste hidden>
+    <p class="knopfreihe"><button class="knopf voll" type="button" data-neu>Neues Werk erfassen</button><button class="knopf still" type="button" data-abmelden>Schlüssel vergessen</button></p>
+    <ul class="ef-liste" data-werke></ul>
+  </div>
+
+  <form class="ef-formular" data-formular hidden novalidate>
+    <h2 class="ef-kopf" data-formular-titel>Neues Werk</h2>
+
+    <fieldset class="ef-gruppe"><legend>Fotos</legend>
+      <p class="klein">Zuerst die Ansicht von vorn, danach Details, Kante, Rückseite oder das Werk an der Wand. «Gerade ziehen» setzt die vier Ecken des Werks; das Bild wird dann rechtwinklig und im Seitenverhältnis der Masse.</p>
+      <div class="ef-fotos" data-fotos></div>
+      <p class="knopfreihe"><label class="knopf"><input type="file" accept="image/*" capture="environment" data-kamera hidden>Foto aufnehmen</label><label class="knopf still"><input type="file" accept="image/*" multiple data-galerie hidden>Aus der Galerie</label></p>
+    </fieldset>
+
+    <fieldset class="ef-gruppe"><legend>Werk</legend>
+      <div class="chips ef-chips"><label><input type="radio" name="art" value="original" checked><span class="chip">Original</span></label><label><input type="radio" name="art" value="print"><span class="chip">Print</span></label></div>
+      ${feld("titel", "Titel", ' required maxlength="120"')}
+      ${feld("jahr", "Jahr", ' inputmode="numeric" pattern="[0-9]{4}" maxlength="4"')}
+      ${feld("technik", "Technik und Träger", ' list="ef-techniken" required maxlength="140"')}
+      <datalist id="ef-techniken">${TECHNIKEN.map((t) => `<option value="${esc(t)}">`).join("")}</datalist>
+      <div class="ef-drei">${feld("h", "Höhe cm", ' inputmode="decimal" required')}${feld("b", "Breite cm", ' inputmode="decimal" required')}${feld("t", "Tiefe cm", ' inputmode="decimal"')}</div>
+      <label class="ef-feld">Rahmen<select name="rahmenArt"><option value="">ohne Rahmen</option><option value="Schattenfugenrahmen">Schattenfugenrahmen</option><option value="Bilderrahmen">Bilderrahmen</option></select></label>
+      <div data-nur-rahmen hidden>${feld("rahmenText", "Rahmen: Material und Aussenmass", ' maxlength="120" placeholder="Eiche, 84 × 64 × 4 cm"')}</div>
+      ${feld("signatur", "Signatur", ' maxlength="120" placeholder="Vorderseite unten rechts, Rückseite datiert"')}
+      <div class="ef-zwei" data-nur-print hidden>${feld("auflageGesamt", "Auflage", ' inputmode="numeric"')}${feld("auflageVerfuegbar", "davon noch zu haben", ' inputmode="numeric"')}</div>
+      <label class="ef-feld">Text (freiwillig, ein bis drei Sätze)<textarea name="text" rows="3" maxlength="600"></textarea></label>
+    </fieldset>
+
+    <fieldset class="ef-gruppe"><legend>Verkauf</legend>
+      ${feld("preis", "Preis in CHF", ' inputmode="numeric"', "Leer lassen für «Preis auf Anfrage».")}
+      ${feld("gewicht", "Gewicht kg, ungefähr", ' inputmode="decimal"', "Nur für den Versand, erscheint nicht auf der Seite.")}
+      <label class="ef-feld">Status<select name="status"><option value="entwurf">Entwurf (nicht sichtbar)</option><option value="verfuegbar">Verfügbar</option><option value="reserviert">Reserviert</option><option value="verkauft">Verkauft</option></select></label>
+      <p class="klein" data-nummer></p>
+    </fieldset>
+
+    <details class="ef-gruppe ef-englisch"><summary>Englisch</summary>
+      <p class="klein">Vorgeschlagen aus dem Deutschen, bitte prüfen. Leer bleibt auf der englischen Seite der deutsche Text.</p>
+      ${feld("en_technik", "Medium")}
+      ${feld("en_rahmen", "Frame")}
+      ${feld("en_signatur", "Signature")}
+      <label class="ef-feld">Text<textarea name="en_text" rows="3" maxlength="600"></textarea></label>
+    </details>
+
+    <div class="ef-vorschau" data-vorschau aria-live="polite"></div>
+
+    <p class="werk-antwort" data-meldung role="status" aria-live="polite"></p>
+    <p class="knopfreihe ef-knoepfe"><button class="knopf voll" type="submit" data-speichern>Speichern</button><button class="knopf still" type="button" data-zurueck>Zurück zur Liste</button></p>
+    <div class="ef-gruppe" data-druck-teil hidden>
+      <p class="klein">Zertifikat A5 und Etikett drucken oder als PDF sichern. Unterschreiben von Hand.</p>
+      <p class="knopfreihe"><label class="ef-feld ef-exemplar" data-nur-print hidden>Exemplar<input name="exemplar" inputmode="numeric" value="1"></label><button class="knopf" type="button" data-zertifikat>Zertifikat drucken</button></p>
+    </div>
+  </form>
+
+  <div class="ef-ecken" data-ecken hidden role="dialog" aria-label="Ecken setzen">
+    <p>Ziehe die vier Punkte auf die Ecken des Werks.</p>
+    <div class="ef-ecken-flaeche" data-ecken-flaeche><canvas></canvas><svg aria-hidden="true"><polygon></polygon></svg></div>
+    <p class="knopfreihe"><button class="knopf voll" type="button" data-ecken-ok>Übernehmen</button><button class="knopf still" type="button" data-ecken-weg>Ohne Ecken</button><button class="knopf still" type="button" data-ecken-ab>Abbrechen</button></p>
+  </div>
+</div></section>`;
+  veroeffentliche({ pfad: "werke/erfassen/", aktiv: "werke/", titel: "Werke erfassen", beschreibung: "Werke von Christian Strickler erfassen.", body, noindex: true, nurDe: true, zaehlen: false, module: ["erfassen.js"] });
 }

@@ -78,3 +78,21 @@ test("Anfrage: PHP ohne Fehler, Daten vom Deploy ausgenommen, keine Mail an frem
   assert.match(lies(".gitignore"), /^b\/werke\/anfragen\/$/m);
   try { execFileSync("php", ["-l", "b/werke/anfrage.php"], { cwd: new URL(".", root), stdio: "pipe" }); } catch (e) { if (e.code !== "ENOENT") throw e; }
 });
+
+test("Erfassen (6. Dezember 2026): Entwürfe bleiben unsichtbar, erfasste Werke nicht auch noch unter /art/", () => {
+  const w = { ...daten.werke[0], slug: "probe", muster: false };
+  assert.equal(verkaufsWerke({ ...daten, werke: [{ ...w, status: "entwurf" }] }).length, 0);
+  assert.equal(verkaufsWerke({ ...daten, werke: [{ ...w, status: "verfuegbar" }] }).length, 1);
+  assert.match(lies("tools/build-art.mjs"), /werke: daten\.werke\.filter\(\(w\) => !w\.erfasst\)/);
+});
+
+test("Erfassen: Seite noindex, nicht in der Sitemap, kein Werk namens «erfassen»", () => {
+  const html = lies("b/werke/erfassen/index.html");
+  assert.match(html, /<meta name="robots" content="noindex/);
+  assert.match(html, /\/b\/erfassen\.js\?v=/);
+  assert.ok(!lies("sitemap.xml").includes("/werke/erfassen/"));
+  assert.ok(!lies("b/werke/index.html").includes("/werke/erfassen/"));
+  assert.match(lies("b/werke/anfrage.php"), /\$slug !== 'erfassen'/);
+  assert.match(lies(".github/workflows/neubau-zuletzt.yml"), /src\/art\/werke\.json/);
+  assert.equal(lies("b/erfassen.js"), lies("src/b/erfassen.js"));
+});

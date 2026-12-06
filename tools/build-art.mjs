@@ -338,6 +338,7 @@ export function sitemapEinsetzen(xml, block) {
 }
 
 export function bauen(daten = JSON.parse(readFileSync(new URL("src/art/werke.json", ROOT), "utf8")), masse = JSON.parse(readFileSync(new URL("src/art/bilder.json", ROOT), "utf8"))) {
+  daten = { ...daten, werke: daten.werke.filter((w) => !w.erfasst) };   // in der Erfassung (/werke/erfassen/) angelegte Werke stehen nur im Neubau
   const seiten = { "art/index.html": uebersicht(daten, masse), "art/danke/index.html": danke(daten) };
   for (const w of daten.werke) if (w.art !== "dienstleistung") seiten[`art/${w.slug}/index.html`] = werkseite(daten, w, masse);
   return seiten;

@@ -2,12 +2,14 @@
 # Die Redaktion (b/redaktion/) schreibt nur die Seiten unter social-media/. «Zuletzt» (/b/zuletzt/, /b/en/zuletzt/) und die Startseiten des Neubaus
 # baut tools/build-b.mjs; dieser Workflow tut das nach jeder Änderung an social-media/daten/eintraege.json, schreibt das Ergebnis auf main zurück
 # und stösst danach den Workflow «Hostpoint» an (ein Push mit dem GITHUB_TOKEN löst selbst keinen Workflow aus). Keine Secrets nötig.
-name: Neubau nach neuem Zettel
+# Seit 6. Dezember 2026 auch nach jeder Änderung an src/art/werke.json: die Erfassung /werke/erfassen/ speichert dort, die Werkseiten
+# (/werke/<slug>/, Register, Übersicht) baut ebenfalls tools/build-b.mjs.
+name: Neubau nach neuem Zettel oder Werk
 
 on:
   push:
     branches: [main]
-    paths: [social-media/daten/eintraege.json]
+    paths: [social-media/daten/eintraege.json, src/art/werke.json]
   workflow_dispatch:
 
 concurrency:
@@ -20,7 +22,7 @@ permissions:
 
 jobs:
   bauen:
-    name: Zuletzt und Startseite neu bauen
+    name: Neubau neu bauen (Zuletzt, Startseite, Werke)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +41,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add b sitemap.xml
-          git commit -m "Neubau: Zuletzt und Startseite mit dem neuen Zettel"
+          git commit -m "Neubau: neu gebaut nach neuem Zettel oder Werk"
           # Ist main inzwischen weiter (noch ein Zettel aus der Redaktion), neu aufsetzen und noch einmal bauen
           for i in 1 2 3 4; do
             git push origin HEAD:main && { gesendet=1; break; }
@@ -47,7 +49,7 @@ jobs:
             node tools/build-b.mjs
             if git diff --quiet -- b sitemap.xml; then echo "Neubau inzwischen aktuell"; exit 0; fi
             git add b sitemap.xml
-            git commit -m "Neubau: Zuletzt und Startseite mit dem neuen Zettel"
+            git commit -m "Neubau: neu gebaut nach neuem Zettel oder Werk"
             sleep $((i * 5))
           done
           [ -n "$gesendet" ] || { echo "::error::main bewegte sich zu oft, Neubau nicht zurückgeschrieben"; exit 1; }

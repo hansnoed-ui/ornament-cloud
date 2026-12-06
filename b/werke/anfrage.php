@@ -25,7 +25,7 @@ if (!file_exists("$ordner/.htaccess")) { @file_put_contents("$ordner/.htaccess",
 
 // Die Werke, die eine Werkseite haben: der Ordner b/werke/<slug>/ mit index.html
 function werkGueltig($slug) {
-  return is_string($slug) && preg_match('/^[a-z0-9][a-z0-9-]{0,80}$/', $slug) && $slug !== 'echtheit' && is_file(__DIR__ . "/$slug/index.html");
+  return is_string($slug) && preg_match('/^[a-z0-9][a-z0-9-]{0,80}$/', $slug) && $slug !== 'echtheit' && $slug !== 'erfassen' && is_file(__DIR__ . "/$slug/index.html");
 }
 function titelVon($slug) {
   $html = @file_get_contents(__DIR__ . "/$slug/index.html");

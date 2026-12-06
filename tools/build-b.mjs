@@ -17,7 +17,7 @@ import { pruefsumme } from "./build-b-jev.mjs";
 import { zeichen } from "../src/b/zeichen.mjs";
 import { FOTOS, AUSSTELLUNG, PRINTS } from "../src/b/fotos.mjs";
 import { createHash } from "node:crypto";
-import { baueWerke, verkaufsWerke } from "./b-werke.mjs";
+import { baueWerke, verkaufsWerke, baueErfassen } from "./b-werke.mjs";
 
 const ROOT = new URL("../", import.meta.url);
 const AUS_DE = new URL("b/", ROOT);
@@ -807,6 +807,7 @@ ${faeden([...zs.map((z) => fZettel(z)), fApp(appVon(appTop)), fAngebot(ANGEBOTE[
   // Nur Ankündigungen, keine Beispiele (Wunsch vom 20. Oktober 2026: «die Beispiel-Werke von der Seite Werke entfernen. Nur die Ankündigungen für
   // Prints und Originale, Im Raum, Editionen lassen»): Muster aus werke.json (muster: true) kommen nie in den Neubau; echte Werke erscheinen, sobald es sie gibt.
   const werkVerkauf = baueWerke({ T, B, sprache, esc, attr, veroeffentliche, BASIS, SEITE, daten: werke });
+  if (sprache === "de") baueErfassen({ esc, veroeffentliche });
   {
     const ankuendigung = T.werke.ankuendigung ?? (werke.ankuendigung?.text || "").replace(/\s*Ein erstes Beispiel zeigt schon[^.]*\.\s*/, "");   // der Satz zum Beispiel gilt nur noch auf den /art/-Seiten der bisherigen Website
     const body = `
@@ -1057,6 +1058,8 @@ bau("en");
 copyFileSync(new URL("src/b/b.css", ROOT), new URL("b.css", AUS_DE));
 copyFileSync(new URL("src/b/b.js", ROOT), new URL("b.js", AUS_DE));
 copyFileSync(new URL("src/b/werk.js", ROOT), new URL("werk.js", AUS_DE));
+copyFileSync(new URL("src/b/erfassen.js", ROOT), new URL("erfassen.js", AUS_DE));
+copyFileSync(new URL("tools/werke/qr.mjs", ROOT), new URL("qr.mjs", AUS_DE));   // für das Zertifikat aus der Erfassung
 copyFileSync(new URL("src/b/tafeln.mjs", ROOT), new URL("tafeln.mjs", AUS_DE));
 writeFileSync(new URL("tafeln-leben.js", AUS_DE), readFileSync(new URL("src/b/tafeln-leben.js", ROOT), "utf8").replace('from "./tafeln.mjs"', `from "./tafeln.mjs?v=${V}"`));
 mkdirSync(new URL("kacheln/", AUS_DE), { recursive: true });
