@@ -111,7 +111,10 @@ await pruefe("Neues Werk: Foto, Angaben, Ecken setzen; das Hauptbild bekommt das
   assert.match(await page.textContent("[data-nummer]"), /CS-\d{4}-00\d/);
   const breit = await page.evaluate(() => document.documentElement.scrollWidth);
   assert.ok(breit <= 390, `seitlich ${breit}px`);
-  if (BILDER) await page.screenshot({ path: join(BILDER, "erfassen-formular.png"), fullPage: true });
+  if (BILDER) {   // Bildschirmansicht statt ganzer Seite: die Leiste «Speichern» klebt unten und stünde sonst mitten im Bild
+    await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: join(BILDER, "erfassen-formular.png") });
+    await page.locator("[data-vorschau]").scrollIntoViewIfNeeded(); await page.screenshot({ path: join(BILDER, "erfassen-vorschau.png") });
+  }
 });
 
 await pruefe("Speichern: ein Commit mit werke.json (neues Werk, Werknummer, erfasst) und zwei WebP", async () => {
