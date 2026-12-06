@@ -232,6 +232,24 @@
    "kurz": "Englische Fassung der Probeseite (6.12.2026): Kerntext, neun Bereiche und 57 Zettel übersetzt, gleiche Gestaltung; im Menü der deutschen Seite verlinkt."
   },
   {
+   "id": "theorie-en-khipu",
+   "name": "Theorie der Kunst · Khipu (englisch)",
+   "tuer": "spielen-denken",
+   "art": "Versuch",
+   "status": "verlinkt",
+   "adresse": "alpha/theorie/en/khipu/",
+   "kurz": "Englische Fassung des Khipu (6.12.2026), im englischen Menü der Theorie verlinkt; öffnet die englischen Zettel."
+  },
+  {
+   "id": "theorie-en-stein",
+   "name": "Theorie der Kunst · In Stein (englisch)",
+   "tuer": "spielen-denken",
+   "art": "Versuch",
+   "status": "direktlink",
+   "adresse": "alpha/theorie/en/stein/",
+   "kurz": "Englische Fassung von «In Stein» (6.12.2026): dieselben sieben Sätze als Gravur, übersetzt."
+  },
+  {
    "id": "theorie-stein",
    "name": "Theorie der Kunst · In Stein",
    "tuer": "spielen-denken",

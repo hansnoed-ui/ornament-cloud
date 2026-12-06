@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Theory of Art · Khipu</title>
+<!-- Versuch (28. November 2026): das Khipu der Theorie als Zugang zu den Zetteln. Je Zettel eine Schnur, die Knoten tragen ihre Nummer
+     (oben der Bereich, unten der Zettel, in der Zählweise der Inka), je Verweis eine Nebenschnur in der Farbe des Zielbereichs.
+     Christian: «Und sieht man dann etwas von den Texten oder ist das mehr symbolisch?» Antippen öffnet den Zettel.
+     Daten: daten.js aus tools/build-theorie-khipu.mjs. Nur per Direktlink, noindex.
+     Englische Fassung (6. Dezember 2026, Christian: «ja gerne»): gleiches Modul ../../khipu/khipu.js, Texte aus ../daten.js. -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../../vendor/fonts/animationen.css">
+<link rel="stylesheet" href="../../khipu/khipu.css?v=1">
+</head>
+<body>
+<canvas id="khipu" aria-hidden="true"></canvas>
+<p class="heim"><a href="../">Theory of Art</a></p>
+<p class="hinweis" id="hinweis">Drag to turn and tilt · Two fingers zoom and pan · Tap a cord</p>
+<button class="lesen" id="lesen" type="button" aria-expanded="false" aria-controls="legende">How do you read this?</button>
+<div class="legende" id="legende" hidden>
+  <p>A khipu is the knotted-cord writing of the Andes. Here it records the theory.</p>
+  <p><b>Each cord</b> is a note; its colour shows the area.<br><b>Knots at the top</b> count the area, <b>the knot at the bottom</b> the note: a long knot with that many turns, a figure-eight knot for 1.<br><b>Pendant cords</b> are cross-references, in the colour of their target.</p>
+  <p>One finger turns and tilts, two fingers zoom and pan. Double-tap resets the view.</p>
+</div>
+<section class="blatt" id="blatt" aria-live="polite" hidden>
+  <button class="zu" id="zu" type="button" aria-label="Close">×</button>
+  <p class="nr"><span id="b-nr"></span> <span class="bereich" id="b-bereich"></span></p>
+  <h1 id="b-kurz"></h1>
+  <p class="satz" id="b-satz"></p>
+  <p class="verweise" id="b-verweise"></p>
+  <p><a class="oeffnen" id="b-link" href="../">Read the note</a></p>
+</section>
+<nav class="liste" id="liste" aria-label="All notes"></nav>
+<script type="importmap">{ "imports": { "three": "../../../../vendor/three-0.185.1/three.module.min.js", "three/addons/": "../../../../vendor/three-0.185.1/addons/" } }</script>
+<script src="../daten.js?v=1"></script>
+<script type="module" src="../../khipu/khipu.js?v=5"></script>
+</body>
+</html>

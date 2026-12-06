@@ -14,6 +14,18 @@ const SAETZE = [
   ['4/8', 'Der Sand liegt, wo nichts schwingt. Die Mitte ist, wo keiner hintritt.'],
   ['7/1', 'Material ist, was Widerstand leistet. Was nachgibt, ist Vorrat.'],
 ];
+// Englische Fassung (6. Dezember 2026, alpha/theorie/en/stein/): dieselben Sätze, übersetzt; Bilder liegen neben diesem Modul.
+const SAETZE_EN = [
+  ['Main thesis', 'Art builds|places where|perception|can return|differently.'],
+  ['3/4', 'You return where you were not done.'],
+  ['3/2', 'Ornament is repetition that does not quite repeat.'],
+  ['4/1', 'In space, things leave their place. In time, the place leaves its things.'],
+  ['3/7', 'In the repeat a figure returns; in the Gothic line, a way of moving.'],
+  ['4/8', 'The sand lies where nothing vibrates. The centre is where no one steps.'],
+  ['7/1', 'Material is what resists. What gives way is stock.'],
+];
+if (document.documentElement.lang === 'en') SAETZE.splice(0, SAETZE.length, ...SAETZE_EN);
+const STOFF = new URL('stoff/', import.meta.url).href;
 const $ = id => document.getElementById(id);
 // Schrift der Gravur; ?schrift=… für die Vorschau (Christian: «Die Schriftart passt nicht dazu»)
 const SCHRIFTEN = {
@@ -42,7 +54,7 @@ async function start() {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
   renderer.outputColorSpace = T.SRGBColorSpace;
-  const [farbe, normalBild] = await Promise.all([lade('stoff/farbe.jpg'), lade('stoff/normal.jpg')]);
+  const [farbe, normalBild] = await Promise.all([lade(STOFF + 'farbe.jpg'), lade(STOFF + 'normal.jpg')]);
   const szene = new T.Scene(), kamera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 10); kamera.position.z = 5;
   // Farbe und Oberflächenkarte werden auf das Format des Bildschirms zugeschnitten (wie ein Steinschnitt, nicht gestreckt);
   // in die Oberflächenkarte kommt zusätzlich die Gravur aus der Schrift
@@ -66,7 +78,7 @@ async function start() {
   const platte = new T.Mesh(new T.PlaneGeometry(2, 2), stoff); szene.add(platte);
   const licht = new T.DirectionalLight(0xffe6c4, 3.2); szene.add(licht);
   szene.add(new T.AmbientLight(0x8090a8, 0.18));
-  const ball = KUGEL ? await (await import('./kugel.js?v=3')).kugel({ T, szene, renderer, licht, platte, lade }) : null;
+  const ball = KUGEL ? await (await import('./kugel.js?v=4')).kugel({ T, szene, renderer, licht, platte, lade }) : null;
   if (ball) $('hinweis').textContent = 'Telefon neigen, die Kugel rollt · Finger führt das Licht · Antippen: nächster Satz';
 
   // ausgeglichener Umbruch: so wenige Zeilen wie nötig, und dann so gleich lang wie möglich (keine einzelnen Wörter am Ende)

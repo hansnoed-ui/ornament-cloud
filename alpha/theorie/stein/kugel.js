@@ -10,7 +10,7 @@ let R = 0.1;   // Radius; die Platte ist 2 breit; im Hochformat grösser (sonst 
 
 export async function kugel({ T, szene, renderer, licht, platte, lade }) {
   // der Raum: Decke nach oben (+z, zur Betrachterin), der Boden liegt unter dem Stein und bleibt verdeckt
-  const raum = new T.Texture(await lade('stoff/raum.jpg'));
+  const raum = new T.Texture(await lade(new URL('stoff/raum.jpg', import.meta.url).href));
   raum.mapping = T.EquirectangularReflectionMapping; raum.colorSpace = T.SRGBColorSpace; raum.needsUpdate = true;
   szene.background = raum; szene.backgroundRotation.set(Math.PI / 2, 0, 0); szene.backgroundIntensity = 0.9;
 
