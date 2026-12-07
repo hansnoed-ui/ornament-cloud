@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>艺术理论 · 奇普</title>
+<!-- Versuch (28. November 2026): das Khipu der Theorie als Zugang zu den Zetteln. Je Zettel eine Schnur, die Knoten tragen ihre Nummer
+     (oben der Bereich, unten der Zettel, in der Zählweise der Inka), je Verweis eine Nebenschnur in der Farbe des Zielbereichs.
+     Daten: daten.js aus tools/build-theorie-khipu.mjs. Nur per Direktlink, noindex.
+     Chinesische Fassung (7. Dezember 2026): gleiches Modul ../../khipu/khipu.js, Texte aus ../daten.js (window.THEORIE_ZH). -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../../vendor/fonts/animationen.css">
+<link rel="stylesheet" href="../../khipu/khipu.css?v=2">
+</head>
+<body>
+<canvas id="khipu" aria-hidden="true"></canvas>
+<p class="heim"><a href="../">艺术理论</a><span class="sprache"><a href="../../khipu/" hreflang="de" lang="de-CH">DE</a><a href="../../en/khipu/" hreflang="en" lang="en">EN</a><b aria-current="true">中文</b></span></p>
+<p class="hinweis" id="hinweis">拖动以转动和倾斜 · 双指缩放和平移 · 轻点一根绳</p>
+<button class="lesen" id="lesen" type="button" aria-expanded="false" aria-controls="legende">这该怎么读？</button>
+<div class="legende" id="legende" hidden>
+  <p>奇普是安第斯山区的结绳文字。在这里，它记录着这一理论。</p>
+  <p><b>每一根绳</b>是一张卡片，颜色表示所属的领域。<br><b>上方的结</b>数领域，<b>下方的结</b>数卡片：绕几圈的长结就是几，1用八字结。<br><b>垂下的副绳</b>是交叉引用，颜色是所指向的领域的颜色。</p>
+  <p>单指转动和倾斜，双指缩放和平移。双击恢复视图。</p>
+</div>
+<section class="blatt" id="blatt" aria-live="polite" hidden>
+  <button class="zu" id="zu" type="button" aria-label="关闭">×</button>
+  <p class="nr"><span id="b-nr"></span> <span class="bereich" id="b-bereich"></span></p>
+  <h1 id="b-kurz"></h1>
+  <p class="satz" id="b-satz"></p>
+  <p class="verweise" id="b-verweise"></p>
+  <p><a class="oeffnen" id="b-link" href="../">阅读卡片</a></p>
+</section>
+<nav class="liste" id="liste" aria-label="全部卡片"></nav>
+<script type="importmap">{ "imports": { "three": "../../../../vendor/three-0.185.1/three.module.min.js", "three/addons/": "../../../../vendor/three-0.185.1/addons/" } }</script>
+<script src="../daten.js?v=1"></script>
+<script type="module" src="../../khipu/khipu.js?v=6"></script>
+</body>
+</html>
