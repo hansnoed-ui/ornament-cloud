@@ -11,7 +11,8 @@ import { BEREICHE, ZETTEL } from './daten.js?v=3';
 // Englische Fassung (6. Dezember 2026, alpha/theorie/en/khipu/): die Seite lädt vorher ../daten.js (window.THEORIE_EN); Bereichsnamen,
 // Kurztitel und Leitsätze kommen dann von dort, Aufbau und Verweise weiter aus daten.js.
 // Chinesische Fassung (7. Dezember 2026, alpha/theorie/zh/khipu/): gleich, mit ../daten.js (window.THEORIE_ZH).
-const EN = window.THEORIE_ZH || window.THEORIE_EN, rein = (t) => String(t).replace(/<[^>]+>/g, '');
+// Italienische Fassung (7. Dezember 2026, alpha/theorie/it/khipu/): gleich, mit ../daten.js (window.THEORIE_IT).
+const EN = window.THEORIE_IT || window.THEORIE_ZH || window.THEORIE_EN, rein = (t) => String(t).replace(/<[^>]+>/g, '');
 if (EN) {
   for (const b of BEREICHE) if (EN.B[b.n]) b.name = EN.B[b.n].name;
   for (const z of ZETTEL) { const e = EN.Z[z.id]; if (e) { z.kurz = rein(e.kurz || e.lt); z.satz = rein(e.satz); } }

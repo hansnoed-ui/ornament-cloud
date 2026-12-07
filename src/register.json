@@ -277,6 +277,33 @@
    "kurz": "Chinesische Fassung von «In Stein» (7.12.2026): dieselben sieben Sätze als Gravur, übersetzt."
   },
   {
+   "id": "theorie-it",
+   "name": "Theorie der Kunst (Probeseite, italienisch)",
+   "tuer": "spielen-denken",
+   "art": "Theorie",
+   "status": "verlinkt",
+   "adresse": "alpha/theorie/it/",
+   "kurz": "Italienische Fassung der Probeseite (7.12.2026): Kerntext, neun Bereiche, 57 Zettel und die zweiten Lesetexte übersetzt, gleiche Gestaltung; über die Sprachwahl DE · EN · 中文 · IT erreichbar."
+  },
+  {
+   "id": "theorie-it-khipu",
+   "name": "Theorie der Kunst · Khipu (italienisch)",
+   "tuer": "spielen-denken",
+   "art": "Versuch",
+   "status": "verlinkt",
+   "adresse": "alpha/theorie/it/khipu/",
+   "kurz": "Italienische Fassung des Khipu (7.12.2026), im italienischen Menü der Theorie verlinkt; öffnet die italienischen Zettel."
+  },
+  {
+   "id": "theorie-it-stein",
+   "name": "Theorie der Kunst · In Stein (italienisch)",
+   "tuer": "spielen-denken",
+   "art": "Versuch",
+   "status": "direktlink",
+   "adresse": "alpha/theorie/it/stein/",
+   "kurz": "Italienische Fassung von «In Stein» (7.12.2026): dieselben sieben Sätze als Gravur, übersetzt."
+  },
+  {
    "id": "theorie-stein",
    "name": "Theorie der Kunst · In Stein",
    "tuer": "spielen-denken",

@@ -6,11 +6,11 @@
 // rechts der Körper der Startansicht ohne Sätze und Rand.
 //
 //   NODE_PATH=$(npm root -g) node tools/formen-og.mjs              alle vier
-//   NODE_PATH=$(npm root -g) node tools/formen-og.mjs eigenzeit    nur Karten, deren Name so beginnt (katalog, koerper, eigenzeit, epsilon, theorie, theorie-en, theorie-zh)
+//   NODE_PATH=$(npm root -g) node tools/formen-og.mjs eigenzeit    nur Karten, deren Name so beginnt (katalog, koerper, eigenzeit, epsilon, theorie, theorie-en, theorie-zh, theorie-it)
 //   CJK_SCHRIFT=<Ordner> … theorie-zh                              chinesische Karte mit Noto Sans SC (siehe cjk() unten)
 //
 // → alpha/formen/og-katalog.png, alpha/formen/koerper/og-koerper.png, alpha/formen/eigenzeit/og-eigenzeit.png, epsilon/og-epsilon.png,
-//   alpha/theorie/og-theorie.png, og-theorie-en.png, og-theorie-zh.png
+//   alpha/theorie/og-theorie.png, og-theorie-en.png, og-theorie-zh.png, og-theorie-it.png
 // Gerechnet wird mit SwiftShader (WebGL auf dem Prozessor), damit es auch ohne Grafikkarte läuft; die Eigenzeit braucht dafür rund 40 s.
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
@@ -164,6 +164,8 @@ const KARTEN = [
     { kicker: "ornament.cloud · Trial page", titel: "Theory of Art", satz: "Art builds places where perception can return differently.", fuss: "ornament.cloud/alpha/theorie/en" }, "en"),
   theorieKarte("theorie-zh", "zh/", "alpha/theorie/og-theorie-zh.png", "艺术理论：左边是标题和核心论点，右边是由细线构成的理论形体",
     { kicker: "ornament.cloud · 试验页", titel: "艺术理论", satz: "艺术建造场所，让感知能以不同的方式重返。", fuss: "ornament.cloud/alpha/theorie/zh" }, "zh-Hans"),
+  theorieKarte("theorie-it", "it/", "alpha/theorie/og-theorie-it.png", "Teoria dell’arte: a sinistra il titolo e la tesi principale, a destra il corpo della teoria in linee sottili",
+    { kicker: "ornament.cloud · Pagina di prova", titel: "Teoria dell’arte", satz: "L’arte costruisce luoghi in cui la percezione può ritornare diversamente.", fuss: "ornament.cloud/alpha/theorie/it" }, "it"),
 ];
 
 const kartenSeite = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
