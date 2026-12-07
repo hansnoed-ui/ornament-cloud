@@ -250,6 +250,33 @@
    "kurz": "Englische Fassung von «In Stein» (6.12.2026): dieselben sieben Sätze als Gravur, übersetzt."
   },
   {
+   "id": "theorie-zh",
+   "name": "Theorie der Kunst (Probeseite, chinesisch)",
+   "tuer": "spielen-denken",
+   "art": "Theorie",
+   "status": "verlinkt",
+   "adresse": "alpha/theorie/zh/",
+   "kurz": "Chinesische Fassung der Probeseite (7.12.2026, vereinfachte Zeichen): Kerntext, neun Bereiche und 57 Zettel übersetzt, gleiche Gestaltung; über die Sprachwahl DE · EN · 中文 erreichbar."
+  },
+  {
+   "id": "theorie-zh-khipu",
+   "name": "Theorie der Kunst · Khipu (chinesisch)",
+   "tuer": "spielen-denken",
+   "art": "Versuch",
+   "status": "verlinkt",
+   "adresse": "alpha/theorie/zh/khipu/",
+   "kurz": "Chinesische Fassung des Khipu (7.12.2026), im chinesischen Menü der Theorie verlinkt; öffnet die chinesischen Zettel."
+  },
+  {
+   "id": "theorie-zh-stein",
+   "name": "Theorie der Kunst · In Stein (chinesisch)",
+   "tuer": "spielen-denken",
+   "art": "Versuch",
+   "status": "direktlink",
+   "adresse": "alpha/theorie/zh/stein/",
+   "kurz": "Chinesische Fassung von «In Stein» (7.12.2026): dieselben sieben Sätze als Gravur, übersetzt."
+  },
+  {
    "id": "theorie-stein",
    "name": "Theorie der Kunst · In Stein",
    "tuer": "spielen-denken",

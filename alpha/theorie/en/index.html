@@ -8,12 +8,12 @@
   Englische Fassung der Probeseite alpha/theorie/ (6. Dezember 2026; Christian auf die Frage, ob es die Theorie auf Englisch gibt: «ja»).
   Gleiche Gestaltung und gleicher Code wie die deutsche Seite: ../theorie.js liest zuerst daten.js (nur Texte) und setzt sie über DATEN.
   noindex, nicht in der Sitemap, wie die deutsche Probeseite. Belege und Verweise stehen auch hier nicht auf der Seite.
-  Khipu und «In Stein» bleiben vorerst deutsch.
 -->
 <meta name="robots" content="noindex">
 <meta name="description" content="Trial page of a new theory of art by Christian Strickler: a core text, nine areas and 57 linked notes, as an ornament in the centre.">
 <link rel="alternate" hreflang="de" href="https://ornament.cloud/alpha/theorie/">
 <link rel="alternate" hreflang="en" href="https://ornament.cloud/alpha/theorie/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://ornament.cloud/alpha/theorie/zh/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ornament.cloud">
 <meta property="og:locale" content="en_GB">
@@ -31,14 +31,14 @@
 <meta name="twitter:image" content="https://ornament.cloud/alpha/theorie/og-theorie.png">
 <meta name="theme-color" content="#121315">
 <link rel="stylesheet" href="../../../vendor/fonts/animationen.css">
-<link rel="stylesheet" href="../theorie.css?v=13">
+<link rel="stylesheet" href="../theorie.css?v=14">
 </head>
 <body>
 <canvas id="welt" aria-hidden="true"></canvas>
 
 <div class="rand" id="rand">
   <a class="links" href="#start"><b>Theory of Art</b><small>Christian Strickler</small></a>
-  <p class="sprache" aria-label="Language"><a href="../" data-ziel="../" hreflang="de" lang="de-CH" title="Deutsch">DE</a><b aria-current="true">EN</b></p>
+  <p class="sprache" aria-label="Language"><a href="../" data-ziel="../" hreflang="de" lang="de-CH" title="Deutsch">DE</a><b aria-current="true">EN</b><a href="../zh/" data-ziel="../zh/" hreflang="zh-Hans" lang="zh-Hans" title="中文">中文</a></p>
   <button type="button" id="rand-rechts" aria-expanded="false"><span class="roll"><span><span id="rr1">Menu</span><span id="rr2">Menu</span></span></span></button>
 </div>
 
@@ -54,7 +54,7 @@
     <li><a href="#quellen"><span class="roll"><span><span>Sources</span><span>Sources</span></span></span></a></li>
     <li><a href="khipu/"><span class="roll"><span><span>Khipu</span><span>Khipu</span></span></span><span class="nr">57</span></a></li>
   </ul>
-  <p class="heim-zeile"><a href="../../../">Christian Strickler · ornament.cloud</a> · <a href="../" hreflang="de" lang="de-CH">Deutsch</a></p>
+  <p class="heim-zeile"><a href="../../../">Christian Strickler · ornament.cloud</a> · <a href="../" hreflang="de" lang="de-CH">Deutsch</a> · <a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></p>
 </nav>
 
 <main class="ansicht seite kern" id="v-kerntext" lang="en" hidden>
@@ -127,6 +127,6 @@
   <p class="fuss"><a href="#kerntext">Core text</a><a href="#bereiche">The nine areas</a><a class="heim" href="../../../">ornament.cloud</a></p>
 </main>
 <script src="daten.js?v=1"></script>
-<script src="../theorie.js?v=19"></script>
+<script src="../theorie.js?v=20"></script>
 </body>
 </html>

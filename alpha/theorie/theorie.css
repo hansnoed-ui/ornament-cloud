@@ -186,3 +186,18 @@ a:hover .roll > span, button:hover .roll > span, a:focus-visible .roll > span, b
 .menue .heim-zeile a { display: inline; font-size: inherit; font-weight: 400; letter-spacing: 0; line-height: 1.5; color: var(--grau); mix-blend-mode: normal; }
 .menue .heim-zeile a:hover { color: var(--tinte); }
 @media (max-width: 700px) { .menue .heim-zeile { bottom: 64px; } }
+
+/* Chinesische Fassung (zh/, 7. Dezember 2026). Hanken Grotesk hat keine chinesischen Zeichen: dahinter die Systemschriften
+   (iPhone PingFang, Android Noto Sans CJK, Windows Microsoft YaHei), keine eigene Webschrift (mehrere MB). Chinesisch wird nicht
+   enger gesetzt (die negative Laufweite der Titel würde die Zeichen zusammenschieben) und braucht mehr Zeilenabstand. */
+:root:lang(zh) { --sans: "Hanken Grotesk", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif; }
+:root:lang(zh) body { line-break: strict; }
+:root:lang(zh) .rand .links b, :root:lang(zh) .rand button, :root:lang(zh) .start .satz, :root:lang(zh) .menue a, :root:lang(zh) .gross,
+:root:lang(zh) .gross.these, :root:lang(zh) .kern p, :root:lang(zh) .bereich .unter, :root:lang(zh) .bereich .lt, :root:lang(zh) .bereich .lese p:first-child,
+:root:lang(zh) .bereich .saetze p, :root:lang(zh) .aspekte h2, :root:lang(zh) .aspekt .zurueck, :root:lang(zh) .aspekt h2, :root:lang(zh) .aspekt .leit,
+:root:lang(zh) .aspekt .schluss, :root:lang(zh) .aspekt .frage, :root:lang(zh) .liste li { letter-spacing: 0; }
+:root:lang(zh) .gross, :root:lang(zh) .menue a, :root:lang(zh) .start .satz, :root:lang(zh) .bereich .lt, :root:lang(zh) .bereich .saetze p,
+:root:lang(zh) .aspekte h2, :root:lang(zh) .aspekt h2, :root:lang(zh) .aspekt .schluss { line-height: 1.2; }
+:root:lang(zh) .gross.these, :root:lang(zh) .kern p, :root:lang(zh) .bereich .unter, :root:lang(zh) .bereich .lese p:first-child, :root:lang(zh) .aspekt .leit,
+:root:lang(zh) .aspekt .frage { line-height: 1.45; }
+:root:lang(zh) .bereich .lese, :root:lang(zh) .aspekt .lese { line-height: 1.85; }

@@ -24,7 +24,20 @@ const SAETZE_EN = [
   ['4/8', 'The sand lies where nothing vibrates. The centre is where no one steps.'],
   ['7/1', 'Material is what resists. What gives way is stock.'],
 ];
+// Chinesische Fassung (7. Dezember 2026, alpha/theorie/zh/stein/): Zeilen von Hand gebrochen (Chinesisch hat keine Wortabstände);
+// Marcellus hat keine Zeichen, der Browser nimmt die Serifenschrift des Systems.
+const SAETZE_ZH = [
+  ['核心论点', '艺术|建造场所，|让感知|能以不同的方式|重返。'],
+  ['3/4', '人会回到|自己尚未|看完的地方。'],
+  ['3/2', '装饰是|不完全重复的|重复。'],
+  ['4/1', '在空间里，|事物离开它们的场所。|在时间里，|场所离开它的事物。'],
+  ['3/7', '在图案单元里，|回返的是一个图形；|在哥特线条里，|回返的是一种运动方式。'],
+  ['4/8', '沙子落在|没有振动的地方。|中心是|无人踏足之处。'],
+  ['7/1', '材料是|那抵抗的东西。|退让的|只是储备。'],
+];
+const ZH = document.documentElement.lang.startsWith('zh');
 if (document.documentElement.lang === 'en') SAETZE.splice(0, SAETZE.length, ...SAETZE_EN);
+if (ZH) SAETZE.splice(0, SAETZE.length, ...SAETZE_ZH);
 const STOFF = new URL('stoff/', import.meta.url).href;
 const $ = id => document.getElementById(id);
 // Schrift der Gravur; ?schrift=… für die Vorschau (Christian: «Die Schriftart passt nicht dazu»)
@@ -39,7 +52,7 @@ const SCHRIFT = SCHRIFTEN[new URLSearchParams(location.search).get('schrift')] |
 const KUGEL = new URLSearchParams(location.search).has('kugel');
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let nr = 0;
-function zeigeText() { $('zn').textContent = SAETZE[nr][0]; $('satz').textContent = SAETZE[nr][1].replaceAll('|', ' '); }
+function zeigeText() { $('zn').textContent = SAETZE[nr][0]; $('satz').textContent = SAETZE[nr][1].replaceAll('|', ZH ? '' : ' '); }
 zeigeText();
 
 const lade = (url) => new Promise((ok, nein) => { const b = new Image(); b.onload = () => ok(b); b.onerror = nein; b.src = url; });
