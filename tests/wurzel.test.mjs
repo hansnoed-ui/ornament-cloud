@@ -22,6 +22,9 @@ test("Wurzel: die Startseite ist der Neubau, die bisherige bleibt unter /?bisher
   assert.deepEqual(anfrage("/?bisher"), { datei: "index.html" });
   assert.deepEqual(anfrage("/angebot/webdesign/"), { datei: "b/angebot/webdesign/index.html" });
   assert.deepEqual(anfrage("/en/zettel/7-die-zeit/"), { datei: "b/en/zettel/7-die-zeit/index.html" });
+  assert.deepEqual(anfrage("/zh/"), { datei: "b/zh/index.html" });
+  assert.deepEqual(anfrage("/zh/zettel/7-die-zeit/"), { datei: "b/zh/zettel/7-die-zeit/index.html" });
+  assert.deepEqual(anfrage("/zh/werke/"), { datei: "b/zh/werke/index.html" });
 });
 
 test("Wurzel: gleicher Name an der Wurzel – der Neubau gewinnt (apps/, werke/); ältere Werke unter werke/ bleiben erreichbar", () => {
@@ -43,8 +46,8 @@ test("Wurzel: jede Seite unter /b/ leitet dauerhaft (301) auf dieselbe Seite ohn
 });
 
 test("Wurzel: die Liste der Bereiche in .htaccess passt zu den Ordnern unter b/ (ein neuer Bereich muss dort eingetragen werden)", () => {
-  const liste = block.match(/\(\?:en\/\)\?\(\?:([a-z|-]+)\)/)[1].split("|").sort();
-  const bereiche = new Set(seitenUnterB.map((p) => p.replace(/^b\/(en\/)?/, "").split("/")[0]).filter((n) => n && n !== "en" && n !== "werke"));
+  const liste = block.match(/\(\?:en\/\|zh\/\)\?\(\?:([a-z|-]+)\)/)[1].split("|").sort();
+  const bereiche = new Set(seitenUnterB.map((p) => p.replace(/^b\/((en|zh)\/)?/, "").split("/")[0]).filter((n) => n && n !== "en" && n !== "zh" && n !== "werke"));
   assert.deepEqual(liste, [...bereiche].sort());
 });
 

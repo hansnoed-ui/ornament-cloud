@@ -45,6 +45,9 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
   die Bereiche aus `b/` aus und leitet `/b/…`-Seiten per 301 um. Neuer Bereich unter `b/` → in die
   Liste in `.htaccess` eintragen (`tests/wurzel.test.mjs`). Seitenlinks nie mit `/b/` schreiben;
   Bilder, Skripte, Vorschaukarten bleiben unter `/b/`.
+- **Chinesisch (seit 7.12.2026):** `/zh/` (Dateien `b/zh/`) nur für Start, Über, Angebot, Sehen, Werke, Zettelkasten (`ZH_SEITEN` in
+  `tools/build-b.mjs`); andere Links führen dort auf `/en/`. Texte in `src/b/inhalt.zh.mjs`, `UI.zh` in `src/b/ui.mjs`, Zettel in
+  `src/data/zu-seiner-zeit.zh.json`, Fotos in `src/b/fotos.mjs` (ZH). Wer Zettel oder Leistungen ändert, zieht zh nach. Karten: `CJK_SCHRIFT=<Ordner> … b-kacheln.mjs zh`.
 - **Startseite:** `/` ist der Neubau. Vom 21. bis 22.11.2026 stand dort die Brillant-Seite und der Neubau-Start hiess `/start/`;
   `/start/` leitet seither per 301 auf `/`, die Brillant-Seite liegt wieder unter `/alpha/brillant/` (noindex, erste Webdesign-Referenz).
 - SEO: Gibt es eine Seite im Neubau und ältere Fassungen, zeigt das canonical der alten auf

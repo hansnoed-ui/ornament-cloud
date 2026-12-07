@@ -888,3 +888,19 @@ body.ef-modal { overflow: hidden; }
   .zt-etikett b { font-weight: 500; font-size: 8pt; letter-spacing: .06em; } .zt-etikett p { font-family: var(--serif); font-size: 11pt; margin: 1.5mm 0; }
   .zt-etikett small { display: block; color: #555; font-size: 6.4pt; } .zt-etikett svg { width: 24mm; height: 24mm; }
 }
+
+/* Chinesisch (/zh/, 7. Dezember 2026): Instrument Sans und Newsreader haben keine chinesischen Zeichen; dahinter die Systemschriften der Geräte
+   (wie auf /alpha/theorie/zh/), keine Webschrift. Ohne Laufweite und ohne Kursiv (chinesische Zeichen werden sonst schräg verzerrt),
+   etwas mehr Zeilenabstand; «ch» misst lateinische Ziffern, darum die Breiten in em. */
+/* der lange Strich «——» und die Auslassung «……» aus der chinesischen Systemschrift: in Instrument Sans und Newsreader sind sie zu schmal */
+@font-face { font-family: "ZH Zeichen"; src: local("PingFang SC"), local("PingFangSC-Regular"), local("Noto Sans CJK SC"), local("NotoSansCJKsc-Regular"), local("Noto Sans SC"), local("Source Han Sans SC"), local("Microsoft YaHei"), local("Hiragino Sans GB"); unicode-range: U+2014, U+2026; }
+:root:lang(zh) { --sans: "ZH Zeichen", "Instrument Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --serif: "ZH Zeichen", "Newsreader", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif; }
+:root:lang(zh) body { line-break: strict; }
+:lang(zh) { letter-spacing: 0 !important; font-style: normal; }
+:root:lang(zh) .titel { line-height: 1.15; max-width: 11em; }
+:root:lang(zh) .titel small { line-height: 1.6; max-width: 30em; }
+:root:lang(zh) p, :root:lang(zh) li { line-height: 1.75; }
+:root:lang(zh) .lead, :root:lang(zh) .einstieg-satz, :root:lang(zh) .lesen { max-width: 34em; }
+:root:lang(zh) h2, :root:lang(zh) h3 { line-height: 1.25 !important; }
+.sprache a.zh { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }

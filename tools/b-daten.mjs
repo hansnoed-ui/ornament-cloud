@@ -23,7 +23,7 @@ export function ladeZettel(sprache = "de") {
       references: z.references.map((r, i) => ({ ...r, domain: e.domains?.[r.domain] || r.domain, resonance: u.notes?.[i] || r.resonance })) };
   });
 }
-const STATUS = { en: { Arbeitsfassung: "Working version", Redaktionsfassung: "Editorial version" } };
+const STATUS = { en: { Arbeitsfassung: "Working version", Redaktionsfassung: "Editorial version" }, zh: { Arbeitsfassung: "工作版", Redaktionsfassung: "编辑版" } };
 
 export function ladeZettelkasten(sprache = "de") {
   const d = JSON.parse(lies("src/data/zu-seiner-zeit.json"));

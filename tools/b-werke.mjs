@@ -28,7 +28,7 @@ export function verkaufsWerke(daten) {
 }
 
 /** Ein Werk in der Sprache: englische Felder aus w.en überschreiben die deutschen */
-export const inSprache = (w, sprache) => (sprache === "en" && w.en ? { ...w, ...w.en, masse: w.masse } : w);
+export const inSprache = (w, sprache) => (sprache !== "de" && w.en ? { ...w, ...w.en, masse: w.masse } : w);
 
 export const bildPfad = (w, i, breite) => `art/bilder/${w.slug}-${i + 1}-${breite}.webp`;
 export const echtheitPfad = (w) => `werke/echtheit/${w.nummer.toLowerCase()}/`;
