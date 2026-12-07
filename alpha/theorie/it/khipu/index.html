@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teoria dell’arte · Khipu</title>
+<!-- Versuch (28. November 2026): das Khipu der Theorie als Zugang zu den Zetteln. Je Zettel eine Schnur, die Knoten tragen ihre Nummer
+     (oben der Bereich, unten der Zettel, in der Zählweise der Inka), je Verweis eine Nebenschnur in der Farbe des Zielbereichs.
+     Daten: daten.js aus tools/build-theorie-khipu.mjs. Nur per Direktlink, noindex.
+     Italienische Fassung (7. Dezember 2026): gleiches Modul ../../khipu/khipu.js, Texte aus ../daten.js (window.THEORIE_IT). -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../../vendor/fonts/animationen.css">
+<link rel="stylesheet" href="../../khipu/khipu.css?v=2">
+</head>
+<body>
+<canvas id="khipu" aria-hidden="true"></canvas>
+<p class="heim"><a href="../">Teoria dell’arte</a><span class="sprache"><a href="../../khipu/" hreflang="de" lang="de-CH">DE</a><a href="../../en/khipu/" hreflang="en" lang="en">EN</a><a href="../../zh/khipu/" hreflang="zh-Hans" lang="zh-Hans">中文</a><b aria-current="true">IT</b></span></p>
+<p class="hinweis" id="hinweis">Trascina per ruotare e inclinare · Due dita per zoomare e spostare · Tocca una corda</p>
+<button class="lesen" id="lesen" type="button" aria-expanded="false" aria-controls="legende">Come si legge?</button>
+<div class="legende" id="legende" hidden>
+  <p>Un khipu è la scrittura a corde annodate delle Ande. Qui registra la teoria.</p>
+  <p><b>Ogni corda</b> è una scheda; il colore indica l’ambito.<br><b>I nodi in alto</b> contano l’ambito, <b>il nodo in basso</b> la scheda: un nodo lungo con altrettanti giri, un nodo a otto per 1.<br><b>Le corde pendenti</b> sono rimandi, nel colore dell’ambito a cui portano.</p>
+  <p>Un dito ruota e inclina, due dita zoomano e spostano. Un doppio tocco riporta la vista.</p>
+</div>
+<section class="blatt" id="blatt" aria-live="polite" hidden>
+  <button class="zu" id="zu" type="button" aria-label="Chiudi">×</button>
+  <p class="nr"><span id="b-nr"></span> <span class="bereich" id="b-bereich"></span></p>
+  <h1 id="b-kurz"></h1>
+  <p class="satz" id="b-satz"></p>
+  <p class="verweise" id="b-verweise"></p>
+  <p><a class="oeffnen" id="b-link" href="../">Leggi la scheda</a></p>
+</section>
+<nav class="liste" id="liste" aria-label="Tutte le schede"></nav>
+<script type="importmap">{ "imports": { "three": "../../../../vendor/three-0.185.1/three.module.min.js", "three/addons/": "../../../../vendor/three-0.185.1/addons/" } }</script>
+<script src="../daten.js?v=1"></script>
+<script type="module" src="../../khipu/khipu.js?v=7"></script>
+</body>
+</html>

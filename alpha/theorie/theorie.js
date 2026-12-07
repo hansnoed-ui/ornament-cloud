@@ -16,8 +16,10 @@
   // (tests/theorie-en.test.mjs meldet das). Wer hier einen Zettel ändert oder neu anlegt, trägt die englische Fassung in en/daten.js nach.
   // Chinesische Fassung (7. Dezember 2026, Christian: «Kannst du die Theorie seite auch auf chinesisch übersetzen?»): zh/index.html lädt
   // zh/daten.js mit window.THEORIE_ZH, gleich gebaut wie die englische (vereinfachte Zeichen; tests/theorie-zh.test.mjs).
-  var ZH = !!window.THEORIE_ZH, EN = window.THEORIE_ZH || window.THEORIE_EN || null, KHIPU = "khipu/";
-  function sp(de, en, zh) { return ZH ? zh : EN ? en : de; }
+  // Italienische Fassung (7. Dezember 2026, Christian: «theorie seite bitte auch italienisch»): it/index.html lädt it/daten.js mit
+  // window.THEORIE_IT, gleich gebaut (tests/theorie-it.test.mjs). sp() nimmt die Wörter der Bedienung in der Reihenfolge DE, EN, ZH, IT.
+  var IT = !!window.THEORIE_IT, ZH = !!window.THEORIE_ZH, EN = window.THEORIE_IT || window.THEORIE_ZH || window.THEORIE_EN || null, KHIPU = "khipu/";
+  function sp(de, en, zh, it) { return IT ? it : ZH ? zh : EN ? en : de; }
   // chinesische Zeichen sind etwa doppelt so breit wie lateinische Buchstaben: für die Wahl der Schriftgrösse
   function breit(t) { return ZH ? t.length * 1.9 : t.length; }
   if (EN) {
@@ -202,7 +204,7 @@
   B.forEach(function (b) { (b.mehr || []).forEach(function (m) { m.saetze.forEach(function (t) { if (breit(roh(t)) < 85) KURZE.push({ satz: t, b: b.n }); }); }); });
   function setzSatz(x) {
     var q = x ? roh(x.satz) : THESE;
-    satz.textContent = q; kl.textContent = (x ? B[x.b - 1].name : sp("Hauptthese", "Main thesis", "核心论点")) + sp(" · Antippen zum Lesen", " · Tap to read", " · 轻点阅读"); hell = x ? x.b : null;
+    satz.textContent = q; kl.textContent = (x ? B[x.b - 1].name : sp("Hauptthese", "Main thesis", "核心论点", "Tesi principale")) + sp(" · Antippen zum Lesen", " · Tap to read", " · 轻点阅读", " · Tocca per leggere"); hell = x ? x.b : null;
     var ql = breit(q); satz.classList.toggle("mittel", ql >= 45 && ql < 85); satz.classList.toggle("lang", ql >= 85);
   }
   setInterval(function () {
@@ -242,10 +244,10 @@
   var NB = B.length, balken = $("balken"); B.forEach(function () { balken.append(document.createElement("i")); });
   function setzAktiv(i) {
     aktiv = Math.max(0, Math.min(NB - 1, i)); var b = B[aktiv];
-    $("r-zn").textContent = sp("Bereich ", "Area ", "领域 ") + b.n + sp(" von ", " of ", " / ") + NB + " · " + b.z.length + sp(" Zettel", b.z.length === 1 ? " note" : " notes", " 张卡片");
+    $("r-zn").textContent = sp("Bereich ", "Area ", "领域 ", "Ambito ") + b.n + sp(" von ", " of ", " / ", " di ") + NB + " · " + b.z.length + sp(" Zettel", b.z.length === 1 ? " note" : " notes", " 张卡片", b.z.length === 1 ? " scheda" : " schede");
     $("r-titel").textContent = b.name; $("r-unter").textContent = b.sub; $("r-lesen").href = "#b-" + b.n;
     [].forEach.call(balken.children, function (el, k) { el.classList.toggle("an", k === aktiv); el.classList.toggle("war", B[k].z.some(function (id) { return gelesen[id]; })); });
-    var n = Object.keys(gelesen).length; $("r-spur").textContent = n ? sp("", "", "已读 ") + n + sp(" von ", " of ", " / ") + N + sp(" Zetteln gelesen. Was du liest, bleibt im Körper heller.", " notes read. What you read stays brighter in the body.", " 张卡片。读过的，在形体中会更亮。") : "";
+    var n = Object.keys(gelesen).length; $("r-spur").textContent = n ? sp("", "", "已读 ", "") + n + sp(" von ", " of ", " / ", " di ") + N + sp(" Zetteln gelesen. Was du liest, bleibt im Körper heller.", " notes read. What you read stays brighter in the body.", " 张卡片。读过的，在形体中会更亮。", " schede lette. Ciò che leggi resta più chiaro nel corpo.") : "";
   }
   $("r-vor").addEventListener("click", function (e) { e.stopPropagation(); setzAktiv(aktiv - 1); });
   $("r-nach").addEventListener("click", function (e) { e.stopPropagation(); setzAktiv(aktiv + 1); });
@@ -271,7 +273,7 @@
   function verweis(href, text) { var l = document.createElement("a"); l.href = href; l.textContent = text; return l; }
   function zeigBereich(b) {
     aktB = b.n; aktiv = b.n - 1;
-    $("b-zn").textContent = sp("Bereich ", "Area ", "领域 ") + b.n + sp(" von ", " of ", " / ") + NB;
+    $("b-zn").textContent = sp("Bereich ", "Area ", "领域 ", "Ambito ") + b.n + sp(" von ", " of ", " / ", " di ") + NB;
     var h = $("b-titel"); h.textContent = ""; var z = document.createElement("span"); z.className = "z"; var zz = document.createElement("span"); zz.textContent = b.name; z.append(zz); h.append(z);
     $("b-unter").textContent = b.sub.charAt(0).toUpperCase() + b.sub.slice(1) + ".";
     $("b-lt").innerHTML = b.lt;
@@ -296,7 +298,7 @@
     var f = $("b-fuss"); f.textContent = "";
     if (b.n > 1) f.append(verweis("#b-" + (b.n - 1), "← " + B[b.n - 2].name));
     if (b.n < NB) f.append(verweis("#b-" + (b.n + 1), B[b.n].name + " →"));
-    f.append(verweis("#bereiche", sp("Alle Bereiche", "All areas", "全部领域")), verweis("#kerntext", sp("Kerntext", "Core text", "核心文本")));
+    f.append(verweis("#bereiche", sp("Alle Bereiche", "All areas", "全部领域", "Tutti gli ambiti")), verweis("#kerntext", sp("Kerntext", "Core text", "核心文本", "Testo centrale")));
     document.title = b.name + " · " + TITEL;
   }
 
@@ -306,18 +308,18 @@
     try { localStorage.setItem("theorie-gelesen", JSON.stringify(Object.keys(gelesen))); } catch (e) {}
     var b = B[a.b - 1], zt = b.name;
     $("a-zurueck").href = "#b-" + b.n; $("a-z1").textContent = zt; $("a-z2").textContent = zt;
-    $("a-zn").textContent = sp("Zettel ", "Note ", "卡片 ") + a.id + " · " + a.j + sp(" von ", " of ", " / ") + b.z.length + " · ";
+    $("a-zn").textContent = sp("Zettel ", "Note ", "卡片 ", "Scheda ") + a.id + " · " + a.j + sp(" von ", " of ", " / ", " di ") + b.z.length + " · ";
     // zurück zum Khipu, mit dieser Schnur gewählt (Christian, 29. November 2026: «wieder zurück zum Khipu schalten können»)
-    var kh = document.createElement("a"); kh.href = KHIPU + "#z-" + a.id.replace("/", "-"); kh.textContent = sp("Im Khipu", "In the khipu", "在奇普中"); $("a-zn").append(kh);
+    var kh = document.createElement("a"); kh.href = KHIPU + "#z-" + a.id.replace("/", "-"); kh.textContent = sp("Im Khipu", "In the khipu", "在奇普中", "Nel khipu"); $("a-zn").append(kh);
     var h = $("a-titel"), n = breit(roh(a.lt)) * 1.6; h.innerHTML = a.lt; $("a-leit").innerHTML = a.satz; $("a-schluss").innerHTML = a.schluss; h.classList.toggle("mittel", n >= 40 && n < 80); h.classList.toggle("lang", n >= 80);
     var tx = $("a-text"); tx.textContent = "";
     a.lese.forEach(function (t) { var p = document.createElement("p"); p.innerHTML = t; tx.append(p); });
-    $("a-frage").hidden = !a.frage; $("a-frage").innerHTML = a.frage ? "<small>" + sp("Offene Frage", "Open question", "开放的问题") + "</small>" + a.frage : "";
+    $("a-frage").hidden = !a.frage; $("a-frage").innerHTML = a.frage ? "<small>" + sp("Offene Frage", "Open question", "开放的问题", "Domanda aperta") + "</small>" + a.frage : "";
     var w = $("a-weiter"); w.textContent = "";
     a.quer.forEach(function (q) { var l = verweis(anker(q[0]), q[0] + " " + q[1]); l.classList.toggle("war", !!gelesen[q[0]]); w.append(l); });
     var k = b.z.indexOf(a.id);
-    if (!a.quer.length && k < b.z.length - 1) w.append(verweis(anker(b.z[k + 1]), sp("Weiter: ", "Next: ", "继续：") + b.z[k + 1]));
-    $("a-ort").textContent = sp("Bereich ", "Area ", "领域 ") + b.n + sp(" · Zettel ", " · Note ", " · 卡片 ") + a.j + sp(" von ", " of ", " / ") + b.z.length;
+    if (!a.quer.length && k < b.z.length - 1) w.append(verweis(anker(b.z[k + 1]), sp("Weiter: ", "Next: ", "继续：", "Avanti: ") + b.z[k + 1]));
+    $("a-ort").textContent = sp("Bereich ", "Area ", "领域 ", "Ambito ") + b.n + sp(" · Zettel ", " · Note ", " · 卡片 ", " · Scheda ") + a.j + sp(" von ", " of ", " / ", " di ") + b.z.length;
     document.title = roh(a.lt) + " · " + TITEL;
   }
 
@@ -336,7 +338,7 @@
     document.querySelectorAll(".ansicht").forEach(function (v) { v.hidden = v.id !== "v-" + z; });
     rand.classList.toggle("nurmenue", z === "zettel");   // auf dem Zettel steht links der Weg zurück, «Menü» bleibt
     rand.classList.toggle("fliesst", z === "kerntext" || z === "quellen" || z === "bereich");   // auf Leseseiten geht der Kopf mit dem Text weg
-    var t = z === "menue" ? sp("Schliessen", "Close", "关闭") : sp("Menü", "Menu", "菜单");
+    var t = z === "menue" ? sp("Schliessen", "Close", "关闭", "Chiudi") : sp("Menü", "Menu", "菜单", "Menu");
     $("rr1").textContent = t; $("rr2").textContent = t; rr.setAttribute("aria-expanded", String(z === "menue"));
     window.scrollTo(0, 0); absatz = {}; zeig = null;
     if (z === "bereiche") setzAktiv(aktiv);

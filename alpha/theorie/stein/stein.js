@@ -35,9 +35,20 @@ const SAETZE_ZH = [
   ['4/8', '沙子落在|没有振动的地方。|中心是|无人踏足之处。'],
   ['7/1', '材料是|那抵抗的东西。|退让的|只是储备。'],
 ];
+// Italienische Fassung (7. Dezember 2026, alpha/theorie/it/stein/): dieselben Sätze, übersetzt; Marcellus (latin) hat die Akzente.
+const SAETZE_IT = [
+  ['Tesi principale', 'L’arte|costruisce|luoghi in cui|la percezione|può ritornare|diversamente.'],
+  ['3/4', 'Si torna dove non si era finito.'],
+  ['3/2', 'L’ornamento è una ripetizione che non si ripete del tutto.'],
+  ['4/1', 'Nello spazio le cose lasciano il loro luogo. Nel tempo il luogo lascia le sue cose.'],
+  ['3/7', 'Nel rapporto ritorna una figura; nella linea gotica, un modo di muoversi.'],
+  ['4/8', 'La sabbia si posa dove nulla vibra. Il centro è dove nessuno mette piede.'],
+  ['7/1', 'Il materiale è ciò che resiste. Ciò che cede è scorta.'],
+];
 const ZH = document.documentElement.lang.startsWith('zh');
 if (document.documentElement.lang === 'en') SAETZE.splice(0, SAETZE.length, ...SAETZE_EN);
 if (ZH) SAETZE.splice(0, SAETZE.length, ...SAETZE_ZH);
+if (document.documentElement.lang === 'it') SAETZE.splice(0, SAETZE.length, ...SAETZE_IT);
 const STOFF = new URL('stoff/', import.meta.url).href;
 const $ = id => document.getElementById(id);
 // Schrift der Gravur; ?schrift=… für die Vorschau (Christian: «Die Schriftart passt nicht dazu»)
