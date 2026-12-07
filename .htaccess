@@ -35,11 +35,13 @@ AddDefaultCharset UTF-8
   RewriteCond %{QUERY_STRING} !(^|&)bisher(&|=|$)
   RewriteRule ^$ /b/index.html [L]
   RewriteRule ^en/$ /b/en/index.html [L]
+  #    Chinesisch seit 7. Dezember 2026 (b/zh/): nur einige Bereiche, die übrigen Links führen dort auf /en/
+  RewriteRule ^zh/$ /b/zh/index.html [L]
   # 3) Die Bereiche des Neubaus, intern aus b/ (tests/wurzel.test.mjs prüft, dass die Liste zu den Ordnern unter b/ passt).
   #    Gleicher Name an der Wurzel: der Neubau gewinnt (apps/). werke/ nur die Übersicht; darunter liegen ältere Werke an der
   #    Wurzel (werke/reentry/, werke/stellenfeld/, werke/formen-der-zeit/).
-  RewriteRule ^((?:en/)?(?:angebot|apps|atelier|hoeren|lab|raster|redaktion|sehen|ueber|werkstatt|zettel|zuletzt)(?:/.*)?)$ /b/$1 [L]
-  RewriteRule ^((?:en/)?werke/)$ /b/$1index.html [L]
+  RewriteRule ^((?:en/|zh/)?(?:angebot|apps|atelier|hoeren|lab|raster|redaktion|sehen|ueber|werkstatt|zettel|zuletzt)(?:/.*)?)$ /b/$1 [L]
+  RewriteRule ^((?:en/|zh/)?werke/)$ /b/$1index.html [L]
   #    Werke zum Kaufen (2. Dezember 2026, tools/b-werke.mjs): /werke/<slug>/, /werke/echtheit/<nummer>/ und die Anfrage /werke/anfrage.php liegen in b/werke/;
   #    die drei älteren Werke an der Wurzel bleiben ausgenommen.
   RewriteRule ^((?:en/)?werke/(?!reentry/|stellenfeld/|formen-der-zeit/|anfragen/)[a-z0-9-]+(?:/[a-z0-9-]+)?/)$ /b/$1index.html [L]

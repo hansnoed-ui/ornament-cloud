@@ -18,9 +18,10 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import * as INHALT_DE from "../src/b/inhalt.mjs";
 import * as INHALT_EN from "../src/b/inhalt.en.mjs";
+import * as INHALT_ZH from "../src/b/inhalt.zh.mjs";
 import { ladeZettel, ladeZettelkasten } from "./b-daten.mjs";
 import { ANWENDUNGEN as MV_ANWENDUNGEN, STANDARD as MV_STANDARD } from "../multiverse/anwendungen.js";
-const INHALT = { de: INHALT_DE, en: INHALT_EN };
+const INHALT = { de: INHALT_DE, en: INHALT_EN, zh: INHALT_ZH };
 
 const require = createRequire(import.meta.url);
 let playwright;
@@ -29,9 +30,9 @@ try { playwright = require("playwright"); } catch { playwright = require(join(pr
 const ROOT = new URL("../", import.meta.url);
 const root = fileURLToPath(ROOT);
 const args = process.argv.slice(2);
-const SPRACHEN = args.filter((a) => a === "de" || a === "en");
+const SPRACHEN = args.filter((a) => a === "de" || a === "en" || a === "zh");
 const NUR_ALT = args.includes("alt");
-const filter = args.find((a) => a !== "de" && a !== "en" && a !== "alt") || "";
+const filter = args.find((a) => a !== "de" && a !== "en" && a !== "zh" && a !== "alt") || "";
 const ausgabe = (sprache) => new URL(sprache === "de" ? "b/kacheln/" : `b/${sprache}/kacheln/`, ROOT);
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const kachelName = (pfad) => (pfad.replace(/\/$/, "").replace(/\//g, "-") || "start");
@@ -73,6 +74,30 @@ function multiverseSvg() {
 const limacon = (() => { const LA = 1, LB = 0.45, LK = 1.2, N = 120; const p = Array.from({ length: N + 1 }, (_, i) => { const t = (i / N) * Math.PI * 2, r = LB + LA * Math.cos(t); return [LK * r * Math.cos(t), LK * r * Math.sin(t)]; }); const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]); const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2, sp = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)); return { d: p.map(([x, y], i) => `${i ? "L" : "M"}${(17 + ((x - mx) / sp) * 22).toFixed(2)} ${(12 + ((y - my) / sp) * 22).toFixed(2)}`).join("") + "Z", punkt: [(17 + ((p[50][0] - mx) / sp) * 22).toFixed(2), (12 + ((p[50][1] - my) / sp) * 22).toFixed(2)] }; })();
 const signet = `<svg viewBox="0 0 34 24" width="48" height="34"><path d="${limacon.d}" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="${limacon.punkt[0]}" cy="${limacon.punkt[1]}" r="2.2" fill="#1d3fd6"/></svg>`;
 
+// Chinesisch (/zh/, 7. Dezember 2026): Instrument Sans und Newsreader haben keine chinesischen Zeichen. Mit CJK_SCHRIFT=<Ordner mit
+// @fontsource/noto-sans-sc und @fontsource/noto-serif-sc> (npm pack, nicht im Repo) werden nur die Teildateien eingebettet, die die Zeichen
+// der Karte brauchen (wie tools/formen-og.mjs); sonst nimmt der Browser eine Systemschrift.
+//   CJK_SCHRIFT=/tmp/cjk NODE_PATH=$(npm root -g) node tools/b-kacheln.mjs zh
+function cjk(text) {
+  const dir = process.env.CJK_SCHRIFT; if (!dir) return "";
+  const zeichen = [...new Set(text)].map((c) => c.codePointAt(0));
+  return [["fontsource-noto-sans-sc", "400"], ["fontsource-noto-sans-sc", "500"], ["fontsource-noto-serif-sc", "400"]].map(([paket, gewicht]) => {
+    const css = readFileSync(join(dir, paket, `${gewicht}.css`), "utf8");
+    return (css.match(/@font-face\s*{[^}]*}/g) || []).filter((f) => {
+      const ur = (f.match(/unicode-range:([^;]*)/) || [])[1] || "";
+      return ur.split(",").some((t) => { const m = t.trim().replace("U+", "").split("-"); const a = parseInt(m[0], 16), b = parseInt(m[1] || m[0], 16); return zeichen.some((z) => z >= a && z <= b); });
+    }).map((f) => f.replace(/src:[^;]*;/, () => { const u = f.match(/url\(\.\/files\/([^)]*\.woff2)\)/)[1]; return `src: url(data:font/woff2;base64,${readFileSync(join(dir, paket, "files", u)).toString("base64")}) format("woff2");`; })).join("\n");
+  }).join("\n");
+}
+/** Zusätze für chinesische Karten: Schriften dahinter, ohne Laufweite und Kursiv, Breiten in em */
+const zhStil = (text, serif = true) => `${cjk(text)}${process.env.CJK_SCHRIFT ? `
+  @font-face { font-family: "ZH Strich"; src: url(data:font/woff2;base64,${readFileSync(join(process.env.CJK_SCHRIFT, "fontsource-noto-serif-sc/files/noto-serif-sc-119-400-normal.woff2")).toString("base64")}) format("woff2"); unicode-range: U+2014; }` : ""}
+${serif ? '  body .satz { font-family: "ZH Strich", "Newsreader", "Noto Serif SC", Georgia, serif; }' : ""}
+  body { font-family: "ZH Strich", "Instrument Sans", "Noto Sans SC", "Noto Sans CJK SC", "WenQuanYi Zen Hei", sans-serif !important; }
+  .titel, .satz, .kicker { letter-spacing: 0 !important; font-style: normal !important; }
+  .satz { line-height: 1.45 !important; max-width: 17em !important; }
+  .titel { line-height: 1.15 !important; }`;
+
 /** Die Wörter der Karten je Sprache; die Inhalte kommen aus inhalt.mjs bzw. inhalt.en.mjs und dem Zettelkasten */
 const W = {
   de: {
@@ -99,15 +124,24 @@ const W = {
     zuletzt: ["From social media", "Latest", "Posts, kept with source and keywords."],
     ueber: ["Between Zurich, Basel and Aarau", "Web design, education and consulting, curatorial projects, products."],
   },
+  zh: {
+    zettel: (s) => `卡片盒 · ${s.cycle.roman} ${s.cycle.name} · 第 ${s.number} 张，共 49 张`, app: "应用", raster: "检验框架", angebot: "服务", fuss: "ornament.cloud/zh",
+    start: "可以触摸的理论。摄影、音乐、七个应用、49 张卡片。",
+    angebotSeite: ["，瑞士", "服务", "网页设计、教育与咨询、策展项目、摄影、作品。"],
+    werke: ["作品", "原作与小版数版画。"],
+    sehen: ["ornament.cloud", "观看", "影片、摄影、运动中的图像。"],
+    ueber: ["瑞士，苏黎世、巴塞尔与阿劳之间", "网页设计、教育与咨询、策展项目、作品。"],
+  },
 };
 
+W.zh = { ...W.en, ...W.zh };   // was auf Chinesisch keine Karte bekommt, braucht trotzdem die Schlüssel
 function seiteHtml({ lang, breite, hoehe, kicker, titel, satz, feld, fuss, serif = false, titelGroesse, titelBreite = 14 }) {
-  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><link rel="stylesheet" href="/vendor/fonts/fonts.css"><style>
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><link rel="stylesheet" href="/vendor/fonts/fonts.css"><style>${lang === "zh" ? zhStil(`${kicker || ""}${titel}${satz || ""}`, serif) : ""}
   html, body { margin: 0; } body { width: ${breite}px; height: ${hoehe}px; background: #fff; color: #000; font-family: "Instrument Sans", system-ui, sans-serif; position: relative; overflow: hidden; }
   .links { position: absolute; left: 72px; top: 64px; right: ${feld ? 380 : 72}px; bottom: 64px; display: flex; flex-direction: column; }
   .kicker { font-size: 24px; color: #6f6f6f; margin-bottom: 18px; }
   .titel { font-size: ${titelGroesse || 76}px; font-weight: 500; letter-spacing: -0.025em; line-height: 1; max-width: ${titelBreite}ch; }
-  .satz { margin-top: 26px; font-size: 34px; line-height: 1.25; max-width: 30ch; ${serif ? 'font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: 40px;' : "color: #333;"} }
+  .satz { margin-top: 26px; font-size: 34px; line-height: 1.25; max-width: 30ch; ${serif ? 'font-family: "Newsreader", "Noto Serif SC", Georgia, serif; font-style: italic; font-size: 40px;' : "color: #333;"} }
   .fuss { margin-top: auto; display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 500; }
   .fuss .punkt { position: absolute; }
   .feld { position: absolute; right: 72px; top: 50%; transform: translateY(-50%); }
@@ -187,7 +221,7 @@ function karte(pfad, sprache) {
   const g = pfad.match(/^angebot\/([^/]+)\//); if (g) { const x = ANGEBOTE.find((p) => p.slug === g[1]); return { kicker: `${w.angebot} · ${SEITE.person.name}`, titel: x.name, satz: x.kurz, titelGroesse: 66, feld: feldSvg() }; }
   const fest = {
     "": { titel: "ornament.cloud", satz: w.start, feld: feldSvg({ hier: 1, nah: nahe(zettel[0]) }) },
-    "zettel/": { kicker: kasten.structure, titel: "Zettelkasten", satz: kasten.subtitle, feld: feldSvg() },
+    "zettel/": { kicker: kasten.structure, titel: sprache === "zh" ? "卡片盒" : "Zettelkasten", satz: kasten.subtitle, feld: feldSvg() },
     "apps/": { kicker: w.apps[0], titel: w.apps[1], satz: w.apps[2], feld: feldSvg() },
     "raster/": { kicker: w.rasterSeite[0], titel: w.rasterSeite[1], satz: w.rasterSeite[2], feld: feldSvg() },
     "angebot/": { kicker: SEITE.person.name + w.angebotSeite[0], titel: w.angebotSeite[1], satz: w.angebotSeite[2], feld: feldSvg() },
@@ -254,12 +288,12 @@ for (const pfad of liste) {
   if (z) {
     const s = zettelS[+z[1] - 1];
     await page.setViewportSize({ width: 1080, height: 1080 });
-    await page.setContent(`<!DOCTYPE html><html lang="${sprache}"><head><meta charset="utf-8"><link rel="stylesheet" href="/vendor/fonts/fonts.css"><style>
+    await page.setContent(`<!DOCTYPE html><html lang="${sprache}"><head><meta charset="utf-8"><link rel="stylesheet" href="/vendor/fonts/fonts.css"><style>${sprache === "zh" ? zhStil(W[sprache].zettel(s) + s.title + s.bottom_line) : ""}
       html, body { margin: 0; } body { width: 1080px; height: 1080px; background: #fff; color: #000; font-family: "Instrument Sans", system-ui, sans-serif; position: relative; overflow: hidden; }
       .k { position: absolute; left: 80px; right: 80px; top: 80px; bottom: 80px; display: flex; flex-direction: column; }
       .kicker { font-size: 26px; color: #6f6f6f; }
       .titel { font-size: 84px; font-weight: 500; letter-spacing: -0.025em; line-height: 1; margin-top: 22px; }
-      .satz { font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: 50px; line-height: 1.22; margin-top: 36px; max-width: 22ch; }
+      .satz { font-family: "Newsreader", "Noto Serif SC", Georgia, serif; font-style: italic; font-size: 50px; line-height: 1.22; margin-top: 36px; max-width: 22ch; }
       .unten { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; }
       .fuss { display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 500; }
     </style></head><body><div class="k">

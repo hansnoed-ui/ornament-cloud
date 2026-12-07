@@ -11,6 +11,7 @@
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync, existsSync, readdirSync } from "node:fs";
 import * as DE from "../src/b/inhalt.mjs";
 import * as EN from "../src/b/inhalt.en.mjs";
+import * as ZH from "../src/b/inhalt.zh.mjs";
 import { UI } from "../src/b/ui.mjs";
 import { ladeZettel, ladeZettelkasten, ladeOrma, ladeWerke, ladeBeitraege, ladeOmna, ladeKonstellationen, ladePersonen, ladeRegister, ladeVeroeffentlichungen } from "./b-daten.mjs";
 import { pruefsumme } from "./build-b-jev.mjs";
@@ -43,12 +44,17 @@ const HAUPT = ["sehen/", "apps/", "angebot/"];
 // Fäden, Dialog und Sitemap. Wer die Adresse kennt, erreicht sie; ein Passwortschutz wäre ein eigener Schritt auf dem Webspace.
 // Wieder öffentlich: RASTER_OEFFENTLICH = true.
 const RASTER_OEFFENTLICH = false;
-const V = 66;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
+const V = 67;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
 const BASIS = "https://ornament.cloud";
 // Dateipfad im Repo → Adresse der Seite (seit 16. November 2026 liegt der Neubau an der Wurzel, die Dateien bleiben unter b/): «b/zettel/» → «zettel/»
 const zuAdresse = (pfad) => String(pfad).replace(/^b\//, "");
 const HEUTE = new Date().toISOString().slice(0, 10);
-const INHALT = { de: DE, en: EN };
+const INHALT = { de: DE, en: EN, zh: ZH };
+// Chinesisch (7. Dezember 2026, Christian: «einige wichtigen bereiche der ornament.cloud hauptseite auf chinesich»): nur diese Seiten entstehen unter
+// /zh/ (Dateien b/zh/); Links auf andere Seiten führen dort auf die englische Fassung. Der Schalter neben dem Signet zeigt «中» nur auf diesen Seiten.
+// Am selben Morgen dazu der Zettelkasten (Christian: «A plus Zettelkasten»), die Zettel aus src/data/zu-seiner-zeit.zh.json.
+const ZH_SEITEN = ["", "ueber/", "angebot/", "sehen/", "werke/", "zettel/"];
+const hatZh = (pfad) => ZH_SEITEN.includes(pfad) || /^(angebot|zettel)\/[a-z0-9-]+\/$/.test(pfad);
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const attr = esc;
@@ -121,7 +127,7 @@ function appBild(a, extra = "") {
 }
 
 const sitemapSeiten = [];   // b/… und b/en/… für die Sitemap
-const kachelSeiten = { de: [], en: [] };    // je Sprache: die Vorschaukarten liegen unter b/kacheln/ und b/en/kacheln/ (tools/b-kacheln.mjs)
+const kachelSeiten = { de: [], en: [], zh: [] };    // je Sprache: die Vorschaukarten liegen unter b/kacheln/ und b/en/kacheln/ (tools/b-kacheln.mjs)
 
 /* ========== Eine Sprache ========== */
 function bau(sprache) {
@@ -132,7 +138,7 @@ function bau(sprache) {
   const AUS = new URL(T.ordner, ROOT);
   const kasten = ladeZettelkasten(sprache);
   const zettel = ladeZettel(sprache);
-  const istDe = sprache === "de";
+  const istDe = sprache === "de", istZh = sprache === "zh";
 
   /** umgekehrt: die Zettel, die zu einem Stück am besten passen */
   const zettelZu = (art, slug, n = 3) => zettel.map((z) => ({ z, w: jevZettel(z.number)[art]?.[slug] || 0 })).filter((x) => x.w > 0).sort((a, b) => b.w - a.w).slice(0, n).map((x) => x.z);
@@ -240,7 +246,7 @@ function bau(sprache) {
   }
 
   /** der Schalter d · e neben dem Signet: dieselbe Seite in der anderen Sprache (die Werkstatt gibt es nur deutsch) */
-  const sprachwahl = (pfad, nurDe = false) => `<nav class="sprache" aria-label="${attr(T.sprache.aria)}"><a href="/${pfad}" lang="de" hreflang="de" title="${T.sprache.de}"${istDe ? ' aria-current="true"' : ""}>d</a>${nurDe ? "" : `<a href="/en/${pfad}" lang="en" hreflang="en" title="${T.sprache.en}"${istDe ? "" : ' aria-current="true"'}>e</a>`}</nav>`;
+  const sprachwahl = (pfad, nurDe = false) => `<nav class="sprache" aria-label="${attr(T.sprache.aria)}"><a href="/${pfad}" lang="de" hreflang="de" title="${T.sprache.de}"${istDe ? ' aria-current="true"' : ""}>d</a>${nurDe ? "" : `<a href="/en/${pfad}" lang="en" hreflang="en" title="${T.sprache.en}"${sprache === "en" ? ' aria-current="true"' : ""}>e</a>`}${nurDe || !hatZh(pfad) ? "" : `<a class="zh" href="/zh/${pfad}" lang="zh-Hans" hreflang="zh-Hans" title="中文"${istZh ? ' aria-current="true"' : ""}>中</a>`}</nav>`;
 
   /** Eine ganze Seite */
   function seite({ pfad, titel, beschreibung, body, aktiv, noindex = false, jsonld = [], typ = "website", bild, bildAlt, kopfTitel, module = [], nurDe = false, kopfMehr = "", skripte = [], zaehlen = true }) {
@@ -256,7 +262,7 @@ function bau(sprache) {
   <title>${esc(kopfTitel || (pfad ? `${titel} – ornament.cloud` : T.kopfTitelStart))}</title>
   <meta name="description" content="${attr(beschreibung)}">
   ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${attr(url)}">`}${kopfMehr ? `\n  ${kopfMehr}` : ""}
-  ${noindex || nurDe ? "" : `<link rel="alternate" hreflang="de" href="${BASIS}/${pfad}">\n  <link rel="alternate" hreflang="en" href="${BASIS}/en/${pfad}">\n  <link rel="alternate" hreflang="x-default" href="${BASIS}/${pfad}">`}
+  ${noindex || nurDe ? "" : `<link rel="alternate" hreflang="de" href="${BASIS}/${pfad}">\n  <link rel="alternate" hreflang="en" href="${BASIS}/en/${pfad}">\n${hatZh(pfad) ? `  <link rel="alternate" hreflang="zh-Hans" href="${BASIS}/zh/${pfad}">\n` : ""}  <link rel="alternate" hreflang="x-default" href="${BASIS}/${pfad}">`}
   <meta name="author" content="${attr(SEITE.person.name)}">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="${ICON}">
@@ -310,12 +316,19 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
   }
 
   function schreibe(pfad, html) {
+    if (istZh) {
+      if (!hatZh(pfad)) return false;
+      // Links auf Seiten ohne chinesische Fassung führen auf die englische
+      html = html.replace(/href="\/zh\/([^"#?]*)/g, (m, p) => hatZh(p) ? m : `href="/en/${p}`);
+    }
     const dir = new URL(pfad, AUS);
     mkdirSync(dir, { recursive: true });
     writeFileSync(new URL("index.html", dir), html);
+    return true;
   }
 
   function veroeffentliche(opts) {
+    if (istZh && !hatZh(opts.pfad)) return;
     schreibe(opts.pfad, seite(opts));
     if (!opts.noindex) { sitemapSeiten.push(`${B.slice(1)}${opts.pfad}`); kachelSeiten[sprache].push(opts.pfad); }
   }
@@ -580,7 +593,7 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
     const body = `
 <section class="zettel-kopf">
   <div class="spalte">
-    <h1 class="titel">${esc(T.kasten.titel)}<small>${esc(kasten.subtitle)}. ${esc(kasten.structure)}. ${esc(T.kasten.small)}</small></h1>
+    <h1 class="titel">${esc(T.kasten.titel)}<small>${[kasten.subtitle, kasten.structure, ""].map(esc).join(istZh ? "。" : ". ")}${esc(T.kasten.small)}</small></h1>
   </div>
 </section>
 <section class="buehne buehne-zettel" id="feld" data-aktuell="${zettel[0].number}" data-takt="0" aria-label="${attr(T.kasten.feldAria)}">
@@ -788,8 +801,8 @@ ${a.referenzen ? `<section class="referenzen" aria-labelledby="ref-titel"><div c
 <section class="briefing" id="briefing" aria-labelledby="briefing-titel"><div class="spalte">
   <h2 id="briefing-titel">${esc(T.angebot.dein)}</h2>
   <p>${esc(T.angebot.deinText)}</p>
-  <form class="brief" data-angebot="${attr(a.name)}" data-anfrage="${attr(T.angebot.anfrage)}" data-leer="${attr(T.angebot.leer)}" action="mailto:${SEITE.person.mail}" method="get">
-    ${a.dialog.map((d, di) => `<fieldset><legend>${esc(d.frage)}</legend><div class="chips">${d.wahlen.map((w, wi) => `<input type="radio" name="f${di}" id="f${di}-${wi}" value="${attr(w)}"><label class="chip" for="f${di}-${wi}">${esc(w)}</label>`).join("")}</div></fieldset>`).join("\n    ")}
+  <form class="brief" data-angebot="${attr(istZh ? `${a.name} / ${EN.ANGEBOTE[i].name}` : a.name)}" data-anfrage="${attr(T.angebot.anfrage)}" data-leer="${attr(T.angebot.leer)}" action="mailto:${SEITE.person.mail}" method="get">
+    ${a.dialog.map((d, di) => `<fieldset><legend${istZh ? ` data-en="${attr(EN.ANGEBOTE[i].dialog[di].frage)}"` : ""}>${esc(d.frage)}</legend><div class="chips">${d.wahlen.map((w, wi) => `<input type="radio" name="f${di}" id="f${di}-${wi}" value="${attr(w)}"${istZh ? ` data-en="${attr(EN.ANGEBOTE[i].dialog[di].wahlen[wi])}"` : ""}><label class="chip" for="f${di}-${wi}">${esc(w)}</label>`).join("")}</div></fieldset>`).join("\n    ")}
     <output aria-live="polite">${esc(T.angebot.leer)}</output>
     <p class="knopfreihe"><a class="knopf voll brief-mail" href="${attr(mailto)}">${esc(T.angebot.mail)}</a><button class="knopf still brief-kopieren" type="button">${esc(T.angebot.kopieren)}</button></p>
     <p class="klein ohne">${esc(T.angebot.ohne)}</p>
@@ -1053,6 +1066,7 @@ Schlagworte: ${p.schlagworte.map(esc).join("; ")}</pre>
 
 bau("de");
 bau("en");
+bau("zh");
 
 /* ---------- Dateien, Sitemap ---------- */
 copyFileSync(new URL("src/b/b.css", ROOT), new URL("b.css", AUS_DE));
@@ -1066,6 +1080,8 @@ mkdirSync(new URL("kacheln/", AUS_DE), { recursive: true });
 writeFileSync(new URL("kacheln/liste.json", AUS_DE), JSON.stringify(kachelSeiten.de.concat(["werkstatt/", "redaktion/"]), null, 1) + "\n");
 mkdirSync(new URL("en/kacheln/", AUS_DE), { recursive: true });
 writeFileSync(new URL("en/kacheln/liste.json", AUS_DE), JSON.stringify(kachelSeiten.en, null, 1) + "\n");
+mkdirSync(new URL("zh/kacheln/", AUS_DE), { recursive: true });
+writeFileSync(new URL("zh/kacheln/liste.json", AUS_DE), JSON.stringify(kachelSeiten.zh, null, 1) + "\n");
 
 {
   const sm = new URL("sitemap.xml", ROOT);
@@ -1084,4 +1100,4 @@ writeFileSync(new URL("en/kacheln/liste.json", AUS_DE), JSON.stringify(kachelSei
   xml = alt ? xml.replace(alt, block) : xml.replace("</urlset>", block + "</urlset>");
   writeFileSync(sm, xml);
 }
-console.log(`${sitemapSeiten.length} Seiten unter b/ und b/en/ geschrieben${jev ? "" : " (ohne jev)"}`);
+console.log(`${sitemapSeiten.length} Seiten unter b/, b/en/ und b/zh/ geschrieben${jev ? "" : " (ohne jev)"}`);

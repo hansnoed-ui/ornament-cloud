@@ -68,3 +68,37 @@ export const PRINTS = [
   { slug: "print-raster", gruppe: "print", titel: { de: "Raster", en: "Grid" },
     alt: { de: "Weiche Farbfelder in Rot, Gelb, Blau und Weiss hinter einem feinen Raster, wie durch geriffeltes Glas gesehen", en: "Soft fields of red, yellow, blue and white behind a fine grid, as if seen through ribbed glass" } },
 ];
+
+// Chinesisch (7. Dezember 2026, für die Seiten unter /zh/): Titel, Bildbeschreibung und Bildzeile, aus der deutschen und englischen Fassung übersetzt
+const ZH = {
+  "buehne-3": ["舞台 III", "黑白：一名男子蹲在石墙上一个由金属圆环组成的大轮子里，抓住上方；后面坐着一个戴帽子的男子，右边是一位拿着书的女子", "为 Kaiserbühne 剧院拍摄"],
+  billardzimmer: ["台球室", "深色墙纸之间一扇挂着红白条纹窗帘的高窗，左边一面椭圆形镜子，右边一盏亮着的落地灯，前景是台球桌的一角"],
+  "buehne-1": ["舞台 I", "蓝光中的舞台场景：一位穿花纹连衣裙的女子仰头喊叫，一个戴鸭舌帽的男子扶着她的肩膀", "为 Kaiserbühne 剧院拍摄"],
+  meer: ["海", "青绿色海面上方的乌云，地平线上一道亮带"],
+  "hund-und-objektiv": ["狗与镜头", "一只黑狗在嗅一个立在木地板上的旧镜头"],
+  "buehne-2": ["舞台 II", "黑白：一位卷发女子微笑着站在光里，前景是一个穿浅色衬衫的男子的背影，中间是一道金属管做的拱", "为 Kaiserbühne 剧院拍摄"],
+  "see-und-berge": ["湖与山", "一片湖，前面是岸边有房屋的林木山丘，后面是云下的蓝色群山"],
+  "turm-leer": ["空间", "黑白：一个墙面粗糙、有梁木顶棚的高塔楼房间，中间一根木柱，右边一把椅子，墙边一幅画靠在小窗旁"],
+  "turm-ecke": ["角落里", "塔楼房间的一角：左边一幅有黄色和蓝色光的大画，右边一幅黑底白线的素描"],
+  "turm-blaetter": ["在纸页前", "三个人的背影，站在装框的、有深色圆形的纸页前，一位女子指着其中一张；前景是一件动态雕塑的圆片"],
+  "turm-farben": ["色块", "粗糙墙面上一幅由蓝、红、黄、橙弯曲色块组成的画，前面一张桌子上放着三张带卡纸的作品"],
+  "turm-am-bild": ["交谈中", "两位女子站在一幅浅蓝与沙色调的画前，其中一位把手伸向画布"],
+  "turm-stillleben": ["在静物前", "一位穿花纹连衣裙的女子背对镜头，站在四幅装框的静物画前，画中是罐子、瓶子和碗"],
+  "turm-kreise": ["在圆形前", "两位女子在一排装框的小幅圆形与圆盘作品前交谈，其中一位用手比划着解释"],
+  "turm-blau": ["四幅画", "塔楼房间的一角挂着四幅画：左边是金色与黑色的色块，旁边一幅深蓝色竖幅，右边一个蓝色漩涡和一幅灰粉色的小画"],
+  "turm-koepfe": ["两个头像", "粗糙墙面上两个棕色与紫色调的画中头像，左边露出一幅深绿底上有黄色痕迹的画"],
+  "turm-plakat": ["海报", "橱窗里的展览海报：《Supervisionen》，2026 年 5 月 2 日至 10 月 4 日，凯泽斯图尔上塔，有四个名字；玻璃上映出一栋房子"],
+  "turm-karte": ["明信片", "一只手拿着展览的明信片：一幅像刺绣一样的莱茵河畔凯泽斯图尔风景，有兔子、独角兽和花，黑色背景，下面是 Supervisionen 字样"],
+  "print-kueste": ["海岸", "橙、蓝、棕的几何色面：一段有房屋的海岸，一轮橙色太阳，蓝色中央有小帆和一张脸"],
+  "print-linien": ["线条", "黑底白线：由排线、螺旋和带子织成的密网，从中浮现一张侧脸"],
+  "print-kopf-blau": ["蓝色头像", "一个画出来的头像，蓝色的脸，红色嘴唇，两只不一样的眼睛，浅蓝背景，上方一根黑杆上挂着两个黄色圆盘"],
+  "print-fragmente": ["碎片", "黑底上四个彩色形状，由粉、红、橙、蓝色块拼成，带细密排线"],
+  "print-gruen": ["绿", "一片抽象的面：上方是斑驳的绿，往中间变亮，下方是蓝绿，像倒映在水中的花园"],
+  "print-kopf-pink": ["粉色头像", "一个粗网点的黑白女性头像，前面是两个由粉色和黄色细环组成的大圆"],
+  "print-schwarzweiss": ["黑与白", "白底上一个被白线分割的黑色形状：眼睛、鱼、牙齿、螺旋和扇形彼此咬合"],
+  "print-raster": ["网格", "红、黄、蓝、白的柔和色块在细密网格后面，像透过波纹玻璃看到的"],
+};
+for (const f of [...FOTOS, ...AUSSTELLUNG, ...PRINTS]) {
+  const z = ZH[f.slug]; if (!z) throw new Error(`fotos.mjs: chinesischer Titel fehlt für ${f.slug}`);
+  f.titel.zh = z[0]; f.alt.zh = z[1]; if (f.fuer) f.fuer.zh = z[2] || f.fuer.en;
+}

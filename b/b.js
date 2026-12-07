@@ -3,6 +3,8 @@
 // und auf den Angebotsseiten aus den Wahlen ein Briefing setzen. Ohne Skript bleibt alles lesbar und verlinkt.
 
 const EN = document.documentElement.lang === "en";   // /b/en/: die Meldungen auf Englisch (20. Oktober 2026)
+const ZH = document.documentElement.lang.startsWith("zh");   // /zh/ (7. Dezember 2026): die Meldungen auf Chinesisch
+const t = (de, en, zh) => (ZH ? zh : EN ? en : de);
 const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const zufall = (n) => { const a = new Uint32Array(1); try { crypto.getRandomValues(a); return a[0] % n; } catch { return Math.floor(Math.random() * n); } };
 
@@ -78,8 +80,8 @@ function buehne(el) {
     const z = zettel.find((x) => x.n === n); if (!z) return;
     aktuell = n;
     satz.textContent = z.leitsatz;
-    if (vt) { vt.querySelector(".n").textContent = `${EN ? "Note" : "Zettel"} ${z.n}`; vt.querySelector(".t").textContent = z.titel; }
-    woher.href = `${EN ? "/en/" : "/"}zettel/${z.slug}/`;   // seit 16. November 2026 an der Wurzel   // auf Englisch zum englischen Zettel (22. Oktober 2026: «lande ich in der deutschen Version»)
+    if (vt) { vt.querySelector(".n").textContent = `${t("Zettel", "Note", "卡片")} ${z.n}`; vt.querySelector(".t").textContent = z.titel; }
+    woher.href = `${t("/", "/en/", "/zh/")}zettel/${z.slug}/`;   // seit 16. November 2026 an der Wurzel   // auf Englisch zum englischen Zettel (22. Oktober 2026: «lande ich in der deutschen Version»)
     if (!ruhig) { satz.classList.remove("wechsel"); void satz.offsetWidth; satz.classList.add("wechsel"); }
     if (f && markieren) f.zellen.forEach((c) => c.classList.toggle("aktiv", +c.dataset.n === n));
   }
@@ -115,7 +117,7 @@ function teilen(knopf) {
   knopf.addEventListener("click", async () => {
     const url = knopf.dataset.url || location.href, title = knopf.dataset.titel || document.title, text = knopf.dataset.text || "";
     if (navigator.share) { try { await navigator.share({ title, text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
-    try { await navigator.clipboard.writeText(url); melde(EN ? "Link copied" : "Link kopiert"); } catch { prompt(EN ? "Link to share" : "Link zum Teilen", url); }
+    try { await navigator.clipboard.writeText(url); melde(t("Link kopiert", "Link copied", "链接已复制")); } catch { prompt(t("Link zum Teilen", "Link to share", "分享链接"), url); }
   });
 }
 
@@ -131,20 +133,21 @@ function briefing(form) {
   const out = form.querySelector("output"), mail = form.querySelector(".brief-mail"), kopieren = form.querySelector(".brief-kopieren");
   const angebot = form.dataset.angebot || "";
   function setzen() {
-    const zeilen = [`${EN ? "Service" : "Angebot"}: ${angebot}`];
+    const zeilen = [`${t("Angebot", "Service", "服务 / Service")}: ${angebot}`];
     for (const fs of form.querySelectorAll("fieldset")) {
       const frage = fs.querySelector("legend")?.textContent.trim(), wahl = fs.querySelector("input:checked");
-      if (wahl) zeilen.push(`${frage} ${wahl.nextElementSibling.textContent.trim()}.`);
+      // auf Chinesisch steht die englische Fassung dahinter, damit die Mail auch ohne Chinesisch lesbar ist
+      if (wahl) zeilen.push(`${frage} ${wahl.nextElementSibling.textContent.trim()}${ZH && wahl.dataset.en ? ` (${fs.querySelector("legend")?.dataset.en || ""} ${wahl.dataset.en})` : ""}.`);
     }
     const fertig = zeilen.length === 1 ? "" : zeilen.join("\n");
     out.textContent = fertig || form.dataset.leer || "Wähle oben, dann steht hier dein Briefing.";
     out.classList.toggle("leer", !fertig);
-    const body = (fertig || `${EN ? "Service" : "Angebot"}: ${angebot}`) + (EN ? "\n\nAnd also:\n" : "\n\nDazu noch:\n");
+    const body = (fertig || `${t("Angebot", "Service", "服务 / Service")}: ${angebot}`) + t("\n\nDazu noch:\n", "\n\nAnd also:\n", "\n\n补充 / And also:\n");
     mail.href = `mailto:hansnoed@gmail.com?subject=${encodeURIComponent((form.dataset.anfrage || "Anfrage: ") + angebot)}&body=${encodeURIComponent(body)}`;
     return fertig;
   }
   form.addEventListener("change", setzen);
-  kopieren?.addEventListener("click", async () => { const t = setzen(); if (!t) { melde(EN ? "Choose first" : "Erst wählen"); return; } try { await navigator.clipboard.writeText(t); melde(EN ? "Briefing copied" : "Briefing kopiert"); } catch { prompt("Briefing", t); } });
+  kopieren?.addEventListener("click", async () => { const text = setzen(); if (!text) { melde(t("Erst wählen", "Choose first", "请先选择")); return; } try { await navigator.clipboard.writeText(text); melde(t("Briefing kopiert", "Briefing copied", "简报已复制")); } catch { prompt("Briefing", text); } });
   setzen();
 }
 
@@ -207,7 +210,7 @@ document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; co
   const zeige = (i) => { stelle = (i + reihe.length) % reihe.length; const a = reihe[stelle]; bild.src = a.href; bild.alt = a.querySelector("img")?.alt || ""; ansicht.classList.toggle("einzeln", reihe.length < 2); };
   function baue() {
     ansicht = document.createElement("dialog"); ansicht.className = "bildansicht";
-    ansicht.innerHTML = `<button type="button" class="zu" aria-label="${EN ? "Close" : "Schliessen"}">×</button><button type="button" class="vor" data-s="-1" aria-label="${EN ? "Previous image" : "Vorheriges Bild"}">‹</button><img alt=""><button type="button" class="vor" data-s="1" aria-label="${EN ? "Next image" : "Nächstes Bild"}">›</button>`;
+    ansicht.innerHTML = `<button type="button" class="zu" aria-label="${t("Schliessen", "Close", "关闭")}">×</button><button type="button" class="vor" data-s="-1" aria-label="${t("Vorheriges Bild", "Previous image", "上一张")}">‹</button><img alt=""><button type="button" class="vor" data-s="1" aria-label="${t("Nächstes Bild", "Next image", "下一张")}">›</button>`;
     bild = ansicht.querySelector("img");
     ansicht.addEventListener("click", (e) => { const s = e.target.closest("[data-s]"); if (s) zeige(stelle + +s.dataset.s); else ansicht.close(); });
     ansicht.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") zeige(stelle - 1); if (e.key === "ArrowRight") zeige(stelle + 1); });
