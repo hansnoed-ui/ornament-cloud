@@ -20,6 +20,13 @@ test("jeder Bereich ist übersetzt", () => {
     for (const k of ["name", "sub", "lt"]) assert.ok(y[k], `Bereich ${x.n}: ${k}`);
     assert.equal(y.lese.length, x.lese.length, `Bereich ${x.n}: Absätze`);
     assert.equal(y.saetze.length, x.saetze.length, `Bereich ${x.n}: Sätze`);
+    // weitere Lesetexte (zweite Runde, 7. Dezember 2026)
+    assert.equal((y.mehr || []).length, (x.mehr || []).length, `Bereich ${x.n}: weitere Lesetexte`);
+    (x.mehr || []).forEach((m, i) => {
+      assert.ok(y.mehr[i].lt, `Bereich ${x.n}: Titel des ${i + 2}. Lesetexts`);
+      assert.equal(y.mehr[i].lese.length, m.lese.length, `Bereich ${x.n}: Absätze im ${i + 2}. Lesetext`);
+      assert.equal(y.mehr[i].saetze.length, m.saetze.length, `Bereich ${x.n}: Sätze im ${i + 2}. Lesetext`);
+    });
   }
 });
 
