@@ -6,10 +6,11 @@
 // rechts der Körper der Startansicht ohne Sätze und Rand.
 //
 //   NODE_PATH=$(npm root -g) node tools/formen-og.mjs              alle vier
-//   NODE_PATH=$(npm root -g) node tools/formen-og.mjs eigenzeit    nur Karten, deren Name so beginnt (katalog, koerper, eigenzeit, epsilon, theorie)
+//   NODE_PATH=$(npm root -g) node tools/formen-og.mjs eigenzeit    nur Karten, deren Name so beginnt (katalog, koerper, eigenzeit, epsilon, theorie, theorie-en, theorie-zh)
+//   CJK_SCHRIFT=<Ordner> … theorie-zh                              chinesische Karte mit Noto Sans SC (siehe cjk() unten)
 //
 // → alpha/formen/og-katalog.png, alpha/formen/koerper/og-koerper.png, alpha/formen/eigenzeit/og-eigenzeit.png, epsilon/og-epsilon.png,
-//   alpha/theorie/og-theorie.png
+//   alpha/theorie/og-theorie.png, og-theorie-en.png, og-theorie-zh.png
 // Gerechnet wird mit SwiftShader (WebGL auf dem Prozessor), damit es auch ohne Grafikkarte läuft; die Eigenzeit braucht dafür rund 40 s.
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
@@ -40,9 +41,9 @@ const signet = `<svg viewBox="0 0 34 24" width="48" height="34"><path d="${limac
 const NACHT = "#151412";
 const BILD = 440;
 
-function karte({ kicker, titel, satz, fuss, rechts, titelGroesse }) {
-  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><link rel="stylesheet" href="/vendor/fonts/fonts.css"><style>
-  html, body { margin: 0; } body { width: 1200px; height: 630px; background: #fff; color: #000; font-family: "Instrument Sans", system-ui, sans-serif; position: relative; overflow: hidden; }
+function karte({ kicker, titel, satz, fuss, rechts, titelGroesse, lang = "de" }) {
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><link rel="stylesheet" href="/vendor/fonts/fonts.css"><style>${lang.startsWith("zh") ? cjk(kicker + titel + satz) : ""}
+  html, body { margin: 0; } body { width: 1200px; height: 630px; background: #fff; color: #000; font-family: "Instrument Sans", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif; position: relative; overflow: hidden; }
   .links { position: absolute; left: 72px; top: 64px; right: ${72 + BILD + 48}px; bottom: 64px; display: flex; flex-direction: column; }
   .kicker { font-size: 24px; color: #6f6f6f; margin-bottom: 18px; }
   .titel { font-size: ${titelGroesse || 72}px; font-weight: 500; letter-spacing: -0.025em; line-height: 1; }
@@ -69,6 +70,17 @@ function karte({ kicker, titel, satz, fuss, rechts, titelGroesse }) {
 </body></html>`;
 }
 
+// Chinesische Zeichen: Instrument Sans hat keine. Mit CJK_SCHRIFT=<Ordner von @fontsource/noto-sans-sc> (npm pack, nicht im Repo,
+// mehrere MB) werden nur die Teildateien eingebettet, die die Zeichen der Karte enthalten; sonst nimmt der Browser eine Systemschrift.
+function cjk(text) {
+  const dir = process.env.CJK_SCHRIFT; if (!dir) return "";
+  const css = readFileSync(join(dir, "500.css"), "utf8"), zeichen = [...new Set(text)].map((c) => c.codePointAt(0));
+  return (css.match(/@font-face\s*{[^}]*}/g) || []).filter((f) => {
+    const ur = (f.match(/unicode-range:([^;]*)/) || [])[1] || "";
+    return ur.split(",").some((t) => { const m = t.trim().replace("U+", "").split("-"); const a = parseInt(m[0], 16), b = parseInt(m[1] || m[0], 16); return zeichen.some((z) => z >= a && z <= b); });
+  }).map((f) => f.replace(/src:[^;]*;/, () => { const u = f.match(/url\(\.\/files\/([^)]*\.woff2)\)/)[1]; return `src: url(data:font/woff2;base64,${readFileSync(join(dir, "files", u)).toString("base64")}) format("woff2");`; })).join("\n");
+}
+
 const bild = (buf) => `data:image/png;base64,${buf.toString("base64")}`;
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -86,6 +98,22 @@ const buehnenBild = async (page, anteil = 0.94) => {
   const s = Math.min(b.width, b.height) * anteil;
   return page.screenshot({ clip: { x: b.x + (b.width - s) / 2, y: b.y + (b.height - s) / 2, width: s, height: s } });
 };
+
+// Theorie: deutsch, englisch (7. Dezember 2026) und chinesisch (7. Dezember 2026, Christian zeigte die chinesische Seite auf X mit dem
+// deutschen Bild); rechts jeweils der Körper der Startansicht der Sprachfassung.
+function theorieKarte(name, pfad, out, alt, text, lang = "de") {
+  return { name, out, alt, lang, text, async rechts() {
+    const page = await browser.newPage({ viewport: { width: 1000, height: 1000 }, deviceScaleFactor: 2, colorScheme: "dark" });
+    page.on("pageerror", (e) => console.error(`alpha/theorie/${pfad}: ${e.message}`));
+    await page.goto(base + "alpha/theorie/" + pfad);
+    await page.addStyleTag({ content: ".rand, #v-start { visibility: hidden !important; }" });
+    await warte(8000);
+    const s = 820;
+    const b = await page.screenshot({ clip: { x: (1000 - s) / 2, y: (1000 - s) / 2, width: s, height: s } });
+    await page.close();
+    return `<img src="${bild(b)}" alt="">`;
+  } };
+}
 
 const KARTEN = [
   { name: "katalog", out: "alpha/formen/og-katalog.png", alt: "Formenkatalog: links Titel und Satz, rechts vier Formen aus dem Katalog",
@@ -130,26 +158,19 @@ const KARTEN = [
       return `<div class="namen">${["Formen", "Theorie", "Meine Stimme", "Hochrendern"].map((n) => `<div>${esc(n)}<span>→</span></div>`).join("")}</div>`;
     },
     text: { kicker: "ornament.cloud · Epsilon", titel: "Aktuelle Projekte", satz: "Woran gerade gearbeitet wird.", fuss: "ornament.cloud/epsilon" } },
-  { name: "theorie", out: "alpha/theorie/og-theorie.png", alt: "Theorie der Kunst: links Titel und Hauptthese, rechts der Körper der Theorie aus feinen Linien",
-    async rechts() {
-      const page = await browser.newPage({ viewport: { width: 1000, height: 1000 }, deviceScaleFactor: 2, colorScheme: "dark" });
-      page.on("pageerror", (e) => console.error(`alpha/theorie/: ${e.message}`));
-      await page.goto(base + "alpha/theorie/");
-      await page.addStyleTag({ content: ".rand, #v-start { visibility: hidden !important; }" });
-      await warte(8000);
-      const s = 820;
-      const b = await page.screenshot({ clip: { x: (1000 - s) / 2, y: (1000 - s) / 2, width: s, height: s } });
-      await page.close();
-      return `<img src="${bild(b)}" alt="">`;
-    },
-    text: { kicker: "ornament.cloud · Probeseite", titel: "Theorie der Kunst", satz: "Kunst baut Stellen, an denen Wahrnehmung different wiederkehren kann.", fuss: "ornament.cloud/alpha/theorie" } },
+  theorieKarte("theorie", "", "alpha/theorie/og-theorie.png", "Theorie der Kunst: links Titel und Hauptthese, rechts der Körper der Theorie aus feinen Linien",
+    { kicker: "ornament.cloud · Probeseite", titel: "Theorie der Kunst", satz: "Kunst baut Stellen, an denen Wahrnehmung different wiederkehren kann.", fuss: "ornament.cloud/alpha/theorie" }),
+  theorieKarte("theorie-en", "en/", "alpha/theorie/og-theorie-en.png", "Theory of Art: title and main thesis on the left, the body of the theory in fine lines on the right",
+    { kicker: "ornament.cloud · Trial page", titel: "Theory of Art", satz: "Art builds places where perception can return differently.", fuss: "ornament.cloud/alpha/theorie/en" }, "en"),
+  theorieKarte("theorie-zh", "zh/", "alpha/theorie/og-theorie-zh.png", "艺术理论：左边是标题和核心论点，右边是由细线构成的理论形体",
+    { kicker: "ornament.cloud · 试验页", titel: "艺术理论", satz: "艺术建造场所，让感知能以不同的方式重返。", fuss: "ornament.cloud/alpha/theorie/zh" }, "zh-Hans"),
 ];
 
 const kartenSeite = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 await kartenSeite.goto(base + "vendor/fonts/fonts.css");
 for (const k of KARTEN.filter((k) => k.name.startsWith(NUR))) {
   const rechts = await k.rechts();
-  await kartenSeite.setContent(karte({ ...k.text, rechts }));
+  await kartenSeite.setContent(karte({ ...k.text, rechts, lang: k.lang }));
   await kartenSeite.evaluate(() => document.fonts.ready);
   await kartenSeite.waitForTimeout(200);
   await kartenSeite.screenshot({ path: join(root, k.out) });
