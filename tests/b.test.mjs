@@ -369,7 +369,8 @@ test("Startseite: fünf Abschnitte – drei Leistungen, Theorie, Werkzeuge, Werk
     assert.ok(folge.every((x, i) => x > 0 && (i === 0 || x > folge[i - 1])), `${datei}: Reihenfolge der Abschnitte`);
     assert.equal((html.match(/<section /g) || []).length, 5, `${datei}: genau fünf Abschnitte`);
     for (const weg of ["zuletzt-titel", "musik-titel", "spielen-denken", "dialog-titel"]) assert.ok(!html.includes(`id="${weg}"`), `${datei}: ${weg} steht nicht mehr auf der Startseite`);
-    assert.ok(html.includes(`<a class="weiter" href="${B}theorie/">`) && html.includes('<figure class="start-these"><blockquote><p>'), `${datei}: die Hauptthese und der Weg zur Theorie`);
+    assert.ok(html.includes(`<a class="weiter" href="${B}theorie/">`) && html.includes('<figure class="start-these"><blockquote><p>'), `${datei}: der Satz zum Ornament und der Weg zur Theorie`);
+    assert.ok(!html.includes("different wiederkehren"), `${datei}: nicht mehr die alte Hauptthese (Christian, 8. Dezember 2026)`);
     assert.ok(!/eigene[nr]? Theorie|meine Theorie|my theory|own theory/i.test(html), `${datei}: nie «eigene Theorie»`);
   }
   assert.ok(lies("b/index.html").includes("<h1 class=\"titel\" id=\"einstieg-titel\">Webdesign, Vermittlung, Kuration."), "der Titel");

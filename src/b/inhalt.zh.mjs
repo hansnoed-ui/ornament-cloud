@@ -45,7 +45,7 @@ export const WERKZEUGE = [
   { ...EN.WERKZEUGE[1], kurz: "生成、剪切并混合音轨：合成器、打击乐、自然声音和自制插件。", bildAlt: "ORNAMENT COMPOSER：带速度与循环的工具条，下面是生成音轨的栏目", weiter: "打开（英语）" },
   { ...EN.WERKZEUGE[2], kurz: "时间、形式与色彩彼此逆向转动。每转一次，抽出一张卡片、一次相遇和一个练习。", bildAlt: "Das Dritte Rad：黄色背景上的三个圆环，外圈是符号，中间是一个色轮", weiter: "转一转" },
 ];
-export const THEORIE = { ...EN.THEORIE, name: "艺术理论", kurz: "一篇核心文本、九个领域和 57 张相互连接的卡片，中心是一个纹饰。试行页面：它还在生长和变化。", ziel: "/alpha/theorie/zh/", bild: "alpha/theorie/og-theorie-zh.png",
+export const THEORIE = { ...EN.THEORIE, name: "艺术理论", kurz: "一篇核心文本、九个领域和 57 张相互连接的卡片，中心是一个装饰。试行页面：它还在生长和变化。", ziel: "/alpha/theorie/zh/", bild: "alpha/theorie/og-theorie-zh.png",
   bildAlt: "艺术理论：左侧是标题与主命题，右侧是由细线构成的理论之体", weiter: "前往艺术理论" };
 export const ZEIGEN = [
   { ...EN.ZEIGEN[0], kurz: "时间、形式与色彩彼此逆向转动。每转一次，抽出一张卡片、一次来自 ORNA 的相遇和一个来自 OMNA COLOR 的练习。德语与英语。",
