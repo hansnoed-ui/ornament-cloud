@@ -32,7 +32,7 @@ const BEREICHE = [
   { werk: 'Prints', href: '/references/webdesign/prints/', sprachen: ['de'], bild: 'vorschau/prints.jpg?v=1', ton: [232, 104, 156],
     // 0.47 (Christian: «Prints soll zu Werke verweisen und nicht zum Angebot»)
     links: [{ wort: 'werke', href: '/werke/#prints', adressen: { en: '/en/werke/#prints' } }] },
-  { werk: 'Supervisionen', knopf: 'angebot', ...ANGEBOT('vermittlung'), sprachen: ['de', 'en'], bild: 'vorschau/supervisionen.jpg?v=1', ton: [226, 170, 88],
+  { werk: 'Supervisionen', knopf: 'angebot', ...ANGEBOT('vermittlung'), sprachen: ['de', 'en'], bild: 'vorschau/supervisionen.jpg?v=1', foto: true, ton: [226, 170, 88],
     links: [{ wort: 'kuration', ...ANGEBOT('kuration') }, { name: 'oberer-turm.ch', href: 'https://www.oberer-turm.ch/', aussen: true }] }
 ];
 // Die Farben der Schichten: Violett, Blau, Grün, Rosa (Prints), Gold (Turm).
@@ -1039,8 +1039,19 @@ const vKarten = BEREICHE.map((b, i) => {
   oe.addEventListener('click', () => { try { localStorage.setItem('kristall.sprache', wahl); if (b.speicher) localStorage.setItem(b.speicher, wahl); } catch {} });
   const bild = k.querySelector('.v-bild');
   if (b.schau) bild.append(document.createElement('canvas'));
-  else { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = jeSprache(b.bild); bild.append(im); }
+  else {
+    const im = new Image(); im.alt = ''; im.decoding = 'async';
+    // 8.12.2026 (Christian, Bildschirmfoto Spektralmenü: links fehlte «B» von «Beauftragen»): am Desktop ist die Bildfläche so hoch wie der Text
+    // und meist schmaler als 16:10. Bildschirmbilder von Websites werden darum ganz gezeigt (brillant.css: contain); die Fläche darum herum
+    // bekommt die Randfarbe des Bilds, so sieht man keinen Rahmen. Fotos (foto: true) füllen die Fläche weiter und dürfen angeschnitten sein.
+    if (!b.foto) im.addEventListener('load', () => { try {
+      const c = document.createElement('canvas'); c.width = c.height = 1; const x = c.getContext('2d');
+      x.drawImage(im, 2, 2, 1, 1, 0, 0, 1, 1); const [r, g, bl] = x.getImageData(0, 0, 1, 1).data; bild.style.setProperty('--rand', `rgb(${r}, ${g}, ${bl})`);
+    } catch {} }, { once: true });
+    im.src = jeSprache(b.bild); bild.append(im);
+  }
   if (b.hoch) bild.classList.add('hoch');
+  if (b.foto) bild.classList.add('foto');
   vRaum.append(k);
   return { el: k, koerper: k.querySelector('.v-koerper'), bild, licht: k.querySelector('.v-licht i'), glanz: k.querySelector('.v-glanz'), glanzI: k.querySelector('.v-glanz i'),
     dunkel: k.querySelector('.v-dunkel'), schatten: k.querySelector('.v-schatten'), text: k.querySelector('.v-text'), oeffnen: k.querySelector('.v-oeffnen'),
