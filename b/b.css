@@ -23,8 +23,8 @@
   --papier: #000000;
   --tinte: #ffffff;
   --grau: #9a9a9a;
-  --linie: #2e2e2e;
-  --flaeche: #141414;
+  --linie: #4a4a4a;   /* 8.12.2026: heller, Karten und Linien waren auf Schwarz kaum zu sehen */
+  --flaeche: #1c1c1c;
   --faden: #8fb0ff;
   --faden-hell: rgba(143, 176, 255, 0.22);
   --lab: #ffa3d1;
@@ -673,10 +673,18 @@ html { scroll-behavior: smooth; }
 /* Startseite und «Werkzeuge» (8. Dezember 2026): drei Werkzeuge nebeneinander als Standbilder; ein einzelnes Stück («Theorie der Kunst») in halber Breite */
 /* Die Werkzeuge (8. Dezember 2026, Christian: «die Werkzeuge zu wenig gut voneinander abgegrenzt»): zwei Spalten, jedes Stück mit eigener Linie darüber,
    Name und Weg; am Telefon untereinander mit viel Luft. Auch der Film davor bekommt seine Linie darunter. */
-.schau.werkzeuge { gap: 0 40px; border-top: 1px solid var(--linie); }
-.schau.werkzeuge .schau-stueck { padding: 28px 0 clamp(40px, 6vw, 64px); border-top: 1px solid var(--linie); margin-top: -1px; }
+.schau.werkzeuge { gap: 28px; }
+/* Karten überall (8.12.2026, Christian: am Desktop «noch nicht sehr gut ersichtlich getrennt», «unsichtbare Karten auf Schwarz»): jedes Stück der Schau,
+   der Film und die Kacheln der Reihen haben Rahmen, abgesetzten Grund und Luft; dazu sind --linie und --flaeche im Dunkeln heller. */
+.schau-stueck, .schau-film, .reihe .stueck { border: 1px solid var(--linie); background: var(--flaeche); padding: 20px 20px 26px; }
+.schau-film { padding: 20px; }
+.reihe .stueck { padding: 12px 12px 18px; }
+.reihe .stueck .bild { background: var(--papier); }
+#werkzeuge .schau-film, body[data-bereich="apps"] .schau-film { margin-bottom: 28px; }
+.schau-stueck:hover, .schau-film:hover, .reihe a.stueck:hover { border-color: var(--faden); }
 .schau.werkzeuge .schau-stueck h3 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); margin-top: 10px; }
 .abschnitt-kopf + .schau-film { margin-top: clamp(28px, 4vw, 40px); }
+@media (max-width: 760px) { .schau.werkzeuge { gap: 20px; } .schau-stueck, .schau-film { padding: 14px 14px 22px; } #werkzeuge .schau-film, body[data-bereich="apps"] .schau-film { margin-bottom: 20px; } }
 .schau-stueck .bild.ganz img { object-fit: contain; background: #000; }   /* Karten 1200 × 630 mit Schrift ganz zeigen, nicht beschneiden */
 .schau.eins { grid-template-columns: minmax(0, 620px); margin-top: clamp(28px, 4vw, 48px); }
 /* Die Hauptthese der Theorie der Kunst, gross und still gesetzt: die Mitte der Startseite */
