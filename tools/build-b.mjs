@@ -44,7 +44,7 @@ const HAUPT = ["angebot/", "theorie/", "apps/", "werke/"];   // seit 8. Dezember
 // Fäden, Dialog und Sitemap. Wer die Adresse kennt, erreicht sie; ein Passwortschutz wäre ein eigener Schritt auf dem Webspace.
 // Wieder öffentlich: RASTER_OEFFENTLICH = true.
 const RASTER_OEFFENTLICH = false;
-const V = 78;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
+const V = 79;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
 const BASIS = "https://ornament.cloud";
 // Dateipfad im Repo → Adresse der Seite (seit 16. November 2026 liegt der Neubau an der Wurzel, die Dateien bleiben unter b/): «b/zettel/» → «zettel/»
 const zuAdresse = (pfad) => String(pfad).replace(/^b\//, "");
@@ -264,7 +264,7 @@ function bau(sprache) {
   ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${attr(url)}">`}${kopfMehr ? `\n  ${kopfMehr}` : ""}
   ${noindex || nurDe ? "" : `<link rel="alternate" hreflang="de" href="${BASIS}/${pfad}">\n  <link rel="alternate" hreflang="en" href="${BASIS}/en/${pfad}">\n${hatZh(pfad) ? `  <link rel="alternate" hreflang="zh-Hans" href="${BASIS}/zh/${pfad}">\n` : ""}  <link rel="alternate" hreflang="x-default" href="${BASIS}/${pfad}">`}
   <meta name="author" content="${attr(SEITE.person.name)}">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#121b30">
   <link rel="icon" href="${ICON}">
   <!-- Vorschaukarte beim Teilen (Open Graph, X); Bild: tools/b-kacheln.mjs -->
   <meta property="og:type" content="${typ}">
@@ -346,7 +346,7 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
   <title>${esc(name)} – ornament.cloud</title>
   <meta name="robots" content="noindex">
   <link rel="canonical" href="${BASIS}${B}${zurueck}">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#121b30">
   <link rel="icon" href="${ICON}">
   <link rel="stylesheet" href="/vendor/fonts/fonts.css">
   <link rel="stylesheet" href="/b/b.css?v=${V}">
