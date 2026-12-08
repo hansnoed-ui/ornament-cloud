@@ -9,7 +9,7 @@ export const SEITE = {
   name: "ornament.cloud",
   adresse: "https://ornament.cloud/en/",
   claim: "Observation is an occasion for change in reality.",
-  titel: "Web design, education, curating.",
+  titel: "Design, education, curating.",
   lead: "Christian Strickler designs websites, works in art education and curates exhibitions. Alongside: tools, works and a theory of art.",
   claimAlt: "Theory you can touch.",
   beschreibung: "Christian Strickler: web design, art education and curating between Zurich, Basel and Aarau. Plus a theory of art, tools in the browser and works.",
@@ -254,7 +254,7 @@ export const UEBER = {
   hintergrund: {
     titel: "Background",
     text: [
-      "Since 1998 he has worked in social work, in residential homes, workshops and foundations for people with disabilities: Stiftung Wagerenhof, NOVEOS Zürcher Oberland, wohnstätten zwyssig, Stiftung Züriwerk, Stiftung Kind & Autismus, Stiftung FARO in Windisch. There he set up studios, showed clients' works and learned how art works in a house that was not built for art.",
+      "Since 1998 Christian Strickler has worked in social work, in residential homes, workshops and foundations for people with disabilities: Stiftung Wagerenhof, NOVEOS Zürcher Oberland, wohnstätten zwyssig, Stiftung Züriwerk, Stiftung Kind & Autismus, Stiftung FARO in Windisch. There he set up studios, showed clients' works and learned how art works in a house that was not built for art.",
       "Added to this are German studies at the University of Zurich (1994–1998), the University of Applied Sciences for Social Work in St. Gallen (2011–2013) and training in art therapy at iac Zurich (2022–2025).",
       "Curatorial work most recently: a year of clients' works at the Behmen in Aarau, for the BKS Aargau and the FARO Foundation (2024), and «Supervisionen» in the Oberer Turm in Kaiserstuhl, six months, nine artists, for Pro Kaiserstuhl and the municipality of Zurzach (2026).",
     ],
