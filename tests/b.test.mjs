@@ -74,7 +74,9 @@ test("b/: nichts von aussen – keine Skripte, Stile, Bilder oder Schriften von 
   for (const p of seiten) {
     // Ausnahme seit 13. November 2026: ein Schaubild darf als Link auf eine fremde Seite führen (Referenz principesse.ch, in neuem Fenster). Das ist ein
     // Weg hinaus, den der Besucher wählt; geladen wird von dort weiterhin nichts (das Bild liegt unter b/bilder/schau/).
-    const html = lies(`b/${p}index.html`).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "").replace(/<a class="(schau-stueck|ref-link)" href="https:\/\/[^"]+" target="_blank" rel="noopener">/g, '<a class="$1">');
+    const html = lies(`b/${p}index.html`).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "").replace(/<a class="(schau-stueck|ref-link)" href="https:\/\/[^"]+" target="_blank" rel="noopener">/g, '<a class="$1">')
+      // ebenso seit 8. Dezember 2026 der Weg zu Christians Instagram im Kontakt (Christian: «Bei kontakt füge ich dann auch noch Telefon und insta dazu»)
+      .replace(/<a href="https:\/\/www\.instagram\.com\/[a-z0-9._]+\/" target="_blank" rel="noopener">/g, "<a>");
     for (const m of html.matchAll(/(?:src|href)="(https?:\/\/[^"]+)"/g)) assert.ok(/^https:\/\/ornament\.cloud\//.test(m[1]), `${p}: ${m[1]}`);
     assert.doesNotMatch(html, /fonts\.googleapis|cdn\.|unpkg|jsdelivr/, `${p}: keine CDNs`);
   }
@@ -359,7 +361,7 @@ test("b/en/: jede Seite auch auf Englisch (ohne die Werkstatt), lang=en, hreflan
 
 
 // ---------- Schaufenster (13. November 2026, Entscheid von Christian: «Künstler zuerst»; Pakete «Schaufenster» und «Veröffentlichung») ----------
-test("Startseite nach Entwurf A (8. Dezember 2026, Christians Wahl): Titel und ein Werk, das Angebot als drei Zeilen, Theorie, Werkzeuge und Werke nebeneinander, «Eine Mail genügt.»", () => {
+test("Startseite nach Entwurf A (8. Dezember 2026, Christians Wahl): Titel und ein Werk, das Angebot als drei Zeilen, Theorie, Werkzeuge und Werke nebeneinander, zum Schluss der Kontakt", () => {
   for (const [datei, B, namen] of [["b/index.html", "/", ["Webdesign", "Vermittlung", "Kuration"]], ["b/en/index.html", "/en/", null], ["b/zh/index.html", "/zh/", null]]) {
     const html = lies(datei);
     const zeilen = html.match(/<ul class="a-zeilen">[\s\S]*?<\/ul>/)?.[0];
@@ -381,6 +383,11 @@ test("Startseite nach Entwurf A (8. Dezember 2026, Christians Wahl): Titel und e
     for (const ziel of ["/animations/", "/alpha/deleuze/start/", "/alpha/composer/", "/beta/drittes-rad/", "/beta/lab/"]) assert.ok(werkzeuge.includes(`href="${ziel}`), `${datei}: Werkzeug ${ziel} mit Namen verlinkt`);
     assert.ok(!html.includes("different wiederkehren"), `${datei}: nicht mehr die alte Hauptthese (Christian, 8. Dezember 2026)`);
     assert.ok(!/eigene[nr]? Theorie|meine Theorie|my theory|own theory/i.test(html), `${datei}: nie «eigene Theorie»`);
+    // Kontakt (8. Dezember 2026, Christian: «Denkst du "Gespräch vereinbaren" soll so prominent sein (ist ja erst ein mail)»): oben eine ruhige Zeile, die zum Schluss führt
+    const held = html.slice(html.indexOf('class="a-held"'), html.indexOf('id="beauftragen"'));
+    assert.ok(held.includes('<p class="a-kontakt"><a href="#kontakt">') && !held.includes("knopf voll"), `${datei}: kein gefüllter Knopf im Einstieg, «Kontakt» führt zum Schluss`);
+    const kanaele = html.match(/<ul class="a-kanaele">[\s\S]*?<\/ul>/)?.[0] || "";
+    assert.deepEqual([...kanaele.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]), ["mailto:hansnoed@gmail.com", "tel:+41796664215", "https://www.instagram.com/stricklerchristian/"], `${datei}: Mail, Telefon, Instagram («Bei kontakt füge ich dann auch noch Telefon und insta dazu»)`);
   }
   assert.ok(lies("b/index.html").includes("<h1 class=\"a-titel\" id=\"einstieg-titel\">Design, Vermittlung, Kuration."), "der Titel");
 });
