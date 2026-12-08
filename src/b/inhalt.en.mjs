@@ -168,7 +168,7 @@ export const ANGEBOTE = [
     ablauf: ["A conversation about what the site or the app should do, and for whom.", "A draft in the browser, to touch rather than a picture; for apps a working prototype within days.", "Build, texts, images, publication at your own address; afterwards everything stays in your hands."],
     schau: [
       // Gamma und Kaiserbühne zuoberst seit 8. Dezember 2026 (Christian: «gamma und kaiserbühne (weil bezahltes grossprojekt)»); die beiden stehen auch auf /angebot/
-      { name: "ornament.cloud, Gamma version", von: "own site", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg", film: "b/bilder/schau/gamma.mp4",
+      { name: "ornament.cloud, Gamma version", von: "own site", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg",   // ohne den Film von November: er zeigt noch die alten Bereiche
         bildAlt: "Gamma: the page as a coloured band in dark space, with the areas Websites, Mediation, Curation, Tools, Theory and Works",
         text: "The whole offer as a space: six areas on a band you scroll through, or flat for reading. It shows how far a website can move away from the usual form. In German." },
       { name: "Kaiserbühne", von: "website of a theatre", jahr: "2026", url: "https://kaiserbuehne.ch/", adresse: "kaiserbuehne.ch", bild: "b/bilder/schau/kaiserbuehne.jpg", mass: [1165, 728],

@@ -193,7 +193,7 @@ export const ANGEBOTE = [
     // ist ein Bildschirmfoto der Seite, das Christian am selben Tag geschickt hat (b/bilder/schau/kaiserbuehne.jpg; die Seite ist aus der Cloud-Sitzung nicht erreichbar).
     schau: [
       // Gamma und Kaiserbühne zuoberst seit 8. Dezember 2026 (Christian: «gamma und kaiserbühne (weil bezahltes grossprojekt)»); die beiden stehen auch auf /angebot/
-      { name: "ornament.cloud, Fassung Gamma", von: "eigene Seite", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg", film: "b/bilder/schau/gamma.mp4",
+      { name: "ornament.cloud, Fassung Gamma", von: "eigene Seite", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg",   // ohne den Film von November: er zeigt noch die alten Bereiche
         bildAlt: "Gamma: die Seite als farbiges Band im dunklen Raum, mit den Bereichen Websites, Vermittlung, Kuration, Werkzeuge, Theorie und Werke",
         text: "Das ganze Angebot als Raum: sechs Bereiche auf einem Band, durch das man scrollt, auf Wunsch auch flach zum Lesen. Sie zeigt, wie weit sich eine Website von der üblichen Form entfernen kann." },
       { name: "Kaiserbühne", von: "Website eines Theaters", jahr: "2026", url: "https://kaiserbuehne.ch/", adresse: "kaiserbuehne.ch", bild: "b/bilder/schau/kaiserbuehne.jpg", mass: [1165, 728],
