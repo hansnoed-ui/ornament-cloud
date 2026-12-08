@@ -192,6 +192,7 @@ if (titelEl && !ruhig) (async () => {
 /* ---------- Signet: der Punkt läuft die Schlaufe entlang ---------- */
 if (!ruhig) document.querySelectorAll(".signet animateMotion").forEach((a) => { try { a.beginElement(); } catch {} });
 
+
 /* ---------- Start ---------- */
 const start = document.querySelector(".buehne");
 if (start) buehne(start); else document.querySelectorAll(".feld-rahmen").forEach(feld);

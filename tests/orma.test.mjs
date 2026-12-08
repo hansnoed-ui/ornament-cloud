@@ -450,6 +450,7 @@ test("Alpha: nur News, Apps, Masterprompts und Web verlinken den Alpha-Bereich (
     "masterprompts/index.html": ["/alpha/pruefraster/", "/alpha/verteilapparat/", "/alpha/gesellschaftskonzepte/", "/alpha/journalistische-texte/"],
     "web/index.html": ["/alpha/sketchory/", "/alpha/the-fictory/", "/alpha/drittes-rad/", "/alpha/poststrukturalismus-doppelpruefung.pdf"],   // das PDF zum Comic-Video seit 6. Oktober 2026; die Stadt war vom 9. bis 10. Oktober 2026 hier
     "web/poststrukturalismus/index.html": ["/alpha/poststrukturalismus-doppelpruefung.pdf"],   // die Videoseite, ebenso
+    "gamma/index.html": ["/alpha/composer/", "/alpha/deleuze/start/"],   // Gamma nennt seit 8. Dezember 2026 die Werkzeuge der Seite «Werkzeuge» (Christian: Gamma «inhaltlich auf den stand bringen»); beide stehen dort öffentlich
   };
   const allowed = new Set(Object.keys(ziele));
   const gefunden = new Set();

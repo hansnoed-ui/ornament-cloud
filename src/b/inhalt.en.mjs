@@ -167,6 +167,13 @@ export const ANGEBOTE = [
     fuer: "For artists, practices, associations, galleries, museums, schools and small businesses that need an address that lasts, or a tool that does not live in an app store.",
     ablauf: ["A conversation about what the site or the app should do, and for whom.", "A draft in the browser, to touch rather than a picture; for apps a working prototype within days.", "Build, texts, images, publication at your own address; afterwards everything stays in your hands."],
     schau: [
+      // Gamma und Kaiserbühne zuoberst seit 8. Dezember 2026 (Christian: «gamma und kaiserbühne (weil bezahltes grossprojekt)»); die beiden stehen auch auf /angebot/
+      { name: "ornament.cloud, Gamma version", von: "own site", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg", film: "b/bilder/schau/gamma.mp4",
+        bildAlt: "Gamma: the page as a coloured band in dark space, with the areas Websites, Mediation, Curation, Tools, Theory and Works",
+        text: "The whole offer as a space: six areas on a band you scroll through, or flat for reading. It shows how far a website can move away from the usual form. In German." },
+      { name: "Kaiserbühne", von: "website of a theatre", jahr: "2026", url: "https://kaiserbuehne.ch/", adresse: "kaiserbuehne.ch", bild: "b/bilder/schau/kaiserbuehne.jpg", mass: [1165, 728],
+        bildAlt: "Website of the Kaiserbühne: the programme of the 2026/27 season as coloured tiles with the titles of the plays, above it the header with news, tickets, programme, about and rental",
+        text: "The website of the Kaiserbühne theatre with the programme as coloured tiles. In German." },
       { name: "Brillante Ideen", von: "entry page with a brilliant", jahr: "2026", url: "/alpha/brillant/?lang=en", adresse: "ornament.cloud/alpha/brillant", bild: "b/bilder/schau/brillant.jpg",
         bildAlt: "Brillante Ideen: on a night-blue ground the lettering «Brillante Ideen.», the dot on the i is a sparkling diamond sending out fine rays in spectral colours",
         text: "An entry page where a brilliant-cut diamond is the dot on the i. At rest it turns slowly and casts fine spectral rays; tap it and turn it to leaf through websites, apps, applications, products and mediation, each with an example. In four languages." },
@@ -176,9 +183,6 @@ export const ANGEBOTE = [
       { name: "Prints", von: "entry page for prints", jahr: "2026", url: "/references/webdesign/prints/", adresse: "ornament.cloud/references/webdesign/prints", bild: "b/bilder/schau/prints.jpg",
         bildAlt: "Prints: a press sheet with a woman's head in four-colour halftone dots of yellow, magenta, cyan and black, with crop marks, registration marks and a colour bar",
         text: "An entry page for prints: the first motif is built up as a four-colour halftone, plate by plate. Below, eight motifs, each with a loupe and a view on the wall." },
-      { name: "Kaiserbühne", von: "website of a theatre", jahr: "2026", url: "https://kaiserbuehne.ch/", adresse: "kaiserbuehne.ch", bild: "b/bilder/schau/kaiserbuehne.jpg", mass: [1165, 728],
-        bildAlt: "Website of the Kaiserbühne: the programme of the 2026/27 season as coloured tiles with the titles of the plays, above it the header with news, tickets, programme, about and rental",
-        text: "The website of the Kaiserbühne theatre with the programme as coloured tiles. In German." },
       { name: "Supervisionen", von: "exhibition website", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen-web.jpg", mass: [1158, 742],
         bildAlt: "Website of the exhibition «Supervisionen»: yellow header with the title and «Werkdialog», below it the invitation to an opening with the picture of a reclining figure",
         text: "The website for the exhibition in the Oberer Turm Kaiserstuhl: programme, openings, reviews and the tower as an exhibition space. Built plainly so that it can be updated quickly over six months." },
@@ -191,9 +195,7 @@ export const ANGEBOTE = [
       { name: "Multiverse", von: "website as workspace", jahr: "2026", url: "/multiverse/", adresse: "ornament.cloud/multiverse", bild: "b/bilder/schau/multiverse.jpg",
         bildAlt: "Multiverse: four applications side by side in columns, ORNA, PHORMA III, Das Dritte Rad and The Fictory, with a bar above to switch them on and off",
         text: "Nine applications, clearly laid out to show and hide side by side. This way of designing a website is especially popular with clients at the moment." },
-      { name: "ornament.cloud, Gamma version", von: "own site", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg", film: "b/bilder/schau/gamma.mp4",
-        bildAlt: "Gamma on film: the page rolls as a coloured band through dark space, with the fields Websites, Apps, Art and Specials and wireframe models beside it",
-        text: "The same content in a second design: dark, with the signet in motion and films as tiles. It shows how far a site can change while its content stays the same. In German." },
+
     ],
     dialog: [
       { frage: "What should come into being?", wahlen: ["a website", "an app", "both", "I don't know yet"] },
