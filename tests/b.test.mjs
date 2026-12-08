@@ -551,7 +551,8 @@ test("Angebot: die Übersicht führt Webdesign, Vermittlung und Kuration; Fotogr
     const html = lies(datei), liste = html.match(/<ul class="liste-linien am-ende">[\s\S]*?<\/ul>/)[0];
     assert.deepEqual([...liste.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]), ["webdesign", "vermittlung", "kuration"].map((s) => `${B}angebot/${s}/`), `${datei}: drei Leistungen in der Liste`);
     const auch = html.match(/<p class="auch klein" id="ausserdem-titel">[\s\S]*?<\/p>/)[0];
-    for (const s of ["fotografie", "produkte"]) { assert.ok(auch.includes(`href="${B}angebot/${s}/"`), `${datei}: ${s} unter «Ausserdem»`); assert.ok(existsSync(new URL(`${datei.replace("index.html", "")}${s}/index.html`, root)), `${datei}: die Seite ${s} bleibt`); }
+    assert.ok(auch.includes(`href="${B}angebot/fotografie/"`) && (auch.match(/<a /g) || []).length === 2, `${datei}: Fotografie und Produkte unter «Ausserdem» (Produkte führt wie bisher über die Referenz «Prints»)`);
+    for (const s of ["fotografie", "produkte"]) { assert.ok(existsSync(new URL(`${datei.replace("index.html", "")}${s}/index.html`, root)), `${datei}: die Seite ${s} bleibt`); }
     assert.equal((html.match(/class="schau-stueck"/g) || []).length, 2, `${datei}: je ein Beispiel zu Webdesign und Kuration`);
   }
 });
