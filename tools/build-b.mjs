@@ -414,10 +414,11 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
   // können auch noch reduzierter und schöner werden», Wahl «Zeichen»). Die Referenzen der Leistungen behalten ihre Bilder: dort zeigen sie die Arbeit.
   const SCHAU_ZEICHEN = { animations: "linie", "deleuze-start": "scherbe", composer: "hoeren", "drittes-rad": "rad", lab: "teile", theorie: "denken", zettelkasten: "zettel" };
   const mitZeichen = (s) => (SCHAU_ZEICHEN[s.slug] ? { ...s, zeichen: SCHAU_ZEICHEN[s.slug] } : s);
-  function schauStueck(s) {
+  // Ohne Unterzeile unter dem Namen (8. Dezember 2026, Christian zu den Referenzen: «Keine Untertitel hier»); «von» und «jahr» bleiben in den Daten.
+function schauStueck(s) {
     const aussen = /^https?:/.test(s.ziel || s.url || ""), ziel = s.url || (s.ziel.startsWith("/") ? s.ziel : `${B}${s.ziel}`);
     const neu = aussen || s.neuesFenster || s.url;
-    return `<a class="schau-stueck" href="${attr(ziel)}"${neu ? ' target="_blank" rel="noopener"' : ""}>${s.zeichen ? `<span class="bild zeichen-feld">${zeichen(s.zeichen)}</span>` : `<span class="bild${s.ganz ? " ganz" : ""}">${s.film ? `<video class="kachel-film" muted loop playsinline preload="none" poster="${attr(mitMarke(s.bild))}" width="960" height="600" aria-label="${attr(s.bildAlt)}"><source src="${attr(mitMarke(s.film))}" type="video/mp4"></video>` : `<img src="${attr(mitMarke(s.bild))}" alt="${attr(s.bildAlt)}" width="${s.mass?.[0] || 1280}" height="${s.mass?.[1] || 800}" loading="lazy">`}</span>`}<h3>${esc(s.name)}${s.von ? `<small>${esc(s.von)}, ${esc(s.jahr)}</small>` : ""}</h3><p>${esc(s.kurz || s.text)}</p><span class="weiter">${esc(s.adresse || s.weiter)}${neu ? " ↗" : ""}</span></a>`;
+    return `<a class="schau-stueck" href="${attr(ziel)}"${neu ? ' target="_blank" rel="noopener"' : ""}>${s.zeichen ? `<span class="bild zeichen-feld">${zeichen(s.zeichen)}</span>` : `<span class="bild${s.ganz ? " ganz" : ""}">${s.film ? `<video class="kachel-film" muted loop playsinline preload="none" poster="${attr(mitMarke(s.bild))}" width="960" height="600" aria-label="${attr(s.bildAlt)}"><source src="${attr(mitMarke(s.film))}" type="video/mp4"></video>` : `<img src="${attr(mitMarke(s.bild))}" alt="${attr(s.bildAlt)}" width="${s.mass?.[0] || 1280}" height="${s.mass?.[1] || 800}" loading="lazy">`}</span>`}<h3>${esc(s.name)}</h3><p>${esc(s.kurz || s.text)}</p><span class="weiter">${esc(s.adresse || s.weiter)}${neu ? " ↗" : ""}</span></a>`;
   }
 
   /** Eine Musik-Veröffentlichung als Platte: Cover, Name, Titel, Art, Tracks mit Dauer, «Anhören» führt auf die Hörseite listen/<slug>/ (seit 13. November 2026) */
