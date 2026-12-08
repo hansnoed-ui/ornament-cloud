@@ -65,6 +65,14 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - Vorschaukarten gezielt rechnen (`tools/b-kacheln.mjs de hoeren`), nie alle: ein Lauf ohne
   Namen ändert rund 250 PNG ohne sichtbaren Unterschied (13.11.2026).
 
+## Skills für wiederkehrende Arbeit
+
+- Neue Seite, App oder Unterseite → Skill `neue-seite` (Register, noindex/Sitemap, Zählung, Karte, Test-Ausnahmen). Am 7.12.2026 waren 18 Tests rot,
+  weil das bei neuen Seiten liegen blieb.
+- Deutscher Text im Neubau geändert → Skill `sprachen-nachziehen` (EN, ZH, Zettel, Fotos, Karten).
+- Wöchentlicher Rundgang → Skill `wochenpflege` (findet und berichtet, merged nie).
+- Jeder PR läuft durch den Workflow «Tests» (`npm test`). Rot heisst: nicht mergen.
+
 ## Versionsmarken
 
 - Browser behalten Dateien zehn Minuten. Wer ein Modul, Skript oder Stylesheet
