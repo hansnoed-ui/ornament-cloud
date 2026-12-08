@@ -32,6 +32,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
+      # Playwright als Paket (einige Werkzeuge laden es beim Import), ohne Browser: die Unit-Tests starten keinen
+      - name: Abhängigkeiten
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
 
       - name: npm test
         run: npm test
