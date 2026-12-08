@@ -411,7 +411,7 @@ test("Atelier: die Einträge mit \"atelier\": true aus src/register.json, jeder 
 
 // ---------- Visuelles zuerst (13. November 2026, Christian: «Erst principessa als website referenz und gamma», «Das Dritte Rad und OMNA COLOR scheinen mir
 // gelungene Bereiche zum zeigen. Grundsätzlich würd ich nicht mit der Musik beginnen, visuelles scheint mir zugänglicher») ----------
-test("Schaubilder: auf «Werkzeuge» der Film aus Animations und vier Werkzeuge als Standbilder (bis 8. Dezember 2026 mittags auch auf der Startseite); auf «Webdesign» Principesse und Gamma zum Anschauen; Bilder 1280 × 800 mit Versionsmarke", async () => {
+test("Schaubilder: auf «Werkzeuge» fünf Werkzeuge mit Linienzeichen (bis 8. Dezember 2026 mittags Film und Standbilder, auch auf der Startseite); auf «Webdesign» Principesse und Gamma zum Anschauen; Bilder 1280 × 800 mit Versionsmarke", async () => {
   const { SCHAUBILDER } = await import("../tools/b-schaubilder.mjs");
   for (const b of SCHAUBILDER) {
     const buf = readFileSync(new URL(`b/bilder/schau/${b.name}.jpg`, root));
@@ -429,7 +429,9 @@ test("Schaubilder: auf «Werkzeuge» der Film aus Animations und vier Werkzeuge 
     assert.ok(film, `${datei}: der Film steht auf «Sehen»`);
     assert.match(film, /<video class="kachel-film" muted loop playsinline preload="none" poster="\/b\/bilder\/schau\/animations\.jpg\?v=[0-9a-f]{10}" width="720" height="900" aria-label="[^"]{30,}"><source src="\/b\/bilder\/schau\/animations\.mp4\?v=[0-9a-f]{10}" type="video\/mp4">/, `${datei}: Film mit Standbild, Massen und Beschreibung`);
     assert.ok(!/autoplay|controls/.test(film), `${datei}: kein Autoplay-Attribut (tafeln-leben.js spielt nur im Bild und nie bei reduzierter Bewegung)`);
-    assert.match(abschnitt, /<img src="\/b\/bilder\/schau\/drittes-rad\.jpg\?v=[0-9a-f]{10}" alt="[^"]{20,}" width="1280" height="800"/, `${datei}: Bild mit Marke, Beschreibung und Massen`);
+    // seit 8. Dezember 2026 abends statt Bildschirmbildern je ein Linienzeichen im gleichen Feld (Christian: Vorschaukarten «reduzierter und schöner», Wahl «Zeichen»)
+    assert.equal((abschnitt.match(/<span class="bild zeichen-feld"><svg class="zeichen/g) || []).length, 5, `${datei}: fünf Zeichen`);
+    assert.ok(!/<img /.test(abschnitt), `${datei}: keine Bildschirmbilder unter den Werkzeugen`);
   }
   for (const datei of ["b/angebot/webdesign/index.html", "b/en/angebot/webdesign/index.html"]) {
     const html = lies(datei), schau = html.match(/<section class="referenzen schau-abschnitt"[\s\S]*?<\/section>/)?.[0];
