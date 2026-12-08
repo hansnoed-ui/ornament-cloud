@@ -6,7 +6,7 @@
 import * as T from 'three';
 
 const SAETZE = [
-  ['Hauptthese', 'Kunst baut|Stellen, an denen|Wahrnehmung|different|wiederkehren|kann.'],   // | = Zeilenbruch der Gravur
+  ['Leitsatz', 'Das Ornament|ist für die Kunst,|was die Schrift|für die|Gesellschaft ist.'],   // | = Zeilenbruch der Gravur
   ['3/4', 'Man kehrt zurück, wo man nicht fertig geworden ist.'],
   ['3/2', 'Ornament ist Wiederholung, die sich nicht ganz wiederholt.'],
   ['4/1', 'Im Raum verlassen die Dinge ihre Stelle. In der Zeit verlässt die Stelle ihre Dinge.'],
@@ -16,7 +16,7 @@ const SAETZE = [
 ];
 // Englische Fassung (6. Dezember 2026, alpha/theorie/en/stein/): dieselben Sätze, übersetzt; Bilder liegen neben diesem Modul.
 const SAETZE_EN = [
-  ['Main thesis', 'Art builds|places where|perception|can return|differently.'],
+  ['Guiding sentence', 'Ornament|is to art|what writing|is to society.'],
   ['3/4', 'You return where you were not done.'],
   ['3/2', 'Ornament is repetition that does not quite repeat.'],
   ['4/1', 'In space, things leave their place. In time, the place leaves its things.'],
@@ -27,7 +27,7 @@ const SAETZE_EN = [
 // Chinesische Fassung (7. Dezember 2026, alpha/theorie/zh/stein/): Zeilen von Hand gebrochen (Chinesisch hat keine Wortabstände);
 // Marcellus hat keine Zeichen, der Browser nimmt die Serifenschrift des Systems.
 const SAETZE_ZH = [
-  ['核心论点', '艺术|建造场所，|让感知|能以不同的方式|重返。'],
+  ['主旨句', '装饰|之于艺术，|犹如文字|之于社会。'],
   ['3/4', '人会回到|自己尚未|看完的地方。'],
   ['3/2', '装饰是|不完全重复的|重复。'],
   ['4/1', '在空间里，|事物离开它们的场所。|在时间里，|场所离开它的事物。'],
@@ -37,7 +37,7 @@ const SAETZE_ZH = [
 ];
 // Italienische Fassung (7. Dezember 2026, alpha/theorie/it/stein/): dieselben Sätze, übersetzt; Marcellus (latin) hat die Akzente.
 const SAETZE_IT = [
-  ['Tesi principale', 'L’arte|costruisce|luoghi in cui|la percezione|può ritornare|diversamente.'],
+  ['Frase guida', 'L’ornamento|è per l’arte|ciò che|la scrittura è|per la società.'],
   ['3/4', 'Si torna dove non si era finito.'],
   ['3/2', 'L’ornamento è una ripetizione che non si ripete del tutto.'],
   ['4/1', 'Nello spazio le cose lasciano il loro luogo. Nel tempo il luogo lascia le sue cose.'],
