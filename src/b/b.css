@@ -929,3 +929,62 @@ body.ef-modal { overflow: hidden; }
 :root:lang(zh) .lead, :root:lang(zh) .einstieg-satz, :root:lang(zh) .lesen { max-width: 34em; }
 :root:lang(zh) h2, :root:lang(zh) h3 { line-height: 1.25 !important; }
 .sprache a.zh { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+
+/* ---------- Startseite nach Entwurf A «Liste» (8. Dezember 2026): ein Feld, die Schrift führt, ein Bild ---------- */
+.a-held { padding: clamp(20px, 5vw, 64px) 0 clamp(56px, 9vw, 112px); }
+.a-held-raster { display: grid; gap: 36px; align-items: end; }
+@media (min-width: 700px) { .a-held-raster { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; } }
+.a-titel { font-weight: 500; font-size: clamp(2.7rem, 8.2vw, 6.4rem); line-height: 0.96; letter-spacing: -0.04em; max-width: 9ch; }
+.a-lead { margin-top: 26px; max-width: 36ch; font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.4; }
+.a-held .knopfreihe { margin-top: 28px; }
+.a-bild { margin: 0; max-width: 440px; }
+.a-bild a { display: block; }
+.a-bild img { display: block; width: 100%; height: auto; }
+.a-bild figcaption { margin-top: 10px; font-size: 0.88rem; color: var(--grau); }
+.a-teil { padding: 0 0 clamp(64px, 10vw, 128px); }
+.a-klein { font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; padding-bottom: 18px; }
+.a-zeilen { list-style: none; margin: 0; padding: 0; }
+.a-zeilen li { border-top: 1px solid var(--linie); }
+.a-zeilen li:last-child { border-bottom: 1px solid var(--linie); }
+.a-zeilen a { display: grid; gap: 6px 32px; padding: 26px 0; align-items: baseline; text-decoration: none; color: inherit; }
+@media (min-width: 700px) { .a-zeilen a { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; } }
+.a-zeilen h3 { font-weight: 500; font-size: clamp(1.7rem, 3.6vw, 2.7rem); letter-spacing: -0.03em; line-height: 1.05; transition: color 0.15s ease; }
+.a-zeilen p { max-width: 52ch; }
+.a-zeilen .weiter { color: var(--faden); white-space: nowrap; }
+.a-zeilen a:hover h3, .a-zeilen a:focus-visible h3 { color: var(--faden); }
+.a-daneben { display: grid; gap: 48px; }
+@media (min-width: 700px) { .a-daneben { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; } }
+.a-daneben > div { display: grid; gap: 14px; align-content: start; justify-items: start; }
+.a-daneben h2 { font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; }
+.a-daneben .start-these { font-size: 1.5rem; max-width: 18ch; }
+.a-daneben .weiter { color: var(--faden); text-decoration: none; }
+.a-daneben .weiter:hover, .a-zeilen a:hover .weiter { text-decoration: underline; text-underline-offset: 0.2em; }
+.a-namen { list-style: none; margin: 0; padding: 0; width: 100%; }
+.a-namen li { border-top: 1px solid var(--linie); }
+.a-namen li:last-child { border-bottom: 1px solid var(--linie); }
+.a-namen a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.a-namen a:hover { color: var(--faden); }
+.a-vier { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+@media (max-width: 699px) { .a-vier { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pp { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 10%; background: var(--flaeche); }
+.pp img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.a-schluss { padding-bottom: clamp(48px, 7vw, 88px); }
+.a-schluss-raster { display: grid; gap: 24px; align-items: end; padding-top: 40px; border-top: 1px solid var(--linie); }
+@media (min-width: 700px) { .a-schluss-raster { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; } }
+.a-schluss h2 { font-weight: 500; font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -0.035em; line-height: 1; }
+.a-schluss .knopfreihe { margin: 0; }
+main:has(> .a-schluss:last-child) + .fuss { margin-top: 0; }
+:root:lang(zh) .a-titel { line-height: 1.12; letter-spacing: 0; max-width: 8em; font-size: clamp(2.4rem, 7vw, 5.2rem); }
+/* Auftritt: Titel, Satz, Knopf und Bild steigen nacheinander ein (nur Transform und Deckkraft; bei «weniger Bewegung» stehen sie sofort) */
+@media (prefers-reduced-motion: no-preference) {
+  .a-held-text > *, .a-bild { animation: a-auf 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .a-held-text > :nth-child(2) { animation-delay: 0.08s; } .a-held-text > :nth-child(3) { animation-delay: 0.16s; } .a-bild { animation-delay: 0.24s; }
+  @keyframes a-auf { from { opacity: 0; transform: translateY(18px); } }
+  /* Beim Scrollen steigen Zeilen und Spalten ein, wo der Browser es kann (animation-timeline); sonst stehen sie einfach da */
+  @supports (animation-timeline: view()) {
+    .a-zeilen li, .a-daneben > div, .a-schluss-raster > * { animation: a-steig linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    @keyframes a-steig { from { transform: translateY(20px); } }   /* nur der Weg, nie die Deckkraft: der Inhalt ist immer lesbar, auch im Druck und im Bildschirmfoto */
+  }
+}
+.knopf { transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease; }
+.knopf:active { transform: scale(0.97); }
