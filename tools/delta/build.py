@@ -3,9 +3,17 @@
 
 Texte, Zeichen (SVG), Signet und die 49 Zettel kommen aus b/index.html, damit beide Seiten
 dasselbe sagen. Aufruf aus der Wurzel des Repositorys:  python3 tools/delta/build.py
-Alle Verweise sind relativ (../b/…), die Seite läuft unter ornament.cloud/delta/."""
-import html, json, re
+Alle Verweise sind relativ (../b/…), die Seite läuft unter ornament.cloud/delta/.
+
+EINGEFROREN seit 8. Dezember 2026: Delta steht auf dem Stand vom 3. November 2026. Die Startseite in b/index.html
+ist seit dem Umzug an die Wurzel (16.11.) anders gebaut (kein Zettelfeld, keine vier Angebote, keine Prüfraster mehr),
+dieses Skript findet dort seine Bausteine nicht. delta/index.html bleibt, wie es ist, und wird von Hand geändert,
+falls nötig. Wer Delta wieder aus dem Neubau speisen will, liest die Daten besser direkt aus src/ statt aus dem HTML."""
+import html, json, re, sys
 from pathlib import Path
+
+if "--trotzdem" not in sys.argv:
+    raise SystemExit("tools/delta/build.py ist eingefroren (siehe Kopf der Datei): delta/index.html bleibt auf dem Stand vom 3.11.2026.")
 
 WURZEL = Path(__file__).resolve().parents[2]
 B = (WURZEL / "b/index.html").read_text(encoding="utf-8")
