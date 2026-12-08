@@ -7,7 +7,7 @@
 export const UI = {
   de: {
     lang: "de", locale: "de-CH", ogLocale: "de_CH", inLanguage: "de-CH", praefix: "/", ordner: "b/", andere: "en",
-    sprache: { aria: "Sprache", de: "Deutsch", en: "English" },
+    sprache: { aria: "Sprache", de: "Deutsch", en: "English" }, thema: "Hell oder dunkel",
     sprung: "Zum Inhalt", hauptnav: "Hauptnavigation",
     nav: { "sehen/": "Sehen", "hoeren/": "Hören", "zettel/": "Zettel", "theorie/": "Theorie", "apps/": "Werkzeuge", "raster/": "Raster", "angebot/": "Angebot", "werke/": "Werke", "zuletzt/": "Zuletzt", "ueber/": "Über", "atelier/": "Atelier" },
     kopfTitelStart: "ornament.cloud – Kunst, Design und Theorie, Christian Strickler", feedTitel: "ornament.cloud – News",
@@ -171,7 +171,7 @@ export const UI = {
   },
   en: {
     lang: "en", locale: "en-GB", ogLocale: "en_GB", inLanguage: "en", praefix: "/en/", ordner: "b/en/", andere: "de",
-    sprache: { aria: "Language", de: "Deutsch", en: "English" },
+    sprache: { aria: "Language", de: "Deutsch", en: "English" }, thema: "Light or dark",
     sprung: "Skip to content", hauptnav: "Main navigation",
     nav: { "sehen/": "Look", "hoeren/": "Listen", "zettel/": "Notes", "theorie/": "Theory", "apps/": "Tools", "raster/": "Grids", "angebot/": "Services", "werke/": "Works", "zuletzt/": "Latest", "ueber/": "About", "atelier/": "Studio" },
     kopfTitelStart: "ornament.cloud – art, design and theory, Christian Strickler", feedTitel: "ornament.cloud – News",
@@ -336,7 +336,7 @@ export const UI = {
 const mische = (a, b) => { const r = { ...a }; for (const [k, v] of Object.entries(b)) r[k] = v && typeof v === "object" && !Array.isArray(v) && a[k] && typeof a[k] === "object" && !Array.isArray(a[k]) ? mische(a[k], v) : v; return r; };
 UI.zh = mische(UI.en, {
   lang: "zh-Hans", locale: "zh-CN", ogLocale: "zh_CN", inLanguage: "zh-Hans", praefix: "/zh/", ordner: "b/zh/", andere: "en",
-  sprache: { aria: "语言", de: "Deutsch", en: "English", zh: "中文" },
+  sprache: { aria: "语言", de: "Deutsch", en: "English", zh: "中文" }, thema: "浅色或深色",
   sprung: "跳到正文", hauptnav: "主导航",
   nav: { "sehen/": "观看", "hoeren/": "聆听", "zettel/": "卡片", "theorie/": "理论", "apps/": "工具", "raster/": "检验框架", "angebot/": "服务", "werke/": "作品", "zuletzt/": "近期", "ueber/": "关于", "atelier/": "工作室" },
   kopfTitelStart: "ornament.cloud – 艺术、设计与理论，Christian Strickler",

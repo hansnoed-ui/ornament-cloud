@@ -28,7 +28,7 @@ const dreh = (grad) => `transform="rotate(${f(grad)} ${M} ${M})"`;
 /** Farben je Modus: Tinte, Papier, Grau, Linie, Faden (die Blaupause), Faden hell */
 export const farben = (dunkel) => dunkel
   ? { papier: "#121b30", tinte: "#eeeae2", grau: "#a7abb5", linie: "#323d58", faden: "#9fb8ff", fadenHell: "rgba(159,184,255,0.22)" }   // Nachtblau seit 8.12.2026, wie src/b/b.css
-  : { papier: "#ffffff", tinte: "#000000", grau: "#6f6f6f", linie: "#dadada", faden: "#1d3fd6", fadenHell: "rgba(29,63,214,0.16)" };
+  : { papier: "#e9e2f7", tinte: "#121b30", grau: "#575571", linie: "#cdc2e4", faden: "#3a3fc8", fadenHell: "rgba(58,63,200,0.16)" };   // Flieder seit 8.12.2026, wie src/b/b.css
 
 /* ---------- ORNA: zwei Ringe zu je zwanzig Feldern drehen gegeneinander; wo sie stehen bleiben, die Begegnung in der Blaupause ---------- */
 const orna = {
