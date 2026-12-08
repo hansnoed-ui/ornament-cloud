@@ -37,7 +37,7 @@ export const UI = {
       theorie: "Theorie", // Der Satz (8. Dezember 2026, Wahl von Christian statt der Hauptthese «Kunst baut Stellen …», die ihm «unglücklich formuliert» und zu gross war): Leitsatz 3/1, nach seinem Beitrag vom 10.12.2019
       these: "Das Ornament ist für die Kunst, was die Schrift für die Gesellschaft ist.", theseQuelle: "Aus der Theorie der Kunst",
       theorieText: "Eine Theorie der Kunst, die vom Ornament ausgeht. Dazu ein Zettelkasten mit 49 Zetteln, aus dem sie wächst.", zurTheorie: "Zur Theorie",
-      werkzeuge: "Werkzeuge", werkzeugeText: "Vier Werkzeuge für Bild, Klang und Begriff. Sie laufen im Browser und rechnen auf dem eigenen Gerät.", alleWerkzeuge: "Alle Werkzeuge",
+      werkzeuge: "Werkzeuge", werkzeugeText: "Fünf Werkzeuge für Bild, Klang und Begriff. Sie laufen im Browser und rechnen auf dem eigenen Gerät.", alleWerkzeuge: "Alle Werkzeuge",
       kontakt: "Kontakt", kontaktText: "Jede Zusammenarbeit beginnt mit einem Gespräch. Eine Mail genügt.", schreiben: "Mail schreiben",
       hoeren: "Sehen", hoerenText: "Was fertig ist und sich zeigen lässt: ein Film, zwei Räder, Fotografien.", alleMusik: "Alle Musik", musik: "Musik", musikText: "the i: die erste Veröffentlichung.",
       neu: "Neu", anhoeren: "Anhören", tracks: (n) => `${n} Tracks`, minuten: (m) => `${m} Minuten`,
@@ -98,12 +98,12 @@ export const UI = {
     },
     apps: {
       // Seit 8. Dezember 2026 heisst die Seite «Werkzeuge» (Entscheid von Christian, «1a»): die vier Werkzeuge zuerst, die sieben Apps darunter; die Adresse bleibt /apps/
-      titel: "Werkzeuge", small: "Vier Werkzeuge für Bild, Klang und Begriff, darunter sieben Apps. Alles läuft im Browser und rechnet auf deinem Gerät; Bilder und Antworten verlassen es nicht.",
+      titel: "Werkzeuge", small: "Fünf Werkzeuge für Bild, Klang und Begriff, darunter sieben Apps. Alles läuft im Browser und rechnet auf deinem Gerät; Bilder und Antworten verlassen es nicht.",
       weitere: "Weitere Apps", weitereText: "Sieben Anwendungen, die sich auf den Startbildschirm legen lassen und ohne Netz weiterarbeiten.",
       rad: "Zum Drehen", radText: "Ein Rad, das etwas zieht: einen Zettel, eine Begegnung, eine Übung.",
       ergebnis: "Was dabei herauskommt", ergebnisText: "Eine Konstellation und eine Übung. Die Filme der Bild-Apps stehen auf ihren Seiten.",
-      seitenTitel: "Werkzeuge – Animations, The Deleuzian Scheme, Composer, Das Dritte Rad und sieben Apps",
-      beschreibung: "Werkzeuge im Browser: Animations, The Deleuzian Scheme, Composer und Das Dritte Rad. Dazu sieben Apps von ORNA bis The Fictory, die ohne Netz weiterarbeiten.", bildAlt: "Die Werkzeuge von ornament.cloud",
+      seitenTitel: "Werkzeuge – fünf Werkzeuge für Bild, Klang und Begriff, sieben Apps",
+      beschreibung: "Werkzeuge im Browser: Animations, The Deleuzian Scheme, Composer, Das Dritte Rad und ORNAMENT LAB. Dazu sieben Apps von ORNA bis The Fictory, die ohne Netz weiterarbeiten.", bildAlt: "Die Werkzeuge von ornament.cloud",
       zu: (werk) => ` · zu «${werk}»`, oeffnen: (name) => `${name} öffnen`, installieren: "Als App installieren", feld: "Alle 326 im Feld", deutsch: "",
     },
     raster: {
@@ -196,7 +196,7 @@ export const UI = {
       leistungenAria: "The three services",
       theorie: "Theory", these: "Ornament is to art what writing is to society.", theseQuelle: "From the Theory of Art",
       theorieText: "A theory of art that starts from the ornament. Plus a Zettelkasten of 49 notes from which it grows.", zurTheorie: "To the theory",
-      werkzeuge: "Tools", werkzeugeText: "Four tools for image, sound and concept. They run in the browser and compute on your own device.", alleWerkzeuge: "All tools",
+      werkzeuge: "Tools", werkzeugeText: "Five tools for image, sound and concept. They run in the browser and compute on your own device.", alleWerkzeuge: "All tools",
       kontakt: "Contact", kontaktText: "Every collaboration begins with a conversation. An email is enough.", schreiben: "Write an email",
       hoeren: "Look", hoerenText: "What is finished and can be shown: a film, two wheels, photographs.", alleMusik: "All music", musik: "Music", musikText: "the i: the first release.",
       neu: "New", anhoeren: "Listen", tracks: (n) => `${n} tracks`, minuten: (m) => `${m} minutes`,
@@ -256,12 +256,12 @@ export const UI = {
       beschreibung: (z) => `${z.bottom_line} Note ${z.number} of 49 from the Zettelkasten, cycle ${z.cycle.roman} ${z.cycle.name}.`, bildAlt: (z) => `Note ${z.number}, ${z.title}: ${z.bottom_line}`,
     },
     apps: {
-      titel: "Tools", small: "Four tools for image, sound and concept, and seven apps below. Everything runs in the browser and computes on your device; images and answers never leave it.",
+      titel: "Tools", small: "Five tools for image, sound and concept, and seven apps below. Everything runs in the browser and computes on your device; images and answers never leave it.",
       weitere: "More apps", weitereText: "Seven applications that can be placed on the home screen and keep working without a network.",
       rad: "To spin", radText: "A wheel that draws something: a note, an encounter, an exercise.",
       ergebnis: "What comes out of it", ergebnisText: "A constellation and an exercise. The films of the image apps are on their pages.",
-      seitenTitel: "Tools – Animations, The Deleuzian Scheme, Composer, Das Dritte Rad and seven apps",
-      beschreibung: "Tools in the browser: Animations, The Deleuzian Scheme, Composer and Das Dritte Rad. Plus seven apps from ORNA to The Fictory that keep working without a network.", bildAlt: "The tools of ornament.cloud",
+      seitenTitel: "Tools – five tools for image, sound and concept, seven apps",
+      beschreibung: "Tools in the browser: Animations, The Deleuzian Scheme, Composer, Das Dritte Rad and ORNAMENT LAB. Plus seven apps from ORNA to The Fictory that keep working without a network.", bildAlt: "The tools of ornament.cloud",
       zu: (werk) => ` · on «${werk}»`, oeffnen: (name) => `Open ${name}`, installieren: "Install as an app", feld: "All 326 in the field", deutsch: "The app itself is in German.",
     },
     raster: {
@@ -374,7 +374,7 @@ UI.zh = mische(UI.en, {
     leistungenAria: "三项服务",
     theorie: "理论", these: "装饰之于艺术，犹如文字之于社会。", theseQuelle: "出自艺术理论",
     theorieText: "一套从装饰出发的艺术理论，以及它从中生长出来的 49 张卡片。", zurTheorie: "前往理论（英语）",
-    werkzeuge: "工具", werkzeugeText: "四个处理图像、声音与概念的工具。它们在浏览器中运行，在你自己的设备上计算。", alleWerkzeuge: "全部工具（英语）",
+    werkzeuge: "工具", werkzeugeText: "五个处理图像、声音与概念的工具。它们在浏览器中运行，在你自己的设备上计算。", alleWerkzeuge: "全部工具（英语）",
     kontakt: "联系", kontaktText: "每一次合作都从一次谈话开始。写一封邮件就够了，请用英语或德语。", schreiben: "写邮件",
     hoeren: "观看", hoerenText: "已经完成、可以展示的：一部影片、两个轮盘、摄影作品。", alleMusik: "全部音乐", musik: "音乐", musikText: "the i：第一张发行作品。",
     neu: "新", anhoeren: "收听", tracks: (n) => `${n} 首`, minuten: (m) => `${m} 分钟`,

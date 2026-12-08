@@ -113,6 +113,7 @@ a:hover .zeichen *, button:hover .zeichen *, .liste-linien a:hover .zeichen *, .
 .zeichen-gross { display: block; width: 1em; height: 1em; margin-bottom: 0.25em; color: var(--faden); }
 .zeichen-gross .zeichen { width: 1em; height: 1em; vertical-align: 0; stroke-width: 1.2; }
 h2 .zeichen { width: 1em; height: 1em; margin-right: 0.35em; vertical-align: -0.12em; color: var(--faden); }
+.abschnitt-kopf h2 .zeichen { margin-bottom: 0.45em; }   /* das Symbol steht über dem Titel (svg ist ein Block): Luft dazwischen (8. Dezember 2026, Christian: «zu nahe an den Titeln») */
 .stueck h3 .zeichen { margin-right: 0.4em; color: var(--faden); }
 .liste-linien .n .zeichen { width: 24px; height: 24px; vertical-align: -0.45em; color: var(--faden); }
 .faeden .art .zeichen { margin-right: 0.4em; color: var(--faden); }
@@ -670,10 +671,14 @@ html { scroll-behavior: smooth; }
 .abschnitt-kopf.musik-kopf + .platte { margin-top: 24px; }
 .schau-abschnitt .schau { margin-top: 6px; }
 /* Startseite und «Werkzeuge» (8. Dezember 2026): drei Werkzeuge nebeneinander als Standbilder; ein einzelnes Stück («Theorie der Kunst») in halber Breite */
-.schau.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
-.schau.drei .schau-stueck h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+/* Die Werkzeuge (8. Dezember 2026, Christian: «die Werkzeuge zu wenig gut voneinander abgegrenzt»): zwei Spalten, jedes Stück mit eigener Linie darüber,
+   Name und Weg; am Telefon untereinander mit viel Luft. Auch der Film davor bekommt seine Linie darunter. */
+.schau.werkzeuge { gap: 0 40px; border-top: 1px solid var(--linie); }
+.schau.werkzeuge .schau-stueck { padding: 28px 0 clamp(40px, 6vw, 64px); border-top: 1px solid var(--linie); margin-top: -1px; }
+.schau.werkzeuge .schau-stueck h3 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); margin-top: 10px; }
+.abschnitt-kopf + .schau-film { margin-top: clamp(28px, 4vw, 40px); }
+.schau-stueck .bild.ganz img { object-fit: contain; background: #000; }   /* Karten 1200 × 630 mit Schrift ganz zeigen, nicht beschneiden */
 .schau.eins { grid-template-columns: minmax(0, 620px); margin-top: clamp(28px, 4vw, 48px); }
-@media (max-width: 900px) { .schau.drei { grid-template-columns: minmax(0, 1fr); } }
 /* Die Hauptthese der Theorie der Kunst, gross und still gesetzt: die Mitte der Startseite */
 .start-these { margin: 0; max-width: 24ch; font-size: clamp(2rem, 5.6vw, 4rem); }
 .start-these blockquote { margin: 0; }

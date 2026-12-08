@@ -412,11 +412,11 @@ test("Schaubilder: auf der Startseite der Film aus Animations und drei Werkzeuge
   for (const [datei, B] of [["b/index.html", "/"], ["b/en/index.html", "/en/"]]) {
     const html = lies(datei), abschnitt = html.slice(html.indexOf('id="werkzeuge"'), html.indexOf('id="werke"'));
     const stuecke = [...abschnitt.matchAll(/<a class="schau-stueck" href="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(stuecke, ["/alpha/deleuze/start/", "/alpha/composer/", `/beta/drittes-rad/?sprache=${B === "/" ? "de" : "en"}`], `${datei}: The Deleuzian Scheme, Composer, Das Dritte Rad (in der Sprache der Seite)`);
+    assert.deepEqual(stuecke, ["/alpha/deleuze/start/", "/alpha/composer/", `/beta/drittes-rad/?sprache=${B === "/" ? "de" : "en"}`, "/beta/lab/"], `${datei}: The Deleuzian Scheme, Composer, Das Dritte Rad (in der Sprache der Seite), ORNAMENT LAB`);
     assert.equal((html.match(/<video /g) || []).length, 1, `${datei}: eine Bewegung, der eine Film; alles andere Standbilder`);
     // zuoberst der Film aus Animations (von Christian, 13. November 2026): stumm, als Schlaufe, erst geladen, wenn er ins Bild kommt
     const film = abschnitt.match(/<a class="schau-film" href="\/animations\/" target="_blank" rel="noopener">[\s\S]*?<\/a>/)?.[0];
-    assert.ok(film && abschnitt.indexOf('class="schau-film"') < abschnitt.indexOf('class="schau drei"'), `${datei}: der Film steht zuoberst`);
+    assert.ok(film && abschnitt.indexOf('class="schau-film"') < abschnitt.indexOf('class="schau werkzeuge"'), `${datei}: der Film steht zuoberst`);
     assert.match(film, /<video class="kachel-film" muted loop playsinline preload="none" poster="\/b\/bilder\/schau\/animations\.jpg\?v=[0-9a-f]{10}" width="720" height="900" aria-label="[^"]{30,}"><source src="\/b\/bilder\/schau\/animations\.mp4\?v=[0-9a-f]{10}" type="video\/mp4">/, `${datei}: Film mit Standbild, Massen und Beschreibung`);
     assert.ok(!/autoplay|controls/.test(film), `${datei}: kein Autoplay-Attribut (tafeln-leben.js spielt nur im Bild und nie bei reduzierter Bewegung)`);
     assert.match(abschnitt, /<img src="\/b\/bilder\/schau\/drittes-rad\.jpg\?v=[0-9a-f]{10}" alt="[^"]{20,}" width="1280" height="800"/, `${datei}: Bild mit Marke, Beschreibung und Massen`);
