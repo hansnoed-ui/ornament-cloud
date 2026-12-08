@@ -925,7 +925,7 @@ body.ef-modal { overflow: hidden; }
 /* ---------- Startseite nach Entwurf A «Liste» (8. Dezember 2026): ein Feld, die Schrift führt, ein Bild ---------- */
 .a-held { padding: clamp(20px, 5vw, 64px) 0 clamp(56px, 9vw, 112px); }
 .a-held-raster { display: grid; gap: 36px; align-items: end; }
-@media (min-width: 700px) { .a-held-raster { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; } }
+@media (min-width: 700px) { .a-held-raster { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; } }
 .a-titel { font-weight: 500; font-size: clamp(2.7rem, 8.2vw, 6.4rem); line-height: 0.96; letter-spacing: -0.04em; max-width: 9ch; }
 .a-lead { margin-top: 26px; max-width: 36ch; font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.4; }
 .a-held .knopfreihe { margin-top: 28px; }
@@ -933,11 +933,11 @@ body.ef-modal { overflow: hidden; }
 .a-bild a { display: block; }
 .a-bild img { display: block; width: 100%; height: auto; }
 /* das Signet als Band statt eines Werks (8. Dezember 2026) */
-.a-signet { max-width: 380px; justify-self: end; width: 100%; }
-.signet-band { display: block; width: 100%; height: auto; color: var(--tinte); }
-.signet-band .faeden { fill: none; stroke: currentColor; stroke-width: 0.9; stroke-linejoin: round; }
-.signet-band .punkt { fill: var(--faden); }
-@media (max-width: 699px) { .a-signet { max-width: 260px; justify-self: start; } }
+/* Das Signet auf der Startseite (8. Dezember 2026, Christian: Band «nicht animiert … schlecht platziert», dann «A aber die animation gefällt mir nicht.
+   ich würde in dem fall mit der früheren logo animation arbeiten»): die gezeichnete Schlaufe mit dem laufenden Punkt (tafeln-leben.js), gross, oben bündig mit dem Titel */
+.a-signet.signet-tafel { max-width: 520px; justify-self: end; align-self: start; width: 100%; margin: -2% 0 0; order: 0; }
+@media (min-width: 700px) { .a-signet.signet-tafel picture, .a-signet.signet-tafel svg { transform: scale(1.15); transform-origin: 50% 46%; } }   /* die Tafel hat viel Rand: das Zeichen selbst füllt sonst nur die halbe Spalte */
+@media (max-width: 699px) { .a-signet.signet-tafel { max-width: 300px; justify-self: center; margin-top: 0; } }
 .a-bild figcaption { margin-top: 10px; font-size: 0.88rem; color: var(--grau); }
 .a-teil { padding: 0 0 clamp(64px, 10vw, 128px); }
 .a-klein { font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; padding-bottom: 18px; }
@@ -1002,9 +1002,16 @@ body[data-bereich] main > :first-child .titel small { font-size: clamp(1.1rem, 1
 .schau-stueck:hover img { transform: none; }
 .schau-stueck h3, .schau.werkzeuge .schau-stueck h3 { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
 .schau-stueck p { color: var(--tinte); max-width: 52ch; font-size: 0.98rem; }
-.schau-stueck .weiter { justify-self: end; text-align: right; overflow-wrap: anywhere; font-size: 0.86rem; }
+/* Der Weg als Pfeillinie (8. Dezember 2026, Christian: «die verlinkung könnte anschaulicher sein (bitte nicht standart button)», Wahl «Pfeillinie»):
+   eine feine Linie vom Satz zum Rand mit Pfeilspitze; der Linktext bleibt im HTML (Vorleseprogramme), ist aber nicht zu sehen. */
+.schau-stueck .weiter { justify-self: stretch; align-self: center; position: relative; display: block; width: 100%; min-width: 48px; height: 1px; font-size: 0; line-height: 0; color: transparent; background: var(--linie); transition: background-color 0.25s; }
+.schau-stueck .weiter::after { content: ""; position: absolute; right: 0; top: -5px; width: 10px; height: 10px; border-top: 1px solid var(--linie); border-right: 1px solid var(--linie); transform: rotate(45deg); transform-origin: center; transition: border-color 0.25s; }
+.schau-stueck h3 { transition: color 0.25s; }
+.schau-stueck:hover .weiter, .schau-stueck:focus-visible .weiter { background: var(--faden); }
+.schau-stueck:hover .weiter::after, .schau-stueck:focus-visible .weiter::after { border-color: var(--faden); }
+.schau-stueck:hover h3, .schau-stueck:focus-visible h3 { color: var(--faden); }
 @media (max-width: 760px) {
   .schau-stueck, .schau.werkzeuge .schau-stueck { grid-template-columns: 96px minmax(0, 1fr); gap: 4px 16px; align-items: start; padding: 16px 0; }
   .schau-stueck .bild { grid-row: 1 / span 3; aspect-ratio: 1; }
-  .schau-stueck .weiter { justify-self: start; text-align: left; }
+  .schau-stueck .weiter { margin: 12px 0 6px; }
 }

@@ -434,7 +434,7 @@ test("Schaubilder: auf «Werkzeuge» der Film aus Animations und vier Werkzeuge 
   for (const datei of ["b/angebot/webdesign/index.html", "b/en/angebot/webdesign/index.html"]) {
     const html = lies(datei), schau = html.match(/<section class="referenzen schau-abschnitt"[\s\S]*?<\/section>/)?.[0];
     assert.ok(schau, `${datei}: Abschnitt zum Anschauen`);
-    assert.deepEqual([...schau.matchAll(/<a class="schau-stueck" href="([^"]+)" target="_blank" rel="noopener"/g)].map((m) => m[1]), [`/alpha/brillant/?lang=${datei.includes("/en/") ? "en" : "de"}`, "/references/webdesign/colorpicker/", "/references/webdesign/prints/", "https://kaiserbuehne.ch/", "https://www.oberer-turm.ch/", "https://principesse.ch/", `/beta/drittes-rad/?sprache=${datei.includes("/en/") ? "en" : "de"}`, "/multiverse/", "/gamma/"], `${datei}: Brillante Ideen zuoberst (seit 22.11.2026), dann Spektralmenü, Prints, dann Kaiserbühne, Supervisionen, Principesse, Das Dritte Rad, Multiverse und Gamma, in neuem Fenster`);
+    assert.deepEqual([...schau.matchAll(/<a class="schau-stueck" href="([^"]+)" target="_blank" rel="noopener"/g)].map((m) => m[1]), ["/gamma/", "https://kaiserbuehne.ch/", `/alpha/brillant/?lang=${datei.includes("/en/") ? "en" : "de"}`, "/references/webdesign/colorpicker/", "/references/webdesign/prints/", "https://www.oberer-turm.ch/", "https://principesse.ch/", `/beta/drittes-rad/?sprache=${datei.includes("/en/") ? "en" : "de"}`, "/multiverse/"], `${datei}: Gamma und Kaiserbühne zuoberst (seit 8.12.2026, Christian: «gamma und kaiserbühne (weil bezahltes grossprojekt)»), dann Brillante Ideen, Spektralmenü, Prints, Supervisionen, Principesse, Das Dritte Rad, Multiverse, in neuem Fenster`);
     assert.ok(schau.includes("Katharina Strickler"), `${datei}: für wen die Seite gebaut ist`);
   }
   assert.ok(statSync(new URL("b/bilder/schau/animations.mp4", root)).size < 2_500_000, "der Film bleibt unter 2,5 MB");
@@ -563,6 +563,6 @@ test("Angebot: die Übersicht führt Webdesign, Vermittlung und Kuration; Fotogr
     const auch = html.match(/<p class="auch klein" id="ausserdem-titel">[\s\S]*?<\/p>/)[0];
     assert.ok(auch.includes(`href="${B}angebot/fotografie/"`) && (auch.match(/<a /g) || []).length === 2, `${datei}: Fotografie und Produkte unter «Ausserdem» (Produkte führt wie bisher über die Referenz «Prints»)`);
     for (const s of ["fotografie", "produkte"]) { assert.ok(existsSync(new URL(`${datei.replace("index.html", "")}${s}/index.html`, root)), `${datei}: die Seite ${s} bleibt`); }
-    assert.equal((html.match(/class="schau-stueck"/g) || []).length, 2, `${datei}: je ein Beispiel zu Webdesign und Kuration`);
+    assert.equal((html.match(/class="schau-stueck"/g) || []).length, 3, `${datei}: zwei Beispiele zu Webdesign (Gamma, Kaiserbühne, seit 8.12.2026) und eines zur Kuration`);
   }
 });

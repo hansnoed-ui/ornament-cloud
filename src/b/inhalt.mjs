@@ -192,6 +192,13 @@ export const ANGEBOTE = [
     // Kaiserbühne seit 13. November 2026 (Christian: «nimm zu den referenzen website auch noch kaiserbuehne.ch auf, die habe ich auch gemacht»). Das Bild
     // ist ein Bildschirmfoto der Seite, das Christian am selben Tag geschickt hat (b/bilder/schau/kaiserbuehne.jpg; die Seite ist aus der Cloud-Sitzung nicht erreichbar).
     schau: [
+      // Gamma und Kaiserbühne zuoberst seit 8. Dezember 2026 (Christian: «gamma und kaiserbühne (weil bezahltes grossprojekt)»); die beiden stehen auch auf /angebot/
+      { name: "ornament.cloud, Fassung Gamma", von: "eigene Seite", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg",   // ohne den Film von November: er zeigt noch die alten Bereiche
+        bildAlt: "Gamma: die Seite als farbiges Band im dunklen Raum, mit den Bereichen Websites, Vermittlung, Kuration, Werkzeuge, Theorie und Werke",
+        text: "Das ganze Angebot als Raum: sechs Bereiche auf einem Band, durch das man scrollt, auf Wunsch auch flach zum Lesen. Sie zeigt, wie weit sich eine Website von der üblichen Form entfernen kann." },
+      { name: "Kaiserbühne", von: "Website eines Theaters", jahr: "2026", url: "https://kaiserbuehne.ch/", adresse: "kaiserbuehne.ch", bild: "b/bilder/schau/kaiserbuehne.jpg", mass: [1165, 728],
+        bildAlt: "Website der Kaiserbühne: der Spielplan der Saison 2026/27 als farbige Kacheln mit den Titeln der Stücke, darüber die Kopfzeile mit Aktuell, Tickets, Spielplan, Über uns und Vermietung",
+        text: "Die Website der Kaiserbühne mit dem Spielplan als farbigen Kacheln." },
       // Brillante Ideen zuoberst seit 22. November 2026 (Christian: «mach wieder die Beta Seite zur Einstiegsseite und präsentiere Brillant zuoberst
       // bei den webdesign referenzen»); bis dahin war die Seite die Startseite von ornament.cloud. Bild: tools/b-schaubilder.mjs brillant
       { name: "Brillante Ideen", von: "Einstiegsseite mit Brillant", jahr: "2026", url: "/alpha/brillant/?lang=de", adresse: "ornament.cloud/alpha/brillant", bild: "b/bilder/schau/brillant.jpg",
@@ -206,9 +213,6 @@ export const ANGEBOTE = [
       { name: "Prints", von: "Einstiegsseite für Prints", jahr: "2026", url: "/references/webdesign/prints/", adresse: "ornament.cloud/references/webdesign/prints", bild: "b/bilder/schau/prints.jpg",
         bildAlt: "Prints: ein Druckbogen mit einem Frauenkopf im Vierfarbenraster aus Punkten in Gelb, Magenta, Cyan und Schwarz, mit Schnittmarken, Passerkreuzen und Farbkontrollstreifen",
         text: "Eine Einstiegsseite für Prints: Das erste Motiv entsteht als Vierfarbenraster, Platte um Platte. Darunter acht Motive, jedes mit Lupe und Ansicht an der Wand." },
-      { name: "Kaiserbühne", von: "Website eines Theaters", jahr: "2026", url: "https://kaiserbuehne.ch/", adresse: "kaiserbuehne.ch", bild: "b/bilder/schau/kaiserbuehne.jpg", mass: [1165, 728],
-        bildAlt: "Website der Kaiserbühne: der Spielplan der Saison 2026/27 als farbige Kacheln mit den Titeln der Stücke, darüber die Kopfzeile mit Aktuell, Tickets, Spielplan, Über uns und Vermietung",
-        text: "Die Website der Kaiserbühne mit dem Spielplan als farbigen Kacheln." },
       // Supervisionen und Das Dritte Rad seit 13. November 2026 (Christian: «nimm zu den website referenzen noch dazu: Das Dritte Rad (Website als
       // Anwendung) und die Supervisionen Website (www.oberer-turm.ch)»); das Bild von Supervisionen ist sein Bildschirmfoto vom selben Tag.
       { name: "Supervisionen", von: "Website einer Ausstellung", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen-web.jpg", mass: [1158, 742],
@@ -223,9 +227,7 @@ export const ANGEBOTE = [
       { name: "Multiverse", von: "Website als Arbeitsfläche", jahr: "2026", url: "/multiverse/", adresse: "ornament.cloud/multiverse", bild: "b/bilder/schau/multiverse.jpg",
         bildAlt: "Multiverse: vier Anwendungen nebeneinander in Spalten, ORNA, PHORMA III, Das Dritte Rad und The Fictory, darüber eine Leiste zum Ein- und Ausschalten",
         text: "Neun Anwendungen, übersichtlich zum Ein- und Ausblenden nebeneinander. Diese Art, eine Website zu gestalten, ist bei den Kund:innen zurzeit besonders beliebt." },
-      { name: "ornament.cloud, Fassung Gamma", von: "eigene Seite", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg", film: "b/bilder/schau/gamma.mp4",
-        bildAlt: "Gamma im Film: die Seite rollt als farbiges Band durch den dunklen Raum, mit den Feldern Websites, Apps, Kunst und Specials und Drahtmodellen daneben",
-        text: "Dieselben Inhalte in einer zweiten Gestaltung: dunkel, mit dem Signet in Bewegung und Filmen als Kacheln. Sie zeigt, wie weit sich eine Seite verändern lässt, ohne dass sich ihre Inhalte ändern." },
+
     ],
     dialog: [
       { frage: "Was soll entstehen?", wahlen: ["eine Website", "eine App", "beides", "weiss ich noch nicht"] },
