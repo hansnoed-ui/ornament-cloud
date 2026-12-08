@@ -23,7 +23,7 @@ enthält auch die bewährten Schreibweisen und geht diesem Skill vor, wo beide a
 
 ## Text vorbereiten
 
-1. **Sprechweise:** `b` lebhaft, `g` ruhig (enger an der Vorlage, der Titel hängt am ersten Satz). Bei neuen Texten fragen.
+1. **Sprechweise:** `b` lebhaft, `g` ruhig (enger an der Vorlage). Bei neuen Texten fragen.
 2. **Titel und Absätze** enden im Sprechtext immer mit Punkt: Danach braucht es eine Pause, mindestens so lang wie an einem
    Satzende (Christian, 8.12.2026). Ohne Punkt hängt die Stimme den Titel ohne Pause an den ersten Satz.
 3. **Sätze:** Die Stimme setzt Pausen an Satzzeichen. Wo eine Pause gewünscht ist, den Satz teilen (bei Zettel 33: nach dem
