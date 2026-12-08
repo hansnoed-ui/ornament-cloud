@@ -15,6 +15,11 @@ der Skill `ornament-video`.
 - Kein Lauf ohne Auftrag: Jeder Lauf kostet GitHub-Minuten (rund 5 je Lauf, 2000 im Monat sind gratis) und Runpod-Zeit.
 - Eine Cloud-Sitzung kann den Workflow nicht selbst starten. Christian startet auf `ornament.cloud/alpha/voice/` oder in
   ornament-studio unter Actions → Stimme → Run workflow. Claude bereitet den Text vor und nennt die Felder.
+- Seit 8. Dezember 2026 geht es für **Proben und Entwürfe** auch direkt in der Cloud-Sitzung (ohne Workflow, rund 5 Minuten für
+  45 Sekunden Ton, aber ohne ergänzte Höhen): Einrichtung im Skill `reel`, Abschnitt «Stimme». Die Aufnahme bleibt ausserhalb dieses Repositorys.
+
+**Zuerst lesen:** `stimme/UEBERSICHT.md` im privaten Repository ornament-studio (Christians Übersicht vom 8. Dezember 2026). Sie
+enthält auch die bewährten Schreibweisen und geht diesem Skill vor, wo beide abweichen.
 
 ## Text vorbereiten
 
@@ -30,6 +35,10 @@ der Skill `ornament-video`.
    Wort lieber in die Ausspracheliste, allein bringt es das Modell aus dem Tritt.
 5. **Ganze Texte in anderer Sprache:** Feld `sprache` (`en`, `fr`, `es`, `it`, `zh`), der Text schon übersetzt. Die
    Ausspracheliste gilt nur für Deutsch.
+   - Ein Doppelpunkt macht keine Pause: vor Zitaten und Aufzählungen einen Punkt oder Gedankenstrich setzen.
+   - Gleiche Wortfolge zweimal («Was bleibt, bleibt») klingt wie Stottern: nur im Sprechtext umformulieren («Was bleibt, das bleibt»).
+   - `Künstler:in` wird als «Künstler-in» mit kurzer Stockung gesprochen (Christians Wahl). Jahreszahlen im Englischen selbst ausschreiben.
+   - Ganze Namen als `[en: …]` markieren, nie ein einzelnes kurzes Wort. Den Text der Website dafür nie ändern.
 6. **Länge:** höchstens 5000 Zeichen je Auftrag. «Höhen ergänzen» läuft nur bis 150 s Stimme.
 
 ## Klang
