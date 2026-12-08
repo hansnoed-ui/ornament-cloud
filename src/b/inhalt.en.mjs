@@ -245,7 +245,7 @@ export const ANGEBOTE = [
 export const UEBER = {
   text: [
     "Christian Strickler lives and works between Zurich, Basel and Aarau. He turns theory into things you can touch: a Zettelkasten, a wheel that brings artists and theorists together, colour wheels with exercises, machines that make images from photos and sounds, and test grids for questioning theories, texts and bodily events.",
-    "Five services: web design, education and consulting, curatorial projects, photography and products. He designs and builds websites and apps, leads seminars and projects with schools and teams, advises institutions that want to make art a part of their work, curates exhibitions, photographs stages, spaces and places and sells works, prints and editions.",
+    "Three services: web design, education and consulting, curatorial projects. He designs and builds websites and apps, leads seminars and projects with schools and teams, advises institutions that want to make art a part of their work and curates exhibitions. He also photographs stages, spaces and places and sells works, prints and editions.",
     "Everything on this site runs without outside services: no cookies, no advertising, no trackers. Visits are counted without cookies. The apps compute on your device; your images never leave it.",
   ],
   hintergrund: {

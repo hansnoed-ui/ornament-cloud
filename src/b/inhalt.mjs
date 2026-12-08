@@ -307,7 +307,7 @@ export const PRODUKTE = [
 export const UEBER = {
   text: [
     "Christian Strickler lebt und arbeitet zwischen Zürich, Basel und Aarau. Er macht Theorie zu Dingen, die man anfassen kann: einen Zettelkasten, ein Rad, das Künstler:innen und Theoretiker:innen zusammenbringt, Farbräder mit Übungen, Maschinen, die aus Fotos und Tönen Bilder machen, und Prüfraster, mit denen sich Theorien, Texte und Körperereignisse befragen lassen.",
-    "Fünf Leistungen: Webdesign, Vermittlung und Beratung, kuratorische Projekte, Fotografie und Produkte. Er gestaltet und baut Websites und Apps, leitet Seminare und Projekte mit Schulen und Teams, berät Institutionen, die Kunst zu einem Teil ihrer Arbeit machen wollen, kuratiert Ausstellungen, fotografiert Bühnen, Räume und Orte und verkauft Werke, Prints und Editionen.",
+    "Drei Leistungen: Webdesign, Vermittlung und Beratung, kuratorische Projekte. Er gestaltet und baut Websites und Apps, leitet Seminare und Projekte mit Schulen und Teams, berät Institutionen, die Kunst zu einem Teil ihrer Arbeit machen wollen und kuratiert Ausstellungen. Dazu fotografiert er Bühnen, Räume und Orte und verkauft Werke, Prints und Editionen.",
     "Alles auf dieser Seite läuft ohne Dienste von aussen: keine Cookies, keine Werbung, keine Tracker. Besuche werden ohne Cookies gezählt. Die Apps rechnen auf deinem Gerät; deine Bilder verlassen es nicht.",
   ],
   hintergrund: {

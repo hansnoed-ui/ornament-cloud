@@ -745,16 +745,29 @@ ${faeden([...zs.map((z) => fZettel(z)), r.slug === "nebeneinander-nacheinander" 
       jsonld: [{ "@context": "https://schema.org", "@type": "CreativeWork", name: r.name, description: r.kurz, url: `${BASIS}${B}raster/${r.slug}/`, author: { "@type": "Person", name: SEITE.person.name }, inLanguage: T.inLanguage }] });
   }
 
-  /* ---------- Angebote ---------- */
+  /* ---------- Angebote ----------
+     Seit 8. Dezember 2026 drei Leistungen vorn (Christian: «zentral für mein Angebot: Webdesign, Vermittlung, Kuration … Fotografie kann auch in den Hintergrund
+     treten»; Entscheid «3a»): Webdesign, Vermittlung, Kuration als Liste, dazu je ein Beispiel, wo es eines gibt; Fotografie und Produkte stehen klein darunter.
+     Ihre Seiten bleiben, wie sie sind. */
   {
+    const HAUPT_LEISTUNGEN = ["webdesign", "vermittlung", "kuration"];
+    const vorn = HAUPT_LEISTUNGEN.map(angebotVon), hinten = ANGEBOTE.filter((a) => !HAUPT_LEISTUNGEN.includes(a.slug));
+    const beispiele3 = vorn.filter((a) => a.schau?.length).map((a) => ({ ...a.schau[0], kurz: a.schau[0].kurz || a.schau[0].text, von: undefined, name: `${a.name}: ${a.schau[0].name}` }));
     const body = `
 <section class="stueck-kopf"><div class="spalte">
   <h1 class="titel">${esc(T.angebot.titel)}<small>${esc(T.angebot.small)}</small></h1>
 </div></section>
 <section class="abschnitt"><div class="spalte">
-  <ul class="liste-linien am-ende">${ANGEBOTE.map((a) => `<li><a href="${angebotZiel(a)}"><span class="n">${zeichen(a.slug)}</span><span class="name">${esc(a.name)}</span><span class="pfeil">${esc(T.angebot.briefing)}</span><span class="kurz">${esc(a.kurz)} ${esc(a.fuer)}</span></a></li>`).join("")}</ul>
+  <ul class="liste-linien am-ende">${vorn.map((a) => `<li><a href="${angebotZiel(a)}"><span class="n">${zeichen(a.slug)}</span><span class="name">${esc(a.name)}</span><span class="pfeil">${esc(T.angebot.briefing)}</span><span class="kurz">${esc(a.kurz)} ${esc(a.fuer)}</span></a></li>`).join("")}</ul>
+</div></section>
+${beispiele3.length ? `<section class="abschnitt" aria-labelledby="beispiele-titel"><div class="spalte">
+  <div class="abschnitt-kopf"><h2 id="beispiele-titel">${esc(T.angebot.schau)}</h2></div>
+  <div class="schau">${beispiele3.map(schauStueck).join("")}</div>
+</div></section>` : ""}
+<section class="abschnitt" aria-labelledby="ausserdem-titel"><div class="spalte">
+  <p class="auch klein" id="ausserdem-titel">${esc(T.angebot.ausserdem)} ${hinten.map((a) => `<a href="${angebotZiel(a)}">${esc(a.name)}</a>`).join(" · ")}</p>
 </div></section>`;
-    veroeffentliche({ pfad: "angebot/", aktiv: "angebot/", titel: T.angebot.seitenTitel, beschreibung: T.angebot.beschreibung, body, bildAlt: T.angebot.bildAlt });
+    veroeffentliche({ pfad: "angebot/", aktiv: "angebot/", titel: T.angebot.seitenTitel, beschreibung: T.angebot.beschreibung, body, bildAlt: T.angebot.bildAlt, module: ["tafeln-leben.js"] });
   }
   for (const [i, a] of ANGEBOTE.entries()) {
     const zs = zettelZu("angebot", a.slug, 3);
