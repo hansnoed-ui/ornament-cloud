@@ -15,6 +15,8 @@ der Skill `ornament-video`.
 - Kein Lauf ohne Auftrag: Jeder Lauf kostet GitHub-Minuten (rund 5 je Lauf, 2000 im Monat sind gratis) und Runpod-Zeit.
 - Eine Cloud-Sitzung kann den Workflow nicht selbst starten. Christian startet auf `ornament.cloud/alpha/voice/` oder in
   ornament-studio unter Actions → Stimme → Run workflow. Claude bereitet den Text vor und nennt die Felder.
+- Seit 8. Dezember 2026 geht es auch **direkt in der Cloud-Sitzung** (ohne Workflow, ohne Kosten, rund 5 Minuten für 45 Sekunden Ton):
+  Einrichtung und Befehl im Skill `reel`, Abschnitt «Stimme». Die Aufnahme bleibt auch dann ausserhalb dieses Repositorys.
 
 ## Text vorbereiten
 

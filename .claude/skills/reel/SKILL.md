@@ -1,0 +1,85 @@
+---
+name: reel
+description: Ein Reel von Anfang bis Ende in einem einzigen Thread bauen – Text, Christians Stimme, Bild – mit zwei Haltepunkten (Text ok, Stimme ok). Verwenden bei «Reel zu …», «mach ein Reel», «Zettel als Reel», «Reel aus der Theorie», gesprochenen Kurzvideos für Facebook und X, oder wenn Christian fragt, ob Text, Stimme und Animation in einem Zug gehen.
+---
+
+# Reel in einem Zug
+
+Bis 8. Dezember 2026 lief ein Reel über drei Threads: Text, Stimme mit Korrekturen, Visualisierung. Dieser Skill verkettet die drei
+Schritte. Er ersetzt die Einzel-Skills nicht, er ruft sie der Reihe nach auf: `begriffsarbeit` (Text), `stimme` (Aussprache, Mix),
+`ornament-video` (Bild, Formate). Vor jedem Schritt den zugehörigen Skill lesen.
+
+Christian hat genau **zwei Haltepunkte**: Text ok, Stimme ok. Dazwischen nicht nachfragen, sondern vorlegen. Das fertige Video ist
+kein dritter Haltepunkt, sondern das Ergebnis; Korrekturen daran kommen danach.
+
+## 0. Auftrag fassen (ohne Rückfrage, wenn es sich ergibt)
+
+- **Woraus:** ein Zettel aus «Zu seiner Zeit» (`src/data/zu-seiner-zeit.json`), ein Zettel oder Bereich der Theorie
+  (`alpha/theorie/theorie.js`), oder ein Thema, zu dem erst ein Text entsteht.
+- **Länge:** 30 bis 60 Sekunden, das sind 70 bis 130 gesprochene Wörter. Ein Zettel aus «Zu seiner Zeit» passt ganz.
+- **Sprechweise:** `g` (ruhig) als Standard für Zettel und Theorie; `b` (lebhaft) nur auf Wunsch.
+- **Bild:** was den Gedanken zeigt, nicht was ihn schmückt. Eine Bewegung, wenige Striche.
+
+## 1. Text (Haltepunkt 1)
+
+- Bestehender Text: **wörtlich** aus der Datei lesen, nie abtippen, nie glätten. Kürzen nur als gekennzeichneter Auszug.
+- Neuer Text: nach `begriffsarbeit`. Christians Sätze, fremde Quellen und Claudes Vorschläge sichtbar getrennt. Nie «seine Theorie»
+  oder «meine Theorie» schreiben (Christian, 8. Dezember 2026: es gibt keine eigene Theorie, wohl aber eine ornament-basierte Theorieentwicklung).
+- Zusammen mit dem Text die **Sprechfassung** vorlegen: Sätze dort geteilt, wo eine Pause hingehört; Namen und schwierige Wörter
+  mit der Schreibweise aus `stimme/aussprache.json` (ornament-studio); fremdsprachige Stellen als `[en: …]`.
+- Dazu in einem Satz die Bildidee. Dann auf «Text ok» warten.
+
+## 2. Stimme (Haltepunkt 2)
+
+Die Stimme lässt sich seit 8. Dezember 2026 **direkt in der Cloud-Sitzung** rechnen, ohne Workflow, ohne Runpod, ohne Kosten
+(rund 5 Minuten für 45 Sekunden Ton auf vier Kernen). Voraussetzung: das private Repository `hansnoed-ui/ornament-studio` ist am Thread.
+
+```
+python3 -m venv /tmp/st/va
+/tmp/st/va/bin/pip install torch==2.6.0 torchaudio==2.6.0          # von pypi; download.pytorch.org ist gesperrt
+/tmp/st/va/bin/pip install -r <ornament-studio>/stimme/requirements.txt faster-whisper
+HF_HUB_DISABLE_XET=1 /tmp/st/va/bin/python <ornament-studio>/stimme/sprechen.py --text-datei text.txt --stil g --aus /tmp/st/aus
+```
+
+`text.txt`: erste Zeile der Titel, Leerzeile, dann der Text. Ergebnis `stimme.wav` und `stimme.mp3`, schon im Standard-Mix.
+
+- **Prüfen, bevor Christian hört:** mit faster-whisper abschreiben und mit dem Text vergleichen (fehlende Satzenden, verschluckte
+  Wörter). Den Ton als Array übergeben (`librosa.load(datei, sr=16000)`), der Dateipfad scheitert an der av-Bibliothek. Whisper ist
+  kein Richter für Namen: Es ergänzt sie aus dem Zusammenhang.
+- **Unsichere Sätze** (Abschrift weicht ab, neuer Name, Fremdwort) einzeln in zwei, drei Fassungen sprechen und alle vorlegen:
+  «Satz 4, Fassung a, b, c». Christian wählt nach Gehör. Das ist der Teil, den ihm niemand abnimmt.
+- **Vorlegen:** MP3 als Anhang (Dateien aus `/mnt/project-files` kann er am Handy nicht laden), dazu der Text zum Mitlesen.
+- **Korrekturen** im Wortlaut festhalten und in `aussprache.json` nachtragen (PR in ornament-studio), damit sie beim nächsten Reel gelten.
+- Die Aufnahme kommt **nie** in dieses öffentliche Repository. Ablage: `/mnt/project-files/studio/stimme/proben/<name>/`.
+- Läuft die Stimme in der Sitzung nicht (Netz, Speicher): der bisherige Weg über den Workflow «Stimme» gilt weiter (`stimme`, `ornament-video`).
+
+Während Christian hört, schon am Bild arbeiten: Die Satzzeiten stehen fest, sobald die Aufnahme steht; ändert er einen Satz, ändern sich nur dessen Zeiten.
+
+## 3. Bild
+
+Nach `ornament-video`, Abschnitt «Gesprochene Zettel»: Satzanfänge aus den Pausen messen, jeden Satz 0,2 s vor dem Sprechen zeigen,
+Intro mit fertiger Titelkarte als erstem Bild, Leitsatz still am Schluss, Outro. Wege für die Bewegung, nach Aufwand:
+
+1. **Remotion** (`src/videos/`): Strichanimation zum Gedanken, Vorbild `src/publikum/`. Der Normalfall.
+2. **Ein bestehendes Werkzeug aufnehmen:** die Operatoren von «The Deleuzian Scheme» (`alpha/deleuze/`), Animations, Composer,
+   Das Dritte Rad. Mit Playwright im unsichtbaren Browser aufnehmen und als Bildfolge unter den Text legen. Die Apps nur lesen, nie ändern.
+3. **Foto oder Werk in Bewegung:** Skill `threejs-spektakel`.
+4. **Gerechnete Filme** (Blender, Runpod): Skill `gpu-film`, nur mit Christians OK für diesen Lauf.
+
+Formate: **4:5** (1080 × 1350) für Facebook und X, **9:16** (1080 × 1920) für Stories. Ton: stumm rendern, dann die Aufnahme mit ffmpeg
+darunterlegen (Befehl in `src/videos/README.md`, «Zettel 33»). Prüfen: erste Stille endet nach dem Intro, Länge von Bild und Ton gleich,
+je Szene ein Standbild ansehen.
+
+## 4. Abgeben
+
+- Beide MP4 und ein Standbild als Anhang, dazu ein Vorschlag für den Begleittext (zwei, drei Sätze, kein Werbeton: «eher liefern denn
+  Werbung machen») je für Facebook und X.
+- Quellcode des Videos (`src/videos/src/<name>/`, Eintrag in `Root.tsx`, Absatz in `src/videos/README.md`) als PR, ohne MP4 und ohne Ton.
+- Posten tut Christian selbst. Auf die Website kommt ein Reel nur auf Wunsch (`ornament-video`, «Auf die Website»).
+- Abschlussmeldung mit «So nutzt du es».
+
+## Was nie geschieht
+
+- Kein Schritt, der Geld kostet (Runpod, Workflow-Läufe in Serie), ohne OK.
+- Keine Stimmvorlagen, keine Aufnahmen in dieses Repository.
+- Kein Text von Claude unter Christians Namen: was von Claude ist, heisst «Vorschlag», bis er es übernimmt.
