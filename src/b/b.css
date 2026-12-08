@@ -263,32 +263,27 @@ a.feldchen:focus-visible { outline: 2px solid var(--faden); outline-offset: 2px;
 .kapitel { padding: clamp(56px, 8vw, 104px) 0; background: var(--papier); color: var(--tinte); }
 .kapitel .abschnitt-kopf h2, .kapitel.dialog h2 { font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -0.03em; line-height: 1.02; }
 .kapitel.tinte + .kapitel.tinte { padding-top: 0; }   /* zwei Kapitel auf Tinte nacheinander: ein Feld */
-.kapitel-gruen,
-body[data-bereich="angebot"] :is(.kopf, main > :first-child) {
+.kapitel-gruen {
   --papier: #1f4d3a; --tinte: #ffffff; --grau: rgba(255, 255, 255, 0.8); --linie: rgba(255, 255, 255, 0.34);
   --flaeche: #1a4232; --faden: #ffffff; --faden-hell: rgba(255, 255, 255, 0.2);
   color-scheme: dark;
 }
-.kapitel-papier,
-body[data-bereich="zettel"] :is(.kopf, main > :first-child) {
+.kapitel-papier {
   --papier: #ffffff; --tinte: #000000; --grau: #5f5f5f; --linie: #d6d6d6;
   --flaeche: #f1f1ef; --faden: #1d3fd6; --faden-hell: rgba(29, 63, 214, 0.16);
   color-scheme: light;
 }
-.kapitel-rot,
-body[data-bereich="raster"] :is(.kopf, main > :first-child), body[data-bereich="hoeren"] :is(.kopf, main > :first-child), body[data-bereich="angebot"] .briefing {
+.kapitel-rot {
   --papier: #e0503c; --tinte: #000000; --grau: rgba(0, 0, 0, 0.74); --linie: rgba(0, 0, 0, 0.26);
   --flaeche: #d4442f; --faden: #000000; --faden-hell: rgba(0, 0, 0, 0.14);
   color-scheme: light;
 }
-.kapitel-senf,
-body[data-bereich="apps"] :is(.kopf, main > :first-child) {
+.kapitel-senf {
   --papier: #e6b117; --tinte: #000000; --grau: rgba(0, 0, 0, 0.72); --linie: rgba(0, 0, 0, 0.24);
   --flaeche: #000000; --faden: #000000; --faden-hell: rgba(0, 0, 0, 0.14);
   color-scheme: light;
 }
-.kapitel-rosa,
-body[data-bereich="werke"] :is(.kopf, main > :first-child), body[data-bereich="ueber"] :is(.kopf, main > :first-child) {
+.kapitel-rosa {
   --papier: #f2b2c0; --tinte: #000000; --grau: rgba(0, 0, 0, 0.72); --linie: rgba(0, 0, 0, 0.24);
   --flaeche: #e9a1b1; --faden: #000000; --faden-hell: rgba(0, 0, 0, 0.14);
   color-scheme: light;
@@ -296,20 +291,17 @@ body[data-bereich="werke"] :is(.kopf, main > :first-child), body[data-bereich="u
 /* Vier Töne mehr (13. November 2026, Christian: «die schwarzen titel flächen bei sehen, hören, über und zuletzt finde ich schade. grün, gelb, rosa
    und weiss funktionieren gut. finde für die schwarzen noch neue farbtöne»): Sehen Himmelblau, Hören das Rot der Prüfraster (die nicht mehr
    öffentlich sind), Zuletzt Sand, Atelier Flieder. Über war schon Rosa wie Werke. */
-.kapitel-himmel,
-body[data-bereich="sehen"] :is(.kopf, main > :first-child) {
+.kapitel-himmel {
   --papier: #a9c7ea; --tinte: #000000; --grau: rgba(0, 0, 0, 0.72); --linie: rgba(0, 0, 0, 0.24);
   --flaeche: #98b9e0; --faden: #000000; --faden-hell: rgba(0, 0, 0, 0.14);
   color-scheme: light;
 }
-.kapitel-sand,
-body[data-bereich="zuletzt"] :is(.kopf, main > :first-child) {
+.kapitel-sand {
   --papier: #e8dcc2; --tinte: #000000; --grau: rgba(0, 0, 0, 0.72); --linie: rgba(0, 0, 0, 0.24);
   --flaeche: #dccfb1; --faden: #000000; --faden-hell: rgba(0, 0, 0, 0.14);
   color-scheme: light;
 }
-.kapitel-flieder,
-body[data-bereich="atelier"] :is(.kopf, main > :first-child) {
+.kapitel-flieder {
   --papier: #c4b5ec; --tinte: #000000; --grau: rgba(0, 0, 0, 0.72); --linie: rgba(0, 0, 0, 0.24);
   --flaeche: #b5a4e2; --faden: #000000; --faden-hell: rgba(0, 0, 0, 0.14);
   color-scheme: light;
@@ -320,7 +312,7 @@ body[data-bereich="atelier"] :is(.kopf, main > :first-child) {
    Bereichs (data-bereich auf <body>, tools/build-b.mjs): Angebot Tannengrün wie der Einstieg, Apps Senf wie «Spielen», Zettel Papier wie der
    Zettelkasten, Raster Rot, Werke und Über Rosa (neu in der Palette), Zuletzt bleibt Tinte. Auf den Angebotsseiten steht das Briefing auf Rot. */
 body[data-bereich] :is(.kopf, main > :first-child), body[data-bereich="angebot"] .briefing { background: var(--papier); color: var(--tinte); }
-body[data-bereich] .kopf::after { background: transparent; }
+/* Seit 8. Dezember 2026 (Entwurf A, Christian: «alles verschiedener Stil») tragen Kopf und erster Abschnitt keine Bereichsfarbe mehr: ein Feld auf allen Seiten. */
 body[data-bereich] main > :first-child { padding-top: clamp(24px, 3.5vw, 44px); padding-bottom: clamp(44px, 6vw, 80px); }
 body[data-bereich="angebot"] .briefing { margin-top: 48px; padding-bottom: clamp(44px, 6vw, 80px); }
 body[data-bereich="zettel"] .buehne-zettel { padding-top: clamp(48px, 7vw, 88px); }   /* das Feld nicht direkt an den Farbwechsel («etwas knapp an den farbwechsel gesetzt») */
@@ -988,3 +980,6 @@ main:has(> .a-schluss:last-child) + .fuss { margin-top: 0; }
 }
 .knopf { transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease; }
 .knopf:active { transform: scale(0.97); }
+/* Seitentitel in der Schrift der Startseite (Entwurf A): gross, eng, ein Feld */
+body[data-bereich] main > :first-child .titel { font-size: clamp(2.7rem, 8.2vw, 6.4rem); line-height: 0.96; letter-spacing: -0.04em; max-width: 12ch; }
+body[data-bereich] main > :first-child .titel small { font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.4; letter-spacing: 0; color: var(--tinte); margin-top: 26px; max-width: 40ch; }
