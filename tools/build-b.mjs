@@ -44,7 +44,7 @@ const HAUPT = ["angebot/", "theorie/", "apps/", "werke/"];   // seit 8. Dezember
 // Fäden, Dialog und Sitemap. Wer die Adresse kennt, erreicht sie; ein Passwortschutz wäre ein eigener Schritt auf dem Webspace.
 // Wieder öffentlich: RASTER_OEFFENTLICH = true.
 const RASTER_OEFFENTLICH = false;
-const V = 72;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
+const V = 73;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
 const BASIS = "https://ornament.cloud";
 // Dateipfad im Repo → Adresse der Seite (seit 16. November 2026 liegt der Neubau an der Wurzel, die Dateien bleiben unter b/): «b/zettel/» → «zettel/»
 const zuAdresse = (pfad) => String(pfad).replace(/^b\//, "");
@@ -640,8 +640,7 @@ ${faeden(faedenListe)}`;
   <h1 class="titel">${esc(T.apps.titel)}<small>${esc(T.apps.small)}</small></h1>
 </div></section>
 <section class="abschnitt"><div class="spalte">
-  ${schauFilm("h2")}
-  <div class="schau werkzeuge">${WERKZEUGE.map(schauStueck).join("")}</div>
+  <div class="schau werkzeuge">${[{ ...ZEIGEN_FILM, film: null, neuesFenster: true, ganz: true }, ...WERKZEUGE].map(schauStueck).join("")}</div>
 </div></section>
 <section class="abschnitt" aria-labelledby="weitere-titel"><div class="spalte">
   <div class="abschnitt-kopf"><h2 id="weitere-titel">${zeichen("spielen")}${esc(T.apps.weitere)}</h2><p>${esc(T.apps.weitereText)}</p></div>

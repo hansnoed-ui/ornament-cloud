@@ -983,3 +983,22 @@ main:has(> .a-schluss:last-child) + .fuss { margin-top: 0; }
 /* Seitentitel in der Schrift der Startseite (Entwurf A): gross, eng, ein Feld */
 body[data-bereich] main > :first-child .titel { font-size: clamp(2.7rem, 8.2vw, 6.4rem); line-height: 0.96; letter-spacing: -0.04em; max-width: 12ch; }
 body[data-bereich] main > :first-child .titel small { font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.4; letter-spacing: 0; color: var(--tinte); margin-top: 26px; max-width: 40ch; }
+
+/* ---------- Schau als Liste (8. Dezember 2026, nach Entwurf A; Christian: «alles verschiedener Stil bei den Vorschaukarten»): jedes Stück eine Zeile,
+   das Bild klein und immer im gleichen Rahmen, Name, Satz, Weg. Gilt für Werkzeuge, Theorie, Atelier, Angebot und die Referenzen der Leistungen. ---------- */
+.schau, .schau.werkzeuge, .schau.eins { display: block; margin-top: clamp(20px, 3vw, 32px); }
+.schau-stueck, .schau.werkzeuge .schau-stueck { display: grid; grid-template-columns: 150px minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); gap: 6px 28px; align-items: center; padding: 18px 0; border: 0; border-top: 1px solid var(--linie); background: none; }
+.schau > .schau-stueck:last-child { border-bottom: 1px solid var(--linie); }
+.schau-stueck:hover { border-color: var(--linie); }
+.schau-stueck .bild { border: 0; background: var(--flaeche); aspect-ratio: 16 / 10; }
+.schau-stueck .bild img, .schau-stueck .bild video { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.schau-stueck .bild.ganz img { object-fit: contain; background: none; }
+.schau-stueck:hover img { transform: none; }
+.schau-stueck h3, .schau.werkzeuge .schau-stueck h3 { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
+.schau-stueck p { color: var(--tinte); max-width: 52ch; font-size: 0.98rem; }
+.schau-stueck .weiter { justify-self: end; text-align: right; overflow-wrap: anywhere; font-size: 0.86rem; }
+@media (max-width: 760px) {
+  .schau-stueck, .schau.werkzeuge .schau-stueck { grid-template-columns: 96px minmax(0, 1fr); gap: 4px 16px; align-items: start; padding: 16px 0; }
+  .schau-stueck .bild { grid-row: 1 / span 3; aspect-ratio: 1; }
+  .schau-stueck .weiter { justify-self: start; text-align: left; }
+}
