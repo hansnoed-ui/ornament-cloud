@@ -71,6 +71,9 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
   weil das bei neuen Seiten liegen blieb.
 - Deutscher Text im Neubau geändert → Skill `sprachen-nachziehen` (EN, ZH, Zettel, Fotos, Karten).
 - Wöchentlicher Rundgang → Skill `wochenpflege` (findet und berichtet, merged nie).
+- Film auf gemieteter Grafikkarte (Runpod, Blender) → Skill `gpu-film`: nur mit Christians OK für diesen Lauf, Pod danach sofort löschen, Kosten notieren.
+- Text für die geklonte Stimme → Skill `stimme` (Aussprache, `[en: …]`, Standard-Mix); den Lauf startet Christian, Vorlagen und Aufnahmen nie in dieses Repo.
+- Begriffe, Thesen, Theorietexte → Skill `begriffsarbeit`: echte Alternativen statt Umformulierungen; Christians Sätze, fremde Quellen und Claudes Vorschläge getrennt.
 - Jeder PR läuft durch den Workflow «Tests» (`npm test`). Rot heisst: nicht mergen.
 
 ## Versionsmarken
