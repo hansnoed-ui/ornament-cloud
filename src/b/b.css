@@ -72,6 +72,7 @@ ul, ol { padding: 0; list-style: none; }
 .sprache a:hover, .sprache a:focus-visible { color: var(--tinte); border-bottom-color: currentColor; outline: none; }
 .hinweis-sprache { margin-top: 12px; max-width: 60ch; }
 .hauptnav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.95rem; }
+@media (max-width: 430px) { .hauptnav { gap: 4px 13px; font-size: 0.9rem; } }   /* fünf Punkte auf einer Zeile am Telefon (8. Dezember 2026) */
 .hauptnav a { text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; }
 .hauptnav a[aria-current] { border-bottom-color: var(--faden); color: var(--faden); }
 .hauptnav a:hover { border-bottom-color: currentColor; }
@@ -668,6 +669,17 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .schau-stueck img { transition: none; } .schau-stueck:hover img { transform: none; } }
 .abschnitt-kopf.musik-kopf + .platte { margin-top: 24px; }
 .schau-abschnitt .schau { margin-top: 6px; }
+/* Startseite und «Werkzeuge» (8. Dezember 2026): drei Werkzeuge nebeneinander als Standbilder; ein einzelnes Stück («Theorie der Kunst») in halber Breite */
+.schau.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+.schau.drei .schau-stueck h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+.schau.eins { grid-template-columns: minmax(0, 620px); margin-top: clamp(28px, 4vw, 48px); }
+@media (max-width: 900px) { .schau.drei { grid-template-columns: minmax(0, 1fr); } }
+/* Die Hauptthese der Theorie der Kunst, gross und still gesetzt: die Mitte der Startseite */
+.start-these { margin: 0; max-width: 24ch; font-size: clamp(2rem, 5.6vw, 4rem); }
+.start-these blockquote { margin: 0; }
+.start-these p { font-family: var(--serif); font-style: italic; font-size: 1em; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.start-these figcaption { margin-top: 18px; font-size: 0.95rem; color: var(--grau); letter-spacing: 0; }
+:root:lang(zh) .start-these p { font-style: normal; line-height: 1.3; }
 
 /* Der Film zuoberst in «Sehen und Hören» (13. November 2026): links der Film im Hochformat 4:5, rechts Name, Satz und Weg; am Telefon untereinander.
    Er läuft stumm, solange er im Bild ist (tafeln-leben.js, .kachel-film); bei reduzierter Bewegung bleibt das Standbild. */

@@ -40,6 +40,9 @@ export const SCHAUBILDER = [
   // «Denken» im Atelier (13. November 2026, Christian: Zettelkasten «ins Atelier … in Zusammenhang mit dem Facebook-Hypertext», dann «so bauen»)
   { name: "zettelkasten", pfad: "b/zettel/", warten: 3000 },
   { name: "kunst", pfad: "alpha/kunst/", warten: 5000 },
+  // Werkzeuge auf der Startseite (8. Dezember 2026, Christian: wichtig sind «die Animations, The Deleuzian Scheme, den Composer, das Dritte Rad»)
+  { name: "deleuze", pfad: "alpha/deleuze/start/", warten: 8000 },
+  { name: "composer", pfad: "alpha/composer/", warten: 5000 },
   { name: "principesse", fremd: "PRINCIPESSE", pfad: "", warten: 9000, rollen: 900 },
 ];
 
@@ -52,7 +55,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (!wurzel) { console.log(`${b.name}: übersprungen (${b.fremd}=<pfad> fehlt)`); continue; }
     const server = await diene(wurzel);
     const [fb, fh] = b.fenster || [1280, 800];
-    const seite = await browser.newPage({ viewport: { width: fb, height: fh }, deviceScaleFactor: b.faktor || 1, colorScheme: "dark" });
+    const seite = await browser.newPage({ viewport: { width: fb, height: fh }, deviceScaleFactor: b.faktor || 1, colorScheme: "dark", locale: "de-CH" });
     await seite.goto(`http://localhost:${server.address().port}/${b.pfad}`, { waitUntil: "load" });
     await seite.waitForTimeout(b.warten);
     if (b.rollen) { await seite.evaluate((y) => window.scrollTo(0, y), b.rollen); await seite.waitForTimeout(1500); }
