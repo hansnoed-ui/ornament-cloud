@@ -60,7 +60,3 @@ ornament.cloud/alpha/hochrendern/ rechnet dasselbe Netz im Browser auf der Grafi
 (`vendor/schriften/`, `tools/schriften-holen.mjs`), Stil, Lage zum Ziehen, Zeitfenster und Auftritt; «× 1» setzt nur Schrift, ohne KI. Auf einer Grafikkarte viel schneller als hier im Container – für lange oder grosse Videos dorthin
 verweisen. Gegen onnxruntime geprüft: 64 dB, höchstens 1/255 Abweichung; Kacheln bitgleich zum ganzen Bild.
 Tests: `node --test tests/hochrendern.test.mjs`, `NODE_PATH=$(npm root -g) node tests/hochrendern.e2e.mjs` (WebGPU über SwiftShader).
-
-## 4. Bezahlte Alternative: Topaz
-
-Der Skill `topaz-upscale-video` (each::labs-API) liefert auf einer GPU in Minuten, braucht aber `EACHLABS_API_KEY`, freigeschalteten Host `api.eachlabs.ai` in der Netzwerk-Einstellung der Umgebung und eine öffentliche URL des Videos. Kostet pro Video; nur auf Wunsch.

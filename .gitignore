@@ -30,3 +30,7 @@ pruefstand/
 src/videos/src/gpu/pod.id
 b/werke/anfragen/
 zertifikate/
+
+# Python-Zwischenspeicher, nie einchecken (8. Dezember 2026: src/studio/__pycache__ lag im Repository)
+__pycache__/
+*.pyc
