@@ -544,3 +544,15 @@ test("b/zh/: nur die freigegebenen Bereiche, lang=zh-Hans, Canonical und hreflan
     assert.ok(lies(`b/${p}index.html`).includes(`<link rel="alternate" hreflang="zh-Hans" href="https://ornament.cloud/zh/${p}">`), `${p}: deutsche Fassung verweist auf /zh/`);
   }
 });
+
+// ---------- Angebot auf drei Leistungen (8. Dezember 2026, Christian: «zentral für mein Angebot: Webdesign, Vermittlung, Kuration»; Entscheid «3a») ----------
+test("Angebot: die Übersicht führt Webdesign, Vermittlung und Kuration; Fotografie und Produkte stehen klein darunter, ihre Seiten bleiben", () => {
+  for (const [datei, B] of [["b/angebot/index.html", "/"], ["b/en/angebot/index.html", "/en/"], ["b/zh/angebot/index.html", "/zh/"]]) {
+    const html = lies(datei), liste = html.match(/<ul class="liste-linien am-ende">[\s\S]*?<\/ul>/)[0];
+    assert.deepEqual([...liste.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]), ["webdesign", "vermittlung", "kuration"].map((s) => `${B}angebot/${s}/`), `${datei}: drei Leistungen in der Liste`);
+    const auch = html.match(/<p class="auch klein" id="ausserdem-titel">[\s\S]*?<\/p>/)[0];
+    assert.ok(auch.includes(`href="${B}angebot/fotografie/"`) && (auch.match(/<a /g) || []).length === 2, `${datei}: Fotografie und Produkte unter «Ausserdem» (Produkte führt wie bisher über die Referenz «Prints»)`);
+    for (const s of ["fotografie", "produkte"]) { assert.ok(existsSync(new URL(`${datei.replace("index.html", "")}${s}/index.html`, root)), `${datei}: die Seite ${s} bleibt`); }
+    assert.equal((html.match(/class="schau-stueck"/g) || []).length, 2, `${datei}: je ein Beispiel zu Webdesign und Kuration`);
+  }
+});
