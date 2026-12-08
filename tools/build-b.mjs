@@ -44,7 +44,7 @@ const HAUPT = ["angebot/", "theorie/", "apps/", "werke/"];   // seit 8. Dezember
 // Fäden, Dialog und Sitemap. Wer die Adresse kennt, erreicht sie; ein Passwortschutz wäre ein eigener Schritt auf dem Webspace.
 // Wieder öffentlich: RASTER_OEFFENTLICH = true.
 const RASTER_OEFFENTLICH = false;
-const V = 70;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
+const V = 71;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
 const BASIS = "https://ornament.cloud";
 // Dateipfad im Repo → Adresse der Seite (seit 16. November 2026 liegt der Neubau an der Wurzel, die Dateien bleiben unter b/): «b/zettel/» → «zettel/»
 const zuAdresse = (pfad) => String(pfad).replace(/^b\//, "");
@@ -426,56 +426,52 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
   }
 
   /* ---------- Startseite ----------
-     Seit 8. Dezember 2026 fünf Abschnitte (Christian: die Hauptseite gehe «immer noch zu sehr um alles oder nichts»; zentral seien Webdesign, Vermittlung,
-     Kuration; wichtig die Theorie, Animations, The Deleuzian Scheme, Composer, Das Dritte Rad): Leistungen, Theorie, Werkzeuge, Werke, Kontakt. Die drei Türen,
-     der Dialog «Was bringst du mit?», die Liste der sieben Apps, die Fotografien, «Zuletzt» und die Musik stehen nicht mehr hier, sondern auf ihren Seiten.
-     Bewegung (Christian am selben Tag: «ruhig … nicht mit Effekten überhäuft», aber die Animationen «dezent einbauen»): ein Film im Rahmen (Animations),
-     alles andere Standbilder; der Film läuft nur, solange er im Bild ist (tafeln-leben.js), bei «weniger Bewegung» bleibt das Standbild. */
+     Seit 8. Dezember 2026 (Mittag) nach Entwurf A «Liste» (Christian: die Seite sei «eine sehr schlechte Referenz für Webdesign. Ein grosses Rumgescrolle,
+     alles verschiedener Stil bei den Vorschaukarten»; aus drei Entwürfen wählte er A): ein Feld, die Schrift führt, ein Bild. Titel, ein Satz, ein Knopf;
+     das Angebot als drei Zeilen; Theorie, Werkzeuge und Werke nebeneinander; zum Schluss «Eine Mail genügt.» Keine Screenshots als Karten, kein Film, keine
+     Farbkapitel: am Desktop gut zwei Bildschirme statt sechs. Bilder nur aus Christians Kunst, immer im gleichen Passepartout (Klasse «pp»). */
   {
     const DREI = ANGEBOTE.filter((a) => ["webdesign", "vermittlung", "kuration"].includes(a.slug));
+    const held = PRINTS.find((f) => f.slug === "print-linien"), [hb, hh] = fotoMass[held.slug];
+    const bild = (slug) => attr(mitMarke(`b/bilder/fotografie/${slug}-800.jpg`));
+    const vier = echteWerke.length
+      ? echteWerke.slice(0, 4).map((w) => `<a class="pp" href="${B}werke/${w.slug}/"><img src="/art/bilder/${w.slug}-1-800.webp" alt="${attr(w.bilder[0].alt)}" loading="lazy" width="600" height="800"></a>`)
+      : PRINTS.filter((f) => f !== held).slice(0, 4).map((f) => { const [b, h] = fotoMass[f.slug], k = 400 / Math.max(b, h); return `<a class="pp" href="${B}werke/" title="${attr(f.titel[sprache])}"><img src="${bild(f.slug)}" alt="${attr(f.alt[sprache])}" loading="lazy" width="${Math.round(b * k)}" height="${Math.round(h * k)}"></a>`; });
+    const werkzeugNamen = [{ name: ZEIGEN_FILM.name, ziel: ZEIGEN_FILM.ziel }, ...WERKZEUGE];
     const body = `
-<section class="einstieg kapitel kapitel-gruen" aria-labelledby="einstieg-titel">
-  <div class="spalte">
-    <div class="einstieg-kopf">
-      <h1 class="titel" id="einstieg-titel">${esc(SEITE.titel)}<small>${esc(SEITE.lead)}</small></h1>
-      ${SIGNET_TAFEL}
+<section class="a-held" aria-labelledby="einstieg-titel">
+  <div class="spalte a-held-raster">
+    <div class="a-held-text">
+      <h1 class="a-titel" id="einstieg-titel">${esc(SEITE.titel)}</h1>
+      <p class="a-lead">${esc(SEITE.lead)}</p>
+      <p class="knopfreihe"><a class="knopf voll" href="mailto:${SEITE.person.mail}">${esc(T.start.gespraech)}</a></p>
     </div>
-    <nav class="angebote tueren" id="beauftragen" aria-label="${attr(T.start.leistungenAria)}">${DREI.map((a) => `<a class="angebot" href="${angebotZiel(a)}"><span class="zeichen-gross">${zeichen(a.slug)}</span><h2>${esc(a.name)}</h2><p>${esc(a.kurz)}</p><span class="weiter">${esc(T.start.leistung)}</span></a>`).join("")}</nav>
+    <figure class="a-bild"><a href="${B}werke/"><img src="${bild(held.slug)}" srcset="${bild(held.slug)} 800w, ${attr(mitMarke(`b/bilder/fotografie/${held.slug}-1600.jpg`))} 1600w" sizes="(max-width: 860px) 100vw, 400px" alt="${attr(held.alt[sprache])}" width="${hb}" height="${hh}" fetchpriority="high"></a><figcaption>${esc(held.titel[sprache])}, ${esc(T.start.print)}</figcaption></figure>
   </div>
 </section>
 
-<section class="abschnitt kapitel kapitel-papier" id="theorie" aria-labelledby="theorie-titel">
+<section class="a-teil" id="beauftragen" aria-labelledby="beauftragen-titel">
   <div class="spalte">
-    <div class="abschnitt-kopf"><h2 id="theorie-titel">${zeichen("zettel")}${esc(T.start.theorie)}</h2><p>${esc(T.start.theorieText)}</p><a class="weiter" href="${B}theorie/">${esc(T.start.zurTheorie)}</a></div>
-    <figure class="start-these"><blockquote><p>${esc(T.start.these)}</p></blockquote><figcaption>${esc(T.start.theseQuelle)}</figcaption></figure>
+    <h2 class="a-klein" id="beauftragen-titel">${esc(T.nav["angebot/"])}</h2>
+    <ul class="a-zeilen">${DREI.map((a) => `<li><a href="${angebotZiel(a)}"><h3>${esc(T.start.namen[a.slug])}</h3><p>${esc(a.kurz)}</p><span class="weiter">${esc(T.start.briefing)}</span></a></li>`).join("")}</ul>
   </div>
 </section>
 
-<section class="abschnitt kapitel tinte" id="werkzeuge" aria-labelledby="werkzeuge-titel">
-  <div class="spalte">
-    <div class="abschnitt-kopf"><h2 id="werkzeuge-titel">${zeichen("spielen")}${esc(T.start.werkzeuge)}</h2><p>${esc(T.start.werkzeugeText)}</p><a class="weiter" href="${B}apps/">${esc(T.start.alleWerkzeuge)}</a></div>
-    ${schauFilm()}
-    <div class="schau werkzeuge">${WERKZEUGE.map(schauStueck).join("")}</div>
+<section class="a-teil a-daneben-teil" aria-label="${attr(T.start.danebenAria)}">
+  <div class="spalte a-daneben">
+    <div id="theorie"><h2>${esc(T.start.theorie)}</h2><figure class="start-these"><blockquote><p>${esc(T.start.these)}</p></blockquote></figure><a class="weiter" href="${B}theorie/">${esc(T.start.zurTheorie)}</a></div>
+    <div id="werkzeuge"><h2>${esc(T.start.werkzeuge)}</h2><ul class="a-namen">${werkzeugNamen.map((w) => `<li><a href="${attr(w.ziel)}" target="_blank" rel="noopener">${esc(w.name)}</a></li>`).join("")}</ul><a class="weiter" href="${B}apps/">${esc(T.start.alleWerkzeuge)}</a></div>
+    <div id="werke"><h2 id="werke-titel">${esc(T.start.werke)}</h2><div class="a-vier">${vier.join("")}</div><a class="weiter" href="${B}werke/">${esc(T.start.alleWerke)}</a></div>
   </div>
 </section>
 
-<section class="abschnitt kapitel kapitel-papier" id="werke" aria-labelledby="werke-titel">
-  <div class="spalte">
-    <div class="abschnitt-kopf"><h2 id="werke-titel">${zeichen("werke")}${esc(T.start.werke)}</h2><p>${esc(echteWerke.length ? T.start.werkeText : T.start.werkeBald)}</p><a class="weiter" href="${B}werke/">${esc(T.start.alleWerke)}</a></div>
-    ${echteWerke.length ? `<div class="reihe zeilen">${echteWerke.slice(0, 3).map((w) => `<a class="stueck" href="${B}werke/${w.slug}/"><span class="bild"><img src="/art/bilder/${w.slug}-1-800.webp" alt="${attr(w.bilder[0].alt)}" loading="lazy" width="600" height="800"></span><h3>${esc(w.titel)}</h3><p>${esc(w.technik)}, ${w.masse.h} × ${w.masse.b} cm</p></a>`).join("")}</div>` : fotoGalerie(PRINTS.slice(0, 4), { ohneZeile: true, quadrat: true })}
-  </div>
-</section>
-
-<section class="abschnitt kapitel kapitel-papier" id="kontakt" aria-labelledby="kontakt-titel">
-  <div class="spalte">
-    <div class="liste-kasten" style="margin-top:0;border-top:0;padding-top:0">
-      <h2 id="kontakt-titel">${esc(T.start.kontakt)}</h2>
-      <p>${esc(T.start.kontaktText)}</p>
-      <p class="knopfreihe"><a class="knopf" href="mailto:${SEITE.person.mail}">${esc(T.start.schreiben)}</a><a class="knopf still" href="${B}ueber/">${esc(T.start.ueberPerson)}</a></p>
-    </div>
+<section class="a-teil a-schluss" id="kontakt" aria-labelledby="kontakt-titel">
+  <div class="spalte a-schluss-raster">
+    <h2 id="kontakt-titel">${esc(T.start.mailGenuegt)}</h2>
+    <p class="knopfreihe"><a class="knopf voll" href="mailto:${SEITE.person.mail}">${esc(T.start.schreiben)}</a><a class="knopf still" href="${B}ueber/">${esc(T.start.ueberPerson)}</a></p>
   </div>
 </section>`;
-    veroeffentliche({ pfad: "", titel: "ornament.cloud", beschreibung: SEITE.beschreibung, body, jsonld: [personLd()], module: ["tafeln-leben.js"], bildAlt: T.start.bildAlt });
+    veroeffentliche({ pfad: "", titel: "ornament.cloud", beschreibung: SEITE.beschreibung, body, jsonld: [personLd()], bildAlt: T.start.bildAlt });
   }
 
   /* ---------- Sehen (seit 13. November 2026, Christian: «dass das sehen nicht dabei ist»): das Gegenstück zu «Hören». Seit dem Nachmittag desselben Tages («weg 1») nur noch

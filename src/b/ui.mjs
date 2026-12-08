@@ -33,7 +33,7 @@ export const UI = {
       ],
       tuerenAria: "Die drei Türen",
       // Startseite in fünf Abschnitten (8. Dezember 2026): Leistungen, Theorie, Werkzeuge, Werke, Kontakt
-      leistungenAria: "Die drei Leistungen",
+      leistungenAria: "Die drei Leistungen", gespraech: "Gespräch vereinbaren", namen: { webdesign: "Webdesign", vermittlung: "Vermittlung", kuration: "Kuration" }, briefing: "Briefing", print: "Print", danebenAria: "Theorie, Werkzeuge, Werke", mailGenuegt: "Eine Mail genügt.",
       theorie: "Theorie", // Der Satz (8. Dezember 2026, Wahl von Christian statt der Hauptthese «Kunst baut Stellen …», die ihm «unglücklich formuliert» und zu gross war): Leitsatz 3/1, nach seinem Beitrag vom 10.12.2019
       these: "Das Ornament ist für die Kunst, was die Schrift für die Gesellschaft ist.", theseQuelle: "Aus der Theorie der Kunst",
       theorieText: "Eine Theorie der Kunst, die beim Ornament ansetzt. Dazu ein Zettelkasten mit 49 Zetteln, aus dem sie entsteht.", zurTheorie: "Zur Theorie",
@@ -193,7 +193,7 @@ export const UI = {
         { id: "spielen-denken", name: "Play and think", kurz: "A Zettelkasten and seven apps.", weiter: "To the Zettelkasten", ziel: "#spielen-denken", zeichen: "spielen" },
       ],
       tuerenAria: "The three doors",
-      leistungenAria: "The three services",
+      leistungenAria: "The three services", gespraech: "Get in touch", namen: { webdesign: "Web design", vermittlung: "Education", kuration: "Curating" }, briefing: "Briefing", print: "print", danebenAria: "Theory, tools, works", mailGenuegt: "One email is enough.",
       theorie: "Theory", these: "Ornament is to art what writing is to society.", theseQuelle: "From the Theory of Art",
       theorieText: "A theory of art that starts with the ornament. Plus the Zettelkasten of 49 notes it comes from.", zurTheorie: "To the theory",
       werkzeuge: "Tools", werkzeugeText: "Five tools for image, sound and concept. They run in the browser and compute on your own device.", alleWerkzeuge: "All tools",
@@ -371,7 +371,7 @@ UI.zh = mische(UI.en, {
       { id: "spielen-denken", name: "游戏与思考", kurz: "一个卡片盒和七个应用。", weiter: "查看应用", ziel: "#spielen-denken", zeichen: "spielen" },
     ],
     tuerenAria: "三扇门",
-    leistungenAria: "三项服务",
+    leistungenAria: "三项服务", gespraech: "约个时间聊聊", namen: { webdesign: "网页设计", vermittlung: "艺术教育", kuration: "策展" }, briefing: "需求说明", print: "版画", danebenAria: "理论、工具、作品", mailGenuegt: "一封邮件就够了。",
     theorie: "理论", these: "装饰之于艺术，犹如文字之于社会。", theseQuelle: "出自艺术理论",
     theorieText: "一套从装饰出发的艺术理论，以及作为其来源的 49 张卡片。", zurTheorie: "前往理论（英语）",
     werkzeuge: "工具", werkzeugeText: "五个处理图像、声音与概念的工具。它们在浏览器中运行，在你自己的设备上计算。", alleWerkzeuge: "全部工具（英语）",

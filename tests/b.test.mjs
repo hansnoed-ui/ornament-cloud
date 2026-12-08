@@ -276,7 +276,7 @@ test("b/: das Signet lebt auf Start und Über (Tafel «signet», zeichnet sich a
   const k = t.keim(); assert.ok(!t.svg(k, farben(false)).includes("<circle"), "aus dem Keim: noch kein Punkt, die Schlaufe zeichnet sich");
   for (let i = 0; i < 120; i++) t.schritt(k, 1 / 30);
   assert.ok(t.svg(k, farben(false)).includes("<circle") && t.svg(k, farben(false)).includes('stroke-dashoffset="0"'), "nach vier Sekunden gezeichnet, mit Punkt");
-  for (const p of ["b/index.html", "b/ueber/index.html"]) {
+  for (const p of ["b/ueber/index.html"]) {   // seit 8. Dezember 2026 (Entwurf A) steht auf der Startseite ein Werk statt der Signet-Tafel; das Signet bleibt im Kopf
     assert.ok(lies(p).includes('class="tafel-lebt signet-tafel') && lies(p).includes('data-tafel="signet"><picture><source srcset="/b/bilder/signet/signet-dunkel.svg"'), `${p}: Signet-Tafel`);
     assert.match(lies(p), /<script type="module" src="\/b\/tafeln-leben\.js\?v=\d+"><\/script>/);
   }
@@ -358,24 +358,31 @@ test("b/en/: jede Seite auch auf Englisch (ohne die Werkstatt), lang=en, hreflan
 
 
 // ---------- Schaufenster (13. November 2026, Entscheid von Christian: «Künstler zuerst»; Pakete «Schaufenster» und «Veröffentlichung») ----------
-test("Startseite: fünf Abschnitte – drei Leistungen, Theorie, Werkzeuge, Werke, Kontakt (8. Dezember 2026, Christian: «zu sehr um alles oder nichts»)", () => {
-  for (const [datei, B, namen] of [["b/index.html", "/", ["Webdesign", "Vermittlung und Beratung", "Kuratorische Projekte"]], ["b/en/index.html", "/en/", null]]) {
+test("Startseite nach Entwurf A (8. Dezember 2026, Christians Wahl): Titel und ein Werk, das Angebot als drei Zeilen, Theorie, Werkzeuge und Werke nebeneinander, «Eine Mail genügt.»", () => {
+  for (const [datei, B, namen] of [["b/index.html", "/", ["Webdesign", "Vermittlung", "Kuration"]], ["b/en/index.html", "/en/", null], ["b/zh/index.html", "/zh/", null]]) {
     const html = lies(datei);
-    const nav = html.match(/<nav class="angebote tueren"[\s\S]*?<\/nav>/)?.[0];
-    assert.ok(nav, `${datei}: die drei Leistungen`);
-    if (namen) assert.deepEqual([...nav.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => m[1]), namen);
-    assert.deepEqual([...nav.matchAll(/<a class="angebot" href="([^"]+)"/g)].map((m) => m[1]), ["webdesign", "vermittlung", "kuration"].map((x) => `${B}angebot/${x}/`), `${datei}: nur Webdesign, Vermittlung, Kuration`);
-    const folge = ['class="angebote tueren"', 'id="theorie"', 'id="werkzeuge"', 'id="werke"', 'id="kontakt"'].map((t) => html.indexOf(t));
+    const zeilen = html.match(/<ul class="a-zeilen">[\s\S]*?<\/ul>/)?.[0];
+    assert.ok(zeilen, `${datei}: die drei Leistungen als Zeilen`);
+    if (namen) assert.deepEqual([...zeilen.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), namen);
+    assert.deepEqual([...zeilen.matchAll(/<li><a href="([^"]+)"/g)].map((m) => m[1]), ["webdesign", "vermittlung", "kuration"].map((x) => `${B}angebot/${x}/`), `${datei}: nur Webdesign, Vermittlung, Kuration`);
+    const folge = ['class="a-held"', 'id="beauftragen"', 'id="theorie"', 'id="werkzeuge"', 'id="werke"', 'id="kontakt"'].map((t) => html.indexOf(t));
     assert.ok(folge.every((x, i) => x > 0 && (i === 0 || x > folge[i - 1])), `${datei}: Reihenfolge der Abschnitte`);
-    assert.equal((html.match(/<section /g) || []).length, 5, `${datei}: genau fünf Abschnitte`);
+    assert.equal((html.match(/<section /g) || []).length, 4, `${datei}: genau vier Abschnitte`);
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${datei}: ein Titel`);
     for (const weg of ["zuletzt-titel", "musik-titel", "spielen-denken", "dialog-titel"]) assert.ok(!html.includes(`id="${weg}"`), `${datei}: ${weg} steht nicht mehr auf der Startseite`);
-    assert.ok(html.includes(`<a class="weiter" href="${B}theorie/">`) && html.includes('<figure class="start-these"><blockquote><p>'), `${datei}: der Satz zum Ornament und der Weg zur Theorie`);
+    // keine Screenshots als Karten, kein Film, keine Farbkapitel: ein Feld (Christian: «alles verschiedener Stil bei den Vorschaukarten»)
+    assert.ok(!html.includes('class="schau-stueck"') && !html.includes("<video ") && !/class="[^"]*kapitel-/.test(html), `${datei}: keine Schau-Karten, kein Film, keine Farbkapitel`);
+    assert.ok(!/bilder\/schau\//.test(html.slice(html.indexOf("<main"))), `${datei}: keine Screenshots`);
+    assert.equal((html.match(/class="pp"/g) || []).length, 4, `${datei}: vier Werke im gleichen Passepartout`);
+    if (B !== "/zh/") assert.ok(html.includes(`<a class="weiter" href="${B}theorie/">`), `${datei}: der Weg zur Theorie`);
+    assert.ok(html.includes('<figure class="start-these"><blockquote><p>'), `${datei}: der Satz zum Ornament`);
+    const werkzeuge = html.slice(html.indexOf('id="werkzeuge"'), html.indexOf('id="werke"'));
+    for (const ziel of ["/animations/", "/alpha/deleuze/start/", "/alpha/composer/", "/beta/drittes-rad/", "/beta/lab/"]) assert.ok(werkzeuge.includes(`href="${ziel}`), `${datei}: Werkzeug ${ziel} mit Namen verlinkt`);
     assert.ok(!html.includes("different wiederkehren"), `${datei}: nicht mehr die alte Hauptthese (Christian, 8. Dezember 2026)`);
     assert.ok(!/eigene[nr]? Theorie|meine Theorie|my theory|own theory/i.test(html), `${datei}: nie «eigene Theorie»`);
   }
-  assert.ok(lies("b/index.html").includes("<h1 class=\"titel\" id=\"einstieg-titel\">Webdesign, Vermittlung, Kuration."), "der Titel");
+  assert.ok(lies("b/index.html").includes("<h1 class=\"a-titel\" id=\"einstieg-titel\">Webdesign, Vermittlung, Kuration."), "der Titel");
 });
-
 test("Hören: jede öffentliche Veröffentlichung (listen/<slug>/ep.json mit \"oeffentlich\": true) als Platte auf /b/hoeren/; seit 8. Dezember 2026 nicht mehr auf der Startseite (die Musik ist ein eigenes Projekt)", () => {
   for (const datei of ["b/index.html", "b/en/index.html"]) assert.ok(!lies(datei).includes('class="platte"'), `${datei}: keine Platte auf der Startseite`);
   const ep = JSON.parse(lies("listen/directer/ep.json"));
@@ -403,17 +410,17 @@ test("Atelier: die Einträge mit \"atelier\": true aus src/register.json, jeder 
 
 // ---------- Visuelles zuerst (13. November 2026, Christian: «Erst principessa als website referenz und gamma», «Das Dritte Rad und OMNA COLOR scheinen mir
 // gelungene Bereiche zum zeigen. Grundsätzlich würd ich nicht mit der Musik beginnen, visuelles scheint mir zugänglicher») ----------
-test("Schaubilder: auf der Startseite der Film aus Animations und drei Werkzeuge als Standbilder (seit 8. Dezember 2026); auf «Webdesign» Principesse und Gamma zum Anschauen; Bilder 1280 × 800 mit Versionsmarke", async () => {
+test("Schaubilder: auf «Werkzeuge» der Film aus Animations und vier Werkzeuge als Standbilder (bis 8. Dezember 2026 mittags auch auf der Startseite); auf «Webdesign» Principesse und Gamma zum Anschauen; Bilder 1280 × 800 mit Versionsmarke", async () => {
   const { SCHAUBILDER } = await import("../tools/b-schaubilder.mjs");
   for (const b of SCHAUBILDER) {
     const buf = readFileSync(new URL(`b/bilder/schau/${b.name}.jpg`, root));
     assert.ok(buf[0] === 0xff && buf[1] === 0xd8 && buf.length < 250_000, `${b.name}.jpg: JPEG unter 250 KB`);
   }
-  for (const [datei, B] of [["b/index.html", "/"], ["b/en/index.html", "/en/"]]) {
-    const html = lies(datei), abschnitt = html.slice(html.indexOf('id="werkzeuge"'), html.indexOf('id="werke"'));
+  for (const [datei, B] of [["b/apps/index.html", "/"], ["b/en/apps/index.html", "/en/"]]) {
+    const html = lies(datei), abschnitt = html.slice(html.indexOf("<main"), html.indexOf('class="reihe'));
     const stuecke = [...abschnitt.matchAll(/<a class="schau-stueck" href="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(stuecke, ["/alpha/deleuze/start/", "/alpha/composer/", `/beta/drittes-rad/?sprache=${B === "/" ? "de" : "en"}`, "/beta/lab/"], `${datei}: The Deleuzian Scheme, Composer, Das Dritte Rad (in der Sprache der Seite), ORNAMENT LAB`);
-    assert.equal((html.match(/<video /g) || []).length, 1, `${datei}: eine Bewegung, der eine Film; alles andere Standbilder`);
+    assert.equal((abschnitt.match(/<video /g) || []).length, 1, `${datei}: unter den Werkzeugen eine Bewegung, der eine Film; alles andere Standbilder`);
     // zuoberst der Film aus Animations (von Christian, 13. November 2026): stumm, als Schlaufe, erst geladen, wenn er ins Bild kommt
     const film = abschnitt.match(/<a class="schau-film" href="\/animations\/" target="_blank" rel="noopener">[\s\S]*?<\/a>/)?.[0];
     assert.ok(film && abschnitt.indexOf('class="schau-film"') < abschnitt.indexOf('class="schau werkzeuge"'), `${datei}: der Film steht zuoberst`);
