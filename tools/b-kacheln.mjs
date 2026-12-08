@@ -112,6 +112,7 @@ const W = {
     ueber: ["Zwischen Zürich, Basel und Aarau", "Webdesign, Vermittlung und Beratung, kuratorische Projekte, Produkte."],
     werkstatt: ["Werkstatt", "Print on Demand", "Produkte aus dem Bestand."],
     redaktion: ["Werkstatt · Social Media", "Redaktion", "Bildschirmfotos, Bilder und Videos zu Zetteln machen."],
+    erfassen: ["Werkstatt · Werke", "Werke erfassen", "Ein neues Werk mit Bild, Mass und Preis am Handy anlegen."],
   },
   en: {
     zettel: (s) => `Zettelkasten · ${s.cycle.roman} ${s.cycle.name} · Note ${s.number} of 49`, app: "App", raster: "Test grid", angebot: "Service", fuss: "ornament.cloud/b/en",
@@ -233,6 +234,7 @@ function karte(pfad, sprache) {
     "ueber/": { kicker: w.ueber[0], titel: SEITE.person.name, satz: w.ueber[1], titelGroesse: 66, feld: feldSvg() },
     "werkstatt/": w.werkstatt ? { kicker: w.werkstatt[0], titel: w.werkstatt[1], satz: w.werkstatt[2], feld: feldSvg() } : null,
     "redaktion/": w.redaktion ? { kicker: w.redaktion[0], titel: w.redaktion[1], satz: w.redaktion[2], feld: feldSvg() } : null,
+    "werke/erfassen/": w.erfassen ? { kicker: w.erfassen[0], titel: w.erfassen[1], satz: w.erfassen[2], feld: feldSvg() } : null,
   };
   return fest[pfad];
 }

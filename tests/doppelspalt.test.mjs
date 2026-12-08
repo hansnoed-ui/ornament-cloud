@@ -313,8 +313,18 @@ test("sitemap.xml enthält jede Seite (ohne Weiterleitung) genau einmal", () => 
   } };
   walk("");
   // ohne Weiterleitung und ohne die App-Seiten (noindex, sie haben die Website-Seite als canonical)
-  const expected = pages.filter(p => p !== "portfolio/rad-von-zeit-und-raum/"
-    && !readFileSync(new URL(p + "index.html", root), "utf8").includes('<meta name="robots" content="noindex">')).sort();
+  // Seit 16. November 2026 liegt der Neubau in b/, ausgeliefert an der Wurzel (b/angebot/ → /angebot/, .htaccess); seither fällt eine ältere
+  // Fassung aus der Sitemap, wenn ihr canonical auf eine andere Adresse zeigt (README, SEO)
+  const adresse = p => p.startsWith("b/") ? p.slice(2) : p;
+  // ornament.lab · Works ist indexierbar, steht aber bewusst nicht in der Sitemap (tests/lab-works.test.mjs, Register: direktlink)
+  const expected = pages.filter(p => p !== "portfolio/rad-von-zeit-und-raum/" && !p.startsWith("b/lab/works/")).filter(p => {
+    const html = readFileSync(new URL(p + "index.html", root), "utf8");
+    if (html.includes('<meta name="robots" content="noindex">')) return false;
+    const canonical = html.match(/<link rel="canonical" href="https:\/\/ornament\.cloud\/([^"]*)"/)?.[1];
+    return canonical === undefined || canonical === adresse(p);
+  }).map(adresse);
+  // alte Wurzel- und Apps-Seite haben dasselbe canonical wie der Neubau: Adresse nur einmal
+  expected.splice(0, expected.length, ...[...new Set(expected)].sort());
   assert.deepEqual([...locs].sort(), expected);
   assert.equal(new Set(locs).size, locs.length);
 });

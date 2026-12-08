@@ -5,7 +5,7 @@ import { striche, analyseMass } from "./strich.js?v=10";
 import { BREITE, HOEHE, FPS, dateiname } from "./ablauf.js?v=10";
 import { szene, bild, standbild, schriftSetzen } from "./szene.js?v=10";
 import { mp4 } from "./mp4.js?v=10";
-import { mitDauer } from "../the-fictory/dauer.js?v=21";
+import { mitDauer } from "../the-fictory/dauer.js?v=23";
 
 const $ = (id) => document.getElementById(id);
 const vorschau = $("vorschau"), vctx = vorschau.getContext("2d");

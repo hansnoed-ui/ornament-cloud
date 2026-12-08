@@ -5,7 +5,7 @@
 //
 // Die Liste unten schreibt tools/build-app.ts – nicht von Hand pflegen.
 // <!-- APP:START -->
-const VERSION = "fca644f01a96";
+const VERSION = "bb551f7e41d2";
 const PRECACHE = [
   "../../icons.js?v=15",
   "../../styles.css?v=53",

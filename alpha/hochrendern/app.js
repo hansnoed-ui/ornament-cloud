@@ -2,11 +2,11 @@
 // (netz.js, WebGPU) ×2 oder ×4 hochrechnen und als MP4 schreiben (WebCodecs: H.264, sonst VP9 oder AV1; der Ton neu als AAC, phorma-iii/tonspur.js).
 // Darüber auf Wunsch Schrift (schrift.js, seit 19. Oktober 2026), in der vollen Auflösung des Ergebnisses; ×1: nur Schrift, ohne Netz.
 // Alles bleibt im Browser.
-import { grafik, netz, gewichteLesen } from "./netz.js?v=1";
-import { STILE, AUFTRITTE, neueEbene, zeichneSchrift, treffer, schriftenLaden, satz, auftritt } from "./schrift.js?v=1";
-import { oeffnen } from "./lesen.js?v=1";
-import { zeichneBeschnitten } from "../phorma-iii/filmspur.js?v=20";
-import { tonLesen, tonKodieren, mp4Schreiber } from "../phorma-iii/tonspur.js?v=20";
+import { grafik, netz, gewichteLesen } from "./netz.js?v=2";
+import { STILE, AUFTRITTE, neueEbene, zeichneSchrift, treffer, schriftenLaden, satz, auftritt } from "./schrift.js?v=2";
+import { oeffnen } from "./lesen.js?v=2";
+import { zeichneBeschnitten } from "../phorma-iii/filmspur.js?v=23";
+import { tonLesen, tonKodieren, mp4Schreiber } from "../phorma-iii/tonspur.js?v=23";
 
 const $ = (id) => document.getElementById(id);
 const MODELLE = { grafik: "realesr-animevideov3", foto: "realesr-general-x4v3" };

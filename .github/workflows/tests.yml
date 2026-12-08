@@ -1,0 +1,44 @@
+# Prüft jeden Pull Request und jeden Push auf main mit den Unit-Tests (npm test, rund 640 Prüfungen, etwa zwei Minuten).
+# Seit 8. Dezember 2026: Bis dahin liefen die Tests nur von Hand, und auf main waren 18 von ihnen unbemerkt rot.
+# Ein roter Haken am PR heisst: nicht mergen, erst nachsehen. Die Browser-Tests (tests/*.e2e.mjs) laufen hier nicht,
+# sie brauchen Playwright und dauern länger; sie bleiben für gezielte Prüfungen von Hand (CLAUDE.md, «Prüfen vor dem Abschluss»).
+# Das Repository ist öffentlich, die Minuten von GitHub Actions kosten hier nichts.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit-Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LANG: de_CH.UTF-8
+      TZ: Europe/Zurich
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Playwright als Paket (einige Werkzeuge laden es beim Import), ohne Browser: die Unit-Tests starten keinen
+      - name: Abhängigkeiten
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+
+      - name: npm test
+        run: npm test
