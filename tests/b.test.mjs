@@ -13,7 +13,7 @@ const lies = (p) => readFileSync(new URL(p, root), "utf8");
 const werkeDaten = JSON.parse(lies("src/art/werke.json"));
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const walk = (d, vor = "") => readdirSync(new URL(d, root), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(d + e.name + "/", vor + e.name + "/") : e.name === "index.html" ? [vor] : []);
-const seiten = walk("b/").filter((p) => !/\/(oeffnen|feld)\/$/.test(p) && !p.startsWith("en/") && p !== "redaktion/" && p !== "werke/erfassen/" && !p.startsWith("lab/"));   // ohne die Bühnen der Apps (noindex, eigener Test), ohne die englischen Seiten (eigener Test), ohne die Redaktion (eigener Test in tests/social-media.test.mjs), ohne die Werkerfassung (Test in tests/werke-verkauf.test.mjs) und ohne die Lab-Werkschau b/lab/works/ (eigenständig, tools/build-lab-works.mjs, Test in tests/lab-works.test.mjs)
+const seiten = walk("b/").filter((p) => !/\/(oeffnen|feld)\/$/.test(p) && !p.startsWith("en/") && !p.startsWith("zh/") && p !== "redaktion/" && p !== "werke/erfassen/" && !p.startsWith("lab/"));   // ohne die Bühnen der Apps (noindex, eigener Test), ohne die englischen Seiten (eigener Test), ohne die Redaktion (eigener Test in tests/social-media.test.mjs), ohne die Werkerfassung (Test in tests/werke-verkauf.test.mjs) und ohne die Lab-Werkschau b/lab/works/ (eigenständig, tools/build-lab-works.mjs, Test in tests/lab-works.test.mjs)
 const seitenEn = walk("b/en/").filter((p) => !/\/(oeffnen|feld)\/$/.test(p));
 const meta = (html, name) => html.match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))?.[1];
 const pngMass = (buf) => [buf.readUInt32BE(16), buf.readUInt32BE(20)];
@@ -323,7 +323,7 @@ test("b/en/: jede Seite auch auf Englisch (ohne die Werkstatt), lang=en, hreflan
     const gesperrt = p.startsWith("raster/");   // die Prüfraster sind seit 13. November 2026 nicht öffentlich: noindex, ohne Canonical und hreflang
     if (!gesperrt) assert.ok(html.includes(`<link rel="canonical" href="https://ornament.cloud/en/${p}">`), `${p}: canonical unter /en/`);
     if (!gesperrt) assert.ok(html.includes(`<link rel="alternate" hreflang="de" href="https://ornament.cloud/${p}">`) && html.includes(`<link rel="alternate" hreflang="en" href="https://ornament.cloud/en/${p}">`), `${p}: hreflang`);
-    assert.ok(html.includes(`<nav class="sprache" aria-label="Language"><a href="/${p}" lang="de" hreflang="de" title="Deutsch">d</a><a href="/en/${p}" lang="en" hreflang="en" title="English" aria-current="true">e</a></nav>`), `${p}: Schalter`);
+    assert.ok(html.includes(`<nav class="sprache" aria-label="Language"><a href="/${p}" lang="de" hreflang="de" title="Deutsch">d</a><a href="/en/${p}" lang="en" hreflang="en" title="English" aria-current="true">e</a>`), `${p}: Schalter`);   // seit 7. Dezember 2026 folgt auf Seiten mit chinesischer Fassung noch «中»
     for (const d of deutsch) assert.ok(!html.includes(d), `${p}: «${d}» ist nicht übersetzt`);
     // Seit 13. November 2026 («Künstler zuerst», Paket «Schaufenster»): Hören, Zettel, Apps, Raster, Angebot, Über (mit Werke und Zuletzt), Atelier.
     // Animations, Multiverse, Lab, Das 3. Rad und Gamma stehen auf der Seite «Atelier» statt im Menü; «Beta» gibt es im Menü nicht mehr.
@@ -524,5 +524,22 @@ test("Referenzen und Porträt (13. November 2026): Kuration nennt die Website vo
     assert.ok(lies(`${B}angebot/kuration/index.html`).includes('<a class="ref-link" href="https://www.oberer-turm.ch/" target="_blank" rel="noopener">oberer-turm.ch ↗</a>'), `${B}: Supervisionen mit Website`);
     assert.equal((lies(`${B}sehen/index.html`).match(/Kaiserbühne<\/figcaption>/g) || []).length, 3, `${B}: drei Bühnenbilder mit Angabe`);
     assert.match(lies(`${B}ueber/index.html`), /<figure class="ueber-bild"><img src="\/b\/bilder\/ueber\/christian-strickler\.jpg\?v=[0-9a-f]{10}" alt="Christian Strickler [^"]{30,}" width="1080" height="720">/, `${B}: Porträt mit Beschreibung`);
+  }
+});
+
+// Chinesisch (seit 7. Dezember 2026): nur Start, Über, Angebot, Sehen, Werke und Zettelkasten (ZH_SEITEN in tools/build-b.mjs), je mit
+// lang="zh-Hans", Canonical unter /zh/, hreflang in alle drei Sprachen und auf der deutschen Fassung der Rückverweis.
+test("b/zh/: nur die freigegebenen Bereiche, lang=zh-Hans, Canonical und hreflang beidseitig", () => {
+  const seitenZh = walk("b/zh/").filter((p) => !/\/(oeffnen|feld)\/$/.test(p));
+  assert.ok(seitenZh.length >= 6, "mindestens die sechs Bereiche");
+  for (const p of seitenZh) {
+    assert.ok(["", "ueber/", "angebot/", "sehen/", "werke/", "zettel/"].includes(p) || /^(angebot|zettel)\/[a-z0-9-]+\/$/.test(p), `${p}: gehört nicht zu den chinesischen Bereichen`);
+    const html = lies(`b/zh/${p}index.html`);
+    assert.match(html, /<html lang="zh-Hans"/, p);
+    if (/<meta name="robots" content="noindex/.test(html)) continue;
+    assert.ok(html.includes(`<link rel="canonical" href="https://ornament.cloud/zh/${p}">`), `${p}: canonical unter /zh/`);
+    for (const [l, pre] of [["de", ""], ["en", "en/"], ["zh-Hans", "zh/"]]) assert.ok(html.includes(`<link rel="alternate" hreflang="${l}" href="https://ornament.cloud/${pre}${p}">`), `${p}: hreflang ${l}`);
+    assert.ok(seiten.includes(p), `${p}: gibt es auch auf Deutsch`);
+    assert.ok(lies(`b/${p}index.html`).includes(`<link rel="alternate" hreflang="zh-Hans" href="https://ornament.cloud/zh/${p}">`), `${p}: deutsche Fassung verweist auf /zh/`);
   }
 });
