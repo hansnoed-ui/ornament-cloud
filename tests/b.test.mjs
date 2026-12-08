@@ -444,7 +444,7 @@ test("Schaubilder: auf «Werkzeuge» fünf Werkzeuge mit Linienzeichen (bis 8. D
     const html = lies(datei), schau = html.match(/<section class="referenzen schau-abschnitt"[\s\S]*?<\/section>/)?.[0];
     assert.ok(schau, `${datei}: Abschnitt zum Anschauen`);
     assert.deepEqual([...schau.matchAll(/<a class="schau-stueck" href="([^"]+)" target="_blank" rel="noopener"/g)].map((m) => m[1]), ["https://kaiserbuehne.ch/", "https://principesse.ch/", `/alpha/brillant/?lang=${datei.includes("/en/") ? "en" : "de"}`, "https://www.oberer-turm.ch/", "/gamma/", "/references/webdesign/colorpicker/", "/references/webdesign/prints/", `/beta/drittes-rad/?sprache=${datei.includes("/en/") ? "en" : "de"}`, "/multiverse/"], `${datei}: Kaiserbühne, Principesse, Brillante Ideen, Supervisionen, Gamma (seit 8.12.2026, Christian: «kaiserbühne, pricipesse, brillante ideen, supervisionen, gamma etc»), dann Spektralmenü, Prints, Das Dritte Rad, Multiverse, in neuem Fenster`);
-    assert.ok(schau.includes("Katharina Strickler"), `${datei}: für wen die Seite gebaut ist`);
+    assert.ok(!schau.includes("<small>"), `${datei}: keine Unterzeile unter den Namen (8. Dezember 2026, Christian: «Keine Untertitel hier»)`);
   }
   assert.ok(statSync(new URL("b/bilder/schau/animations.mp4", root)).size < 2_500_000, "der Film bleibt unter 2,5 MB");
   assert.ok(!/animations\.mp4|Beispiel/.test(lies("animations/index.html")), "die Seite Animations selbst bleibt ohne Beispiele");
