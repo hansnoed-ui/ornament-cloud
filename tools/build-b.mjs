@@ -44,7 +44,7 @@ const HAUPT = ["angebot/", "theorie/", "apps/", "werke/"];   // seit 8. Dezember
 // Fäden, Dialog und Sitemap. Wer die Adresse kennt, erreicht sie; ein Passwortschutz wäre ein eigener Schritt auf dem Webspace.
 // Wieder öffentlich: RASTER_OEFFENTLICH = true.
 const RASTER_OEFFENTLICH = false;
-const V = 79;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
+const V = 80;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
 const BASIS = "https://ornament.cloud";
 // Dateipfad im Repo → Adresse der Seite (seit 16. November 2026 liegt der Neubau an der Wurzel, die Dateien bleiben unter b/): «b/zettel/» → «zettel/»
 const zuAdresse = (pfad) => String(pfad).replace(/^b\//, "");
@@ -101,6 +101,8 @@ const signetPfad = (() => {
 })();
 // der Punkt läuft die Schlaufe entlang (SMIL; startet nur ohne «weniger Bewegung», b.js ruft beginElement): die Bahn relativ zum Punkt
 const SIGNET_BAHN = signetPfad.d.replace(/([ML])([\d.]+) ([\d.]+)/g, (m, b, x, y) => `${b}${(+x - signetPfad.punkt[0]).toFixed(2)} ${(+y - signetPfad.punkt[1]).toFixed(2)}`);
+// Schalter hell/dunkel im Kopf (8. Dezember 2026): ein Kreis, halb gefüllt; src/b/thema.js schaltet und merkt sich die Wahl
+const THEMA_KNOPF = (T) => `<button class="thema" type="button" aria-pressed="false" aria-label="${T.thema}" title="${T.thema}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.3"/><path d="M8 1.7a6.3 6.3 0 0 1 0 12.6z"/></svg></button>`;
 const SIGNET = `<svg viewBox="0 0 34 24" aria-hidden="true" focusable="false"><path class="schlaufe" d="${signetPfad.d}"/><circle class="punkt" cx="${signetPfad.punkt[0]}" cy="${signetPfad.punkt[1]}" r="2.2"><animateMotion class="lauf" begin="indefinite" dur="16s" repeatCount="indefinite" path="${SIGNET_BAHN}"/></circle></svg>`;
 const ICON = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 24"><path d="${signetPfad.d}" fill="none" stroke="#000" stroke-width="1.8"/><circle cx="${signetPfad.punkt[0]}" cy="${signetPfad.punkt[1]}" r="2.6" fill="#1d3fd6"/></svg>`)}`;
 
@@ -286,13 +288,14 @@ function bau(sprache) {
   <link rel="preload" href="/vendor/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/vendor/fonts/fonts.css">
   <link rel="stylesheet" href="/b/b.css?v=${V}">
+  <script src="/b/thema.js?v=${V}"></script>
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
 <body${aktiv ? ` data-bereich="${aktiv.replace(/\/$/, "")}"` : ""}>
   <a class="sprung" href="#inhalt">${esc(T.sprung)}</a>
   <header class="kopf">
     <div class="spalte">
-      <div class="marke"><a class="signet" href="${B}"${pfad === "" ? ' aria-current="page"' : ""}>${SIGNET}<span>ornament.cloud</span></a>${sprachwahl(pfad, nurDe)}</div>
+      <div class="marke"><a class="signet" href="${B}"${pfad === "" ? ' aria-current="page"' : ""}>${SIGNET}<span>ornament.cloud</span></a>${sprachwahl(pfad, nurDe)}${THEMA_KNOPF(T)}</div>
       <nav class="hauptnav" aria-label="${attr(T.hauptnav)}">${HAUPT.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}<details class="beta ueber"><summary${UNTER_UEBER.includes(aktiv) ? ' class="aktiv"' : ""}>${T.nav["ueber/"]}</summary><span class="beta-liste">${UNTER_UEBER.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}</span></details></nav>
     </div>
   </header>
@@ -350,6 +353,7 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
   <link rel="icon" href="${ICON}">
   <link rel="stylesheet" href="/vendor/fonts/fonts.css">
   <link rel="stylesheet" href="/b/b.css?v=${V}">
+  <script src="/b/thema.js?v=${V}"></script>
 </head>
 <body class="buehne-seite">
   <div class="app-leiste">
@@ -1137,6 +1141,7 @@ bau("zh");
 /* ---------- Dateien, Sitemap ---------- */
 copyFileSync(new URL("src/b/b.css", ROOT), new URL("b.css", AUS_DE));
 copyFileSync(new URL("src/b/b.js", ROOT), new URL("b.js", AUS_DE));
+copyFileSync(new URL("src/b/thema.js", ROOT), new URL("thema.js", AUS_DE));
 copyFileSync(new URL("src/b/werk.js", ROOT), new URL("werk.js", AUS_DE));
 copyFileSync(new URL("src/b/erfassen.js", ROOT), new URL("erfassen.js", AUS_DE));
 copyFileSync(new URL("tools/werke/qr.mjs", ROOT), new URL("qr.mjs", AUS_DE));   // für das Zertifikat aus der Erfassung

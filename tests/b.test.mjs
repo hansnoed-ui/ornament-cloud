@@ -188,7 +188,7 @@ test("b/apps: die Bilder der sieben Apps sind gezeichnete Tafeln (tools/b-app-bi
       const s = lies(datei);
       assert.equal(s, svg(a.slug, dunkel), `${datei} ist der aktuelle Stand des Werkzeugs (sonst: node tools/b-app-bilder.mjs)`);
       assert.match(s, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 1200 1200" width="1200" height="1200">/);
-      assert.ok(s.includes(`<rect width="1200" height="1200" fill="${dunkel ? "#121b30" : "#ffffff"}"/>`), `${datei}: ${dunkel ? "Tinte auf Nachtblau (seit 8. Dezember 2026, vorher Schwarz)" : "Tinte auf Papier"}`);
+      assert.ok(s.includes(`<rect width="1200" height="1200" fill="${dunkel ? "#121b30" : "#e9e2f7"}"/>`), `${datei}: ${dunkel ? "Tinte auf Nachtblau (seit 8. Dezember 2026, vorher Schwarz)" : "Tinte auf Flieder (seit 8. Dezember 2026, vorher Weiss)"}`);
       assert.ok(s.length < 60 * 1024, `${datei} unter 60 KB`);
       assert.ok(!/<script|<image|href=/.test(s), `${datei}: nur Zeichnung`);
     }
@@ -573,5 +573,17 @@ test("Angebot: die Übersicht führt Webdesign, Vermittlung und Kuration; Fotogr
     assert.ok(auch.includes(`href="${B}angebot/fotografie/"`) && (auch.match(/<a /g) || []).length === 2, `${datei}: Fotografie und Produkte unter «Ausserdem» (Produkte führt wie bisher über die Referenz «Prints»)`);
     for (const s of ["fotografie", "produkte"]) { assert.ok(existsSync(new URL(`${datei.replace("index.html", "")}${s}/index.html`, root)), `${datei}: die Seite ${s} bleibt`); }
     assert.equal((html.match(/class="schau-stueck"/g) || []).length, 3, `${datei}: zwei Beispiele zu Webdesign (die ersten zwei Referenzen, seit 8.12.2026) und eines zur Kuration`);
+  }
+});
+
+test("Hell und dunkel (8. Dezember 2026, Christian: «Flieder, live»): Nachtblau ist Standard, der Schalter im Kopf holt Flieder und merkt sich die Wahl", () => {
+  const css = lies("src/b/b.css");
+  assert.match(css, /:root \{\n  --papier: #e9e2f7;\n  --tinte: #121b30;/, "hell: Flieder mit nachtblauer Schrift");
+  assert.match(css, /:root:not\(\[data-theme="light"\]\) \{\n  --papier: #121b30;\n  --tinte: #eeeae2;/, "dunkel (Standard): Nachtblau");
+  assert.equal(lies("b/thema.js"), lies("src/b/thema.js"), "thema.js ist die Kopie der Quelle");
+  for (const datei of ["b/index.html", "b/en/apps/index.html", "b/zh/index.html"]) {
+    const html = lies(datei);
+    assert.ok(html.indexOf('<script src="/b/thema.js?v=') > 0 && html.indexOf('<script src="/b/thema.js?v=') < html.indexOf("</head>"), `${datei}: thema.js im Kopf, vor dem ersten Bild`);
+    assert.match(html, /<button class="thema" type="button" aria-pressed="false" aria-label="[^"]+"/, `${datei}: der Schalter`);
   }
 });

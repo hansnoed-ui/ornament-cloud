@@ -2210,8 +2210,8 @@ test("Karten in der Gestaltung des Neubaus (0.1.33): Schriften und Farben der We
   // die Farben wie b/b.css: Papier und Tinte in echter Umkehr, die Blaupause als Akzent; die Schriften der Website
   assert.deepEqual([NEUBAU.hell.papier, NEUBAU.hell.tinte, NEUBAU.hell.faden, NEUBAU.hell.grau], ["#ffffff", "#000000", "#1d3fd6", "#6f6f6f"]);
   assert.deepEqual([NEUBAU.dunkel.papier, NEUBAU.dunkel.tinte, NEUBAU.dunkel.faden, NEUBAU.dunkel.grau], ["#000000", "#ffffff", "#8fb0ff", "#9a9a9a"]);
-  const bcss = readFileSync(new URL("b/b.css", root), "utf8");
-  for (const f of ["#1d3fd6", "#8fb0ff", "#6f6f6f", "#9a9a9a"]) assert.ok(bcss.includes(f), `${f} steht in b/b.css`);
+  // Seit 8. Dezember 2026 trägt die Website Nachtblau und Flieder (b/b.css); die Karten des Labs behalten Schwarz, Weiss und die Blaupause,
+  // bis Christian für das Lab etwas anderes wünscht. Darum kein Abgleich mit b/b.css mehr.
   assert.match(SANS, /^"Instrument Sans"/); assert.match(SERIF, /^Newsreader/);
   assert.equal(await schriftenLaden(), false, "in Node keine Schriften"); assert.deepEqual(schriftenDa(), { sans: false, serif: false });
   // das Signet: die Schlaufe in einem Kasten 34 × 24, der Punkt innerhalb

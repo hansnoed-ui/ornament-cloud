@@ -2,14 +2,16 @@
    Papier und Tinte in echter Umkehr, ein einziger Akzent (die Blaupause) für Fäden und das, was gerade aktiv ist.
    Instrument Sans für Oberfläche und Titel, Newsreader für die Texte des Zettelkastens. Dünne Linien statt Kästen. */
 
+/* Hell ist seit 8. Dezember 2026 Flieder mit nachtblauer Schrift (Christian: «Flieder, live»), vorher Weiss und Schwarz. Kontrast Schrift 13,6:1,
+   Grau 5,7:1, Faden 6,1:1. Dieselben Werte in src/b/tafeln.mjs. Gezeigt wird hell nur mit data-theme="light" (Schalter im Kopf, src/b/thema.js). */
 :root {
-  --papier: #ffffff;
-  --tinte: #000000;
-  --grau: #6f6f6f;
-  --linie: #dadada;
-  --flaeche: #f3f3f1;
-  --faden: #1d3fd6;
-  --faden-hell: rgba(29, 63, 214, 0.18);
+  --papier: #e9e2f7;
+  --tinte: #121b30;
+  --grau: #575571;
+  --linie: #cdc2e4;
+  --flaeche: #ddd4f1;
+  --faden: #3a3fc8;
+  --faden-hell: rgba(58, 63, 200, 0.16);
   --lab: #c2185b;   /* «Lab» in der Hauptnavigation führt aus der Seite weg: Rosa (27. Oktober 2026) */
   --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
@@ -32,6 +34,7 @@
   --lab: #ffa3d1;
   color-scheme: dark;
 }
+:root[data-theme="light"] { color-scheme: light; }
 @media (min-width: 760px) { :root { --rand: 32px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -1046,3 +1049,10 @@ body[data-bereich] main > :first-child .titel small { font-size: clamp(1.1rem, 1
 .a-kanaele a:hover, .a-kanaele a:focus-visible { color: var(--faden); }
 .a-kontakt-liste > .weiter { display: inline-block; margin-top: 18px; color: var(--faden); text-decoration: none; font-size: 0.95rem; }
 .a-kontakt-liste > .weiter:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ---------- Schalter hell/dunkel (8. Dezember 2026, Christian: «Flieder, live»; Vorschlag: Dunkel bleibt Standard, der Schalter merkt sich die Wahl) ---------- */
+.thema { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: 2px; padding: 0; background: none; border: 0; border-radius: 50%; color: var(--grau); cursor: pointer; transition: color 0.2s; }
+.thema svg { width: 16px; height: 16px; }
+.thema circle { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.thema path { fill: currentColor; }
+.thema:hover, .thema:focus-visible { color: var(--tinte); }
