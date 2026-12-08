@@ -349,7 +349,7 @@ eingebunden; übernommen werden Ideen und einzelne, gelesene Bausteine.
 | video-motion-craft | Bewegungsregeln, Abnahmeliste, Schnitt auf Musik |
 | cinematic-video-skill | Textprüfung, Musik aus derselben Zeitleiste |
 | `stems`, Composer | eigene Tracks zerlegen und mastern, Klang je Form |
-| `video-hochrendern`, `topaz-upscale-video` | 4K-Fassungen |
+| `video-hochrendern` | 4K-Fassungen |
 | `seedance-25-prompting` | Versuch: ein gerechnetes Standbild als Startbild für ein KI-Video (echte Sonnenblume, Makro); nur als Gegenstück, nie als Ersatz der Rechnung |
 | Gemini (in der Umgebung angebunden) | unabhängiger Blick auf fertige Videos, wie beim Composer-Prüfstand: nur Hinweise, kein Beleg |
 | Workflow mit mehreren Agenten | wie bei escapement: ein Agent je Form oder Linse, ein Regie-Agent, der kritisiert (kostet viele Tokens; nur auf ausdrücklichen Wunsch) |

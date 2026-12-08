@@ -10,7 +10,7 @@ REA: <https://github.com/morluto/rea>, Paket `rea-agents` 6.7.0 (npm), Installat
 | Node.js / npm | v22.22.0 / 10.9.4 |
 | bestehende REA-Installation | keine (kein Skill, keine Registrierung) |
 | MCP-Server im Repository | `.mcp.json`: nur `mcpmarket` |
-| Skills im Repository | `.claude/skills/` (three.js, Video, Topaz u. a.), kein REA |
+| Skills im Repository | `.claude/skills/` (three.js, Video u. a.), kein REA |
 | Analyse-Engines | Ghidra, IDA, Hopper, jadx und Kuna sind nicht vorhanden (`doctor`: `missing_analysis_engine`). Für JavaScript werden sie nicht gebraucht. |
 
 **Setup-Probelauf** mit `npx rea-agents@6.7.0 setup --client claude_code --dry-run --json` hatte den Status `planned` und änderte nichts. Geplant waren:
