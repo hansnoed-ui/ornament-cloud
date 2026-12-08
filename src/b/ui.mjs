@@ -99,11 +99,11 @@ export const UI = {
     apps: {
       // Seit 8. Dezember 2026 heisst die Seite «Werkzeuge» (Entscheid von Christian, «1a»): die vier Werkzeuge zuerst, die sieben Apps darunter; die Adresse bleibt /apps/
       titel: "Werkzeuge", small: "Fünf Werkzeuge für Bild, Klang und Begriff, darunter sieben Apps. Alles läuft im Browser und rechnet auf deinem Gerät; Bilder und Antworten verlassen es nicht.",
-      weitere: "Weitere Apps", weitereText: "Sieben Anwendungen, die sich auf den Startbildschirm legen lassen und ohne Netz weiterarbeiten.",
+      
       rad: "Zum Drehen", radText: "Ein Rad, das etwas zieht: einen Zettel, eine Begegnung, eine Übung.",
       ergebnis: "Was dabei herauskommt", ergebnisText: "Eine Konstellation und eine Übung. Die Filme der Bild-Apps stehen auf ihren Seiten.",
       seitenTitel: "Werkzeuge – fünf Werkzeuge für Bild, Klang und Begriff, sieben Apps",
-      beschreibung: "Werkzeuge im Browser: Animations, The Deleuzian Scheme, Composer, Das Dritte Rad und ORNAMENT LAB. Dazu sieben Apps von ORNA bis The Fictory, die ohne Netz weiterarbeiten.", bildAlt: "Die Werkzeuge von ornament.cloud",
+      beschreibung: "Werkzeuge im Browser: Animations, The Deleuzian Scheme, Composer, Das Dritte Rad und Ornament Lab. Dazu sieben Apps von ORNA bis The Fictory, die ohne Netz weiterarbeiten.", bildAlt: "Die Werkzeuge von ornament.cloud",
       zu: (werk) => ` · zu «${werk}»`, oeffnen: (name) => `${name} öffnen`, installieren: "Als App installieren", feld: "Alle 326 im Feld", deutsch: "",
     },
     raster: {
@@ -257,11 +257,11 @@ export const UI = {
     },
     apps: {
       titel: "Tools", small: "Five tools for image, sound and concept, and seven apps below. Everything runs in the browser and computes on your device; images and answers never leave it.",
-      weitere: "More apps", weitereText: "Seven applications that can be placed on the home screen and keep working without a network.",
+      
       rad: "To spin", radText: "A wheel that draws something: a note, an encounter, an exercise.",
       ergebnis: "What comes out of it", ergebnisText: "A constellation and an exercise. The films of the image apps are on their pages.",
       seitenTitel: "Tools – five tools for image, sound and concept, seven apps",
-      beschreibung: "Tools in the browser: Animations, The Deleuzian Scheme, Composer, Das Dritte Rad and ORNAMENT LAB. Plus seven apps from ORNA to The Fictory that keep working without a network.", bildAlt: "The tools of ornament.cloud",
+      beschreibung: "Tools in the browser: Animations, The Deleuzian Scheme, Composer, Das Dritte Rad and Ornament Lab. Plus seven apps from ORNA to The Fictory that keep working without a network.", bildAlt: "The tools of ornament.cloud",
       zu: (werk) => ` · on «${werk}»`, oeffnen: (name) => `Open ${name}`, installieren: "Install as an app", feld: "All 326 in the field", deutsch: "The app itself is in German.",
     },
     raster: {

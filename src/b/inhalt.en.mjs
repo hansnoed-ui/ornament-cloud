@@ -29,7 +29,7 @@ export const DIALOG = {
 };
 
 export const ZEIGEN_FILM = { slug: "animations", name: "Animations", kurz: "One image, 24 effects, up to three layers. At the mixing desk they become an animation like this one: a mix, twelve seconds as a loop.",
-  ziel: "/animations/", weiter: "To the mixing desk", film: "b/bilder/schau/animations.mp4", bild: "b/bilder/schau/animations.jpg", mass: [720, 900],
+  ziel: "/animations/", weiter: "Open", film: "b/bilder/schau/animations.mp4", bild: "b/bilder/schau/animations.jpg", mass: [720, 900],
   bildAlt: "Animations: a bright, fibrous figure of fine lines with coloured edges, slowly winding on a black ground" };
 // «Denken» (13 November 2026): Zettelkasten and hypertext at the top of the studio.
 export const DENKEN = [
@@ -43,8 +43,8 @@ export const WERKZEUGE = [
   { slug: "composer", name: "Composer", kurz: "Generate, cut and mix tracks: synthesizers, percussion, nature sounds and custom plugins.",
     ziel: "/alpha/composer/", neuesFenster: true, bild: "b/bilder/schau/composer.jpg", bildAlt: "ORNAMENT COMPOSER: a bar with tempo and loop, below it the fields for generating tracks", weiter: "Open" },
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Time, form and colour turn against each other. Each spin draws a note, an encounter and an exercise.",
-    ziel: "/beta/drittes-rad/?sprache=en", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: three rings on a yellow ground, signs on the outside, a colour wheel in the middle", weiter: "Spin" },
-  { slug: "lab", name: "ORNAMENT LAB", kurz: "An image becomes material, operations change it, the whole course is kept. In German.",
+    ziel: "/beta/drittes-rad/?sprache=en", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: three rings on a yellow ground, signs on the outside, a colour wheel in the middle", weiter: "Open" },
+  { slug: "lab", name: "Ornament Lab", kurz: "An image becomes material, operations change it, the whole course is kept. In German.",
     ziel: "/beta/lab/", neuesFenster: true, bild: "beta/lab/og-lab.jpg", mass: [1200, 630], ganz: true, bildAlt: "ORNAMENT LAB: five versions of a painted face on a red ground, below them the sentence «Ein Bild wird Material.»", weiter: "Open" },
 ];
 export const THEORIE = { slug: "theorie", name: "Theory of Art", kurz: "A core text, nine areas and 57 linked notes, with an ornament at the centre. A trial page: it grows and changes.",
