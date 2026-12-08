@@ -419,11 +419,13 @@ test("Schaubilder: auf «Werkzeuge» der Film aus Animations und vier Werkzeuge 
   for (const [datei, B] of [["b/apps/index.html", "/"], ["b/en/apps/index.html", "/en/"]]) {
     const html = lies(datei), abschnitt = html.slice(html.indexOf("<main"), html.indexOf('class="reihe'));
     const stuecke = [...abschnitt.matchAll(/<a class="schau-stueck" href="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(stuecke, ["/alpha/deleuze/start/", "/alpha/composer/", `/beta/drittes-rad/?sprache=${B === "/" ? "de" : "en"}`, "/beta/lab/"], `${datei}: The Deleuzian Scheme, Composer, Das Dritte Rad (in der Sprache der Seite), ORNAMENT LAB`);
-    assert.equal((abschnitt.match(/<video /g) || []).length, 1, `${datei}: unter den Werkzeugen eine Bewegung, der eine Film; alles andere Standbilder`);
-    // zuoberst der Film aus Animations (von Christian, 13. November 2026): stumm, als Schlaufe, erst geladen, wenn er ins Bild kommt
-    const film = abschnitt.match(/<a class="schau-film" href="\/animations\/" target="_blank" rel="noopener">[\s\S]*?<\/a>/)?.[0];
-    assert.ok(film && abschnitt.indexOf('class="schau-film"') < abschnitt.indexOf('class="schau werkzeuge"'), `${datei}: der Film steht zuoberst`);
+    assert.deepEqual(stuecke, ["/animations/", "/alpha/deleuze/start/", "/alpha/composer/", `/beta/drittes-rad/?sprache=${B === "/" ? "de" : "en"}`, "/beta/lab/"], `${datei}: Animations, The Deleuzian Scheme, Composer, Das Dritte Rad (in der Sprache der Seite), ORNAMENT LAB`);
+    // seit 8. Dezember 2026 nachmittags eine Liste aus fünf Zeilen mit kleinen Standbildern (Entwurf A): kein Film mehr unter den Werkzeugen
+    assert.equal((abschnitt.match(/<video /g) || []).length, 0, `${datei}: unter den Werkzeugen nur Standbilder`);
+    // der Film aus Animations (von Christian, 13. November 2026) steht weiter auf «Sehen»: stumm, als Schlaufe, erst geladen, wenn er ins Bild kommt
+    const sehen = lies(datei.replace("apps/", "sehen/"));
+    const film = sehen.match(/<a class="schau-film" href="\/animations\/" target="_blank" rel="noopener">[\s\S]*?<\/a>/)?.[0];
+    assert.ok(film, `${datei}: der Film steht auf «Sehen»`);
     assert.match(film, /<video class="kachel-film" muted loop playsinline preload="none" poster="\/b\/bilder\/schau\/animations\.jpg\?v=[0-9a-f]{10}" width="720" height="900" aria-label="[^"]{30,}"><source src="\/b\/bilder\/schau\/animations\.mp4\?v=[0-9a-f]{10}" type="video\/mp4">/, `${datei}: Film mit Standbild, Massen und Beschreibung`);
     assert.ok(!/autoplay|controls/.test(film), `${datei}: kein Autoplay-Attribut (tafeln-leben.js spielt nur im Bild und nie bei reduzierter Bewegung)`);
     assert.match(abschnitt, /<img src="\/b\/bilder\/schau\/drittes-rad\.jpg\?v=[0-9a-f]{10}" alt="[^"]{20,}" width="1280" height="800"/, `${datei}: Bild mit Marke, Beschreibung und Massen`);
