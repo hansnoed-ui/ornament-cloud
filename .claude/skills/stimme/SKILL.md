@@ -24,22 +24,24 @@ enthält auch die bewährten Schreibweisen und geht diesem Skill vor, wo beide a
 ## Text vorbereiten
 
 1. **Sprechweise:** `b` lebhaft, `g` ruhig (enger an der Vorlage, der Titel hängt am ersten Satz). Bei neuen Texten fragen.
-2. **Sätze:** Die Stimme setzt Pausen an Satzzeichen. Wo eine Pause gewünscht ist, den Satz teilen (bei Zettel 33: nach dem
+2. **Titel und Absätze** enden im Sprechtext immer mit Punkt: Danach braucht es eine Pause, mindestens so lang wie an einem
+   Satzende (Christian, 8.12.2026). Ohne Punkt hängt die Stimme den Titel ohne Pause an den ersten Satz.
+3. **Sätze:** Die Stimme setzt Pausen an Satzzeichen. Wo eine Pause gewünscht ist, den Satz teilen (bei Zettel 33: nach dem
    Strichpunkt). Lange Schachtelsätze teilen. Zahlen schreibt das Skript selbst aus, Links lässt es weg.
-3. **Namen und schwierige Wörter:** in `stimme/aussprache.json` (ornament-studio) nachsehen und ergänzen, per PR dort.
+4. **Namen und schwierige Wörter:** in `stimme/aussprache.json` (ornament-studio) nachsehen und ergänzen, per PR dort.
    - ganzes Wort wie geschrieben: `"Gilles Deleuze": "Schill Döllös"`
    - `*wort` trifft auch mitten im Wort, vorne mit Bindestrich abgesetzt
    - `~wort` mitten im Wort ohne Bindestrich, erst nach den Zahlen (`"~zwanzig": "zwantsig"`)
    - «St» und «Sp» am Wortanfang liest das Modell deutsch. Für das englische s den Folgelaut weich schreiben: «Sdaar», «Sbensser».
-4. **Fremdsprachige Stellen** im deutschen Text: `[en: Machines of Loving Grace]` (auch `fr`, `es`, `it`). Ein einzelnes kurzes
+5. **Fremdsprachige Stellen** im deutschen Text: `[en: Machines of Loving Grace]` (auch `fr`, `es`, `it`). Ein einzelnes kurzes
    Wort lieber in die Ausspracheliste, allein bringt es das Modell aus dem Tritt.
-5. **Ganze Texte in anderer Sprache:** Feld `sprache` (`en`, `fr`, `es`, `it`, `zh`), der Text schon übersetzt. Die
+6. **Ganze Texte in anderer Sprache:** Feld `sprache` (`en`, `fr`, `es`, `it`, `zh`), der Text schon übersetzt. Die
    Ausspracheliste gilt nur für Deutsch.
    - Ein Doppelpunkt macht keine Pause: vor Zitaten und Aufzählungen einen Punkt oder Gedankenstrich setzen.
    - Gleiche Wortfolge zweimal («Was bleibt, bleibt») klingt wie Stottern: nur im Sprechtext umformulieren («Was bleibt, das bleibt»).
    - `Künstler:in` wird als «Künstler-in» mit kurzer Stockung gesprochen (Christians Wahl). Jahreszahlen im Englischen selbst ausschreiben.
    - Ganze Namen als `[en: …]` markieren, nie ein einzelnes kurzes Wort. Den Text der Website dafür nie ändern.
-6. **Länge:** höchstens 5000 Zeichen je Auftrag. «Höhen ergänzen» läuft nur bis 150 s Stimme.
+7. **Länge:** höchstens 5000 Zeichen je Auftrag. «Höhen ergänzen» läuft nur bis 150 s Stimme.
 
 ## Klang
 

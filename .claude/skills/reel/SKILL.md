@@ -60,6 +60,11 @@ HF_HUB_DISABLE_XET=1 /tmp/st/va/bin/python <ornament-studio>/stimme/sprechen.py 
 
 `text.txt`: erste Zeile der Titel, Leerzeile, dann der Text. Ergebnis `stimme.wav` und `stimme.mp3` im Standard-Mix.
 
+- **Titel und Absätze enden mit Punkt (Christian, 8.12.2026):** Nach Titel und Absatz gehört eine Pause, mindestens so lang wie an
+  einem Satzende, beim Titel eher etwas länger. Ohne Punkt hängt die Stimme den Titel ohne Pause an den ersten Satz (Reels 16–21:
+  in allen sechs fehlte sie), und nachträgliches Auseinanderschneiden klingt nicht. Darum im Sprechtext immer «Titel.» schreiben
+  und nach dem Lauf mit `silencedetect` prüfen, dass nach dem Titel eine Pause steht.
+
 - **Prüfen, bevor Christian hört:** mit faster-whisper abschreiben und mit dem Text vergleichen. Den Ton als Array übergeben
   (`librosa.load(datei, sr=16000)`). Whisper ist kein Richter für Namen und überhört Stottern am Namensanfang.
 - **Unsichere Stellen als Probe:** ein kurzer Auftrag mit nummerierten Varianten («Eins. … Zwei. …»). Christian antwortet mit der Nummer
