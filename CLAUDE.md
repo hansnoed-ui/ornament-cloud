@@ -2,7 +2,8 @@
 
 Die Website von Christian Strickler (Künstler, ornament.cloud): reines HTML, CSS
 und JavaScript, ohne Build-System für die ganze Seite und ohne CDN. Ausführliche
-Beschreibung aller Seiten in `README.md`. Diese Datei hält nur fest, was jede
+Beschreibung aller Seiten in `README.md` (Verzeichnis) und `docs/readme/` (Alpha, PHORMA II und III, Animationen, Neubau; seit 8.12.2026 geteilt,
+weil die README 239 KB gross war: nur die Datei lesen, die zur Aufgabe gehört). Diese Datei hält nur fest, was jede
 Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 
 **Neue Lehre? Hier eintragen** (kurz, mit dem Grund), statt sie nur im Chat zu nennen.
