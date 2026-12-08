@@ -44,9 +44,11 @@ export const WERKZEUGE = [
     ziel: "/alpha/composer/", neuesFenster: true, bild: "b/bilder/schau/composer.jpg", bildAlt: "ORNAMENT COMPOSER: a bar with tempo and loop, below it the fields for generating tracks", weiter: "Open" },
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Time, form and colour turn against each other. Each spin draws a note, an encounter and an exercise.",
     ziel: "/beta/drittes-rad/?sprache=en", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: three rings on a yellow ground, signs on the outside, a colour wheel in the middle", weiter: "Spin" },
+  { slug: "lab", name: "ORNAMENT LAB", kurz: "An image becomes material, operations change it, the whole course is kept. In German.",
+    ziel: "/beta/lab/", neuesFenster: true, bild: "beta/lab/og-lab.jpg", mass: [1200, 630], ganz: true, bildAlt: "ORNAMENT LAB: five versions of a painted face on a red ground, below them the sentence «Ein Bild wird Material.»", weiter: "Open" },
 ];
 export const THEORIE = { slug: "theorie", name: "Theory of Art", kurz: "A core text, nine areas and 57 linked notes, with an ornament at the centre. A trial page: it grows and changes.",
-  ziel: "/alpha/theorie/en/", neuesFenster: true, bild: "alpha/theorie/og-theorie-en.png", mass: [1200, 630], bildAlt: "Theory of Art: title and main thesis on the left, the body of the theory in fine lines on the right", weiter: "To the Theory of Art" };
+  ziel: "/alpha/theorie/en/", neuesFenster: true, bild: "alpha/theorie/og-theorie-en.png", mass: [1200, 630], ganz: true, bildAlt: "Theory of Art: title and main thesis on the left, the body of the theory in fine lines on the right", weiter: "To the Theory of Art" };
 export const ZEIGEN = [
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Time, form and colour turn against each other. Each spin draws a note, an encounter from ORNA and an exercise from OMNA COLOR. In German and English.",
     ziel: "/beta/drittes-rad/?sprache=en", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: three rings on a yellow ground, signs on the outside, a colour wheel in the middle", weiter: "Spin" },

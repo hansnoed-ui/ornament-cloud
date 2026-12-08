@@ -44,7 +44,7 @@ const HAUPT = ["angebot/", "theorie/", "apps/", "werke/"];   // seit 8. Dezember
 // Fäden, Dialog und Sitemap. Wer die Adresse kennt, erreicht sie; ein Passwortschutz wäre ein eigener Schritt auf dem Webspace.
 // Wieder öffentlich: RASTER_OEFFENTLICH = true.
 const RASTER_OEFFENTLICH = false;
-const V = 68;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
+const V = 69;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
 const BASIS = "https://ornament.cloud";
 // Dateipfad im Repo → Adresse der Seite (seit 16. November 2026 liegt der Neubau an der Wurzel, die Dateien bleiben unter b/): «b/zettel/» → «zettel/»
 const zuAdresse = (pfad) => String(pfad).replace(/^b\//, "");
@@ -408,7 +408,7 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
   function schauStueck(s) {
     const aussen = /^https?:/.test(s.ziel || s.url || ""), ziel = s.url || (s.ziel.startsWith("/") ? s.ziel : `${B}${s.ziel}`);
     const neu = aussen || s.neuesFenster || s.url;
-    return `<a class="schau-stueck" href="${attr(ziel)}"${neu ? ' target="_blank" rel="noopener"' : ""}><span class="bild">${s.film ? `<video class="kachel-film" muted loop playsinline preload="none" poster="${attr(mitMarke(s.bild))}" width="960" height="600" aria-label="${attr(s.bildAlt)}"><source src="${attr(mitMarke(s.film))}" type="video/mp4"></video>` : `<img src="${attr(mitMarke(s.bild))}" alt="${attr(s.bildAlt)}" width="${s.mass?.[0] || 1280}" height="${s.mass?.[1] || 800}" loading="lazy">`}</span><h3>${esc(s.name)}${s.von ? `<small>${esc(s.von)}, ${esc(s.jahr)}</small>` : ""}</h3><p>${esc(s.kurz || s.text)}</p><span class="weiter">${esc(s.adresse || s.weiter)}${neu ? " ↗" : ""}</span></a>`;
+    return `<a class="schau-stueck" href="${attr(ziel)}"${neu ? ' target="_blank" rel="noopener"' : ""}><span class="bild${s.ganz ? " ganz" : ""}">${s.film ? `<video class="kachel-film" muted loop playsinline preload="none" poster="${attr(mitMarke(s.bild))}" width="960" height="600" aria-label="${attr(s.bildAlt)}"><source src="${attr(mitMarke(s.film))}" type="video/mp4"></video>` : `<img src="${attr(mitMarke(s.bild))}" alt="${attr(s.bildAlt)}" width="${s.mass?.[0] || 1280}" height="${s.mass?.[1] || 800}" loading="lazy">`}</span><h3>${esc(s.name)}${s.von ? `<small>${esc(s.von)}, ${esc(s.jahr)}</small>` : ""}</h3><p>${esc(s.kurz || s.text)}</p><span class="weiter">${esc(s.adresse || s.weiter)}${neu ? " ↗" : ""}</span></a>`;
   }
 
   /** Eine Musik-Veröffentlichung als Platte: Cover, Name, Titel, Art, Tracks mit Dauer, «Anhören» führt auf die Hörseite listen/<slug>/ (seit 13. November 2026) */
@@ -455,7 +455,7 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
   <div class="spalte">
     <div class="abschnitt-kopf"><h2 id="werkzeuge-titel">${zeichen("spielen")}${esc(T.start.werkzeuge)}</h2><p>${esc(T.start.werkzeugeText)}</p><a class="weiter" href="${B}apps/">${esc(T.start.alleWerkzeuge)}</a></div>
     ${schauFilm()}
-    <div class="schau drei">${WERKZEUGE.map(schauStueck).join("")}</div>
+    <div class="schau werkzeuge">${WERKZEUGE.map(schauStueck).join("")}</div>
   </div>
 </section>
 
@@ -645,7 +645,7 @@ ${faeden(faedenListe)}`;
 </div></section>
 <section class="abschnitt"><div class="spalte">
   ${schauFilm("h2")}
-  <div class="schau drei">${WERKZEUGE.map(schauStueck).join("")}</div>
+  <div class="schau werkzeuge">${WERKZEUGE.map(schauStueck).join("")}</div>
 </div></section>
 <section class="abschnitt" aria-labelledby="weitere-titel"><div class="spalte">
   <div class="abschnitt-kopf"><h2 id="weitere-titel">${zeichen("spielen")}${esc(T.apps.weitere)}</h2><p>${esc(T.apps.weitereText)}</p></div>

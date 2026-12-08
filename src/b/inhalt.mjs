@@ -50,7 +50,7 @@ export const DENKEN = [
   { slug: "kunst-hypertext", name: "Hypertext", kurz: "2725 Beiträge aus Facebook, 2013 bis 2026, zu Kunst, Kommunikation, Wahrnehmung, Psyche und Gesellschaft. Verknüpft über Schlagwörter; bis zu vier Beiträge lassen sich zu einem neuen montieren, dazu ein Zettel und eine ORNA-Begegnung.", ziel: "/alpha/kunst/", neuesFenster: true, bild: "b/bilder/schau/kunst.jpg", bildAlt: "Der Hypertext: links Beiträge mit Themen und Jahren, in der Mitte der Titel und die häufigsten Schlagwörter, rechts der lokale Graph", weiter: "Zum Hypertext" },
 ];
 // Die Werkzeuge (8. Dezember 2026, Christian: «von den Anwendungen finde ich die Animations, The Deleuzian Scheme, den Composer, das Dritte Rad … sehr wichtig
-// (in der Präsentation und zum Weiterentwickeln)»): Animations steht als Film davor (ZEIGEN_FILM), diese drei als Standbilder (tools/b-schaubilder.mjs).
+// (in der Präsentation und zum Weiterentwickeln)»): Animations steht als Film davor (ZEIGEN_FILM), die anderen als Standbilder (tools/b-schaubilder.mjs).
 export const WERKZEUGE = [
   { slug: "deleuze-start", name: "The Deleuzian Scheme", kurz: "Acht Begriffe von Deleuze als Verfahren: ein Kristall, dessen Facetten das eigene Bild durch je einen Begriff zeigen.",
     ziel: "/alpha/deleuze/start/", neuesFenster: true, bild: "b/bilder/schau/deleuze.jpg", bildAlt: "The Deleuzian Scheme: links ein Achteck aus acht Bildfacetten, rechts die acht Begriffe in grosser Schrift", weiter: "Öffnen" },
@@ -58,10 +58,13 @@ export const WERKZEUGE = [
     ziel: "/alpha/composer/", neuesFenster: true, bild: "b/bilder/schau/composer.jpg", bildAlt: "ORNAMENT COMPOSER: Leiste mit Tempo und Schlaufe, darunter die Felder zum Erzeugen von Spuren", weiter: "Öffnen" },
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Zeit, Form und Farbe drehen gegeneinander. Jede Drehung zieht einen Zettel, eine Begegnung und eine Übung.",
     ziel: "/beta/drittes-rad/?sprache=de", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: drei Ringe auf gelbem Grund, aussen Zeichen, in der Mitte ein Farbrad", weiter: "Drehen" },
+  // Das Lab gehört dazu (8. Dezember 2026, Christian: «dass das Lab auch noch dazu gehört»); die Lab-Seiten selbst bleiben noindex
+  { slug: "lab", name: "ORNAMENT LAB", kurz: "Ein Bild wird Material, Operationen verändern es, der Verlauf bleibt erhalten.",
+    ziel: "/beta/lab/", neuesFenster: true, bild: "beta/lab/og-lab.jpg", mass: [1200, 630], ganz: true, bildAlt: "ORNAMENT LAB: fünf Fassungen eines gemalten Gesichts auf rotem Grund, darunter der Satz «Ein Bild wird Material.»", weiter: "Öffnen" },
 ];
 // Die Theorie der Kunst (Probeseite alpha/theorie/, vier Sprachen) als Stück auf der Seite «Theorie»
 export const THEORIE = { slug: "theorie", name: "Theorie der Kunst", kurz: "Ein Kerntext, neun Bereiche und 57 verknüpfte Zettel, als Ornament in der Mitte. Probeseite: Sie wächst und verändert sich.",
-  ziel: "/alpha/theorie/", neuesFenster: true, bild: "alpha/theorie/og-theorie.png", mass: [1200, 630], bildAlt: "Theorie der Kunst: links Titel und Hauptthese, rechts der Körper der Theorie aus feinen Linien", weiter: "Zur Theorie der Kunst" };
+  ziel: "/alpha/theorie/", neuesFenster: true, bild: "alpha/theorie/og-theorie.png", mass: [1200, 630], ganz: true, bildAlt: "Theorie der Kunst: links Titel und Hauptthese, rechts der Körper der Theorie aus feinen Linien", weiter: "Zur Theorie der Kunst" };
 export const ZEIGEN = [
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Zeit, Form und Farbe drehen gegeneinander. Jede Drehung zieht einen Zettel, eine Begegnung aus ORNA und eine Übung aus OMNA COLOR.",
     ziel: "/beta/drittes-rad/?sprache=de", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: drei Ringe auf gelbem Grund, aussen Zeichen, in der Mitte ein Farbrad", weiter: "Drehen" },
