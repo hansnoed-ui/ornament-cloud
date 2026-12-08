@@ -115,11 +115,11 @@
    "name": "Hypertext",
    "tuer": "spielen-denken",
    "art": "Theorie",
-   "status": "verlinkt",
+   "status": "direktlink",
    "adresse": "alpha/kunst/",
-   "kurz": "2725 Facebook-Beiträge zu Kunst, Kommunikation, Wahrnehmung, Psyche und Gesellschaft, verknüpft über Schlagwörter.",
-   "kurzEn": "2725 Facebook posts on art, communication, perception, psyche and society, linked by keywords.",
-   "atelier": true
+   "kurz": "2725 Facebook-Beiträge zu Kunst, Kommunikation, Wahrnehmung, Psyche und Gesellschaft, verknüpft über Schlagwörter. Seit 8.12.2026 privat: nur angemeldet über /privat/.",
+   "kurzEn": "2725 Facebook posts on art, communication, perception, psyche and society, linked by keywords. Private since 8 December 2026.",
+   "privat": true
   },
   {
    "id": "deleuze-kristall",
@@ -597,6 +597,16 @@
    "status": "direktlink",
    "adresse": "alpha/voice/",
    "kurz": "Texte in Christians Stimme."
+  },
+  {
+   "id": "privat",
+   "name": "Privat",
+   "tuer": "atelier",
+   "art": "Werkzeug",
+   "status": "direktlink",
+   "adresse": "privat/",
+   "kurz": "Privater Bereich mit Passwort (seit 8.12.2026): Stimme, Suche in Christians Texten, Hypertext, später X-Zettelkasten.",
+   "privat": true
   },
   {
    "id": "hochrendern",

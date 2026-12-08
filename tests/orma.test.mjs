@@ -457,7 +457,7 @@ test("Alpha: nur News, Apps, Masterprompts und Web verlinken den Alpha-Bereich (
   const found = new Set();
   // Der Neubau unter b/ (20. Oktober 2026) stellt die Apps und Raster aus dem Alpha-Bereich dar und verlinkt sie darum; er hat eigene Tests (tests/b.test.mjs)
   // Die Beta-Fassungen (beta/, seit Oktober 2026: Das Dritte Rad zweisprachig, Lab-Landing) bauen auf den Alpha-Seiten auf und verlinken sie (OMNA COLOR, Lab); nur per Direktlink, noindex
-  const skip = new Set(["node_modules", "alpha", "dist", ".git", "b", "beta", "docs", "epsilon"]);   // docs/ (Cockpit) liegt nicht auf dem Webspace; Epsilon (26. November 2026) ist die Übersicht der laufenden Projekte, nur per Direktlink, noindex
+  const skip = new Set(["node_modules", "alpha", "dist", ".git", "b", "beta", "docs", "epsilon", "privat"]);   // privat/ (8. Dezember 2026) ist der private Bereich mit Passwort und führt zu Stimme und Hypertext unter alpha/; docs/ (Cockpit) liegt nicht auf dem Webspace; Epsilon (26. November 2026) ist die Übersicht der laufenden Projekte, nur per Direktlink, noindex
   const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e =>
     skip.has(e.name) || e.name.startsWith(".") ? [] : e.isDirectory() ? walk(new URL(e.name + "/", d)) : e.name.endsWith(".html") ? [new URL(e.name, d)] : []);
   for (const f of walk(root)) {
