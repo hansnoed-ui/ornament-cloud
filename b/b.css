@@ -937,7 +937,7 @@ body.ef-modal { overflow: hidden; }
    ich würde in dem fall mit der früheren logo animation arbeiten»): die gezeichnete Schlaufe mit dem laufenden Punkt (tafeln-leben.js), gross, oben bündig mit dem Titel */
 .a-signet.signet-tafel { max-width: 520px; justify-self: end; align-self: start; width: 100%; margin: -2% 0 0; order: 0; }
 @media (min-width: 700px) { .a-signet.signet-tafel picture, .a-signet.signet-tafel svg { transform: scale(1.15); transform-origin: 50% 46%; } }   /* die Tafel hat viel Rand: das Zeichen selbst füllt sonst nur die halbe Spalte */
-@media (max-width: 699px) { .a-signet.signet-tafel { max-width: 300px; justify-self: center; margin-top: 0; } }
+@media (max-width: 699px) { .a-held-raster { gap: 4px; } .a-signet.signet-tafel { max-width: min(62vw, 250px); justify-self: center; margin-top: 0; } }   /* am Handy im ersten Bildschirm (8.12.2026, Christian: «das logo auf der titelseite sichtbar machen») */
 .a-bild figcaption { margin-top: 10px; font-size: 0.88rem; color: var(--grau); }
 .a-teil { padding: 0 0 clamp(64px, 10vw, 128px); }
 .a-klein { font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; padding-bottom: 18px; }

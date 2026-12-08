@@ -44,7 +44,7 @@ const HAUPT = ["angebot/", "theorie/", "apps/", "werke/"];   // seit 8. Dezember
 // Fäden, Dialog und Sitemap. Wer die Adresse kennt, erreicht sie; ein Passwortschutz wäre ein eigener Schritt auf dem Webspace.
 // Wieder öffentlich: RASTER_OEFFENTLICH = true.
 const RASTER_OEFFENTLICH = false;
-const V = 75;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
+const V = 76;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
 const BASIS = "https://ornament.cloud";
 // Dateipfad im Repo → Adresse der Seite (seit 16. November 2026 liegt der Neubau an der Wurzel, die Dateien bleiben unter b/): «b/zettel/» → «zettel/»
 const zuAdresse = (pfad) => String(pfad).replace(/^b\//, "");
@@ -443,7 +443,6 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
   <div class="spalte a-held-raster">
     <div class="a-held-text">
       <h1 class="a-titel" id="einstieg-titel">${esc(SEITE.titel)}</h1>
-      <p class="a-lead">${esc(SEITE.lead)}</p>
       <p class="knopfreihe"><a class="knopf voll" href="mailto:${SEITE.person.mail}">${esc(T.start.gespraech)}</a></p>
     </div>
     ${SIGNET_TAFEL.replace('class="tafel-lebt signet-tafel"', 'class="tafel-lebt signet-tafel a-bild a-signet"')}

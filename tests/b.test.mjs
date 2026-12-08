@@ -382,7 +382,7 @@ test("Startseite nach Entwurf A (8. Dezember 2026, Christians Wahl): Titel und e
     assert.ok(!html.includes("different wiederkehren"), `${datei}: nicht mehr die alte Hauptthese (Christian, 8. Dezember 2026)`);
     assert.ok(!/eigene[nr]? Theorie|meine Theorie|my theory|own theory/i.test(html), `${datei}: nie «eigene Theorie»`);
   }
-  assert.ok(lies("b/index.html").includes("<h1 class=\"a-titel\" id=\"einstieg-titel\">Webdesign, Vermittlung, Kuration."), "der Titel");
+  assert.ok(lies("b/index.html").includes("<h1 class=\"a-titel\" id=\"einstieg-titel\">Design, Vermittlung, Kuration."), "der Titel");
 });
 test("Hören: jede öffentliche Veröffentlichung (listen/<slug>/ep.json mit \"oeffentlich\": true) als Platte auf /b/hoeren/; seit 8. Dezember 2026 nicht mehr auf der Startseite (die Musik ist ein eigenes Projekt)", () => {
   for (const datei of ["b/index.html", "b/en/index.html"]) assert.ok(!lies(datei).includes('class="platte"'), `${datei}: keine Platte auf der Startseite`);

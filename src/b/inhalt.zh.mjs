@@ -10,7 +10,7 @@ export const SEITE = {
   ...EN.SEITE,
   adresse: "https://ornament.cloud/zh/",
   claim: "观察是现实发生变化的契机。",
-  titel: "网页设计、艺术教育、策展。",
+  titel: "设计、艺术教育、策展。",
   lead: "Christian Strickler 设计网站、从事艺术教育并策划展览。此外还有工具、作品和一套艺术理论。",
   claimAlt: "可以触摸的理论。",
   beschreibung: "Christian Strickler：位于苏黎世、巴塞尔与阿劳之间的网页设计、艺术教育与策展。另有一套艺术理论、浏览器中的工具和作品。",
@@ -149,7 +149,7 @@ export const UEBER = {
   hintergrund: {
     titel: "背景",
     text: [
-      "自 1998 年起，他在社会工作领域工作，在为残障人士服务的住宿机构、工坊和基金会里：Stiftung Wagerenhof、NOVEOS Zürcher Oberland、wohnstätten zwyssig、Stiftung Züriwerk、Stiftung Kind & Autismus、温迪施的 Stiftung FARO。他在那里建立工作室，展示服务对象的作品，也学会了艺术如何在一栋并非为艺术而建的房子里发生作用。",
+      "自 1998 年起，Christian Strickler 在社会工作领域工作，在为残障人士服务的住宿机构、工坊和基金会里：Stiftung Wagerenhof、NOVEOS Zürcher Oberland、wohnstätten zwyssig、Stiftung Züriwerk、Stiftung Kind & Autismus、温迪施的 Stiftung FARO。他在那里建立工作室，展示服务对象的作品，也学会了艺术如何在一栋并非为艺术而建的房子里发生作用。",
       "此外，他曾在苏黎世大学学习德语语言文学（1994–1998），在圣加仑社会工作应用科学大学学习（2011–2013），并在苏黎世 iac 接受艺术治疗训练（2022–2025）。",
       "最近的策展工作：在阿劳 Behmen 为期一年的服务对象作品展，为阿尔高 BKS 与 FARO 基金会（2024）；以及在凯泽斯图尔上塔的《Supervisionen》，六个月，九位艺术家，为 Pro Kaiserstuhl 与楚尔察赫市镇（2026）。",
     ],

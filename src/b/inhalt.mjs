@@ -15,7 +15,9 @@ export const SEITE = {
   // Seit 8. Dezember 2026 «auf den Punkt» (Christian: «zentral für mein Angebot: Webdesign, Vermittlung, Kuration»; die Startseite gehe «immer noch zu sehr
   // um alles oder nichts»): der Titel nennt die drei Leistungen, die Startseite hat fünf Abschnitte (Leistungen, Theorie, Werkzeuge, Werke, Kontakt).
   // Kein «eigene Theorie», und die Vermittlung wird nicht aus der Theorie abgeleitet (Christian am selben Tag).
-  titel: "Webdesign, Vermittlung, Kuration.",
+  // Titel «Design» statt «Webdesign» und ohne Absatz darunter (8. Dezember 2026, Christian: «Aus Webdesign: Design», «das ausgeschriebene intro weglassen,
+  // und dafür das logo auf der titelseite sichtbar machen»); lead steht nur noch hier, die Startseite zeigt ihn nicht
+  titel: "Design, Vermittlung, Kuration.",
   lead: "Christian Strickler gestaltet Websites, vermittelt Kunst und kuratiert Ausstellungen. Daneben entstehen Werkzeuge, Werke und eine Theorie der Kunst.",
   claimAlt: "Theorie, die man anfassen kann.",
   beschreibung: "Christian Strickler: Webdesign, Kunstvermittlung und Kuration zwischen Zürich, Basel und Aarau. Dazu eine Theorie der Kunst, Werkzeuge im Browser und Werke.",
@@ -317,7 +319,7 @@ export const UEBER = {
   hintergrund: {
     titel: "Hintergrund",
     text: [
-      "Seit 1998 arbeitet er in der Sozialen Arbeit, in Wohnheimen, Werkstätten und Stiftungen für Menschen mit Behinderung: Stiftung Wagerenhof, NOVEOS Zürcher Oberland, wohnstätten zwyssig, Stiftung Züriwerk, Stiftung Kind & Autismus, Stiftung FARO in Windisch. Dort hat er Ateliers aufgebaut, Werke von Klient:innen gezeigt und gelernt, wie Kunst in einem Haus wirkt, das nicht für Kunst gebaut ist.",
+      "Seit 1998 arbeitet Christian Strickler in der Sozialen Arbeit, in Wohnheimen, Werkstätten und Stiftungen für Menschen mit Behinderung: Stiftung Wagerenhof, NOVEOS Zürcher Oberland, wohnstätten zwyssig, Stiftung Züriwerk, Stiftung Kind & Autismus, Stiftung FARO in Windisch. Dort hat er Ateliers aufgebaut, Werke von Klient:innen gezeigt und gelernt, wie Kunst in einem Haus wirkt, das nicht für Kunst gebaut ist.",
       "Dazu kommen das Studium der Germanistik an der Universität Zürich (1994–1998), die Fachhochschule für Soziale Arbeit St. Gallen (2011–2013) und die Ausbildung in Maltherapie am iac Zürich (2022–2025).",
       "Kuratorisch zuletzt: ein Jahr lang Werke von Klient:innen im Behmen in Aarau, für das BKS Aargau und die Stiftung FARO (2024), und «Supervisionen» im Oberen Turm Kaiserstuhl, sechs Monate, neun Künstler:innen, für Pro Kaiserstuhl und die Gemeinde Zurzach (2026).",
     ],
