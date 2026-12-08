@@ -1,0 +1,66 @@
+# Composer-Prüfstand auf GitHub (seit 8. Dezember 2026): bedient die echte App im unsichtbaren Browser, erzeugt alle Stile
+# (90 s, Zufall fest), misst jede Mischung und jede Spur und vergleicht mit tests/composer-pruefstand/basis.json.
+# Läuft von selbst bei jedem Pull Request, der den Composer, seine Klangbausteine aus dem Lab, den Prüfstand oder die Basis
+# berührt; sonst von Hand (Actions → Composer-Prüfstand → Run workflow). Dauer rund 10 bis 15 Minuten.
+# Rot heisst: etwas klingt messbar schlechter als die Basis (neue Knackser, Abrisse, Löcher, mehr Dropouts). Der Bericht steht
+# in der Zusammenfassung des Laufs und liegt als Artefakt «pruefstand-bericht» bei. Gewollte Änderungen: Basis lokal mit
+# --basis-schreiben festhalten und mit einchecken. Die Rechenzeit zählt hier nur als Hinweis (anderer Rechner als bei der Basis).
+# Das Repository ist öffentlich, die Minuten kosten nichts.
+name: Composer-Prüfstand
+
+on:
+  pull_request:
+    paths:
+      - "alpha/composer/**"
+      - "alpha/lab/kern/klangwerk.js"
+      - "tools/composer-pruefstand.mjs"
+      - "tests/composer-pruefstand/**"
+      - ".github/workflows/composer-pruefstand.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: composer-pruefstand-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pruefstand:
+    name: Prüfstand
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LANG: de_CH.UTF-8
+      TZ: Europe/Zurich
+      PRUEFSTAND_RECHENZEIT: hinweis
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Abhängigkeiten
+        run: npm ci
+
+      - name: Browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Prüfstand (alle Stile, jede Spur)
+        run: node tools/composer-pruefstand.mjs --spuren --ziel pruefstand
+
+      - name: Bericht in die Zusammenfassung
+        if: always()
+        run: |
+          if [ -f pruefstand/bericht.md ]; then cat pruefstand/bericht.md >> "$GITHUB_STEP_SUMMARY"; else echo "Kein Bericht entstanden." >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Bericht ablegen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pruefstand-bericht
+          path: pruefstand/bericht.md
+          if-no-files-found: ignore
+          retention-days: 14
