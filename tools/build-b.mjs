@@ -44,7 +44,7 @@ const HAUPT = ["angebot/", "theorie/", "apps/", "werke/"];   // seit 8. Dezember
 // Fäden, Dialog und Sitemap. Wer die Adresse kennt, erreicht sie; ein Passwortschutz wäre ein eigener Schritt auf dem Webspace.
 // Wieder öffentlich: RASTER_OEFFENTLICH = true.
 const RASTER_OEFFENTLICH = false;
-const V = 73;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
+const V = 74;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
 const BASIS = "https://ornament.cloud";
 // Dateipfad im Repo → Adresse der Seite (seit 16. November 2026 liegt der Neubau an der Wurzel, die Dateien bleiben unter b/): «b/zettel/» → «zettel/»
 const zuAdresse = (pfad) => String(pfad).replace(/^b\//, "");
@@ -98,6 +98,21 @@ const signetPfad = (() => {
   const d = pts.map((p, i) => (i ? "L" : "M") + bild(p).join(" ")).join("") + "Z";
   const punkt = bild(pts[Math.round(N * 0.42)]);
   return { d, punkt };
+})();
+// Das Signet als Band (8. Dezember 2026, Christian: «auf der titelseite eher das logo anstatt das bild», «bänder-mässiger wie auf der theorie seite»,
+// Wahl «Band»): dieselbe Schlaufe, als 15 feine Linien quer zur Bahn versetzt; die Breite wendet sich anderthalbmal, wie ein Band, das sich dreht.
+const SIGNET_BAND = (() => {
+  const N = 150, S = 400, F = 15, BREITE = 19;
+  const roh = Array.from({ length: N }, (_, i) => { const t = (i / N) * Math.PI * 2, r = 0.45 + Math.cos(t); return [1.2 * r * Math.cos(t) - 0.84, 1.2 * r * Math.sin(t), t]; });
+  const xs = roh.map((p) => p[0]), ys = roh.map((p) => p[1]);
+  const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2, m = 300 / Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+  const pts = roh.map(([x, y, t]) => [S / 2 + (x - mx) * m, S / 2 + (y - my) * m, t]);
+  const normal = (i) => { const a = pts[(i - 1 + N) % N], b = pts[(i + 1) % N], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; };
+  const faeden = Array.from({ length: F }, (_, f) => { const u = (f / (F - 1)) * 2 - 1;
+    const d = pts.map((q, i) => { const n = normal(i), w = BREITE * Math.cos(q[2] * 1.5 + 0.6) * u; return (i ? "L" : "M") + (q[0] + n[0] * w).toFixed(1) + " " + (q[1] + n[1] * w).toFixed(1); }).join("") + "Z";
+    return `<path d="${d}" opacity="${(0.35 + 0.45 * (1 - Math.abs(u))).toFixed(2)}"/>`; }).join("");
+  const p = pts[Math.round(N * 0.42)];
+  return (alt) => `<svg class="signet-band" viewBox="0 0 ${S} ${S}" role="img" aria-label="${alt}"><g class="faeden">${faeden}</g><circle class="punkt" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="8"/></svg>`;
 })();
 // der Punkt läuft die Schlaufe entlang (SMIL; startet nur ohne «weniger Bewegung», b.js ruft beginElement): die Bahn relativ zum Punkt
 const SIGNET_BAHN = signetPfad.d.replace(/([ML])([\d.]+) ([\d.]+)/g, (m, b, x, y) => `${b}${(+x - signetPfad.punkt[0]).toFixed(2)} ${(+y - signetPfad.punkt[1]).toFixed(2)}`);
@@ -446,7 +461,7 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
       <p class="a-lead">${esc(SEITE.lead)}</p>
       <p class="knopfreihe"><a class="knopf voll" href="mailto:${SEITE.person.mail}">${esc(T.start.gespraech)}</a></p>
     </div>
-    <figure class="a-bild"><a href="${B}werke/"><img src="${bild(held.slug)}" srcset="${bild(held.slug)} 800w, ${attr(mitMarke(`b/bilder/fotografie/${held.slug}-1600.jpg`))} 1600w" sizes="(max-width: 860px) 100vw, 400px" alt="${attr(held.alt[sprache])}" width="${hb}" height="${hh}" fetchpriority="high"></a><figcaption>${esc(held.titel[sprache])}, ${esc(T.start.print)}</figcaption></figure>
+    <figure class="a-bild a-signet">${SIGNET_BAND(attr(T.start.signetAlt))}</figure>
   </div>
 </section>
 
