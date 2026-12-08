@@ -742,7 +742,7 @@ ${faeden([...zs.map((z) => fZettel(z)), r.slug === "nebeneinander-nacheinander" 
   {
     const HAUPT_LEISTUNGEN = ["webdesign", "vermittlung", "kuration"];
     const vorn = HAUPT_LEISTUNGEN.map(angebotVon), hinten = ANGEBOTE.filter((a) => !HAUPT_LEISTUNGEN.includes(a.slug));
-    // Webdesign zeigt zwei Beispiele, Gamma und Kaiserbühne (8. Dezember 2026, Christian: «gamma und kaiserbühne (weil bezahltes grossprojekt)»)
+    // Webdesign zeigt zwei Beispiele, die ersten zwei Referenzen (8. Dezember 2026: Kaiserbühne und Principesse)
     const beispiele3 = vorn.filter((a) => a.schau?.length).flatMap((a) => a.schau.slice(0, a.slug === "webdesign" ? 2 : 1).map((x) => ({ ...x, kurz: x.kurz || x.text, von: undefined, name: `${a.name}: ${x.name}` })));
     const body = `
 <section class="stueck-kopf"><div class="spalte">

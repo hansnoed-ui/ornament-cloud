@@ -192,18 +192,26 @@ export const ANGEBOTE = [
     // Kaiserbühne seit 13. November 2026 (Christian: «nimm zu den referenzen website auch noch kaiserbuehne.ch auf, die habe ich auch gemacht»). Das Bild
     // ist ein Bildschirmfoto der Seite, das Christian am selben Tag geschickt hat (b/bilder/schau/kaiserbuehne.jpg; die Seite ist aus der Cloud-Sitzung nicht erreichbar).
     schau: [
-      // Gamma und Kaiserbühne zuoberst seit 8. Dezember 2026 (Christian: «gamma und kaiserbühne (weil bezahltes grossprojekt)»); die beiden stehen auch auf /angebot/
-      { name: "ornament.cloud, Fassung Gamma", von: "eigene Seite", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg",   // ohne den Film von November: er zeigt noch die alten Bereiche
-        bildAlt: "Gamma: die Seite als farbiges Band im dunklen Raum, mit den Bereichen Websites, Vermittlung, Kuration, Werkzeuge, Theorie und Werke",
-        text: "Das ganze Angebot als Raum: sechs Bereiche auf einem Band, durch das man scrollt, auf Wunsch auch flach zum Lesen. Sie zeigt, wie weit sich eine Website von der üblichen Form entfernen kann." },
+      // Reihenfolge seit 8. Dezember 2026 nachmittags (Christian: «kaiserbühne, pricipesse, brillante ideen, supervisionen, gamma etc»); die ersten zwei stehen auch auf /angebot/
       { name: "Kaiserbühne", von: "Website eines Theaters", jahr: "2026", url: "https://kaiserbuehne.ch/", adresse: "kaiserbuehne.ch", bild: "b/bilder/schau/kaiserbuehne.jpg", mass: [1165, 728],
         bildAlt: "Website der Kaiserbühne: der Spielplan der Saison 2026/27 als farbige Kacheln mit den Titeln der Stücke, darüber die Kopfzeile mit Aktuell, Tickets, Spielplan, Über uns und Vermietung",
         text: "Die Website der Kaiserbühne mit dem Spielplan als farbigen Kacheln." },
+      { name: "Principesse", von: "für Katharina Strickler", jahr: "2026", url: "https://principesse.ch/", adresse: "principesse.ch", bild: "b/bilder/schau/principesse.jpg", film: "b/bilder/schau/principesse.mp4",
+        bildAlt: "Principesse im Film: drei gezeichnete Prinzessinnen mit Kronen und ein Hund mit Krone schweben als Figuren im Raum vor einem Nachthimmel mit Mond und Sternen",
+        text: "Ein One-Pager, der mit einem kleinen Film beginnt: Die Principessa löst sich aus ihrem gezeichneten Bild, springt heraus und fliegt beim Scrollen durch die Seite. Am Ende eine Bestellkarte mit Auswahl und Vorschau." },
       // Brillante Ideen zuoberst seit 22. November 2026 (Christian: «mach wieder die Beta Seite zur Einstiegsseite und präsentiere Brillant zuoberst
       // bei den webdesign referenzen»); bis dahin war die Seite die Startseite von ornament.cloud. Bild: tools/b-schaubilder.mjs brillant
       { name: "Brillante Ideen", von: "Einstiegsseite mit Brillant", jahr: "2026", url: "/alpha/brillant/?lang=de", adresse: "ornament.cloud/alpha/brillant", bild: "b/bilder/schau/brillant.jpg",
         bildAlt: "Brillante Ideen: auf nachtblauem Grund der Schriftzug «Brillante Ideen.», der i-Punkt ist ein funkelnder Diamant, von dem feine Strahlen in Spektralfarben ausgehen",
         text: "Eine Einstiegsseite, auf der ein Brillant der i-Punkt ist. In Ruhe dreht er sich langsam und wirft feine Spektralstrahlen; wer ihn antippt und dreht, blättert durch Websites, Apps, Anwendungen, Produkte und Vermittlung, jedes mit einem Beispiel. In vier Sprachen." },
+      // Supervisionen und Das Dritte Rad seit 13. November 2026 (Christian: «nimm zu den website referenzen noch dazu: Das Dritte Rad (Website als
+      // Anwendung) und die Supervisionen Website (www.oberer-turm.ch)»); das Bild von Supervisionen ist sein Bildschirmfoto vom selben Tag.
+      { name: "Supervisionen", von: "Website einer Ausstellung", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen-web.jpg", mass: [1158, 742],
+        bildAlt: "Website der Ausstellung «Supervisionen»: gelbes Kopfband mit dem Titel und «Werkdialog», darunter die Einladung zu einer Vernissage mit dem Bild einer liegenden Figur",
+        text: "Die Website zur Ausstellung im Oberen Turm Kaiserstuhl: Programm, Vernissagen, Rückblicke und der Turm als Ausstellungsraum. Schlicht gebaut, damit sie über sechs Monate schnell nachgeführt werden kann." },
+      { name: "ornament.cloud, Fassung Gamma", von: "eigene Seite", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg",   // ohne den Film von November: er zeigt noch die alten Bereiche
+        bildAlt: "Gamma: die Seite als farbiges Band im dunklen Raum, mit den Bereichen Websites, Vermittlung, Kuration, Werkzeuge, Theorie und Werke",
+        text: "Das ganze Angebot als Raum: sechs Bereiche auf einem Band, durch das man scrollt, auf Wunsch auch flach zum Lesen. Sie zeigt, wie weit sich eine Website von der üblichen Form entfernen kann." },
       // Spektralmenü seit 22. November 2026 (Christian: «Ich möchte dass du die seite als referenzseite für webdesign auf ornament.cloud verlinkst»),
       // zuoberst seit demselben Tag («Kannst du die referenz zuoberst platzieren?»)
       { name: "Spektralmenü", von: "Einstiegsseite mit Prisma", jahr: "2026", url: "/references/webdesign/colorpicker/", adresse: "ornament.cloud/references/webdesign/colorpicker", bild: "b/bilder/schau/spektralmenue.jpg",
@@ -213,14 +221,6 @@ export const ANGEBOTE = [
       { name: "Prints", von: "Einstiegsseite für Prints", jahr: "2026", url: "/references/webdesign/prints/", adresse: "ornament.cloud/references/webdesign/prints", bild: "b/bilder/schau/prints.jpg",
         bildAlt: "Prints: ein Druckbogen mit einem Frauenkopf im Vierfarbenraster aus Punkten in Gelb, Magenta, Cyan und Schwarz, mit Schnittmarken, Passerkreuzen und Farbkontrollstreifen",
         text: "Eine Einstiegsseite für Prints: Das erste Motiv entsteht als Vierfarbenraster, Platte um Platte. Darunter acht Motive, jedes mit Lupe und Ansicht an der Wand." },
-      // Supervisionen und Das Dritte Rad seit 13. November 2026 (Christian: «nimm zu den website referenzen noch dazu: Das Dritte Rad (Website als
-      // Anwendung) und die Supervisionen Website (www.oberer-turm.ch)»); das Bild von Supervisionen ist sein Bildschirmfoto vom selben Tag.
-      { name: "Supervisionen", von: "Website einer Ausstellung", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen-web.jpg", mass: [1158, 742],
-        bildAlt: "Website der Ausstellung «Supervisionen»: gelbes Kopfband mit dem Titel und «Werkdialog», darunter die Einladung zu einer Vernissage mit dem Bild einer liegenden Figur",
-        text: "Die Website zur Ausstellung im Oberen Turm Kaiserstuhl: Programm, Vernissagen, Rückblicke und der Turm als Ausstellungsraum. Schlicht gebaut, damit sie über sechs Monate schnell nachgeführt werden kann." },
-      { name: "Principesse", von: "für Katharina Strickler", jahr: "2026", url: "https://principesse.ch/", adresse: "principesse.ch", bild: "b/bilder/schau/principesse.jpg", film: "b/bilder/schau/principesse.mp4",
-        bildAlt: "Principesse im Film: drei gezeichnete Prinzessinnen mit Kronen und ein Hund mit Krone schweben als Figuren im Raum vor einem Nachthimmel mit Mond und Sternen",
-        text: "Ein One-Pager, der mit einem kleinen Film beginnt: Die Principessa löst sich aus ihrem gezeichneten Bild, springt heraus und fliegt beim Scrollen durch die Seite. Am Ende eine Bestellkarte mit Auswahl und Vorschau." },
       { name: "Das Dritte Rad", von: "Website als Anwendung", jahr: "2026", url: "/beta/drittes-rad/?sprache=de", adresse: "ornament.cloud/beta/drittes-rad", bild: "b/bilder/schau/drittes-rad.jpg", film: "b/bilder/schau/drittes-rad.mp4",
         bildAlt: "Das Dritte Rad im Film: das Zeichen des Rads baut sich langsam auf, ein Farbenkreis dreht über die ganze Fläche, dann erscheint die Anwendung mit den drei Ringen",
         text: "Eine Website, die man bedient statt liest: Drei Ringe drehen gegeneinander, jede Drehung zieht einen Zettel, eine Begegnung und eine Gestaltungsübung. Läuft im Browser, ohne Installation." },
