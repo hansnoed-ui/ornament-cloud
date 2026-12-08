@@ -25,6 +25,14 @@ kein dritter Haltepunkt, sondern das Ergebnis; Korrekturen daran kommen danach.
 - Bestehender Text: **wörtlich** aus der Datei lesen, nie abtippen, nie glätten. Kürzen nur als gekennzeichneter Auszug.
 - Neuer Text: nach `begriffsarbeit`. Christians Sätze, fremde Quellen und Claudes Vorschläge sichtbar getrennt. Nie «seine Theorie»
   oder «meine Theorie» schreiben (Christian, 8. Dezember 2026: es gibt keine eigene Theorie, wohl aber eine ornament-basierte Theorieentwicklung).
+- **Lesetexte der Theorie** (eingespielt im Projekt «Kunst Theorie», Übergabe vom 8. Dezember 2026; Christian am 7.12.: «äusserst gelungen»).
+  Sie sind die Hauptquelle der Reels. Bestehende stehen in `alpha/theorie/theorie.js` (gilt vor allen Markdown-Fassungen); neue folgen dem Bauplan:
+  - Begriff, Umkehrung, Vorgeschichte mit Namen und Werken, These zur Gegenwart. 220 bis 280 Wörter, kurze sprechbare Sätze.
+  - 3 bis 4 Positionen je Text, darunter Künstlerinnen und Denkerinnen; die Leserin weiblich denken. Dazu fünf Sätze, die allein stehen können.
+  - Für die Leserin geschrieben, nicht an Christian gerichtet. Quellen, Belege und Literatur vollständig intern führen, im Text und im Reel nicht zeigen.
+  - Herkunft der Sätze höchstens als Fundort notieren, nicht nachfragen, wer was zuerst gesagt hat («es geht um die Kunst»).
+  - Jahreszahlen und Werkangaben vor dem Sprechen prüfen oder als ungeprüft melden: ein gesprochener Fehler lässt sich nicht still korrigieren.
+  - Neue Lesetexte kommen erst mit Christians OK auf die Probeseite; wer Deutsch dort ändert, zieht EN, ZH und IT nach (`tests/theorie-*.test.mjs`).
 - Zusammen mit dem Text die **Sprechfassung** vorlegen: Sätze dort geteilt, wo eine Pause hingehört; Namen und schwierige Wörter
   mit der Schreibweise aus `stimme/aussprache.json` (ornament-studio); fremdsprachige Stellen als `[en: …]`.
 - Dazu in einem Satz die Bildidee. Dann auf «Text ok» warten.
