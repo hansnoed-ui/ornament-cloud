@@ -932,6 +932,12 @@ body.ef-modal { overflow: hidden; }
 .a-bild { margin: 0; max-width: 440px; }
 .a-bild a { display: block; }
 .a-bild img { display: block; width: 100%; height: auto; }
+/* das Signet als Band statt eines Werks (8. Dezember 2026) */
+.a-signet { max-width: 380px; justify-self: end; width: 100%; }
+.signet-band { display: block; width: 100%; height: auto; color: var(--tinte); }
+.signet-band .faeden { fill: none; stroke: currentColor; stroke-width: 0.9; stroke-linejoin: round; }
+.signet-band .punkt { fill: var(--faden); }
+@media (max-width: 699px) { .a-signet { max-width: 260px; justify-self: start; } }
 .a-bild figcaption { margin-top: 10px; font-size: 0.88rem; color: var(--grau); }
 .a-teil { padding: 0 0 clamp(64px, 10vw, 128px); }
 .a-klein { font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; padding-bottom: 18px; }
