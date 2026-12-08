@@ -368,12 +368,14 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
     schreibe(pfad, html);
   }
 
+  // makesOffer nennt seit 8. Dezember 2026 nur die drei Leistungen vorn (SEO nach dem Umbau); Fotografie und Produkte haben weiter ihre Seiten.
   function personLd() {
     return { "@context": "https://schema.org", "@type": "Person", name: SEITE.person.name, url: `${BASIS}${B}ueber/`, email: `mailto:${SEITE.person.mail}`,
       ...(SEITE.person.telefon ? { telephone: SEITE.person.telefon.replace(/\s+/g, "") } : {}), ...(SEITE.person.instagram ? { sameAs: [`https://www.instagram.com/${SEITE.person.instagram.replace(/^@/, "")}/`] } : {}),
       address: { "@type": "PostalAddress", streetAddress: SEITE.person.strasse, postalCode: "5466", addressLocality: "Kaiserstuhl", addressRegion: "AG", addressCountry: "CH" },
+      ...(SEITE.person.instagram ? { sameAs: [`https://www.instagram.com/${SEITE.person.instagram}/`] } : {}),   // sameAs seit 8. Dezember 2026 (Instagram auf der Seite)
       jobTitle: T.person.jobTitle, knowsAbout: T.person.knowsAbout,
-      alumniOf: [{ "@type": "CollegeOrUniversity", name: "Universität Zürich" }, { "@type": "CollegeOrUniversity", name: "Fachhochschule für Soziale Arbeit St. Gallen" }, { "@type": "EducationalOrganization", name: "iac Zürich" }], makesOffer: ANGEBOTE.map((a) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: a.name, url: `${BASIS}${B}angebot/${a.slug}/` } })) };
+      alumniOf: [{ "@type": "CollegeOrUniversity", name: "Universität Zürich" }, { "@type": "CollegeOrUniversity", name: "Fachhochschule für Soziale Arbeit St. Gallen" }, { "@type": "EducationalOrganization", name: "iac Zürich" }], makesOffer: ANGEBOTE.filter((a) => ["webdesign", "vermittlung", "kuration"].includes(a.slug)).map((a) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: a.name, url: `${BASIS}${B}angebot/${a.slug}/` } })) };
   }
 
   function beitrag(e) {
