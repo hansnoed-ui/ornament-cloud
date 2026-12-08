@@ -18,15 +18,17 @@
   --takt: 8px;
   color-scheme: light dark;
 }
-/* Dunkel ist der Standard, unabhängig vom Gerät (27. Oktober 2026); data-theme="light" auf <html> holt Papier und Tinte hell zurück. */
+/* Dunkel ist der Standard, unabhängig vom Gerät (27. Oktober 2026); data-theme="light" auf <html> holt Papier und Tinte hell zurück.
+   Seit 8. Dezember 2026 Nachtblau statt Schwarz (Christian: «wären eine helle und eine dunkle Farbe nicht auch toll statt schwarz/weiss als hintergrund?»,
+   dann «Ich würde richtung nachtblau gehen, die helle farbe ist noch unsicher»). Kontrast Schrift 14:1, Grau 7:1, Faden 8,8:1. Dieselben Werte in src/b/tafeln.mjs. */
 :root:not([data-theme="light"]) {
-  --papier: #000000;
-  --tinte: #ffffff;
-  --grau: #9a9a9a;
-  --linie: #4a4a4a;   /* 8.12.2026: heller, Karten und Linien waren auf Schwarz kaum zu sehen */
-  --flaeche: #1c1c1c;
-  --faden: #8fb0ff;
-  --faden-hell: rgba(143, 176, 255, 0.22);
+  --papier: #121b30;
+  --tinte: #eeeae2;
+  --grau: #a7abb5;
+  --linie: #323d58;
+  --flaeche: #1b2640;
+  --faden: #9fb8ff;
+  --faden-hell: rgba(159, 184, 255, 0.22);
   --lab: #ffa3d1;
   color-scheme: dark;
 }

@@ -188,7 +188,7 @@ test("b/apps: die Bilder der sieben Apps sind gezeichnete Tafeln (tools/b-app-bi
       const s = lies(datei);
       assert.equal(s, svg(a.slug, dunkel), `${datei} ist der aktuelle Stand des Werkzeugs (sonst: node tools/b-app-bilder.mjs)`);
       assert.match(s, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 1200 1200" width="1200" height="1200">/);
-      assert.ok(s.includes(`<rect width="1200" height="1200" fill="${dunkel ? "#000000" : "#ffffff"}"/>`), `${datei}: ${dunkel ? "Tinte auf Schwarz" : "Tinte auf Papier"}`);
+      assert.ok(s.includes(`<rect width="1200" height="1200" fill="${dunkel ? "#121b30" : "#ffffff"}"/>`), `${datei}: ${dunkel ? "Tinte auf Nachtblau (seit 8. Dezember 2026, vorher Schwarz)" : "Tinte auf Papier"}`);
       assert.ok(s.length < 60 * 1024, `${datei} unter 60 KB`);
       assert.ok(!/<script|<image|href=/.test(s), `${datei}: nur Zeichnung`);
     }

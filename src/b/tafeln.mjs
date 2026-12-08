@@ -27,7 +27,7 @@ const dreh = (grad) => `transform="rotate(${f(grad)} ${M} ${M})"`;
 
 /** Farben je Modus: Tinte, Papier, Grau, Linie, Faden (die Blaupause), Faden hell */
 export const farben = (dunkel) => dunkel
-  ? { papier: "#000000", tinte: "#ffffff", grau: "#9a9a9a", linie: "#2e2e2e", faden: "#8fb0ff", fadenHell: "rgba(143,176,255,0.22)" }
+  ? { papier: "#121b30", tinte: "#eeeae2", grau: "#a7abb5", linie: "#323d58", faden: "#9fb8ff", fadenHell: "rgba(159,184,255,0.22)" }   // Nachtblau seit 8.12.2026, wie src/b/b.css
   : { papier: "#ffffff", tinte: "#000000", grau: "#6f6f6f", linie: "#dadada", faden: "#1d3fd6", fadenHell: "rgba(29,63,214,0.16)" };
 
 /* ---------- ORNA: zwei Ringe zu je zwanzig Feldern drehen gegeneinander; wo sie stehen bleiben, die Begegnung in der Blaupause ---------- */
