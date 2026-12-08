@@ -41,7 +41,7 @@ export const DIALOG = {
 // Schlaufe, 1080 × 1350); hier 720 × 900 ohne Ton (b/bilder/schau/animations.mp4 und .jpg, mit ffmpeg aus dem Original, crf 28). Die Seite «Animations»
 // selbst bleibt ohne Beispielbilder (Wunsch vom 4. November 2026); der Film steht nur hier.
 export const ZEIGEN_FILM = { slug: "animations", name: "Animations", kurz: "Ein Bild, 24 Effekte, bis zu drei Ebenen. Am Mischpult entsteht daraus eine Animation wie diese: eine Mischung, zwölf Sekunden als Schlaufe.",
-  ziel: "/animations/", weiter: "Zum Mischpult", film: "b/bilder/schau/animations.mp4", bild: "b/bilder/schau/animations.jpg", mass: [720, 900],
+  ziel: "/animations/", weiter: "Öffnen", film: "b/bilder/schau/animations.mp4", bild: "b/bilder/schau/animations.jpg", mass: [720, 900],
   bildAlt: "Animations: eine helle, faserige Gestalt aus feinen Linien mit farbigen Rändern, die sich auf schwarzem Grund langsam windet" };
 // «Denken» (13. November 2026, Christian: den Zettelkasten «ins Atelier … eventuell sogar in Zusammenhang mit dem Facebook-Hypertext»; Vorschlag von
 // Claude: ein Block «Denken» zuoberst im Atelier mit beiden, Zettel aus dem Hauptmenü, auf der Startseite ein kurzer Abschnitt statt des Felds; «so bauen»).
@@ -57,14 +57,14 @@ export const WERKZEUGE = [
   { slug: "composer", name: "Composer", kurz: "Spuren erzeugen, schneiden und mischen: Synthesizer, Perkussion, Naturklänge und eigene Plugins.",
     ziel: "/alpha/composer/", neuesFenster: true, bild: "b/bilder/schau/composer.jpg", bildAlt: "ORNAMENT COMPOSER: Leiste mit Tempo und Schlaufe, darunter die Felder zum Erzeugen von Spuren", weiter: "Öffnen" },
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Zeit, Form und Farbe drehen gegeneinander. Jede Drehung zieht einen Zettel, eine Begegnung und eine Übung.",
-    ziel: "/beta/drittes-rad/?sprache=de", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: drei Ringe auf gelbem Grund, aussen Zeichen, in der Mitte ein Farbrad", weiter: "Drehen" },
+    ziel: "/beta/drittes-rad/?sprache=de", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: drei Ringe auf gelbem Grund, aussen Zeichen, in der Mitte ein Farbrad", weiter: "Öffnen" },
   // Das Lab gehört dazu (8. Dezember 2026, Christian: «dass das Lab auch noch dazu gehört»); die Lab-Seiten selbst bleiben noindex
-  { slug: "lab", name: "ORNAMENT LAB", kurz: "Ein Bild wird Material, Operationen verändern es, der Verlauf bleibt erhalten.",
+  { slug: "lab", name: "Ornament Lab", kurz: "Ein Bild wird Material, Operationen verändern es, der Verlauf bleibt erhalten.",
     ziel: "/beta/lab/", neuesFenster: true, bild: "beta/lab/og-lab.jpg", mass: [1200, 630], ganz: true, bildAlt: "ORNAMENT LAB: fünf Fassungen eines gemalten Gesichts auf rotem Grund, darunter der Satz «Ein Bild wird Material.»", weiter: "Öffnen" },
 ];
 // Die Theorie der Kunst (Probeseite alpha/theorie/, vier Sprachen) als Stück auf der Seite «Theorie»
 export const THEORIE = { slug: "theorie", name: "Theorie der Kunst", kurz: "Ein Kerntext, neun Bereiche und 57 verknüpfte Zettel, als Ornament in der Mitte. Probeseite: Sie wächst und verändert sich.",
-  ziel: "/alpha/theorie/", neuesFenster: true, bild: "alpha/theorie/og-theorie.png", mass: [1200, 630], ganz: true, bildAlt: "Theorie der Kunst: links Titel und Hauptthese, rechts der Körper der Theorie aus feinen Linien", weiter: "Zur Theorie der Kunst" };
+  ziel: "/alpha/theorie/", neuesFenster: true, bild: "alpha/theorie/og-theorie.png", mass: [1200, 630], ganz: true, bildAlt: "Theorie der Kunst: links Titel und Leitsatz, rechts der Körper der Theorie aus feinen Linien", weiter: "Zur Theorie der Kunst" };
 export const ZEIGEN = [
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Zeit, Form und Farbe drehen gegeneinander. Jede Drehung zieht einen Zettel, eine Begegnung aus ORNA und eine Übung aus OMNA COLOR.",
     ziel: "/beta/drittes-rad/?sprache=de", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: drei Ringe auf gelbem Grund, aussen Zeichen, in der Mitte ein Farbrad", weiter: "Drehen" },

@@ -519,7 +519,8 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
   }
 
   /* ---------- Theorie (seit 8. Dezember 2026, Entscheid von Christian: Menüpunkt «Theorie», der Zettelkasten darunter): die Theorie der Kunst (Probeseite
-     alpha/theorie/, bis zur Durchsicht noindex), Zettelkasten und Hypertext. Es heisst nie «eigene Theorie» (Christian: «es gibt keine ‹eigene Theorie›»). ---------- */
+     alpha/theorie/, bis zur Durchsicht noindex) und der Zettelkasten, in einer Liste ohne Zwischentitel; der Hypertext steht nur noch im Atelier
+     (Christian, 8. Dezember 2026: «den hypertext würde ich hier wieder raus. den zwischentitel scheints nicht zu brauchen»). Es heisst nie «eigene Theorie» (Christian: «es gibt keine ‹eigene Theorie›»). ---------- */
   if (T.theorie) {
     const body = `
 <section class="stueck-kopf"><div class="spalte">
@@ -528,11 +529,7 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
 <section class="abschnitt" aria-labelledby="kern-titel"><div class="spalte">
   <div class="abschnitt-kopf"><h2 id="kern-titel">${zeichen("zettel")}${esc(T.theorie.kern)}</h2></div>
   <figure class="start-these"><blockquote><p>${esc(T.start.these)}</p></blockquote><figcaption>${esc(T.start.theseQuelle)}</figcaption></figure>
-  <div class="schau eins">${schauStueck(THEORIE)}</div>
-</div></section>
-<section class="abschnitt" aria-labelledby="material-titel"><div class="spalte">
-  <div class="abschnitt-kopf"><h2 id="material-titel">${esc(T.theorie.material)}</h2><p>${esc(T.theorie.materialText)}</p></div>
-  <div class="schau">${DENKEN.map(schauStueck).join("")}</div>
+  <div class="schau">${[THEORIE, DENKEN.find((d) => d.slug === "zettelkasten")].map(schauStueck).join("")}</div>
 </div></section>
 <section class="spalte">${teilen({ pfad: "theorie/", titel: T.theorie.teilenTitel, text: T.theorie.teilenText })}</section>`;
     veroeffentliche({ pfad: "theorie/", aktiv: "theorie/", titel: T.theorie.seitenTitel, beschreibung: T.theorie.beschreibung, body, bildAlt: T.theorie.bildAlt, module: ["tafeln-leben.js"] });
@@ -642,9 +639,7 @@ ${faeden(faedenListe)}`;
 <section class="abschnitt"><div class="spalte">
   <div class="schau werkzeuge">${[{ ...ZEIGEN_FILM, film: null, neuesFenster: true, ganz: true }, ...WERKZEUGE].map(schauStueck).join("")}</div>
 </div></section>
-<section class="abschnitt" aria-labelledby="weitere-titel"><div class="spalte">
-  <div class="abschnitt-kopf"><h2 id="weitere-titel">${zeichen("spielen")}${esc(T.apps.weitere)}</h2><p>${esc(T.apps.weitereText)}</p></div>
-</div></section>
+<!-- kein Zwischentitel «Weitere Apps» mehr (Christian, 8. Dezember 2026: «das mit den apps scheint ein unnötiger zwischentitel») -->
 ${gruppen.map((g) => `<section class="abschnitt" aria-labelledby="g-${g.replace(/\W+/g, "-")}"><div class="spalte">
   <div class="abschnitt-kopf"><h3 id="g-${g.replace(/\W+/g, "-")}">${esc(g)}</h2></div>
   <div class="reihe zeilen">${APPS.filter((a) => a.gattung === g).map(appKachel).join("")}</div>
