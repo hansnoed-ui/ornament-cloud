@@ -60,10 +60,9 @@ test("alle vier Fassungen verweisen aufeinander, auch Khipu und Stein", () => {
   for (const z of ["\.\.\/", "\.\.\/en\/", "\.\.\/zh\/"]) assert.match(it, new RegExp(`data-ziel="${z}"`));
   const v = (h) => h.match(/theorie\.js\?v=(\d+)/)[1]; for (const h of seiten) assert.equal(v(h), v(it), "gleiche Versionsmarke für theorie.js");
   const c = (h) => h.match(/theorie\.css\?v=(\d+)/)[1]; for (const h of seiten) assert.equal(c(h), c(it));
-  for (const teil of ["khipu", "stein"]) {
+  for (const teil of ["khipu"]) {   // «In Stein» ist seit 8. Dezember 2026 herausgenommen (Christian: «ganz herausnehmen»)
     for (const d of ["", "en/", "zh/"]) assert.match(lies(`alpha/theorie/${d}${teil}/index.html`), new RegExp(`href="(\\.\\./)+it/${teil}/" hreflang="it"`), `${d}${teil}: Link auf IT`);
     assert.match(lies(`alpha/theorie/it/${teil}/index.html`), /<html lang="it">/);
   }
-  assert.match(lies("alpha/theorie/stein/stein.js"), /SAETZE_IT/);
   assert.match(lies("alpha/theorie/khipu/khipu.js"), /THEORIE_IT/);
 });

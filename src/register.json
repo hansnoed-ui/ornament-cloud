@@ -250,15 +250,6 @@
    "kurz": "Englische Fassung des Khipu (6.12.2026), im englischen Menü der Theorie verlinkt; öffnet die englischen Zettel."
   },
   {
-   "id": "theorie-en-stein",
-   "name": "Theorie der Kunst · In Stein (englisch)",
-   "tuer": "spielen-denken",
-   "art": "Versuch",
-   "status": "direktlink",
-   "adresse": "alpha/theorie/en/stein/",
-   "kurz": "Englische Fassung von «In Stein» (6.12.2026): dieselben sieben Sätze als Gravur, übersetzt."
-  },
-  {
    "id": "theorie-zh",
    "name": "Theorie der Kunst (Probeseite, chinesisch)",
    "tuer": "spielen-denken",
@@ -277,15 +268,6 @@
    "kurz": "Chinesische Fassung des Khipu (7.12.2026), im chinesischen Menü der Theorie verlinkt; öffnet die chinesischen Zettel."
   },
   {
-   "id": "theorie-zh-stein",
-   "name": "Theorie der Kunst · In Stein (chinesisch)",
-   "tuer": "spielen-denken",
-   "art": "Versuch",
-   "status": "direktlink",
-   "adresse": "alpha/theorie/zh/stein/",
-   "kurz": "Chinesische Fassung von «In Stein» (7.12.2026): dieselben sieben Sätze als Gravur, übersetzt."
-  },
-  {
    "id": "theorie-it",
    "name": "Theorie der Kunst (Probeseite, italienisch)",
    "tuer": "spielen-denken",
@@ -302,24 +284,6 @@
    "status": "verlinkt",
    "adresse": "alpha/theorie/it/khipu/",
    "kurz": "Italienische Fassung des Khipu (7.12.2026), im italienischen Menü der Theorie verlinkt; öffnet die italienischen Zettel."
-  },
-  {
-   "id": "theorie-it-stein",
-   "name": "Theorie der Kunst · In Stein (italienisch)",
-   "tuer": "spielen-denken",
-   "art": "Versuch",
-   "status": "direktlink",
-   "adresse": "alpha/theorie/it/stein/",
-   "kurz": "Italienische Fassung von «In Stein» (7.12.2026): dieselben sieben Sätze als Gravur, übersetzt."
-  },
-  {
-   "id": "theorie-stein",
-   "name": "Theorie der Kunst · In Stein",
-   "tuer": "spielen-denken",
-   "art": "Versuch",
-   "status": "direktlink",
-   "adresse": "alpha/theorie/stein/",
-   "kurz": "Versuch (28.11.2026): ein Satz der Theorie als Gravur in Marmor, nur im Streiflicht lesbar; das Licht folgt dem Finger."
   },
   {
    "id": "theorie-khipu",
