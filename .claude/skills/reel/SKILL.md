@@ -39,8 +39,17 @@ kein dritter Haltepunkt, sondern das Ergebnis; Korrekturen daran kommen danach.
 
 ## 2. Stimme (Haltepunkt 2)
 
-Die Stimme lässt sich seit 8. Dezember 2026 **direkt in der Cloud-Sitzung** rechnen, ohne Workflow, ohne Runpod, ohne Kosten
-(rund 5 Minuten für 45 Sekunden Ton auf vier Kernen). Voraussetzung: das private Repository `hansnoed-ui/ornament-studio` ist am Thread.
+**Zuerst `stimme/UEBERSICHT.md` im privaten Repository `hansnoed-ui/ornament-studio` lesen** (Christians Übersicht vom 8. Dezember 2026:
+Grundsätze, Aufbau, Textregeln, bewährte Schreibweisen, Rezept der Reels mit Musik). Sie gilt vor diesem Abschnitt, wo beide abweichen.
+
+**Standard: Workflow «Stimme» auf Runpod.** So klingen alle bisherigen Reels (mit ergänzten Höhen, beste von drei Fassungen, Standard-Mix).
+Ein Text von 60 bis 90 Sekunden kostet 1 bis 3 Rappen. Felder `id` (jedes Mal neu), `text`, `stil` (`g` für Theorie-Texte), `sprache`, `hoehen`.
+Aufträge nacheinander schicken, nie zwei wartende. Kann die Sitzung den Workflow nicht selbst auslösen, startet Christian ihn
+(ornament.cloud/alpha/voice/ oder Actions → Stimme → Run workflow); Text und Felder fertig vorlegen.
+
+**Ausweg und für Proben: in der Cloud-Sitzung rechnen** (seit 8. Dezember 2026 geprüft, ohne Workflow, rund 5 Minuten für 45 Sekunden Ton
+auf vier Kernen). Ohne ergänzte Höhen, der Klang weicht darum leicht von den Reels ab: für Aussprache-Proben und Entwürfe gut, für die
+fertige Tonspur nur, wenn Christian es so will. Vorlagen und Aufnahmen verlassen dabei die Sitzung nicht und gehen an keinen fremden Dienst.
 
 ```
 python3 -m venv /tmp/st/va
@@ -49,17 +58,23 @@ python3 -m venv /tmp/st/va
 HF_HUB_DISABLE_XET=1 /tmp/st/va/bin/python <ornament-studio>/stimme/sprechen.py --text-datei text.txt --stil g --aus /tmp/st/aus
 ```
 
-`text.txt`: erste Zeile der Titel, Leerzeile, dann der Text. Ergebnis `stimme.wav` und `stimme.mp3`, schon im Standard-Mix.
+`text.txt`: erste Zeile der Titel, Leerzeile, dann der Text. Ergebnis `stimme.wav` und `stimme.mp3` im Standard-Mix.
 
-- **Prüfen, bevor Christian hört:** mit faster-whisper abschreiben und mit dem Text vergleichen (fehlende Satzenden, verschluckte
-  Wörter). Den Ton als Array übergeben (`librosa.load(datei, sr=16000)`), der Dateipfad scheitert an der av-Bibliothek. Whisper ist
-  kein Richter für Namen: Es ergänzt sie aus dem Zusammenhang.
-- **Unsichere Sätze** (Abschrift weicht ab, neuer Name, Fremdwort) einzeln in zwei, drei Fassungen sprechen und alle vorlegen:
-  «Satz 4, Fassung a, b, c». Christian wählt nach Gehör. Das ist der Teil, den ihm niemand abnimmt.
-- **Vorlegen:** MP3 als Anhang (Dateien aus `/mnt/project-files` kann er am Handy nicht laden), dazu der Text zum Mitlesen.
-- **Korrekturen** im Wortlaut festhalten und in `aussprache.json` nachtragen (PR in ornament-studio), damit sie beim nächsten Reel gelten.
-- Die Aufnahme kommt **nie** in dieses öffentliche Repository. Ablage: `/mnt/project-files/studio/stimme/proben/<name>/`.
-- Läuft die Stimme in der Sitzung nicht (Netz, Speicher): der bisherige Weg über den Workflow «Stimme» gilt weiter (`stimme`, `ornament-video`).
+- **Prüfen, bevor Christian hört:** mit faster-whisper abschreiben und mit dem Text vergleichen. Den Ton als Array übergeben
+  (`librosa.load(datei, sr=16000)`). Whisper ist kein Richter für Namen und überhört Stottern am Namensanfang.
+- **Unsichere Stellen als Probe:** ein kurzer Auftrag mit nummerierten Varianten («Eins. … Zwei. …»). Christian antwortet mit der Nummer
+  («ukeles 5»). Gewähltes ins Lexikon (`aussprache.json`, PR in ornament-studio) oder in den Sprechtext, dann neu sprechen.
+- Einzelne Fehler gehen auch ohne Neusprechen: ein Stück aus der Probe einsetzen (Pegel angleichen, 5 ms Blenden) oder eine Lücke kürzen.
+- Seine Zeitangaben («10_ 0:26 Name komisch») meinen meist den Reel: 4 s Musik vorneweg, Pausen gestreckt.
+- **Vorlegen:** MP3 als Karte im Chat, dazu der Text zum Mitlesen. Die Aufnahme kommt **nie** in dieses öffentliche Repository.
+
+### Musik und Social-Fassung («indien»)
+
+Aus der trockenen Stimme wird der Reel-Ton in vier Schritten (Zahlen in `stimme/UEBERSICHT.md`): Pausen strecken, tiefe Fläche in D,
+Mischung mit dem Teppich «indien» (Stimme 4 s verzögert, gesamt −14 LUFS), daraus die Social-Fassung (Seiten −5 dB, Tiefpass 15 kHz,
+True Peak −2 dB, 44,1 kHz). **Stand 8. Dezember 2026: Die Skripte dafür und der Teppich liegen erst im Arbeitsordner der Sitzung
+«SAM 3D Objects», nicht im Repository.** Solange `stimme/reel/` in ornament-studio fehlt, kann ein neuer Thread diesen Schritt nicht
+gleich klingend nachbauen: dann die trockene Stimme liefern und sagen, dass die Musik in jener Sitzung dazukommt. Nicht nach Gehör nachmischen.
 
 ### Eingespielt (Sitzung «SAM 3D Objects», Lesetexte-Reels 10 bis 15, Dezember 2026) – so beibehalten
 
@@ -72,8 +87,7 @@ HF_HUB_DISABLE_XET=1 /tmp/st/va/bin/python <ornament-studio>/stimme/sprechen.py 
 - **Korrekturen** gibt er als Nummer, Sprache, Zeit: «12_es 0:40 …». Dann nur diese Satzgruppe neu sprechen, MP3, WAV und
   Social-Fassung ersetzen und sagen, bei welcher Sekunde er nachhören soll («hör um 1:07 nach»).
 - Englische Wörter im deutschen Text englisch setzen (`[en: Grapefruit]`), nicht eindeutschen.
-- Die Werkzeuge und Dateien dieser Serie liegen bisher nur in jener Sitzung (`theorie/lesetexte-2/reels/`). Solange sie nicht im
-  Repository ornament-studio stehen, für eine laufende Serie in jener Sitzung weiterarbeiten statt sie hier nachzubauen.
+- Für den Upload im Schnittprogramm immer die WAV nehmen, nie MP3, und mit hoher Tonqualität exportieren.
 
 Während Christian hört, schon am Bild arbeiten: Die Satzzeiten stehen fest, sobald die Aufnahme steht; ändert er einen Satz, ändern sich nur dessen Zeiten.
 
@@ -108,6 +122,7 @@ Werkzeug aufnehmen (`alpha/deleuze/`, Animations, Composer; nur lesen, nie ände
 
 ## Was nie geschieht
 
-- Kein Schritt, der Geld kostet (Runpod, Workflow-Läufe in Serie), ohne OK.
+- Keine Serie von Läufen und kein gemieteter Pod ohne OK; ein einzelner Stimm-Lauf für ein bestelltes Reel (Rappen) gehört zum Auftrag.
+- Vorlagen und Aufnahmen an keinen fremden Dienst, auch nicht zum Anhören (kein Gemini o. ä.).
 - Keine Stimmvorlagen, keine Aufnahmen in dieses Repository.
 - Kein Text von Claude unter Christians Namen: was von Claude ist, heisst «Vorschlag», bis er es übernimmt.

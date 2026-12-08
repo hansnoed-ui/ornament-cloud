@@ -18,6 +18,9 @@ der Skill `ornament-video`.
 - Seit 8. Dezember 2026 geht es auch **direkt in der Cloud-Sitzung** (ohne Workflow, ohne Kosten, rund 5 Minuten für 45 Sekunden Ton):
   Einrichtung und Befehl im Skill `reel`, Abschnitt «Stimme». Die Aufnahme bleibt auch dann ausserhalb dieses Repositorys.
 
+**Zuerst lesen:** `stimme/UEBERSICHT.md` im privaten Repository ornament-studio (Christians Übersicht vom 8. Dezember 2026). Sie
+enthält auch die bewährten Schreibweisen und geht diesem Skill vor, wo beide abweichen.
+
 ## Text vorbereiten
 
 1. **Sprechweise:** `b` lebhaft, `g` ruhig (enger an der Vorlage, der Titel hängt am ersten Satz). Bei neuen Texten fragen.
@@ -32,6 +35,10 @@ der Skill `ornament-video`.
    Wort lieber in die Ausspracheliste, allein bringt es das Modell aus dem Tritt.
 5. **Ganze Texte in anderer Sprache:** Feld `sprache` (`en`, `fr`, `es`, `it`, `zh`), der Text schon übersetzt. Die
    Ausspracheliste gilt nur für Deutsch.
+   - Ein Doppelpunkt macht keine Pause: vor Zitaten und Aufzählungen einen Punkt oder Gedankenstrich setzen.
+   - Gleiche Wortfolge zweimal («Was bleibt, bleibt») klingt wie Stottern: nur im Sprechtext umformulieren («Was bleibt, das bleibt»).
+   - `Künstler:in` wird als «Künstler-in» mit kurzer Stockung gesprochen (Christians Wahl). Jahreszahlen im Englischen selbst ausschreiben.
+   - Ganze Namen als `[en: …]` markieren, nie ein einzelnes kurzes Wort. Den Text der Website dafür nie ändern.
 6. **Länge:** höchstens 5000 Zeichen je Auftrag. «Höhen ergänzen» läuft nur bis 150 s Stimme.
 
 ## Klang
