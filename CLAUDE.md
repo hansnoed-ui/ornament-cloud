@@ -121,6 +121,8 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
   `tests/composer-pruefstand/basis.json`; Exit 1 bei Verschlechterung, Bericht in `pruefstand/bericht.md`. Gewollte Änderungen mit
   `--basis-schreiben` festhalten. `--gemini` hört zusätzlich mit `gemini-4-hydrogen` (nur Hinweise, kein Beleg). Browser auf `de-CH`,
   sonst übersetzt die App die Meldungen. «Knackser» zählt auch harte Einsätze von Instrumenten: in der Basis stehen sie als bekannt.
+  Seit 8.12.2026 läuft er auch auf GitHub (`.github/workflows/composer-pruefstand.yml`): von selbst bei jedem PR, der `alpha/composer/`, den Prüfstand oder
+  die Basis berührt. Dort den Check «Prüfstand» abwarten statt in der Sitzung zehn Minuten zu rechnen; der Bericht steht in der Zusammenfassung des Laufs.
 - Composer ist viersprachig (21.11.2026, `alpha/composer/sprache.js`): der Code schreibt deutsch, die Anzeige übersetzt aus
   `sprache-texte.js`. Neue sichtbare Texte dort mit EN/ES/FR nachtragen, sonst bleiben sie deutsch (`tests/composer-sprache.test.mjs`).
 - Fotos aus der Dateiwahl in den Deleuze-Operatoren nur über `alpha/deleuze/gemeinsam/fotos.js` lesen (21.11.2026): `createImageBitmap`

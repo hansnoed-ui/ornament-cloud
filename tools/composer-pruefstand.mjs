@@ -8,6 +8,8 @@
 //   … --spuren                                                                auch jede Spur einzeln (über «Exportieren»): harte Schnitte einer Spur
 //   … --gemini                                                                zusätzlich gemini-4-hydrogen hören lassen (Hinweise, ungeprüft)
 //   … --ziel ordner                                                           WAV, Projekte und bericht.md dorthin (sonst ./pruefstand/)
+//   PRUEFSTAND_RECHENZEIT=hinweis …                                            längere Rechenzeit nur melden, nicht als Verschlechterung zählen (anderer Rechner,
+//                                                                             so im Workflow .github/workflows/composer-pruefstand.yml)
 //
 // Gemessen (Mischung): Lautheit (LUFS), wahrer Spitzenwert, Lautheitsumfang, Bänder, Knackser (Sprünge zwischen Abtastwerten gegen
 // die Umgebung), Abrisse (Klang fällt ohne Ausblenden in die Stille), Clipping (Abtastwerte an der Grenze), Löcher (Stille ≥ 50 ms mitten im Track). Aus dem Projekt: Spuren, Dropouts und
@@ -179,7 +181,7 @@ export function vergleichen(neu, alt) {
     const n = neueZeiten(e.abrisse, a.abrisse, 0.02); if (n.length) schlechter.push(`${name}: ${n.length} neue Abrisse: ${zeiten(n)}`);
     if (e.knackser > a.knackser * 1.2 + 3) anders.push(`${name}: Knackser ${a.knackser} → ${e.knackser}`);
   }
-  if (alt.modus === neu.modus && alt.rechenzeit && neu.rechenzeit > alt.rechenzeit * 1.5 && neu.rechenzeit - alt.rechenzeit > 5) schlechter.push(`Rechenzeit ${alt.rechenzeit} → ${neu.rechenzeit} s (mehr Last)`);
+  if (alt.modus === neu.modus && alt.rechenzeit && neu.rechenzeit > alt.rechenzeit * 1.5 && neu.rechenzeit - alt.rechenzeit > 5) (process.env.PRUEFSTAND_RECHENZEIT === "hinweis" ? anders : schlechter).push(`Rechenzeit ${alt.rechenzeit} → ${neu.rechenzeit} s (mehr Last)`);
   return { schlechter, anders };
 }
 
