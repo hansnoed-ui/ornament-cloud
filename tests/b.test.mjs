@@ -102,13 +102,14 @@ test("b/zettel: alle 49, Titel, Leitsatz und Text wörtlich wie src/data/zu-sein
   for (const z of zettel) assert.ok(uebersicht.includes(`<span class="kurz">${esc(z.bottom_line)}</span>`), `Übersicht: Leitsatz ${z.number}`);
 });
 
-test("b/: die Startseite ohne Dialog und ohne Feld (seit 8. Dezember 2026 fünf Abschnitte); Zettelkasten und Hypertext stehen unter «Theorie» und im Atelier unter «Denken»", () => {
+test("b/: die Startseite ohne Dialog und ohne Feld (seit 8. Dezember 2026 fünf Abschnitte); der Zettelkasten steht unter «Theorie», Zettelkasten und Hypertext im Atelier unter «Denken»", () => {
   const html = lies("b/index.html");
   assert.ok(!html.includes('name="mit"') && !html.includes('class="dialog'), "kein Dialog mehr auf der Startseite");
   assert.ok(!html.includes('id="zettel-daten"') && !html.includes('data-n="1"'), "kein Feld auf der Startseite");
   for (const [datei, B, alpha] of [["b/theorie/index.html", "/", "/alpha/theorie/"], ["b/en/theorie/index.html", "/en/", "/alpha/theorie/en/"]]) {
     const t = lies(datei);
-    assert.ok(t.includes(`class="schau-stueck" href="${alpha}"`) && t.includes(`href="${B}zettel/"`) && t.includes('href="/alpha/kunst/"'), `${datei}: Theorie der Kunst, Zettelkasten, Hypertext`);
+    assert.ok(t.includes(`class="schau-stueck" href="${alpha}"`) && t.includes(`href="${B}zettel/"`), `${datei}: Theorie der Kunst und Zettelkasten`);
+    assert.ok(!t.includes('href="/alpha/kunst/"') && !t.includes('id="material-titel"'), `${datei}: ohne Hypertext und ohne Zwischentitel (Christian, 8. Dezember 2026)`);
     assert.ok(!/eigene[nr]? Theorie|meine Theorie|my theory|own theory/i.test(t), `${datei}: nie «eigene Theorie» (Christian, 8. Dezember 2026)`);
   }
   const atelier = lies("b/atelier/index.html");

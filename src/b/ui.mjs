@@ -73,9 +73,9 @@ export const UI = {
     },
     theorie: {
       titel: "Theorie", small: "Eine Theorie der Kunst, die beim Ornament ansetzt. Dazu die Quellen, aus denen sie entsteht. Nichts davon ist abgeschlossen.",
-      seitenTitel: "Theorie – Theorie der Kunst, Zettelkasten, Hypertext", beschreibung: "Theorie der Kunst vom Ornament aus: ein Kerntext mit neun Bereichen, ein Zettelkasten mit 49 Zetteln und ein Hypertext aus 2725 Beiträgen.", bildAlt: "Theorie",
-      kern: "Theorie der Kunst", material: "Zettelkasten und Hypertext", materialText: "Woraus die Theorie entsteht: 49 Zettel in sieben Zyklen und 2725 Beiträge aus dreizehn Jahren.",
-      teilenTitel: "Theorie – ornament.cloud", teilenText: "Theorie der Kunst, Zettelkasten, Hypertext.",
+      seitenTitel: "Theorie – Theorie der Kunst und Zettelkasten", beschreibung: "Theorie der Kunst vom Ornament aus: ein Kerntext mit neun Bereichen und ein Zettelkasten mit 49 Zetteln.", bildAlt: "Theorie",
+      kern: "Theorie der Kunst",
+      teilenTitel: "Theorie – ornament.cloud", teilenText: "Theorie der Kunst und Zettelkasten.",
     },
     atelier: {
       titel: "Atelier", small: "Wo gearbeitet wird: Werkzeuge im Bau, Proben und andere Fassungen dieser Website. Nicht alles ist fertig, manches verändert sich von Tag zu Tag.",
@@ -232,9 +232,9 @@ export const UI = {
     },
     theorie: {
       titel: "Theory", small: "A theory of art that starts with the ornament. Plus the sources it comes from. None of it is finished.",
-      seitenTitel: "Theory – Theory of Art, Zettelkasten, hypertext", beschreibung: "A theory of art starting from the ornament: a core text with nine areas, a Zettelkasten of 49 notes and a hypertext of 2725 posts.", bildAlt: "Theory",
-      kern: "Theory of Art", material: "Zettelkasten and hypertext", materialText: "Where the theory comes from: 49 notes in seven cycles and 2725 posts from thirteen years.",
-      teilenTitel: "Theory – ornament.cloud", teilenText: "Theory of Art, Zettelkasten, hypertext.",
+      seitenTitel: "Theory – Theory of Art and Zettelkasten", beschreibung: "A theory of art starting from the ornament: a core text with nine areas and a Zettelkasten of 49 notes.", bildAlt: "Theory",
+      kern: "Theory of Art",
+      teilenTitel: "Theory – ornament.cloud", teilenText: "Theory of Art and Zettelkasten.",
     },
     atelier: {
       titel: "Studio", small: "Where the work happens: tools under construction, trials and other versions of this website. Not everything is finished, some of it changes from day to day.",
