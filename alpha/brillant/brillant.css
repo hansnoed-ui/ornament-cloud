@@ -159,6 +159,9 @@ body { font: 500 15px/1.4 'Brillant Display', system-ui, sans-serif; -webkit-fon
   /* 8.12.2026 (Christian, Bildschirmfoto: das Foto von Supervisionen deckte den Text links zu): im Raster stretcht die Zeile auf die Höhe des Texts,
      mit aspect-ratio rechnete der Browser daraus eine grössere Breite als die Spalte. Hier füllt das Bild die Spalte, die Höhe gibt der Text. */
   .v-buehne { border-radius: 22px 6px 6px 22px; aspect-ratio: auto; min-height: 300px; }
+  /* Bildschirmbilder ganz zeigen, Fotos füllen (8.12.2026, Christian: Spektralmenü links angeschnitten; brillant.js setzt --rand) */
+  .v-bild { background: var(--rand, #07060f); }
+  .v-bild:not(.foto) > img, .v-bild:not(.foto) > video { object-fit: contain; }
   .v-buehne::after { background: linear-gradient(to right, rgba(0,0,0,0) 70%, rgba(10, 9, 24, 0.5)), radial-gradient(130% 90% at 50% 50%, rgba(0,0,0,0) 60%, rgba(5, 4, 14, 0.4)); }
   .v-text { padding: 36px 36px 30px 46px; justify-content: center; }
   .v-name { font-size: clamp(32px, 3.4vw, 48px); }
