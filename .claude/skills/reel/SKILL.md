@@ -70,11 +70,18 @@ HF_HUB_DISABLE_XET=1 /tmp/st/va/bin/python <ornament-studio>/stimme/sprechen.py 
 
 ### Musik und Social-Fassung («indien»)
 
-Aus der trockenen Stimme wird der Reel-Ton in vier Schritten (Zahlen in `stimme/UEBERSICHT.md`): Pausen strecken, tiefe Fläche in D,
-Mischung mit dem Teppich «indien» (Stimme 4 s verzögert, gesamt −14 LUFS), daraus die Social-Fassung (Seiten −5 dB, Tiefpass 15 kHz,
-True Peak −2 dB, 44,1 kHz). **Stand 8. Dezember 2026: Die Skripte dafür und der Teppich liegen erst im Arbeitsordner der Sitzung
-«SAM 3D Objects», nicht im Repository.** Solange `stimme/reel/` in ornament-studio fehlt, kann ein neuer Thread diesen Schritt nicht
-gleich klingend nachbauen: dann die trockene Stimme liefern und sagen, dass die Musik in jener Sitzung dazukommt. Nicht nach Gehör nachmischen.
+Die Werkzeuge liegen seit 8. Dezember 2026 in ornament-studio unter `stimme/reel/` (dort `README.md` lesen), am Reel zu Text 15
+bitgleich mit den ausgelieferten Dateien geprüft. Aus der fertigen `stimme.wav`:
+
+```
+<ornament-studio>/stimme/reel/reel.sh stimme.wav NN_de_Titel_reel.mp3            # zum Anhören
+<ornament-studio>/stimme/reel/reel.sh stimme.wav NN_de_Titel_reel.wav            # zum Schneiden (48 kHz, 24 bit)
+<ornament-studio>/stimme/reel/sozial.sh NN_de_Titel_reel.wav NN_de_Titel_reel_sozial.wav   # für Facebook und X, Tonspur des Videos
+```
+
+Braucht ffmpeg und python3 mit numpy, scipy, soundfile. Die Skripte strecken die Pausen, legen die tiefe Fläche in D und den Teppich
+«indien» darunter (Stimme 4 s verzögert, −14 LUFS). Nichts an der Mischung ändern und nichts nach Gehör nachmischen: Die vierte Fassung
+ist Christians Wahl. Fehlt der Ordner (Zweig noch nicht in `main`), den Zweig `stimme-reel` nehmen.
 
 ### Eingespielt (Sitzung «SAM 3D Objects», Lesetexte-Reels 10 bis 15, Dezember 2026) – so beibehalten
 
