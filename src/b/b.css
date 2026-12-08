@@ -967,7 +967,7 @@ body.ef-modal { overflow: hidden; }
 .pp { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 10%; background: var(--flaeche); }
 .pp img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 .a-schluss { padding-bottom: clamp(48px, 7vw, 88px); }
-.a-schluss-raster { display: grid; gap: 24px; align-items: end; padding-top: 40px; border-top: 1px solid var(--linie); }
+.a-schluss-raster { display: grid; gap: 24px; align-items: start; padding-top: 40px; border-top: 1px solid var(--linie); }
 @media (min-width: 700px) { .a-schluss-raster { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; } }
 .a-schluss h2 { font-weight: 500; font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -0.035em; line-height: 1; }
 .a-schluss .knopfreihe { margin: 0; }
@@ -1026,3 +1026,21 @@ body[data-bereich] main > :first-child .titel small { font-size: clamp(1.1rem, 1
 @media (max-width: 760px) {
   .schau-stueck:has(.zeichen-feld), .schau.werkzeuge .schau-stueck:has(.zeichen-feld) { grid-template-columns: 72px minmax(0, 1fr); }
 }
+
+/* ---------- Kontakt (8. Dezember 2026, Christian: «Denkst du "Gespräch vereinbaren" soll so prominent sein (ist ja erst ein mail)», Wort «Kontakt»):
+   im Einstieg kein gefüllter Knopf mehr, sondern eine ruhige Zeile mit der Pfeillinie aus den Listen; sie führt zum Schluss der Seite, wo Mail, Telefon und
+   Instagram als Zeilen stehen («Bei kontakt füge ich dann auch noch Telefon und insta dazu»). ---------- */
+.a-kontakt { margin-top: 32px; }
+.a-kontakt a { display: inline-flex; align-items: center; gap: 18px; padding: 10px 0; color: var(--tinte); text-decoration: none; font-size: clamp(1.1rem, 1.7vw, 1.3rem); transition: color 0.25s; }
+.a-kontakt .pfeillinie { position: relative; display: block; width: clamp(64px, 9vw, 112px); height: 1px; background: currentColor; }
+.a-kontakt .pfeillinie::after { content: ""; position: absolute; right: 0; top: -5px; width: 10px; height: 10px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+.a-kontakt a:hover, .a-kontakt a:focus-visible { color: var(--faden); }
+.a-kanaele { list-style: none; margin: 0; padding: 0; }
+.a-kanaele li:first-child a { padding-top: 6px; }
+.a-kanaele li { border-bottom: 1px solid var(--linie); }
+.a-kanaele a { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; color: var(--tinte); text-decoration: none; transition: color 0.25s; }
+.a-kanaele .art { color: var(--grau); font-size: 0.92rem; }
+.a-kanaele .wert { font-size: clamp(1.05rem, 1.5vw, 1.2rem); overflow-wrap: anywhere; }
+.a-kanaele a:hover, .a-kanaele a:focus-visible { color: var(--faden); }
+.a-kontakt-liste > .weiter { display: inline-block; margin-top: 18px; color: var(--faden); text-decoration: none; font-size: 0.95rem; }
+.a-kontakt-liste > .weiter:hover { text-decoration: underline; text-underline-offset: 0.2em; }

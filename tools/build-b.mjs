@@ -44,7 +44,7 @@ const HAUPT = ["angebot/", "theorie/", "apps/", "werke/"];   // seit 8. Dezember
 // Fäden, Dialog und Sitemap. Wer die Adresse kennt, erreicht sie; ein Passwortschutz wäre ein eigener Schritt auf dem Webspace.
 // Wieder öffentlich: RASTER_OEFFENTLICH = true.
 const RASTER_OEFFENTLICH = false;
-const V = 77;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
+const V = 78;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
 const BASIS = "https://ornament.cloud";
 // Dateipfad im Repo → Adresse der Seite (seit 16. November 2026 liegt der Neubau an der Wurzel, die Dateien bleiben unter b/): «b/zettel/» → «zettel/»
 const zuAdresse = (pfad) => String(pfad).replace(/^b\//, "");
@@ -370,6 +370,7 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
 
   function personLd() {
     return { "@context": "https://schema.org", "@type": "Person", name: SEITE.person.name, url: `${BASIS}${B}ueber/`, email: `mailto:${SEITE.person.mail}`,
+      ...(SEITE.person.telefon ? { telephone: SEITE.person.telefon.replace(/\s+/g, "") } : {}), ...(SEITE.person.instagram ? { sameAs: [`https://www.instagram.com/${SEITE.person.instagram.replace(/^@/, "")}/`] } : {}),
       address: { "@type": "PostalAddress", streetAddress: SEITE.person.strasse, postalCode: "5466", addressLocality: "Kaiserstuhl", addressRegion: "AG", addressCountry: "CH" },
       jobTitle: T.person.jobTitle, knowsAbout: T.person.knowsAbout,
       alumniOf: [{ "@type": "CollegeOrUniversity", name: "Universität Zürich" }, { "@type": "CollegeOrUniversity", name: "Fachhochschule für Soziale Arbeit St. Gallen" }, { "@type": "EducationalOrganization", name: "iac Zürich" }], makesOffer: ANGEBOTE.map((a) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: a.name, url: `${BASIS}${B}angebot/${a.slug}/` } })) };
@@ -442,12 +443,20 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
       ? echteWerke.slice(0, 4).map((w) => `<a class="pp" href="${B}werke/${w.slug}/"><img src="/art/bilder/${w.slug}-1-800.webp" alt="${attr(w.bilder[0].alt)}" loading="lazy" width="600" height="800"></a>`)
       : PRINTS.filter((f) => f !== held).slice(0, 4).map((f) => { const [b, h] = fotoMass[f.slug], k = 400 / Math.max(b, h); return `<a class="pp" href="${B}werke/" title="${attr(f.titel[sprache])}"><img src="${bild(f.slug)}" alt="${attr(f.alt[sprache])}" loading="lazy" width="${Math.round(b * k)}" height="${Math.round(h * k)}"></a>`; });
     const werkzeugNamen = [{ name: ZEIGEN_FILM.name, ziel: ZEIGEN_FILM.ziel }, ...WERKZEUGE];
+    // Kontakt (8. Dezember 2026, Christian: «Denkst du "Gespräch vereinbaren" soll so prominent sein (ist ja erst ein mail)», Wort «Kontakt»; «Bei kontakt füge ich
+    // dann auch noch Telefon und insta dazu»): oben eine ruhige Zeile mit Pfeillinie, die hierher führt; hier jeder Weg als Zeile. Leere Felder in SEITE.person erscheinen nicht.
+    const { mail, telefon, instagram } = SEITE.person, insta = (instagram || "").replace(/^@/, "");
+    const kanaele = [
+      { art: T.start.kanaele.mail, wert: mail, href: `mailto:${mail}` },
+      telefon && { art: T.start.kanaele.telefon, wert: telefon, href: `tel:${telefon.replace(/[^+0-9]/g, "")}` },
+      insta && { art: T.start.kanaele.instagram, wert: `@${insta}`, href: `https://www.instagram.com/${insta}/`, extern: true },
+    ].filter(Boolean);
     const body = `
 <section class="a-held" aria-labelledby="einstieg-titel">
   <div class="spalte a-held-raster">
     <div class="a-held-text">
       <h1 class="a-titel" id="einstieg-titel">${esc(SEITE.titel)}</h1>
-      <p class="knopfreihe"><a class="knopf voll" href="mailto:${SEITE.person.mail}">${esc(T.start.gespraech)}</a></p>
+      <p class="a-kontakt"><a href="#kontakt">${esc(T.start.kontakt)}<span class="pfeillinie" aria-hidden="true"></span></a></p>
     </div>
     ${SIGNET_TAFEL.replace('class="tafel-lebt signet-tafel"', 'class="tafel-lebt signet-tafel a-bild a-signet"')}
   </div>
@@ -470,8 +479,11 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
 
 <section class="a-teil a-schluss" id="kontakt" aria-labelledby="kontakt-titel">
   <div class="spalte a-schluss-raster">
-    <h2 id="kontakt-titel">${esc(T.start.mailGenuegt)}</h2>
-    <p class="knopfreihe"><a class="knopf voll" href="mailto:${SEITE.person.mail}">${esc(T.start.schreiben)}</a><a class="knopf still" href="${B}ueber/">${esc(T.start.ueberPerson)}</a></p>
+    <h2 id="kontakt-titel">${esc(T.start.kontakt)}</h2>
+    <div class="a-kontakt-liste">
+      <ul class="a-kanaele">${kanaele.map((k) => `<li><a href="${attr(k.href)}"${k.extern ? ' target="_blank" rel="noopener"' : ""}><span class="art">${esc(k.art)}</span><span class="wert">${esc(k.wert)}</span></a></li>`).join("")}</ul>
+      <a class="weiter" href="${B}ueber/">${esc(T.start.ueberPerson)}</a>
+    </div>
   </div>
 </section>`;
     veroeffentliche({ pfad: "", titel: "ornament.cloud", beschreibung: SEITE.beschreibung, body, module: ["tafeln-leben.js"], jsonld: [personLd()], bildAlt: T.start.bildAlt });
