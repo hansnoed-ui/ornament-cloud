@@ -53,6 +53,20 @@ HF_HUB_DISABLE_XET=1 /tmp/st/va/bin/python <ornament-studio>/stimme/sprechen.py 
 - Die Aufnahme kommt **nie** in dieses öffentliche Repository. Ablage: `/mnt/project-files/studio/stimme/proben/<name>/`.
 - Läuft die Stimme in der Sitzung nicht (Netz, Speicher): der bisherige Weg über den Workflow «Stimme» gilt weiter (`stimme`, `ornament-video`).
 
+### Eingespielt (Sitzung «SAM 3D Objects», Lesetexte-Reels 10 bis 15, Dezember 2026) – so beibehalten
+
+- **Drei Dateien je Reel:** MP3 zum Anhören (als Karte im Chat), WAV für den Upload, und eine **Social-Fassung** der WAV
+  (`…_reel_sozial.wav`), die er für Facebook und X nimmt. WAVs erst auf Zuruf schicken («15 als wav»).
+- **Namen:** `<Nummer>_<Sprache>_<Titel-mit-Bindestrichen>_reel.wav`, z. B. `14_en_Never-the-same-present_reel.wav`.
+- **Sprachen:** Deutsch zuerst, dann auf Wunsch Englisch, Italienisch, Spanisch, je mit dem übersetzten Text als Datei dazu.
+  Sagt er nur «11 wav», ist die zuletzt besprochene Sprache gemeint; die Annahme in einem Satz nennen.
+- **Hörkontrolle** läuft von selbst: Satzgruppen, deren Abschrift abweicht, neu sprechen, bevor er etwas hört.
+- **Korrekturen** gibt er als Nummer, Sprache, Zeit: «12_es 0:40 …». Dann nur diese Satzgruppe neu sprechen, MP3, WAV und
+  Social-Fassung ersetzen und sagen, bei welcher Sekunde er nachhören soll («hör um 1:07 nach»).
+- Englische Wörter im deutschen Text englisch setzen (`[en: Grapefruit]`), nicht eindeutschen.
+- Die Werkzeuge und Dateien dieser Serie liegen bisher nur in jener Sitzung (`theorie/lesetexte-2/reels/`). Solange sie nicht im
+  Repository ornament-studio stehen, für eine laufende Serie in jener Sitzung weiterarbeiten statt sie hier nachzubauen.
+
 Während Christian hört, schon am Bild arbeiten: Die Satzzeiten stehen fest, sobald die Aufnahme steht; ändert er einen Satz, ändern sich nur dessen Zeiten.
 
 ## 3. Bild
