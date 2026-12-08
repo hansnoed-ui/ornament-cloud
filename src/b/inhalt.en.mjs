@@ -9,10 +9,10 @@ export const SEITE = {
   name: "ornament.cloud",
   adresse: "https://ornament.cloud/en/",
   claim: "Observation is an occasion for change in reality.",
-  titel: "Theory you can touch.",
-  lead: "Web design, education, curating, photography and products by Christian Strickler. Plus a Zettelkasten, apps, images and music.",
+  titel: "Web design, education, curating.",
+  lead: "Christian Strickler designs websites, works in art education and curates exhibitions. Alongside: tools, works and a theory of art.",
   claimAlt: "Theory you can touch.",
-  beschreibung: "Theory you can touch: photography, music, seven apps and 49 notes by Christian Strickler. Plus web design, education, curating, photography and products.",
+  beschreibung: "Christian Strickler: web design, art education and curating between Zurich, Basel and Aarau. Plus a theory of art, tools in the browser and works.",
   person: { name: "Christian Strickler", ort: "between Zurich, Basel and Aarau", strasse: "Rheingasse 8b", plz: "CH-5466 Kaiserstuhl", mail: "hansnoed@gmail.com" },
   sprache: "en",
 };
@@ -36,6 +36,17 @@ export const DENKEN = [
   { slug: "zettelkasten", name: "Zettelkasten", kurz: "49 notes in seven cycles: operation, art, society, artificial communication. Each with a lead sentence, a text and four references; threads show who names the same people.", ziel: "zettel/", bild: "b/bilder/schau/zettelkasten.jpg", bildAlt: "The Zettelkasten: title and introduction, below it the field of the 49 notes with their names", weiter: "To the Zettelkasten" },
   { slug: "kunst-hypertext", name: "Hypertext", kurz: "2725 Facebook posts from 2013 to 2026 on art, communication, perception, psyche and society. Linked by keywords; up to four posts can be montaged into a new one, together with a note and an ORNA encounter. In German.", ziel: "/alpha/kunst/", neuesFenster: true, bild: "b/bilder/schau/kunst.jpg", bildAlt: "The hypertext: posts with topics and years on the left, the title and most frequent keywords in the centre, the local graph on the right", weiter: "To the hypertext" },
 ];
+// The tools on the start page (8 December 2026): Animations as a film (ZEIGEN_FILM), these three as stills.
+export const WERKZEUGE = [
+  { slug: "deleuze-start", name: "The Deleuzian Scheme", kurz: "Eight concepts of Deleuze as procedures: a crystal whose facets show your own image through one concept each.",
+    ziel: "/alpha/deleuze/start/", neuesFenster: true, bild: "b/bilder/schau/deleuze.jpg", bildAlt: "The Deleuzian Scheme: an octagon of eight image facets on the left, the eight concepts in large type on the right", weiter: "Open" },
+  { slug: "composer", name: "Composer", kurz: "Generate, cut and mix tracks: synthesizers, percussion, nature sounds and custom plugins.",
+    ziel: "/alpha/composer/", neuesFenster: true, bild: "b/bilder/schau/composer.jpg", bildAlt: "ORNAMENT COMPOSER: a bar with tempo and loop, below it the fields for generating tracks", weiter: "Open" },
+  { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Time, form and colour turn against each other. Each spin draws a note, an encounter and an exercise.",
+    ziel: "/beta/drittes-rad/?sprache=en", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: three rings on a yellow ground, signs on the outside, a colour wheel in the middle", weiter: "Spin" },
+];
+export const THEORIE = { slug: "theorie", name: "Theory of Art", kurz: "A core text, nine areas and 57 linked notes, with an ornament at the centre. A trial page: it grows and changes.",
+  ziel: "/alpha/theorie/en/", neuesFenster: true, bild: "alpha/theorie/og-theorie-en.png", mass: [1200, 630], bildAlt: "Theory of Art: title and main thesis on the left, the body of the theory in fine lines on the right", weiter: "To the Theory of Art" };
 export const ZEIGEN = [
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Time, form and colour turn against each other. Each spin draws a note, an encounter from ORNA and an exercise from OMNA COLOR. In German and English.",
     ziel: "/beta/drittes-rad/?sprache=en", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: three rings on a yellow ground, signs on the outside, a colour wheel in the middle", weiter: "Spin" },

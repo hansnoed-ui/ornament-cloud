@@ -102,6 +102,15 @@
    "atelier": true
   },
   {
+   "id": "theorie-uebersicht",
+   "name": "Theorie",
+   "tuer": "spielen-denken",
+   "art": "Übersicht",
+   "status": "oeffentlich",
+   "adresse": "b/theorie/",
+   "kurz": "Menüpunkt «Theorie» seit 8.12.2026: Hauptthese, Weg zur Theorie der Kunst (Probeseite), Zettelkasten und Hypertext."
+  },
+  {
    "id": "kunst-hypertext",
    "name": "Hypertext",
    "tuer": "spielen-denken",

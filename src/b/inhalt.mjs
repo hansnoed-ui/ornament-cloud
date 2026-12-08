@@ -12,10 +12,13 @@ export const SEITE = {
   // Seit 13. November 2026 «Künstler zuerst» (Entscheid von Christian): der Einstieg beginnt wieder mit «Theorie, die man anfassen kann.» und drei Türen
   // (Hören und Sehen, Spielen und Denken, Beauftragen); die vier Leistungen stehen als eigener Abschnitt «Beauftragen» weiter unten.
   // Vom 20. Oktober bis 13. November 2026: titel «Gestalten, vermitteln, kuratieren.», die vier Leistungen zuoberst.
-  titel: "Theorie, die man anfassen kann.",
-  lead: "Webdesign, Vermittlung, Kuration, Fotografie und Produkte von Christian Strickler. Dazu ein Zettelkasten, Apps, Bilder und Musik.",
+  // Seit 8. Dezember 2026 «auf den Punkt» (Christian: «zentral für mein Angebot: Webdesign, Vermittlung, Kuration»; die Startseite gehe «immer noch zu sehr
+  // um alles oder nichts»): der Titel nennt die drei Leistungen, die Startseite hat fünf Abschnitte (Leistungen, Theorie, Werkzeuge, Werke, Kontakt).
+  // Kein «eigene Theorie», und die Vermittlung wird nicht aus der Theorie abgeleitet (Christian am selben Tag).
+  titel: "Webdesign, Vermittlung, Kuration.",
+  lead: "Christian Strickler gestaltet Websites, vermittelt Kunst und kuratiert Ausstellungen. Daneben entstehen Werkzeuge, Werke und eine Theorie der Kunst.",
   claimAlt: "Theorie, die man anfassen kann.",
-  beschreibung: "Theorie, die man anfassen kann: Fotografie, Musik, sieben Apps und 49 Zettel von Christian Strickler. Dazu Webdesign, Vermittlung, Kuration und Produkte.",
+  beschreibung: "Christian Strickler: Webdesign, Kunstvermittlung und Kuration zwischen Zürich, Basel und Aarau. Dazu eine Theorie der Kunst, Werkzeuge im Browser und Werke.",
   person: { name: "Christian Strickler", ort: "zwischen Zürich, Basel und Aarau", strasse: "Rheingasse 8b", plz: "CH-5466 Kaiserstuhl", mail: "hansnoed@gmail.com" },
   sprache: "de-CH",
 };
@@ -46,6 +49,19 @@ export const DENKEN = [
   { slug: "zettelkasten", name: "Zettelkasten", kurz: "49 Zettel in sieben Zyklen: Operation, Kunst, Gesellschaft, künstliche Kommunikation. Jeder mit Leitsatz, Text und vier Verweisen; Fäden zeigen, wer dieselben Personen nennt.", ziel: "zettel/", bild: "b/bilder/schau/zettelkasten.jpg", bildAlt: "Der Zettelkasten: Titel und Einleitung, darunter das Feld der 49 Zettel mit ihren Namen", weiter: "Zum Zettelkasten" },
   { slug: "kunst-hypertext", name: "Hypertext", kurz: "2725 Beiträge aus Facebook, 2013 bis 2026, zu Kunst, Kommunikation, Wahrnehmung, Psyche und Gesellschaft. Verknüpft über Schlagwörter; bis zu vier Beiträge lassen sich zu einem neuen montieren, dazu ein Zettel und eine ORNA-Begegnung.", ziel: "/alpha/kunst/", neuesFenster: true, bild: "b/bilder/schau/kunst.jpg", bildAlt: "Der Hypertext: links Beiträge mit Themen und Jahren, in der Mitte der Titel und die häufigsten Schlagwörter, rechts der lokale Graph", weiter: "Zum Hypertext" },
 ];
+// Die Werkzeuge (8. Dezember 2026, Christian: «von den Anwendungen finde ich die Animations, The Deleuzian Scheme, den Composer, das Dritte Rad … sehr wichtig
+// (in der Präsentation und zum Weiterentwickeln)»): Animations steht als Film davor (ZEIGEN_FILM), diese drei als Standbilder (tools/b-schaubilder.mjs).
+export const WERKZEUGE = [
+  { slug: "deleuze-start", name: "The Deleuzian Scheme", kurz: "Acht Begriffe von Deleuze als Verfahren: ein Kristall, dessen Facetten das eigene Bild durch je einen Begriff zeigen.",
+    ziel: "/alpha/deleuze/start/", neuesFenster: true, bild: "b/bilder/schau/deleuze.jpg", bildAlt: "The Deleuzian Scheme: links ein Achteck aus acht Bildfacetten, rechts die acht Begriffe in grosser Schrift", weiter: "Öffnen" },
+  { slug: "composer", name: "Composer", kurz: "Spuren erzeugen, schneiden und mischen: Synthesizer, Perkussion, Naturklänge und eigene Plugins.",
+    ziel: "/alpha/composer/", neuesFenster: true, bild: "b/bilder/schau/composer.jpg", bildAlt: "ORNAMENT COMPOSER: Leiste mit Tempo und Schlaufe, darunter die Felder zum Erzeugen von Spuren", weiter: "Öffnen" },
+  { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Zeit, Form und Farbe drehen gegeneinander. Jede Drehung zieht einen Zettel, eine Begegnung und eine Übung.",
+    ziel: "/beta/drittes-rad/?sprache=de", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: drei Ringe auf gelbem Grund, aussen Zeichen, in der Mitte ein Farbrad", weiter: "Drehen" },
+];
+// Die Theorie der Kunst (Probeseite alpha/theorie/, vier Sprachen) als Stück auf der Seite «Theorie»
+export const THEORIE = { slug: "theorie", name: "Theorie der Kunst", kurz: "Ein Kerntext, neun Bereiche und 57 verknüpfte Zettel, als Ornament in der Mitte. Probeseite: Sie wächst und verändert sich.",
+  ziel: "/alpha/theorie/", neuesFenster: true, bild: "alpha/theorie/og-theorie.png", mass: [1200, 630], bildAlt: "Theorie der Kunst: links Titel und Hauptthese, rechts der Körper der Theorie aus feinen Linien", weiter: "Zur Theorie der Kunst" };
 export const ZEIGEN = [
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Zeit, Form und Farbe drehen gegeneinander. Jede Drehung zieht einen Zettel, eine Begegnung aus ORNA und eine Übung aus OMNA COLOR.",
     ziel: "/beta/drittes-rad/?sprache=de", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: drei Ringe auf gelbem Grund, aussen Zeichen, in der Mitte ein Farbrad", weiter: "Drehen" },

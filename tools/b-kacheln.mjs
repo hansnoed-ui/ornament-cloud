@@ -102,8 +102,9 @@ ${serif ? '  body .satz { font-family: "ZH Strich", "Newsreader", "Noto Serif SC
 const W = {
   de: {
     zettel: (s) => `Zettelkasten · ${s.cycle.roman} ${s.cycle.name} · Zettel ${s.number} von 49`, app: "App", raster: "Prüfraster", angebot: "Leistung", fuss: "ornament.cloud/b",
-    start: "Theorie, die man anfassen kann. Fotografie, Musik, sieben Apps, 49 Zettel.",   // seit 13. November 2026 («Künstler zuerst»)
-    apps: ["Sieben Apps im Browser", "Apps", "ORNA, ORMA, OMNA COLOR, PHORMA I bis III, The Fictory."],
+    start: "Webdesign, Vermittlung, Kuration. Dazu Theorie, Werkzeuge und Werke.",   // seit 8. Dezember 2026 (vorher: «Theorie, die man anfassen kann. …»)
+    theorie: ["ornament.cloud", "Theorie", "Theorie der Kunst, Zettelkasten, Hypertext."],
+    apps: ["Im Browser", "Werkzeuge", "Animations, The Deleuzian Scheme, Composer, Das Dritte Rad und sieben Apps."],
     rasterSeite: ["Vier Instrumente", "Prüfraster", "Grundlagenpapiere und Anwendungsprompts zum genaueren Hinsehen."],
     angebotSeite: [", zwischen Zürich, Basel und Aarau", "Angebot", "Webdesign, Vermittlung und Beratung, kuratorische Projekte, Produkte."],
     werke: ["Werke", "Fotografie, Originale und Prints in kleinen Auflagen."],
@@ -116,8 +117,9 @@ const W = {
   },
   en: {
     zettel: (s) => `Zettelkasten · ${s.cycle.roman} ${s.cycle.name} · Note ${s.number} of 49`, app: "App", raster: "Test grid", angebot: "Service", fuss: "ornament.cloud/b/en",
-    start: "Theory you can touch. Photography, music, seven apps, 49 notes.",
-    apps: ["Seven apps in the browser", "Apps", "ORNA, ORMA, OMNA COLOR, PHORMA I to III, The Fictory."],
+    start: "Web design, education, curating. Plus theory, tools and works.",
+    theorie: ["ornament.cloud", "Theory", "Theory of Art, Zettelkasten, hypertext."],
+    apps: ["In the browser", "Tools", "Animations, The Deleuzian Scheme, Composer, Das Dritte Rad and seven apps."],
     rasterSeite: ["Four instruments", "Test grids", "Background papers and application prompts for looking closer."],
     angebotSeite: [", between Zurich, Basel and Aarau", "Services", "Web design, education and consulting, curatorial projects, products."],
     werke: ["Works", "Photography, originals and prints in small editions."],
@@ -223,6 +225,7 @@ function karte(pfad, sprache) {
   const fest = {
     "": { titel: "ornament.cloud", satz: w.start, feld: feldSvg({ hier: 1, nah: nahe(zettel[0]) }) },
     "zettel/": { kicker: kasten.structure, titel: sprache === "zh" ? "卡片盒" : "Zettelkasten", satz: kasten.subtitle, feld: feldSvg() },
+    "theorie/": w.theorie ? { kicker: w.theorie[0], titel: w.theorie[1], satz: w.theorie[2], feld: feldSvg() } : null,
     "apps/": { kicker: w.apps[0], titel: w.apps[1], satz: w.apps[2], feld: feldSvg() },
     "raster/": { kicker: w.rasterSeite[0], titel: w.rasterSeite[1], satz: w.rasterSeite[2], feld: feldSvg() },
     "angebot/": { kicker: SEITE.person.name + w.angebotSeite[0], titel: w.angebotSeite[1], satz: w.angebotSeite[2], feld: feldSvg() },
@@ -273,7 +276,7 @@ let n = 0;
 const gross = [];
 for (const sprache of NUR_ALT ? [] : SPRACHEN.length ? SPRACHEN : ["de", "en"]) {
 const AUS = ausgabe(sprache); mkdirSync(AUS, { recursive: true });
-const liste = JSON.parse(readFileSync(new URL("liste.json", AUS), "utf8")).filter((p) => p.startsWith(filter));
+const liste = JSON.parse(readFileSync(new URL("liste.json", AUS), "utf8")).filter((p) => (p || "start").startsWith(filter));   // «start» rechnet nur die Karte der Startseite (8. Dezember 2026)
 const zettelS = ladeZettel(sprache);
 process.stdout.write(`\n${sprache}: `);
 for (const pfad of liste) {

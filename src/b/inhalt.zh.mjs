@@ -10,10 +10,10 @@ export const SEITE = {
   ...EN.SEITE,
   adresse: "https://ornament.cloud/zh/",
   claim: "观察是现实发生变化的契机。",
-  titel: "可以触摸的理论。",
-  lead: "Christian Strickler 的网页设计、艺术教育、策展、摄影与作品。另有一个卡片盒、应用、图像和音乐。",
+  titel: "网页设计、艺术教育、策展。",
+  lead: "Christian Strickler 设计网站、从事艺术教育并策划展览。此外还有工具、作品和一套艺术理论。",
   claimAlt: "可以触摸的理论。",
-  beschreibung: "可以触摸的理论：Christian Strickler 的摄影、音乐、七个应用和 49 张卡片。另有网页设计、艺术教育、策展、摄影与作品。",
+  beschreibung: "Christian Strickler：位于苏黎世、巴塞尔与阿劳之间的网页设计、艺术教育与策展。另有一套艺术理论、浏览器中的工具和作品。",
   person: { ...EN.SEITE.person, ort: "瑞士，苏黎世、巴塞尔与阿劳之间" },
   sprache: "zh-Hans",
 };
@@ -40,6 +40,13 @@ export const DENKEN = [
     bildAlt: "超文本：左侧是带主题与年份的帖子，中间是标题和最常见的关键词，右侧是局部关系图", weiter: "前往超文本（德语）" },
 ];
 
+export const WERKZEUGE = [
+  { ...EN.WERKZEUGE[0], kurz: "把德勒兹的八个概念当作方法：一颗晶体，每个切面通过一个概念呈现你自己的图像。", bildAlt: "The Deleuzian Scheme：左侧是由八个图像切面组成的八边形，右侧是大字排列的八个概念", weiter: "打开（英语）" },
+  { ...EN.WERKZEUGE[1], kurz: "生成、剪切并混合音轨：合成器、打击乐、自然声音和自制插件。", bildAlt: "ORNAMENT COMPOSER：带速度与循环的工具条，下面是生成音轨的栏目", weiter: "打开（英语）" },
+  { ...EN.WERKZEUGE[2], kurz: "时间、形式与色彩彼此逆向转动。每转一次，抽出一张卡片、一次相遇和一个练习。", bildAlt: "Das Dritte Rad：黄色背景上的三个圆环，外圈是符号，中间是一个色轮", weiter: "转一转" },
+];
+export const THEORIE = { ...EN.THEORIE, name: "艺术理论", kurz: "一篇核心文本、九个领域和 57 张相互连接的卡片，中心是一个装饰。试行页面：它还在生长和变化。", ziel: "/alpha/theorie/zh/", bild: "alpha/theorie/og-theorie-zh.png",
+  bildAlt: "艺术理论：左侧是标题与主命题，右侧是由细线构成的理论之体", weiter: "前往艺术理论" };
 export const ZEIGEN = [
   { ...EN.ZEIGEN[0], kurz: "时间、形式与色彩彼此逆向转动。每转一次，抽出一张卡片、一次来自 ORNA 的相遇和一个来自 OMNA COLOR 的练习。德语与英语。",
     bildAlt: "Das Dritte Rad：黄色背景上的三个圆环，外圈是符号，中间是一个色轮", weiter: "转一转" },

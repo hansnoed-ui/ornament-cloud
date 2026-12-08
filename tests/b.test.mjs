@@ -19,7 +19,7 @@ const meta = (html, name) => html.match(new RegExp(`<meta (?:name|property)="${n
 const pngMass = (buf) => [buf.readUInt32BE(16), buf.readUInt32BE(20)];
 
 test("b/: alle Seiten (seit 13. November 2026 mit «Hören», «Atelier», «Sehen» und der Leistung «Fotografie»), jede mit Titel, Beschreibung, Canonical oder noindex, Open Graph, X-Karte und JSON-LD", () => {
-  assert.equal(seiten.length, 1 + 1 + 49 + 1 + APPS.length + 1 + RASTER.length + 1 + ANGEBOTE.length + 4 + 3);
+  assert.equal(seiten.length, 1 + 1 + 49 + 1 + APPS.length + 1 + RASTER.length + 1 + ANGEBOTE.length + 4 + 3 + 1);   // + Theorie (8. Dezember 2026)
   for (const p of seiten) {
     const html = lies(`b/${p}index.html`);
     assert.match(html, /<html lang="de">/, p);
@@ -102,12 +102,15 @@ test("b/zettel: alle 49, Titel, Leitsatz und Text wörtlich wie src/data/zu-sein
   for (const z of zettel) assert.ok(uebersicht.includes(`<span class="kurz">${esc(z.bottom_line)}</span>`), `Übersicht: Leitsatz ${z.number}`);
 });
 
-test("b/: die Startseite trägt den Dialog; das Feld der 49 Zettel steht seit 13. November 2026 abends nicht mehr dort, sondern im Atelier unter «Denken»", () => {
+test("b/: die Startseite ohne Dialog und ohne Feld (seit 8. Dezember 2026 fünf Abschnitte); Zettelkasten und Hypertext stehen unter «Theorie» und im Atelier unter «Denken»", () => {
   const html = lies("b/index.html");
-  for (const id of ["bild", "frage", "auftrag", "begriff", "gruppe"]) { assert.match(html, new RegExp(`<input type="radio" name="mit" id="mit-${id}">`)); assert.match(html, new RegExp(`class="weg weg-${id}"`)); }
+  assert.ok(!html.includes('name="mit"') && !html.includes('class="dialog'), "kein Dialog mehr auf der Startseite");
   assert.ok(!html.includes('id="zettel-daten"') && !html.includes('data-n="1"'), "kein Feld auf der Startseite");
-  const denken = html.slice(html.indexOf('id="denken"'), html.indexOf('id="dialog-titel"'));
-  assert.ok(denken.includes('href="/zettel/"') && denken.includes('href="/alpha/kunst/"') && denken.includes('href="/atelier/#denken"'), "Denken: Zettelkasten, Hypertext, Atelier");
+  for (const [datei, B, alpha] of [["b/theorie/index.html", "/", "/alpha/theorie/"], ["b/en/theorie/index.html", "/en/", "/alpha/theorie/en/"]]) {
+    const t = lies(datei);
+    assert.ok(t.includes(`class="schau-stueck" href="${alpha}"`) && t.includes(`href="${B}zettel/"`) && t.includes('href="/alpha/kunst/"'), `${datei}: Theorie der Kunst, Zettelkasten, Hypertext`);
+    assert.ok(!/eigene[nr]? Theorie|meine Theorie|my theory|own theory/i.test(t), `${datei}: nie «eigene Theorie» (Christian, 8. Dezember 2026)`);
+  }
   const atelier = lies("b/atelier/index.html");
   assert.ok(atelier.indexOf('id="denken"') > 0 && atelier.indexOf('id="denken"') < atelier.indexOf('class="liste-linien am-ende"'), "im Atelier zuoberst «Denken»");
   for (const B of ["b/", "b/en/"]) assert.ok(!lies(`${B}index.html`).match(/<nav class="hauptnav"[\s\S]*?<\/nav>/)[0].includes("zettel/"), `${B}: «Zettel» nicht mehr im Menü`);
@@ -328,7 +331,9 @@ test("b/en/: jede Seite auch auf Englisch (ohne die Werkstatt), lang=en, hreflan
     // Seit 13. November 2026 («Künstler zuerst», Paket «Schaufenster»): Hören, Zettel, Apps, Raster, Angebot, Über (mit Werke und Zuletzt), Atelier.
     // Animations, Multiverse, Lab, Das 3. Rad und Gamma stehen auf der Seite «Atelier» statt im Menü; «Beta» gibt es im Menü nicht mehr.
     // Seit dem Nachmittag des 13. November 2026: Sehen vor Hören; ohne «Grids» (die Prüfraster sind nicht mehr öffentlich)
-    assert.ok(/<nav class="hauptnav"[^>]*><a href="\/en\/sehen\/"[^>]*>Look<\/a><a href="\/en\/apps\/"[^>]*>Apps<\/a><a href="\/en\/angebot\/"[^>]*>Services<\/a><details class="beta ueber"><summary[^>]*>About<\/summary><span class="beta-liste"><a href="\/en\/ueber\/"[^>]*>About<\/a><a href="\/en\/zuletzt\/"[^>]*>Latest<\/a><\/span><\/details><a href="\/en\/werke\/"[^>]*>Works<\/a><a class="atelier-link" href="\/en\/atelier\/"[^>]*>Studio<\/a><a href="\/en\/hoeren\/"[^>]*>Listen<\/a><\/nav>/.test(html), `${p}: die Navigation auf Englisch unter /b/en/ (Hören am Schluss)`);
+    // Seit 8. Dezember 2026 fünf Punkte: Angebot, Theorie, Werkzeuge, Werke, Über (mit Zuletzt); Hören und Atelier stehen im Fuss
+    assert.ok(/<nav class="hauptnav"[^>]*><a href="\/en\/angebot\/"[^>]*>Services<\/a><a href="\/en\/theorie\/"[^>]*>Theory<\/a><a href="\/en\/apps\/"[^>]*>Tools<\/a><a href="\/en\/werke\/"[^>]*>Works<\/a><details class="beta ueber"><summary[^>]*>About<\/summary><span class="beta-liste"><a href="\/en\/ueber\/"[^>]*>About<\/a><a href="\/en\/zuletzt\/"[^>]*>Latest<\/a><\/span><\/details><\/nav>/.test(html), `${p}: die Navigation auf Englisch unter /b/en/`);
+    assert.ok(/<footer class="fuss">[\s\S]*href="\/en\/hoeren\/">Listen<\/a><a href="\/en\/atelier\/">Studio<\/a>/.test(html), `${p}: Hören und Atelier im Fuss`);
     assert.ok(!/<nav class="hauptnav"[\s\S]*?(animations|multiverse|gamma|beta\/)[\s\S]*?<\/nav>/.test(html.match(/<nav class="hauptnav"[\s\S]*?<\/nav>/)[0]), `${p}: nichts aus dem Atelier im Hauptmenü`);
   }
   // die deutschen Seiten zeigen den Schalter mit d aktiv und verweisen auf /b/en/
@@ -353,25 +358,28 @@ test("b/en/: jede Seite auch auf Englisch (ohne die Werkstatt), lang=en, hreflan
 
 
 // ---------- Schaufenster (13. November 2026, Entscheid von Christian: «Künstler zuerst»; Pakete «Schaufenster» und «Veröffentlichung») ----------
-test("Startseite: drei Türen, dann «Beauftragen» mit allen Leistungen, «Sehen», Zettelkasten, Spielen, Zuletzt, Musik (13. November 2026 abends)", () => {
-  for (const [datei, tueren] of [["b/index.html", ["Beauftragen", "Sehen", "Spielen und Denken"]], ["b/en/index.html", ["Commission", "Look", "Play and think"]]]) {
+test("Startseite: fünf Abschnitte – drei Leistungen, Theorie, Werkzeuge, Werke, Kontakt (8. Dezember 2026, Christian: «zu sehr um alles oder nichts»)", () => {
+  for (const [datei, B, namen] of [["b/index.html", "/", ["Webdesign", "Vermittlung und Beratung", "Kuratorische Projekte"]], ["b/en/index.html", "/en/", null]]) {
     const html = lies(datei);
     const nav = html.match(/<nav class="angebote tueren"[\s\S]*?<\/nav>/)?.[0];
-    assert.ok(nav, `${datei}: die Türen`);
-    assert.deepEqual([...nav.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => m[1]), tueren);
-    assert.deepEqual([...nav.matchAll(/<a class="angebot" href="([^"]+)"/g)].map((m) => m[1]), ["#beauftragen", "#hoeren-sehen", "#spielen-denken"]);
-    for (const id of ["hoeren-sehen", "spielen-denken", "beauftragen"]) assert.ok(html.includes(` id="${id}"`), `${datei}: Ziel #${id}`);
-    const folge = ['class="angebote tueren"', 'id="beauftragen"', 'id="hoeren-sehen"', 'id="spielen-denken"', 'id="spielen-titel"', 'id="zuletzt-titel"', 'id="musik-titel"', 'id="liste-titel"'].map((t) => html.indexOf(t));
+    assert.ok(nav, `${datei}: die drei Leistungen`);
+    if (namen) assert.deepEqual([...nav.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => m[1]), namen);
+    assert.deepEqual([...nav.matchAll(/<a class="angebot" href="([^"]+)"/g)].map((m) => m[1]), ["webdesign", "vermittlung", "kuration"].map((x) => `${B}angebot/${x}/`), `${datei}: nur Webdesign, Vermittlung, Kuration`);
+    const folge = ['class="angebote tueren"', 'id="theorie"', 'id="werkzeuge"', 'id="werke"', 'id="kontakt"'].map((t) => html.indexOf(t));
     assert.ok(folge.every((x, i) => x > 0 && (i === 0 || x > folge[i - 1])), `${datei}: Reihenfolge der Abschnitte`);
-    const beauftragen = html.slice(html.indexOf('id="beauftragen"'), html.indexOf('id="hoeren-sehen"'));
-    assert.equal((beauftragen.match(/<a class="angebot" role="listitem"/g) || []).length, ANGEBOTE.length, `${datei}: vier Leistungen unter «Beauftragen»`);
+    assert.equal((html.match(/<section /g) || []).length, 5, `${datei}: genau fünf Abschnitte`);
+    for (const weg of ["zuletzt-titel", "musik-titel", "spielen-denken", "dialog-titel"]) assert.ok(!html.includes(`id="${weg}"`), `${datei}: ${weg} steht nicht mehr auf der Startseite`);
+    assert.ok(html.includes(`<a class="weiter" href="${B}theorie/">`) && html.includes('<figure class="start-these"><blockquote><p>'), `${datei}: der Satz zum Ornament und der Weg zur Theorie`);
+    assert.ok(!html.includes("different wiederkehren"), `${datei}: nicht mehr die alte Hauptthese (Christian, 8. Dezember 2026)`);
+    assert.ok(!/eigene[nr]? Theorie|meine Theorie|my theory|own theory/i.test(html), `${datei}: nie «eigene Theorie»`);
   }
-  assert.ok(lies("b/index.html").includes("<h1 class=\"titel\" id=\"einstieg-titel\">Theorie, die man anfassen kann."), "der Titel");
+  assert.ok(lies("b/index.html").includes("<h1 class=\"titel\" id=\"einstieg-titel\">Webdesign, Vermittlung, Kuration."), "der Titel");
 });
 
-test("Hören: jede öffentliche Veröffentlichung (listen/<slug>/ep.json mit \"oeffentlich\": true) als Platte auf /b/hoeren/ und die neuste auf der Startseite", () => {
+test("Hören: jede öffentliche Veröffentlichung (listen/<slug>/ep.json mit \"oeffentlich\": true) als Platte auf /b/hoeren/; seit 8. Dezember 2026 nicht mehr auf der Startseite (die Musik ist ein eigenes Projekt)", () => {
+  for (const datei of ["b/index.html", "b/en/index.html"]) assert.ok(!lies(datei).includes('class="platte"'), `${datei}: keine Platte auf der Startseite`);
   const ep = JSON.parse(lies("listen/directer/ep.json"));
-  for (const datei of ["b/hoeren/index.html", "b/en/hoeren/index.html", "b/index.html", "b/en/index.html"]) {
+  for (const datei of ["b/hoeren/index.html", "b/en/hoeren/index.html"]) {
     const html = lies(datei), platte = html.match(/<article class="platte" id="directer">[\s\S]*?<\/article>/)?.[0];
     if (ep.oeffentlich !== true) { assert.ok(!platte, `${datei}: keine Platte, solange privat`); continue; }
     assert.ok(platte, `${datei}: die Platte`);
@@ -395,20 +403,20 @@ test("Atelier: die Einträge mit \"atelier\": true aus src/register.json, jeder 
 
 // ---------- Visuelles zuerst (13. November 2026, Christian: «Erst principessa als website referenz und gamma», «Das Dritte Rad und OMNA COLOR scheinen mir
 // gelungene Bereiche zum zeigen. Grundsätzlich würd ich nicht mit der Musik beginnen, visuelles scheint mir zugänglicher») ----------
-test("Schaubilder: auf der Startseite Das Dritte Rad und OMNA COLOR vor der Musik; auf «Webdesign» Principesse und Gamma zum Anschauen; Bilder 1280 × 800 mit Versionsmarke", async () => {
+test("Schaubilder: auf der Startseite der Film aus Animations und drei Werkzeuge als Standbilder (seit 8. Dezember 2026); auf «Webdesign» Principesse und Gamma zum Anschauen; Bilder 1280 × 800 mit Versionsmarke", async () => {
   const { SCHAUBILDER } = await import("../tools/b-schaubilder.mjs");
   for (const b of SCHAUBILDER) {
     const buf = readFileSync(new URL(`b/bilder/schau/${b.name}.jpg`, root));
     assert.ok(buf[0] === 0xff && buf[1] === 0xd8 && buf.length < 250_000, `${b.name}.jpg: JPEG unter 250 KB`);
   }
   for (const [datei, B] of [["b/index.html", "/"], ["b/en/index.html", "/en/"]]) {
-    const html = lies(datei), abschnitt = html.slice(html.indexOf('id="hoeren-sehen"'), html.indexOf('id="spielen-denken"'));
+    const html = lies(datei), abschnitt = html.slice(html.indexOf('id="werkzeuge"'), html.indexOf('id="werke"'));
     const stuecke = [...abschnitt.matchAll(/<a class="schau-stueck" href="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(stuecke, [`/beta/drittes-rad/?sprache=${B === "/" ? "de" : "en"}`, `${B}apps/omna-color/`], `${datei}: zwei Stücke zum Zeigen, das Rad in der Sprache der Seite`);
-    assert.ok(!abschnitt.includes('class="platte"') && html.indexOf('class="platte"') > html.indexOf('id="zuletzt-titel"') && html.indexOf('class="platte"') < html.indexOf('id="liste-titel"'), `${datei}: die Musik steht nicht bei «Sehen», sondern nach «Zuletzt»`);
+    assert.deepEqual(stuecke, ["/alpha/deleuze/start/", "/alpha/composer/", `/beta/drittes-rad/?sprache=${B === "/" ? "de" : "en"}`], `${datei}: The Deleuzian Scheme, Composer, Das Dritte Rad (in der Sprache der Seite)`);
+    assert.equal((html.match(/<video /g) || []).length, 1, `${datei}: eine Bewegung, der eine Film; alles andere Standbilder`);
     // zuoberst der Film aus Animations (von Christian, 13. November 2026): stumm, als Schlaufe, erst geladen, wenn er ins Bild kommt
     const film = abschnitt.match(/<a class="schau-film" href="\/animations\/" target="_blank" rel="noopener">[\s\S]*?<\/a>/)?.[0];
-    assert.ok(film && abschnitt.indexOf('class="schau-film"') < abschnitt.indexOf('class="schau"'), `${datei}: der Film steht zuoberst`);
+    assert.ok(film && abschnitt.indexOf('class="schau-film"') < abschnitt.indexOf('class="schau drei"'), `${datei}: der Film steht zuoberst`);
     assert.match(film, /<video class="kachel-film" muted loop playsinline preload="none" poster="\/b\/bilder\/schau\/animations\.jpg\?v=[0-9a-f]{10}" width="720" height="900" aria-label="[^"]{30,}"><source src="\/b\/bilder\/schau\/animations\.mp4\?v=[0-9a-f]{10}" type="video\/mp4">/, `${datei}: Film mit Standbild, Massen und Beschreibung`);
     assert.ok(!/autoplay|controls/.test(film), `${datei}: kein Autoplay-Attribut (tafeln-leben.js spielt nur im Bild und nie bei reduzierter Bewegung)`);
     assert.match(abschnitt, /<img src="\/b\/bilder\/schau\/drittes-rad\.jpg\?v=[0-9a-f]{10}" alt="[^"]{20,}" width="1280" height="800"/, `${datei}: Bild mit Marke, Beschreibung und Massen`);
@@ -438,14 +446,7 @@ test("Kuration: Ansichten aus «Supervisionen» stehen nur auf der Leistung, mit
 
 // ---------- Kacheln und Ordnung (13. November 2026, Christian: «Passe auch die Kacheln an, passe alles an, was dir an einem übersichtlicheren und
 // schöner designten Webauftritt stimmig erscheint») ----------
-test("Ordnung der Startseite: «Beauftragen» zuerst, der Dialog nach Spielen; «Auch zum Spielen» nennt nichts, was oben schon gezeigt wird; die gezeichneten Kacheln sind im gelben Kapitel sichtbar", () => {
-  for (const datei of ["b/index.html", "b/en/index.html"]) {
-    const html = lies(datei);
-    const folge = ['id="beauftragen"', 'id="spielen-denken"', 'id="spielen-titel"', 'id="dialog-titel"', 'id="zuletzt-titel"'].map((t) => html.indexOf(t));
-    assert.ok(folge.every((x, i) => x > 0 && (i === 0 || x > folge[i - 1])), `${datei}: Beauftragen, Zettelkasten, Spielen, Dialog, Zuletzt`);
-    const auch = html.match(/<p class="auch klein">[\s\S]*?<\/p>/)[0];
-    assert.ok(!/animations|drittes-rad/.test(auch) && auch.includes("/multiverse/") && auch.includes("atelier/"), `${datei}: nur Multiverse und Atelier`);   // Das Dritte Rad seit 14. November 2026 nicht mehr im Atelier
-  }
+test("Die gezeichneten Kacheln sind im gelben Kapitel sichtbar (die Ordnung der Startseite prüft seit 8. Dezember 2026 der Test «Startseite: fünf Abschnitte»)", () => {
   const css = lies("b/b.css");
   assert.match(css, /\.kapitel-senf \.stueck \.bild\.kachel-lebt \{[^}]*--papier: #000000;[^}]*--tinte: #ffffff;/, "eigene Farben für die Kachel auf Senf (sonst Schwarz auf Schwarz)");
 });
@@ -483,7 +484,7 @@ test("Fotografie: Galerie auf «Sehen» (seit 22. November 2026 nicht mehr auf �
     assert.ok(html.indexOf('id="prints"') < html.indexOf('id="editionen"') && html.indexOf('id="editionen"') < html.indexOf('id="raum-titel"'), `${datei}: Prints, Editionen, Im Raum`);
   }
   const start = lies("b/index.html");
-  assert.deepEqual([...start.matchAll(/<a class="foto" href="\/sehen\/#foto-([a-z0-9-]+)"/g)].map((m) => m[1]), FOTOS.filter((f) => f.start).map((f) => f.slug), "Startseite: die Reihe");
+  assert.ok(!FOTOS.some((f) => start.includes(`#foto-${f.slug}"`)), "Startseite: keine Fotografien mehr (8. Dezember 2026, Christian: «Fotografie kann auch in den Hintergrund treten»)");
   const leistung = lies("b/angebot/fotografie/index.html");
   assert.deepEqual([...leistung.matchAll(/<figure class="foto" id="foto-([a-z0-9-]+)">/g)].map((m) => m[1]), FOTOS.filter((f) => f.gruppe === "buehne").map((f) => f.slug), "Leistung: die Bühnenbilder");
   assert.equal(ANGEBOTE.length, 5);
@@ -496,13 +497,13 @@ test("Fotografie: Galerie auf «Sehen» (seit 22. November 2026 nicht mehr auf �
 test("Sehen: eigene Seite, zuvorderst im Menü («Hören» am Schluss), mit Film, Fotografien, Prints und Ausstellung; nichts zum Selbermachen (seit «weg 1»: das steht unter «Apps»)", () => {
   for (const [datei, B, name] of [["b/sehen/index.html", "/", "Sehen"], ["b/en/sehen/index.html", "/en/", "Look"]]) {
     const html = lies(datei), nav = html.match(/<nav class="hauptnav"[\s\S]*?<\/nav>/)[0];
-    assert.ok(nav.startsWith(`<nav class="hauptnav"`) && nav.indexOf(`href="${B}sehen/" aria-current="page">${name}</a>`) > 0 && nav.indexOf(`${B}sehen/`) < nav.indexOf(`${B}apps/`) && nav.endsWith(`href="${B}hoeren/">${B === "/" ? "Hören" : "Listen"}</a></nav>`), `${datei}: Sehen steht zuvorderst und ist aktiv, Hören am Schluss`);
+    assert.ok(nav.startsWith(`<nav class="hauptnav"`) && !nav.includes(`${B}sehen/`) && !nav.includes(`${B}hoeren/`) && name.length > 0, `${datei}: Sehen und Hören stehen seit 8. Dezember 2026 nicht mehr im Menü`);
     assert.ok(html.includes('<a class="schau-film" href="/animations/"'), `${datei}: der Film`);
     for (const id of ["sehen-foto-titel", "sehen-prints-titel", "sehen-ausstellung-titel"]) assert.ok(html.includes(`id="${id}"`), `${datei}: ${id}`);
     assert.equal((html.match(/<figure class="foto"/g) || []).length, 7 + 8 + 6, `${datei}: sieben Fotografien, acht Prints, sechs Ansichten`);
     assert.equal((html.match(/<video class="kachel-film"/g) || []).length, 1, `${datei}: nur der eine Film`);
     assert.ok(!html.includes('class="schau-stueck"') && !html.includes(`href="${B}apps/phorma`), `${datei}: keine Räder, keine App-Kacheln`);
-    assert.ok(lies(datei.replace("sehen/", "apps/")).includes('class="schau-stueck" href="/beta/drittes-rad/?sprache='), "Das Dritte Rad steht bei den Apps");
+    assert.ok(lies(datei.replace("sehen/", "apps/")).includes('class="schau-stueck" href="/beta/drittes-rad/?sprache='), "Das Dritte Rad steht bei den Werkzeugen");
   }
   assert.ok(lies("sitemap.xml").includes("<loc>https://ornament.cloud/sehen/</loc>"));
 });
