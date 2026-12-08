@@ -1015,3 +1015,14 @@ body[data-bereich] main > :first-child .titel small { font-size: clamp(1.1rem, 1
   .schau-stueck .bild { grid-row: 1 / span 3; aspect-ratio: 1; }
   .schau-stueck .weiter { margin: 12px 0 6px; }
 }
+
+/* ---------- Zeichen statt Bildschirmbilder (8. Dezember 2026, Christian: Vorschaukarten «reduzierter und schöner», Wahl «Zeichen»):
+   Werkzeuge, Theorie und Atelier zeigen je ein Linienzeichen im gleichen quadratischen Feld (tools/build-b.mjs, SCHAU_ZEICHEN). ---------- */
+.schau-stueck .bild.zeichen-feld { aspect-ratio: 1; display: grid; place-items: center; background: var(--flaeche); }
+.schau-stueck .zeichen-feld .zeichen { width: 44%; height: 44%; color: var(--tinte); transition: color 0.25s; }
+.schau-stueck .zeichen-feld .zeichen * { stroke-dasharray: none; animation: none !important; }   /* gross gezeichnet bricht das Strichmuster der kleinen Zeichen */
+.schau-stueck:hover .zeichen-feld .zeichen, .schau-stueck:focus-visible .zeichen-feld .zeichen { color: var(--faden); }
+.schau-stueck:has(.zeichen-feld), .schau.werkzeuge .schau-stueck:has(.zeichen-feld) { grid-template-columns: 104px minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); }
+@media (max-width: 760px) {
+  .schau-stueck:has(.zeichen-feld), .schau.werkzeuge .schau-stueck:has(.zeichen-feld) { grid-template-columns: 72px minmax(0, 1fr); }
+}
