@@ -46,6 +46,13 @@ AddDefaultCharset UTF-8
   #    die drei älteren Werke an der Wurzel bleiben ausgenommen.
   RewriteRule ^((?:en/)?werke/(?!reentry/|stellenfeld/|formen-der-zeit/|anfragen/)[a-z0-9-]+(?:/[a-z0-9-]+)?/)$ /b/$1index.html [L]
   RewriteRule ^werke/anfrage\.php$ /b/werke/anfrage.php [L]
+
+  # ---- Privater Bereich (8. Dezember 2026, privat/): der Hypertext der Facebook-Beiträge ist nur noch angemeldet erreichbar.
+  #      Jede Anfrage an alpha/kunst/ geht an privat/tor.php; das liefert die Datei nur mit gültigem Cookie aus und schickt sonst zum Anmelden.
+  RewriteRule ^alpha/kunst$ /alpha/kunst/ [R=301,L]
+  #      Offen bleibt nur die Vorschaukarte (og-kunst.png), damit geteilte Links weiter ein Bild zeigen.
+  RewriteCond %{REQUEST_URI} !^/alpha/kunst/og-kunst\.png$
+  RewriteRule ^alpha/kunst/(.*)$ /privat/tor.php?bereich=kunst&datei=$1 [L,B]
 </IfModule>
 
 # ---- Fehler und Verzeichnisse ----

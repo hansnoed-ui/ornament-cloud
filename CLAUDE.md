@@ -63,6 +63,9 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - **Werke erfassen (seit 6.12.2026):** `/werke/erfassen/` (noindex, nur DE, `src/b/erfassen.js`) schreibt mit dem Schlüssel der Redaktion
   direkt per GitHub-API auf `main`: ein Commit mit `src/art/werke.json` (`"erfasst": true`, nicht auch unter `/art/`) und den WebP in `art/bilder/`.
   Danach baut `.github/workflows/neubau-zuletzt.yml` den Neubau. Status `entwurf` erscheint nirgends. Test: `tests/werke-erfassen.e2e.mjs`.
+- **Privater Bereich (seit 8.12.2026):** `/privat/` (Seite aus `tools/build-b.mjs`, PHP in `privat/`) mit dem Passwort der Stimme,
+  Cookie 30 Tage. Was privat ist, nie als Datei ins öffentliche Repo, sondern aus ornament-studio (Artefakt) nach `~/ornament-geheim/`;
+  Seiten im öffentlichen Repo nur über `privat/tor.php` sperren (`.htaccess`, z. B. der Hypertext `alpha/kunst/`). Test: `tests/privat-php.test.mjs`.
 - Vorschaukarten gezielt rechnen (`tools/b-kacheln.mjs de hoeren`), nie alle: ein Lauf ohne
   Namen ändert rund 250 PNG ohne sichtbaren Unterschied (13.11.2026).
 

@@ -45,6 +45,7 @@ const AUSNAHMEN = [
   ["KONSTELLATION, statische Fassung der App aus hansnoed-ui/konstellation mit eigener nüchterner Kopfzeile, steht für sich, nur per Direktlink, noindex (6. November 2026)", /^alpha\/konstellation\//],
   ["Hörseite der EP «directer» von the i, schlichter Player für Freunde, steht für sich mit eigener dunkler Oberfläche; bis 13. November 2026 nur per Direktlink, seither öffentlich (10. November 2026, docs/ep-directer.md)", /^listen\//],
   ["Die Stimme im Rahmen des Neubaus (14. November 2026), erzeugt von tools/build-b.mjs; nur per Direktlink, mit Passwort; eigene Tests in tests/voice-php.test.mjs", /^alpha\/voice\/index\.html$/],
+  ["Der private Bereich im Rahmen des Neubaus (8. Dezember 2026), erzeugt von tools/build-b.mjs; nur per Direktlink, mit Passwort; eigene Tests in tests/privat-php.test.mjs", /^privat\/index\.html$/],
   ["Der Zettelkasten «Social Media» im Rahmen des Neubaus (14. November 2026, Kopf und Fuss aus b/rahmen.js); eigene Tests in tests/social-media.test.mjs", /^social-media\/(index\.html|schlagworte\/|autorinnen\/|\d+-)/],
   ["«Spektralmenü», Referenz für eine Einstiegsseite: das Prisma als Farbwähler und Menü, eigene Oberfläche, nur per Direktlink, noindex (22. November 2026)", /^references\/webdesign\/colorpicker\//],
   ["«Prints», Referenz für eine Einstiegsseite zu Prints (Druckbogen, acht Motive mit Lupe, Raster und Wand), eigene Oberfläche, nur per Direktlink, noindex (22. November 2026)", /^references\/webdesign\/prints\//],

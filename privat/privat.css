@@ -1,0 +1,26 @@
+/* Privater Bereich (privat/, 8. Dezember 2026): nur, was b.css nicht schon hat; wie alpha/voice/stimme.css. */
+.privat [hidden] { display: none !important; }
+.privat .spalte { display: grid; gap: 34px; max-width: 760px; padding-bottom: 72px; }
+.privat .teil { display: grid; gap: 14px; }
+.privat h2 { font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; }
+.privat .stand { color: var(--grau); }
+.privat .stand.fehler, .privat .klein.fehler { color: #c2410c; }
+.privat .reihe-knopf { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.privat input[type="password"], .privat input[type="search"] {
+  flex: 1 1 220px; min-width: 0; min-height: 44px; padding: 0 18px;
+  font: inherit; color: var(--tinte); background: var(--papier); border: 1px solid var(--linie); border-radius: 22px;
+}
+.privat input:focus-visible { outline: 2px solid var(--faden); outline-offset: 2px; border-color: var(--tinte); }
+.privat .sprechweise { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.privat .unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.privat .wege > li > a, .privat .wege .leer { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
+.privat .wege .kurz { grid-column: 1; }
+.privat .wege .leer { color: var(--grau); }
+.privat .wege .leer .name { font-style: italic; }
+.privat .treffer { list-style: none; margin: 0; padding: 0; display: grid; }
+.privat .treffer li { display: grid; gap: 8px; padding: 18px 0; border-top: 1px solid var(--linie); min-width: 0; }
+.privat .treffer li:last-child { border-bottom: 1px solid var(--linie); }
+.privat .treffer h3 { font-weight: 500; font-size: 1.05rem; margin: 0; overflow-wrap: anywhere; }
+.privat .treffer .text { white-space: pre-line; overflow-wrap: anywhere; margin: 0; line-height: 1.5; }
+.privat .treffer .art { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border: 1px solid var(--linie); border-radius: 999px; font-size: 0.8rem; }
+.privat .treffer .art.eigen { border-color: var(--tinte); }

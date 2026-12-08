@@ -985,6 +985,75 @@ export const FUSS = ${JSON.stringify(fuss)};
     writeFileSync(new URL("alpha/voice/index.html", ROOT), html.replace("<head>", "<head>\n  <!-- Erzeugt von tools/build-b.mjs (Abschnitt «Stimme») – nicht von Hand bearbeiten. Nur per Direktlink, nur mit Passwort. -->"));
   }
 
+  /* ---------- Privater Bereich (privat/, 8. Dezember 2026, Christian: «ich bräucht irgendwie dann noch ein privates login mit passwort
+     auf der website, unter welchem ich: meine stimme, eigene ki, den facebook und twitter zettelkasten etc erreichen kann»): nur per
+     Direktlink, noindex, nicht gezählt. Die Seite selbst ist eine leere Hülle; was privat ist, liefern privat/*.php nur angemeldet aus
+     (Regeln in privat/_zugang.php). Dasselbe Passwort wie die Stimme. ---------- */
+  if (istDe) {
+    const PRIVAT_V = 2;
+    const WEGE = [
+      { name: "Stimme", kurz: "Texte in meiner Stimme sprechen lassen, als WAV oder MP3.", ziel: "/alpha/voice/" },
+      { name: "Hypertext", kurz: "2725 Facebook-Beiträge, 2013 bis 2026, verknüpft über Schlagwörter. Seit 8. Dezember 2026 privat.", ziel: "/alpha/kunst/" },
+      { name: "X-Zettelkasten", kurz: "Folgt, sobald das Archiv von X da ist.", ziel: "" },
+      { name: "Redaktion", kurz: "Social-Media-Beiträge vorbereiten.", ziel: "/redaktion/" },
+      { name: "Werke erfassen", kurz: "Ein Werk mit Bild und Angaben in den Verkauf stellen.", ziel: "/werke/erfassen/" },
+    ];
+    const body = `
+<section class="stueck-kopf"><div class="spalte">
+  <p class="gattung">Privat · nur mit Passwort</p>
+  <h1 class="titel">Privat<small>Meine Werkzeuge an einem Ort: Stimme, Suche in meinen Texten, Hypertext und was dazukommt.</small></h1>
+</div></section>
+<section class="abschnitt privat" id="privat"><div class="spalte">
+  <p class="stand" id="stand" role="status">Ich sehe nach, ob du angemeldet bist …</p>
+
+  <section class="teil" id="anmeldung" hidden aria-labelledby="anmelden-titel">
+    <h2 id="anmelden-titel">Anmelden</h2>
+    <form class="reihe-knopf" id="anmeldeform">
+      <label class="unsichtbar" for="passwort">Passwort</label>
+      <input type="password" id="passwort" autocomplete="current-password" placeholder="Passwort" required>
+      <button class="knopf voll" type="submit">Anmelden</button>
+    </form>
+    <p class="klein">Dasselbe Passwort wie bei der Stimme. Angemeldet bleibst du 30 Tage auf diesem Gerät.</p>
+  </section>
+
+  <section class="teil" id="bereich" hidden aria-labelledby="wege-titel">
+    <h2 id="wege-titel">Werkzeuge</h2>
+    <ul class="liste-linien wege">${WEGE.map((w) => w.ziel
+      ? `<li><a href="${attr(w.ziel)}"><span class="name">${esc(w.name)}</span><span class="kurz">${esc(w.kurz)}</span></a></li>`
+      : `<li><span class="leer"><span class="name">${esc(w.name)}</span><span class="kurz">${esc(w.kurz)}</span></span></li>`).join("")}</ul>
+  </section>
+
+  <section class="teil" id="suche" hidden aria-labelledby="suche-titel">
+    <h2 id="suche-titel">In meinen Texten suchen</h2>
+    <p class="klein">Die erste Stufe der eigenen KI: Suche in der Wissensbasis, den Zetteln, den Begegnungen von ORNA und den Arbeitsdokumenten. Jeder Treffer sagt, wer ihn geschrieben hat.</p>
+    <form class="reihe-knopf" id="suchform">
+      <label class="unsichtbar" for="frage">Frage</label>
+      <input type="search" id="frage" maxlength="500" placeholder="z. B. Was ist ein Anschluss?" required>
+      <button class="knopf voll" type="submit">Suchen</button>
+    </form>
+    <fieldset class="sprechweise">
+      <legend class="klein">Nur</legend>
+      <div class="chips">
+        <input type="radio" name="art" value="" id="art-alle" checked><label class="chip" for="art-alle">Alles</label>
+        <input type="radio" name="art" value="eigen" id="art-eigen"><label class="chip" for="art-eigen">Meine Texte</label>
+        <input type="radio" name="art" value="eigen-gemischt" id="art-gemischt"><label class="chip" for="art-gemischt">Gemischt</label>
+        <input type="radio" name="art" value="gespraech" id="art-gespraech"><label class="chip" for="art-gespraech">Gespräche</label>
+        <input type="radio" name="art" value="wiki" id="art-wiki"><label class="chip" for="art-wiki">Wiki</label>
+      </div>
+    </fieldset>
+    <p class="klein" id="suchstand" role="status"></p>
+    <ol class="treffer" id="treffer"></ol>
+  </section>
+
+  <div class="reihe-knopf" id="ende" hidden><button class="knopf still" id="abmelden" type="button">Abmelden</button></div>
+</div></section>`;
+    const html = seite({ pfad: "privat/", titel: "Privat", kopfTitel: "Privat – ornament.cloud", noindex: true, nurDe: true, zaehlen: false, aktiv: "atelier/", body,
+      beschreibung: "Privater Bereich von Christian Strickler, nur mit Passwort.", bild: `${BASIS}/b/kacheln/atelier.png`, bildAlt: "ornament.cloud",
+      kopfMehr: `<link rel="stylesheet" href="/privat/privat.css?v=${PRIVAT_V}">`, skripte: [`/privat/privat.js?v=${PRIVAT_V}`] })
+      .replace(/ aria-current="page">Atelier</, ">Atelier<");
+    writeFileSync(new URL("privat/index.html", ROOT), html.replace("<head>", "<head>\n  <!-- Erzeugt von tools/build-b.mjs (Abschnitt «Privater Bereich») – nicht von Hand bearbeiten. Nur per Direktlink, nur mit Passwort. -->"));
+  }
+
   /* ---------- Werkstatt (nicht verlinkt, noindex; nur deutsch) ---------- */
   if (istDe) {
     const body = `

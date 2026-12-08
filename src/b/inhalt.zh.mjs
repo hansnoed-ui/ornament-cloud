@@ -36,8 +36,6 @@ export const ZEIGEN_FILM = { ...EN.ZEIGEN_FILM, kurz: "一张图像，24 种效�
 export const DENKEN = [
   { ...EN.DENKEN[0], name: "卡片盒", kurz: "七个循环中的 49 张卡片：运作、艺术、社会、人工交流。每张都有一句主旨、一段文字和四条参考；线索显示谁提到了相同的人。", ziel: "zettel/",
     bildAlt: "卡片盒：标题与导言，下面是 49 张卡片及其名称组成的场域", weiter: "前往卡片盒" },
-  { ...EN.DENKEN[1], name: "超文本", kurz: "2013 年至 2026 年间关于艺术、交流、感知、心理与社会的 2725 篇 Facebook 帖子，以关键词相连；最多四篇帖子可以与一张卡片和一次 ORNA 相遇一起拼贴成新的一篇。德语。",
-    bildAlt: "超文本：左侧是带主题与年份的帖子，中间是标题和最常见的关键词，右侧是局部关系图", weiter: "前往超文本（德语）" },
 ];
 
 export const WERKZEUGE = [
