@@ -1,0 +1,78 @@
+# Löscht alte Branches, deren Pull Request gemergt ist (8. Dezember 2026: 376 von 416 Branches).
+# Läuft nur von Hand: Actions → «Branches aufräumen» → «Run workflow». Standard ist der Probelauf, er listet nur auf.
+#
+# Gelöscht wird ein Branch nur, wenn alles zutrifft:
+#   - es gibt einen gemergten PR aus diesem Repository mit diesem Branch,
+#   - die Spitze des Branches ist genau der Commit, der gemergt wurde (seither nichts Neues),
+#   - kein offener PR benutzt ihn, er ist nicht main und nicht geschützt.
+# Alles andere bleibt stehen und wird am Schluss aufgelistet. Ein gelöschter Branch lässt sich auf der Seite
+# seines PRs mit «Restore branch» zurückholen. Neue Branches löscht GitHub seit 8. Dezember 2026 nach dem Merge selbst
+# (Settings → General → «Automatically delete head branches»).
+name: Branches aufräumen
+
+on:
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: "Nur Probelauf: auflisten, nichts löschen"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: branches-aufraeumen
+  cancel-in-progress: false
+
+jobs:
+  aufraeumen:
+    name: Gemergte Branches löschen
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          PROBE: ${{ inputs.probe }}
+        with:
+          script: |
+            const probe = process.env.PROBE !== "false";
+            const { owner, repo } = context.repo;
+            const voll = `${owner}/${repo}`;
+            const gemergt = new Map();   // Branch → Commits, mit denen er gemergt wurde
+            const offen = new Set();
+            for await (const { data } of github.paginate.iterator(github.rest.pulls.list, { owner, repo, state: "all", per_page: 100 })) {
+              for (const pr of data) {
+                if (pr.head.repo?.full_name !== voll) continue;
+                if (pr.state === "open") offen.add(pr.head.ref);
+                else if (pr.merged_at) gemergt.set(pr.head.ref, (gemergt.get(pr.head.ref) ?? new Set()).add(pr.head.sha));
+              }
+            }
+            const branches = await github.paginate(github.rest.repos.listBranches, { owner, repo, per_page: 100 });
+            const weg = [], bleibt = [], fehler = [];
+            for (const b of branches) {
+              const grund = b.name === context.payload.repository.default_branch ? "Hauptbranch"
+                : b.protected ? "geschützt"
+                : offen.has(b.name) ? "offener PR"
+                : !gemergt.has(b.name) ? "kein gemergter PR"
+                : !gemergt.get(b.name).has(b.commit.sha) ? "neue Commits seit dem Merge"
+                : null;
+              if (grund) { bleibt.push(`${b.name} (${grund})`); continue; }
+              if (probe) { weg.push(b.name); continue; }
+              try {
+                await github.rest.git.deleteRef({ owner, repo, ref: `heads/${b.name}` });
+                weg.push(b.name);
+              } catch (e) { fehler.push(`${b.name}: ${e.message}`); }
+            }
+            core.info(`${probe ? "Probelauf, würde löschen" : "Gelöscht"}: ${weg.length}`);
+            for (const n of weg) core.info(`  ${n}`);
+            core.info(`Bleiben stehen: ${bleibt.length}`);
+            for (const n of bleibt) core.info(`  ${n}`);
+            await core.summary
+              .addHeading(probe ? "Probelauf: nichts gelöscht" : "Branches gelöscht", 2)
+              .addRaw(`${probe ? "Würde löschen" : "Gelöscht"}: **${weg.length}**, bleiben stehen: **${bleibt.length}**${fehler.length ? `, Fehler: **${fehler.length}**` : ""}`, true)
+              .addDetails("Bleiben stehen", bleibt.join("<br>"))
+              .addDetails(probe ? "Würde löschen" : "Gelöscht", weg.join("<br>"))
+              .write();
+            if (fehler.length) core.setFailed(fehler.join("\n"));
