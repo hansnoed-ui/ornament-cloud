@@ -159,13 +159,13 @@ const KARTEN = [
     },
     text: { kicker: "ornament.cloud · Epsilon", titel: "Aktuelle Projekte", satz: "Woran gerade gearbeitet wird.", fuss: "ornament.cloud/epsilon" } },
   theorieKarte("theorie", "", "alpha/theorie/og-theorie.png", "Theorie der Kunst: links Titel und Leitsatz, rechts der Körper der Theorie aus feinen Linien",
-    { kicker: "ornament.cloud · Probeseite", titel: "Theorie der Kunst", satz: "Das Ornament ist für die Kunst, was die Schrift für die Gesellschaft ist.", fuss: "ornament.cloud/alpha/theorie" }),
+    { kicker: "ornament.cloud · Probeseite", titel: "Theorie der Kunst", satz: "Das Ornament ordnet Zeit und Raum, auch ohne feste Bedeutung.", fuss: "ornament.cloud/alpha/theorie" }),
   theorieKarte("theorie-en", "en/", "alpha/theorie/og-theorie-en.png", "Theory of Art: title and guiding sentence on the left, the body of the theory in fine lines on the right",
-    { kicker: "ornament.cloud · Trial page", titel: "Theory of Art", satz: "Ornament is to art what writing is to society.", fuss: "ornament.cloud/alpha/theorie/en" }, "en"),
+    { kicker: "ornament.cloud · Trial page", titel: "Theory of Art", satz: "Ornament orders time and space, even without fixed meaning.", fuss: "ornament.cloud/alpha/theorie/en" }, "en"),
   theorieKarte("theorie-zh", "zh/", "alpha/theorie/og-theorie-zh.png", "艺术理论：左边是标题和主旨句，右边是由细线构成的理论形体",
-    { kicker: "ornament.cloud · 试验页", titel: "艺术理论", satz: "装饰之于艺术，犹如文字之于社会。", fuss: "ornament.cloud/alpha/theorie/zh" }, "zh-Hans"),
+    { kicker: "ornament.cloud · 试验页", titel: "艺术理论", satz: "装饰安排时间与空间，即使没有固定的意义。", fuss: "ornament.cloud/alpha/theorie/zh" }, "zh-Hans"),
   theorieKarte("theorie-it", "it/", "alpha/theorie/og-theorie-it.png", "Teoria dell’arte: a sinistra il titolo e la frase guida, a destra il corpo della teoria in linee sottili",
-    { kicker: "ornament.cloud · Pagina di prova", titel: "Teoria dell’arte", satz: "L’ornamento è per l’arte ciò che la scrittura è per la società.", fuss: "ornament.cloud/alpha/theorie/it" }, "it"),
+    { kicker: "ornament.cloud · Pagina di prova", titel: "Teoria dell’arte", satz: "L’ornamento ordina il tempo e lo spazio, anche senza un significato fisso.", fuss: "ornament.cloud/alpha/theorie/it" }, "it"),
 ];
 
 const kartenSeite = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
