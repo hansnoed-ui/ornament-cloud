@@ -73,7 +73,7 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - Deutscher Text im Neubau geändert → Skill `sprachen-nachziehen` (EN, ZH, Zettel, Fotos, Karten).
 - Wöchentlicher Rundgang → Skill `wochenpflege` (findet und berichtet, merged nie).
 - Film auf gemieteter Grafikkarte (Runpod, Blender) → Skill `gpu-film`: nur mit Christians OK für diesen Lauf, Pod danach sofort löschen, Kosten notieren.
-- Reel von Anfang bis Ende (Text, Stimme, Bild) in einem Thread → Skill `reel`: zwei Haltepunkte (Text ok, Stimme ok), die Stimme rechnet die Sitzung selbst.
+- Reel von Anfang bis Ende (Text, Stimme, Bild) in einem Thread → Skill `reel`: zwei Haltepunkte (Text ok, Stimme ok), die Stimme rechnet die Sitzung selbst. Das Bild folgt dem Skill `reel-aus-eigener-stimme` (Canvas, roter Faden, 4:5).
 - Text für die geklonte Stimme → Skill `stimme` (Aussprache, `[en: …]`, Standard-Mix); den Lauf startet Christian, Vorlagen und Aufnahmen nie in dieses Repo.
 - Begriffe, Thesen, Theorietexte → Skill `begriffsarbeit`: echte Alternativen statt Umformulierungen; Christians Sätze, fremde Quellen und Claudes Vorschläge getrennt.
 - Jeder PR läuft durch den Workflow «Tests» (`npm test`). Rot heisst: nicht mergen.
