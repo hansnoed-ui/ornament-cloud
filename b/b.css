@@ -982,7 +982,8 @@ main:has(> .a-schluss:last-child) + .fuss { margin-top: 0; }
   @keyframes a-auf { from { opacity: 0; transform: translateY(18px); } }
   /* Beim Scrollen steigen Zeilen und Spalten ein, wo der Browser es kann (animation-timeline); sonst stehen sie einfach da */
   @supports (animation-timeline: view()) {
-    .a-zeilen li, .a-daneben > div, .a-schluss-raster > * { animation: a-auf linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .a-zeilen li, .a-daneben > div, .a-schluss-raster > * { animation: a-steig linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    @keyframes a-steig { from { transform: translateY(20px); } }   /* nur der Weg, nie die Deckkraft: der Inhalt ist immer lesbar, auch im Druck und im Bildschirmfoto */
   }
 }
 .knopf { transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease; }
