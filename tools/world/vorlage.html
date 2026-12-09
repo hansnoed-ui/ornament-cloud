@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<!-- Erzeugt von tools/world/bau.py aus tools/world/vorlage.html, src/world/personen.json, den Zetteln in alpha/theorie/theorie.js
+     und den Bildern in world/bilder/. Nicht von Hand ändern, sondern dort und neu bauen. -->
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ornament.world</title>
+<meta name="description" content="ornament.world: ein Lexikon der Kunsttheorie mit 162 Personen in neun Bereichen, je mit einem bewegten Bild zum zentralen Verfahren. Entwurf.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="ornament.world">
+<meta property="og:description" content="Ein Lexikon der Kunsttheorie mit 162 Personen in neun Bereichen, je mit einem bewegten Bild zum zentralen Verfahren.">
+<meta property="og:image" content="https://ornament.cloud/world/og-world.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="schrift/schriften.css?v=1">
+<style>
+/* VOICE: still, kostbar, wie ein gravierter Druck im dunklen Saal; die Bildsprache der Reels, nur leiser.
+   IDEA: das Lexikon bewegt sich wie ein Ornament: Drehung (Fächer), Lauf (Flechtband), Wiederkehr (Rapport); ein roter Faden ist die Spur der Leserin.
+   PICTURE: Gold-Gravur mit feinem Schein auf Kino-Schwarz, Korn und Vignette; Namen sind Punkte, Knoten, Zeichen darin.
+   COLOUR and TYPE: #070708, Elfenbein, Gold, ein Rot nur für den Faden, Blau für Glossen; Bodoni Moda, Barlow Condensed, Plex Mono.
+   LAYOUT: Kopf mit drei Wegen, Bühne über den ganzen Schirm, Blatt unten als dunkle Lage mit Haarlinie. */
+:root{color-scheme:dark;--bg:#070708;--ink:#f1e8d6;--mut:#8f887c;--gold:#deb268;--rot:#d8261c;--blau:#9fb4ff;--linie:rgba(222,178,104,.22);--lage:rgba(9,9,10,.97);--bg0:rgba(7,7,8,0)}
+:root.hell{color-scheme:light;--bg:#f2ede3;--ink:#1c1a17;--mut:#776f62;--gold:#9a7432;--rot:#c21f16;--blau:#3b55b8;--linie:rgba(154,116,50,.3);--lage:rgba(246,242,234,.97);--bg0:rgba(242,237,227,0)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{overflow-x:clip}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+header{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;padding:16px max(4vw,18px) 6px;background:var(--bg)}
+header::after{content:'';position:absolute;left:0;right:0;top:100%;height:32px;background:linear-gradient(var(--bg),var(--bg0));pointer-events:none}
+header h1{margin:0;font-size:24px;font-weight:300;letter-spacing:-.035em;line-height:1.1}
+header h1 i{color:var(--blau);font-size:14px;font-weight:300;letter-spacing:0;display:block;margin-top:3px}
+nav{display:flex;gap:2px;margin-inline-start:auto;align-items:center}
+#thema{font:400 16px "Hanken Grotesk",sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);background:none;border:1px solid var(--gold);border-radius:999px;padding:8px 16px 8px 14px;min-height:44px;margin-left:8px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+#thema::before{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+@media(max-width:420px){nav button{padding:10px 6px;letter-spacing:.1em}#thema{padding:8px 12px 8px 10px}}
+nav button{font:500 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);background:none;border:0;padding:10px 8px;min-height:44px;cursor:pointer;position:relative}
+nav button[aria-current=true]{color:var(--ink)}
+nav button[aria-current=true]::after{content:'';position:absolute;left:8px;right:calc(8px + .14em);bottom:6px;height:1px;background:var(--rot)}
+nav button:focus-visible,.blatt button:focus-visible,#index button:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+#hinweis{flex-basis:100%;margin:0;font:400 14px "Barlow Condensed",sans-serif;letter-spacing:.03em;color:var(--mut)}
+#index{flex-basis:100%;display:none;gap:0;margin:2px 0 0}
+body.lauf #index{display:flex}
+#index button{font:italic 400 17px "Hanken Grotesk",sans-serif;color:var(--mut);background:none;border:0;min-width:34px;min-height:38px;cursor:pointer}
+#index button.an{color:var(--rot)}
+.blatt{touch-action:pan-y;position:fixed;left:0;right:0;bottom:0;z-index:3;max-height:42vh;overflow:auto;padding:20px max(4vw,18px) calc(18px + env(safe-area-inset-bottom));background:none;border:0}
+body.rap .blatt{max-height:34vh}
+@media(max-width:600px){header{padding-top:10px}header h1{font-size:21px}#hinweis{display:none}}
+@media(max-height:700px){header h1 i{display:none}}
+@media(min-width:900px){.blatt,body.rap .blatt{left:auto;top:calc(var(--kopf,110px) + 2px);bottom:auto;width:430px;right:28px;padding:20px 24px 22px;border:0;max-height:calc(100vh - var(--kopf,110px) - 40px)}}
+.blatt .zu{float:right;font:300 26px/1 "IBM Plex Mono",monospace;color:var(--mut);background:none;border:0;width:44px;height:44px;margin:-12px -12px 0 0;cursor:pointer}
+.tafel{margin:0 0 10px}
+.tafel b{display:block;font:500 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--ink)}
+.tafel i{display:block;font:italic 300 15px "Hanken Grotesk",sans-serif;color:var(--blau)}
+.blatt h2{margin:0 0 6px;font-size:clamp(28px,7.5vw,36px);line-height:1.02;font-weight:300;letter-spacing:-.045em;text-wrap:balance}
+.jahre{margin:0 0 2px!important;font:400 19px "Hanken Grotesk",sans-serif;color:var(--rot)}
+.blatt .meta{margin:0 0 12px;font:400 16px "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--mut)}
+.blatt p{margin:0 0 14px;max-width:62ch}
+.lead{font-size:18px;line-height:1.5;font-weight:300}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chips span,.chips button{font:400 16px "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--ink);background:none;border:0;padding:6px 14px 6px 0;min-height:38px;cursor:pointer;text-align:left}
+.chips span{cursor:default}
+.chips span tt{font:300 13px "IBM Plex Mono",monospace;color:var(--gold);margin-right:6px}
+.chips i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.chips i.m{background:none!important;border:1px solid}
+.abc{columns:2;column-gap:16px}
+.abc i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:2px}
+.abc i.m{background:none!important;border:1.2px solid}
+.abc button{display:block;width:100%;break-inside:avoid;font:300 18px "Hanken Grotesk",sans-serif;color:var(--ink);background:none;border:0;border-top:1px solid rgba(222,178,104,.12);padding:8px 0;min-height:42px;text-align:left;cursor:pointer}
+.abc button.gelesen::after{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--rot);margin-left:7px;vertical-align:2px}
+.mehr{font:inherit;color:var(--blau);background:none;border:0;padding:8px 0;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bild{display:block;width:100%;text-align:left;font:300 18px/1.25 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;color:var(--bf,var(--gold));background:none;border:0;border-left:2px solid var(--bf,var(--gold));padding:10px 40px 10px 14px;margin:2px 0 4px;min-height:52px;cursor:pointer;position:relative}
+.bild span{display:block;font:500 12px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--mut);margin-bottom:3px}
+.bild b{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-weight:300;color:var(--bf,var(--gold))}
+.buehne{position:fixed;inset:0;z-index:5;background:var(--bg)}
+.buehne iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}
+.buehne .weg{position:absolute;top:10px;right:10px;width:44px;height:44px;font:300 26px/1 "IBM Plex Mono",monospace;color:var(--ink);opacity:.7;background:none;border:0;cursor:pointer}
+.kopfzeile{margin:0 0 2px!important;font:500 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--mut)}
+.kopfzeile span{color:var(--rot);letter-spacing:.06em}
+.weiter{font:400 15px "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--blau);background:none;border:0;padding:6px 0;min-height:40px;cursor:pointer}
+.blatt .rest{display:none;padding-top:8px}
+.blatt.weit .rest{display:block}
+.blatt.weit{max-height:72vh}
+@media(min-width:900px){.blatt .rest{display:block}.blatt .weiter{display:none}}
+.klein{font:400 14px "Barlow Condensed",sans-serif!important;letter-spacing:.04em;color:var(--mut)}
+.etikett{margin:0 0 6px!important;font:500 12px "Barlow Condensed",sans-serif!important;text-transform:uppercase;letter-spacing:.18em;color:var(--mut)}
+/* Rollbalken: feine Goldlinie ohne Spur, passend zu hell und dunkel */
+html,.blatt{scrollbar-width:thin;scrollbar-color:var(--linie) transparent}
+.blatt{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 16px),transparent)}
+::-webkit-scrollbar{width:4px;height:4px;background:transparent}::-webkit-scrollbar-thumb{background:var(--linie);border-radius:2px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+</style>
+<script>try{if(localStorage.getItem('ow-modus')==='hell')document.documentElement.classList.add('hell')}catch(e){}</script>
+<!-- Besuchsstatistik ohne Cookies: https://ornament-cloud.goatcounter.com (zählt nur Seitenaufrufe, kein Material) -->
+<script data-goatcounter="https://ornament-cloud.goatcounter.com/count" async src="/vendor/goatcounter/count.js"></script>
+</head>
+<body>
+<header>
+  <h1>ornament.world<i>Lexikon · Entwurf</i></h1>
+  <nav aria-label="Darstellung">
+    <button type="button" data-w="rapport">Rapport</button>
+    <button type="button" data-w="faecher">Fächer</button>
+    <button type="button" data-w="flechtband">Flechtband</button>
+    <button type="button" id="thema" aria-label="Hell oder dunkel">hell</button>
+  </nav>
+  <p id="hinweis"></p>
+  <div id="index" aria-label="Bereiche"></div>
+</header>
+<canvas id="c" aria-hidden="true"></canvas>
+<section class="blatt" id="blatt" aria-live="polite"></section>
+<div class="buehne" id="buehne" hidden><iframe id="rahmen" title="Bild zum zentralen Verfahren"></iframe><button type="button" class="weg" id="weg" aria-label="Bild schliessen">×</button></div>
+<script>
+{
+const P = __PERSONEN__;
+const ZD = __ZETTEL__;
+const B = ZD.B, Z = ZD.Z;
+const BILDER = __BILDER__;   // Bild zum zentralen Verfahren, je Name (aus dem Bilder-Thread)
+const GLOSSE = ['', 'percevoir · communiquer', 'la forme · l’ordre', 'l’ornement', 'le temps', 'la double fente', 'l’œuvre · l’adresse', 'la matière · le corps', 'le retrait', 'le tiers'];
+const ROEMISCH = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+// Zwei Fassungen: dunkel (Kino-Schwarz) und hell (Papier). Ohne Orange (Christian, 9.12.2026). Rot nur für den Faden.
+const THEMA = {
+  dunkel: { FARBE: ['', '#f1e8d6', '#deb268', '#8fb39a', '#9fb4ff', '#6fa3b8', '#b9b2a4', '#a58cc9', '#cf9aa0', '#b8b678'], GOLD: '#deb268', ROT: '#d8261c', ELF: '#f1e8d6', MUT: '#8f887c', GRUND: '#070708', BLAU: '#9fb4ff',
+    KANTE: 'rgba(255,248,232,.7)', DREH: 'rgba(7,7,8,.7)', LICHT: '#ffe9c4', SCHILD: 'rgba(7,7,8,.9)', MISCH: 'lighter', VIG: ['rgba(70,52,30,.22)', 'rgba(20,15,10,.08)', 'rgba(0,0,0,.6)'], KORN: .05 },
+  hell: { FARBE: ['', '#4a443a', '#9a7432', '#4f7d63', '#3b55b8', '#2f6f86', '#6f685c', '#6b4fa0', '#a35a66', '#6c6a2c'], GOLD: '#9a7432', ROT: '#c21f16', ELF: '#1c1a17', MUT: '#776f62', GRUND: '#f2ede3', BLAU: '#3b55b8',
+    KANTE: 'rgba(255,255,255,.75)', DREH: 'rgba(242,237,227,.85)', LICHT: '#ffffff', SCHILD: 'rgba(246,242,234,.95)', MISCH: 'multiply', VIG: ['rgba(255,252,244,.5)', 'rgba(250,245,235,.1)', 'rgba(120,100,70,.18)'], KORN: .07 }
+};
+let FARBE, GOLD, ROT, ELF, MUT, GRUND, BLAU, T;
+function setzeThema(hell, frueh) {
+  T = THEMA[hell ? 'hell' : 'dunkel']; ({ FARBE, GOLD, ROT, ELF, MUT, GRUND, BLAU } = T);
+  document.documentElement.classList.toggle('hell', hell);
+  const k = document.getElementById('thema'); if (k) k.textContent = hell ? 'dunkel' : 'hell';
+  if (!frueh && W) licht();
+}
+let hellWahl = null; try { hellWahl = localStorage.getItem('ow-modus'); } catch (e) {}
+const dt0 = document.documentElement.dataset.theme;
+// Speicher 'ow-modus' (neu seit 9.12.2026, damit alte Wahl «hell» nicht hängen bleibt)
+setzeThema(hellWahl === 'hell', true); // Voreinstellung dunkel (Christian 9.12.2026)
+const SERIF = '"Hanken Grotesk",system-ui,sans-serif', SANS = '"Barlow Condensed",system-ui,sans-serif', MONO = '"IBM Plex Mono",monospace';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const blatt = document.getElementById('blatt'), hinweis = document.getElementById('hinweis'), index = document.getElementById('index');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = 'letterSpacing' in g;
+let W = 0, H = 0, DPR = 1, wahlZeit = 0;
+const S = { weg: 'rapport', sel: -1, ber: 0, t: 0 };
+let gelesen = new Set(); try { gelesen = new Set(JSON.parse(localStorage.getItem('lexikon-gelesen') || '[]')); } catch (e) {}
+const merke = p => { gelesen.add(p.n); try { localStorage.setItem('lexikon-gelesen', JSON.stringify([...gelesen])); } catch (e) {} };
+
+P.forEach((p, i) => { p.i = i; });
+for (let b = 1; b <= 9; b++) for (const gg of 'fm') P.filter(p => p.b === b && p.g === gg).forEach((p, k) => { p.k = k; });
+
+function verwandt(p) {
+  return P.filter(q => q !== p).map(q => {
+    let w = 0; for (const z of q.z) if (p.z.includes(z)) w += 2;
+    if (q.b === p.b) w += 1; if (q.b === p.b && q.k === p.k) w += 1.5;
+    for (const z of q.z) if (p.z.some(y => y[0] === z[0])) w += .2;
+    return [w + (q.i % 7) * .001, q];
+  }).filter(a => a[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 8).map(a => a[1]);
+}
+const gegen = p => P.find(q => q.b === p.b && q.k === p.k && q.g !== p.g);
+
+// ---------- Bühnenlicht: Vignette und Korn ----------
+let vign = null, kornMuster = null;
+function licht() {
+  vign = document.createElement('canvas'); vign.width = Math.max(1, Math.ceil(W / 2)); vign.height = Math.max(1, Math.ceil(H / 2));
+  const v = vign.getContext('2d'), r = Math.hypot(W, H) / 4;
+  const gr = v.createRadialGradient(vign.width * .5, vign.height * .45, 0, vign.width * .5, vign.height * .45, r);
+  gr.addColorStop(0, T.VIG[0]); gr.addColorStop(.55, T.VIG[1]); gr.addColorStop(1, T.VIG[2]);
+  v.fillStyle = gr; v.fillRect(0, 0, vign.width, vign.height);
+  if (!kornMuster) { const korn = document.createElement('canvas'); korn.width = korn.height = 160; const k = korn.getContext('2d'), d = k.createImageData(160, 160);
+    for (let i = 0; i < d.data.length; i += 4) { const x = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = x; d.data[i + 3] = 255; } k.putImageData(d, 0, 0); kornMuster = g.createPattern(korn, 'repeat'); }
+}
+let saumC = null, saumM = null, saumKey = '';
+function saum() {
+  const rechts = S.weg === 'rapport' ? (innerWidth >= 900 ? 458 : 0) : breitRechts(), bot = Math.round(blattH());
+  if (!rechts && !bot) return;
+  const key = [W, H, rechts, bot, GRUND].join();
+  if (key !== saumKey) {
+    saumKey = key; saumC = saumC || document.createElement('canvas'); saumM = saumM || document.createElement('canvas');
+    saumC.width = saumM.width = W; saumC.height = saumM.height = H;
+    const m = saumM.getContext('2d'); m.clearRect(0, 0, W, H);
+    if (rechts) { const x = W - rechts, gr = m.createLinearGradient(x - 70, 0, x - 4, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, '#000'); m.fillStyle = gr; m.fillRect(0, 0, W, H); }
+    if (bot) { const y = H - bot, gr = m.createLinearGradient(0, y - 34, 0, y - 2); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, '#000'); m.fillStyle = gr; m.fillRect(0, 0, W, H); }
+    const s = saumC.getContext('2d'); s.globalCompositeOperation = 'source-over'; s.clearRect(0, 0, W, H);
+    s.fillStyle = GRUND; s.fillRect(0, 0, W, H); s.drawImage(vign, 0, 0, W, H);
+    s.globalCompositeOperation = 'destination-in'; s.drawImage(saumM, 0, 0);
+  }
+  g.drawImage(saumC, 0, 0, W, H);
+}
+function grund() { g.fillStyle = GRUND; g.fillRect(0, 0, W, H); g.drawImage(vign, 0, 0, W, H); }
+function kornDarueber() {
+  g.save(); g.globalAlpha = T.KORN; g.globalCompositeOperation = 'overlay';
+  const dx = still ? 0 : (Math.random() * 160) | 0, dy = still ? 0 : (Math.random() * 160) | 0;
+  g.translate(-dx, -dy); g.fillStyle = kornMuster; g.fillRect(0, 0, W + 160, H + 160); g.restore();
+}
+// Linie mit feinem Schein: breit und schwach, dann fein
+function glanz(farbe, breite, schein = 1) {
+  const a = g.globalAlpha; g.save(); g.globalCompositeOperation = T.MISCH; g.strokeStyle = farbe;
+  g.globalAlpha = a * .07 * schein; g.lineWidth = breite * 6; g.stroke();
+  g.globalAlpha = a * .16 * schein; g.lineWidth = breite * 2.6; g.stroke(); g.restore();
+  g.strokeStyle = farbe; g.lineWidth = breite; g.stroke();
+}
+
+// ---------- Blatt (unten) ----------
+function chip(q) { return `<button type="button" data-p="${q.i}"><i class="${q.g}" style="background:${FARBE[q.b]};color:${FARBE[q.b]}"></i>${esc(q.n)}</button>`; }
+function tafel(b) { return `<p class="tafel"><b>${ROEMISCH[b]} · ${esc(B[b - 1])}</b></p>`; }
+// Farbe für «Zentrales Verfahren»: Bereichsfarbe; wo sie der Schrift zu nahe ist (I, VI), Gold
+const bildFarbe = b => (b === 1 || b === 6) ? GOLD : FARBE[b];
+function zeigePerson(p, richtung) {
+  merke(p);
+  const nb = verwandt(p), gg = gegen(p);
+  const auf = blatt.classList.contains('weit');
+  blatt.innerHTML = `<button class="zu" type="button" aria-label="Schliessen">×</button>
+  <p class="kopfzeile">${ROEMISCH[p.b]} · ${esc(B[p.b - 1])}${p.j ? ` · <span>${esc(p.j)}</span>` : ''}</p>
+  <h2>${esc(p.n)}</h2>
+  ${BILDER[p.n] ? `<button type="button" class="bild" data-bild="${esc(p.n)}" style="--bf:${bildFarbe(p.b)}"><span>Zentrales Verfahren</span>${esc(BILDER[p.n].titel)}<b aria-hidden="true">→</b></button>` : ''}
+  <button type="button" class="weiter" aria-expanded="${auf}">${auf ? 'Weniger' : 'Mehr lesen'}</button>
+  <div class="rest"><p class="meta">${esc(p.r || '')}</p>
+  ${p.s ? `<p class="lead">${esc(p.s)}</p>` : ''}
+  ${p.z.length ? `<p class="etikett">Zettel</p><div class="chips">${p.z.map(z => `<span><tt>${esc(z)}</tt>${esc(Z[z] || '')}</span>`).join('')}</div>` : ''}
+  ${gg ? `<p class="etikett">Gegenüber</p><div class="chips">${chip(gg)}</div>` : ''}
+  <p class="etikett">Verwandt</p><div class="chips">${nb.map(chip).join('')}</div>
+  <p class="klein">Wischen führt zum nächsten Eintrag · Entwurf, Auswahl vorläufig.</p></div>`;
+  blatt.dataset.p = p.i; delete blatt.dataset.b;
+  blatt.hidden = false; blatt.scrollTop = 0; einfahren(richtung);
+}
+function einfahren(richtung) {
+  if (!richtung || still || !blatt.animate) return;
+  blatt.animate([{ transform: `translateX(${richtung * 46}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+}
+// Wischen über Karten: Eintrag → nächster Eintrag (im Rapport der nächste im Kreis), Bereich → nächster Bereich
+let wisch = null;
+blatt.addEventListener('touchstart', e => { const t = e.touches[0]; wisch = { x: t.clientX, y: t.clientY, zeit: performance.now() }; }, { passive: true });
+blatt.addEventListener('touchmove', e => { if (!wisch) return; const t = e.touches[0], dx = t.clientX - wisch.x, dy = t.clientY - wisch.y;
+  if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) { wisch.seit = true; blatt.style.transform = `translateX(${dx * .35}px)`; } }, { passive: true });
+blatt.addEventListener('touchend', e => {
+  if (!wisch) return; const t = e.changedTouches[0], dx = t.clientX - wisch.x, dy = t.clientY - wisch.y, w = wisch; wisch = null; blatt.style.transform = '';
+  if (!w.seit || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+  blaettern(dx < 0 ? 1 : -1);
+});
+function blaettern(d) {
+  if (blatt.dataset.b) { const b = ((+blatt.dataset.b - 1 + d + 9) % 9) + 1; S.ber = b; zeigeBereich(b, d); return; }
+  if (!blatt.dataset.p) return;
+  const p = P[+blatt.dataset.p];
+  let q;
+  if (S.weg === 'rapport' && rap.ring.length) q = d > 0 ? (rap.ring.find(x => !rap.spur.includes(x)) || rap.ring[0]) : (rap.spur[rap.spur.length - 1] || rap.ring[rap.ring.length - 1]);
+  else if (S.weg === 'faecher') q = ABC[(p.abc + d + ABC.length) % ABC.length];
+  else q = P[(p.i + d + P.length) % P.length];
+  S.sel = q.i; wahlZeit = S.t;
+  if (S.weg === 'faecher') S.ber = q.b;
+  if (S.weg === 'flechtband') flZu(q);
+  if (S.weg === 'rapport') rapportMitte(q);
+  zeigePerson(q, d);
+}
+addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; if (S.weg === 'flechtband' && !blatt.dataset.p) fl.ziel = Math.max(0, Math.min(80, fl.ziel + d)); else blaettern(d); });
+// Alphabet nach Familienname; wo der Familienname vorne steht, zählt der erste Teil
+const VORNE = new Set(['Lee Ufan', 'Yanagi Sōetsu', 'Cao Fei', 'Katsushika Hokusai', 'Trinh T. Minh-ha', 'Ibn al-Haytham']);
+const BESONDERS = { 'Lina Bo Bardi': 'Bo Bardi', 'Hilma af Klint': 'Klint', 'al-Chwarizmi': 'Chwarizmi' };
+function schluessel(n) { if (VORNE.has(n)) return n; if (BESONDERS[n]) return BESONDERS[n] + ' ' + n; const t = n.split(' '); return t[t.length - 1] + ' ' + n; }
+const ABC = P.slice().sort((a, b) => a.b - b.b || schluessel(a.n).localeCompare(schluessel(b.n), 'de'));
+ABC.forEach((p, k) => p.abc = k);
+function zeigeBereich(b, richtung) {
+  const li = ABC.filter(p => p.b === b).map(p => `<button type="button" data-p="${p.i}" class="${p.g}${gelesen.has(p.n) ? ' gelesen' : ''}"><i class="${p.g}" style="background:${FARBE[b]};color:${FARBE[b]}"></i>${esc(p.n)}</button>`).join('');
+  blatt.innerHTML = `<button class="zu" type="button" aria-label="Schliessen">×</button>${tafel(b)}
+  <div class="abc">${li}</div><p class="klein" style="margin-top:10px">Wischen führt zum nächsten Bereich.</p>`;
+  blatt.dataset.b = b; delete blatt.dataset.p;
+  blatt.hidden = false; blatt.scrollTop = 0; einfahren(richtung);
+}
+function zeigeStart() {
+  const t = {
+    faecher: 'Neun gravierte Blätter, eines für jeden Bereich der Theorie. Links im Blatt die Frauen, rechts die Männer. Wischen dreht den Fächer, ein Blatt antippen öffnet den Bereich, ein Punkt den Eintrag. Der rote Faden zeigt, wer mit wem über dieselben Zettel verbunden ist.',
+    flechtband: 'Zwei Schnüre laufen als Fries durch das ganze Lexikon, oben die glatte für die Frauen, unten die gedrehte für die Männer. Jede Karte ist ein Auge, in dem sich ein Paar gegenübersteht; zwischen den Karten sind die Schnüre verknotet. Jeder Bereich hat seine eigene Augenform. Wischen führt von Paar zu Paar, die Ziffern oben springen in einen Bereich.',
+    rapport: 'Jede Person trägt ein eigenes Zeichen. Die Zahl der Spitzen kommt vom Bereich, die Dichte von den Zetteln; Frauen schwingen nach innen, Männer nach aussen. Antippen holt eine Person in die Mitte. Oben wird deine Lesespur zum roten Fries.'
+  }[S.weg];
+  delete blatt.dataset.p; delete blatt.dataset.b;
+  const kurz = { faecher: 'Blatt antippen öffnet einen Bereich, Punkt einen Eintrag.', flechtband: 'Wischen führt von Paar zu Paar, Namen antippen.', rapport: '' }[S.weg];
+  blatt.innerHTML = `<button class="zu" type="button" aria-label="Erklärung ausblenden">×</button><p class="klein" style="margin:0">${kurz} <button type="button" class="mehr">Wie liest man das?</button></p>
+  <div class="mehrtext" hidden><p class="lead" style="margin-top:12px">${t}</p><p class="klein">Entwurf · Auswahl vorläufig, die Hälfte der Namen von ausserhalb Europas und Nordamerikas.</p></div>`;
+  blatt.hidden = false;
+}
+blatt.addEventListener('click', e => {
+  wahlZeit = S.t;
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.bild) { zeigeBild(b.dataset.bild); return; }
+  if (b.classList.contains('weiter')) { const w = !blatt.classList.contains('weit'); blatt.classList.toggle('weit', w); b.setAttribute('aria-expanded', w); b.textContent = w ? 'Weniger' : 'Mehr lesen'; return; }
+  if (b.classList.contains('mehr')) { const m = blatt.querySelector('.mehrtext'); m.hidden = !m.hidden; b.textContent = m.hidden ? 'Wie liest man das?' : 'Weniger'; return; }
+  if (b.classList.contains('zu') && !blatt.querySelector('h2') && !blatt.querySelector('.abc')) { blatt.hidden = true; return; }
+  if (b.classList.contains('zu')) { blatt.classList.remove('weit'); S.sel = -1; if (S.weg === 'faecher') S.ber = 0; zeigeStart(); return; }
+  if (b.dataset.p) waehle(P[+b.dataset.p]);
+});
+function waehle(p) {
+  S.sel = p.i; wahlZeit = S.t;
+  if (S.weg === 'faecher') S.ber = p.b;
+  if (S.weg === 'flechtband') flZu(p);
+  if (S.weg === 'rapport') rapportMitte(p);
+  zeigePerson(p);
+}
+
+function groesse() {
+  DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); licht();
+  document.documentElement.style.setProperty('--kopf', document.querySelector('header').offsetHeight + 'px');
+}
+addEventListener('resize', groesse);
+const kopfH = () => document.querySelector('header').offsetHeight;
+const blattH = () => blatt.hidden ? 0 : (innerWidth >= 900 ? 0 : blatt.offsetHeight);
+const breitRechts = () => innerWidth >= 900 && !blatt.hidden ? 458 : 0;
+
+// ---------- Zeiger ----------
+let hits = [], zug = null;
+cv.addEventListener('pointerdown', e => { zug = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), weit: false }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  if (!zug) return;
+  if (Math.hypot(e.clientX - zug.x0, e.clientY - zug.y0) > 8) zug.weit = true;
+  if (S.weg === 'flechtband' && zug.weit) {
+    const D = Math.min((W - breitRechts()) * .66, 330); if (fl.zug == null) fl.zug = fl.f;
+    const dx = e.clientX - zug.x0, jetzt = performance.now(); fl.v = (e.clientX - zug.x) / Math.max(1, jetzt - zug.t) * 1000 / D; zug.t = jetzt;
+    fl.f = Math.max(-.4, Math.min(80.4, fl.zug - dx / D));
+  }
+  if (S.weg === 'faecher' && zug.weit) {
+    const c = ros.c, a0 = Math.atan2(zug.y - c.y, zug.x - c.x), a1 = Math.atan2(e.clientY - c.y, e.clientX - c.x);
+    let d = a1 - a0; d = Math.atan2(Math.sin(d), Math.cos(d));
+    ros.rot += d; ros.v = d / Math.max(.008, (performance.now() - zug.t) / 1000); zug.t = performance.now();
+  }
+  zug.x = e.clientX; zug.y = e.clientY;
+});
+cv.addEventListener('pointerup', e => { if (zug && !zug.weit) tippe(e.clientX, e.clientY);
+  if (fl.zug != null) { const w = fl.f - Math.max(-1.2, Math.min(1.2, fl.v * .18)); fl.ziel = Math.max(0, Math.min(80, Math.round(w))); fl.zug = null; fl.v = 0; }
+  zug = null; });
+cv.addEventListener('pointercancel', () => { zug = null; if (fl.zug != null) { fl.ziel = Math.max(0, Math.min(80, Math.round(fl.f))); fl.zug = null; } });
+function tippe(x, y) {
+  let best = null, bd = 1e9;
+  for (const h of hits) { const d = Math.hypot(h.x - x, h.y - y); if (d < h.r && d < bd) { bd = d; best = h; } }
+  if (best) { best.tun(); return; }
+  if (S.weg === 'faecher') {
+    const c = ros.c, d = Math.hypot(x - c.x, y - c.y);
+    if (d > ros.r0 * .8 && d < ros.R * 1.1) {
+      let a = Math.atan2(y - c.y, x - c.x) - ros.rot + Math.PI / 2; a = ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      const b = Math.round(a / (2 * Math.PI / 9)) % 9 + 1; S.ber = S.ber === b ? 0 : b; S.sel = -1;
+      S.ber ? zeigeBereich(b) : zeigeStart(); return;
+    }
+    S.ber = 0; S.sel = -1; zeigeStart();
+  }
+}
+function schild(t, x, y) {
+  g.font = `500 14px ${SANS}`; if (LS) g.letterSpacing = '1.8px';
+  const w = g.measureText(t.toUpperCase()).width + 20; x = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, x));
+  g.fillStyle = T.SCHILD; g.fillRect(x - w / 2, y - 12, w, 24); g.strokeStyle = ROT; g.lineWidth = 1; g.strokeRect(x - w / 2 + .5, y - 11.5, w - 1, 23);
+  g.fillStyle = ELF; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t.toUpperCase(), x + .9, y + 1); if (LS) g.letterSpacing = '0px';
+}
+function punkt(p, x, y, r, ged, an) {
+  const f = FARBE[p.b];
+  if (!ged) { g.beginPath(); g.arc(x, y, r * 2.8, 0, 7); const gr = g.createRadialGradient(x, y, 0, x, y, r * 2.8); gr.addColorStop(0, (an ? ROT : f) + '44'); gr.addColorStop(1, f + '00'); g.fillStyle = gr; g.fill(); }
+  g.beginPath(); g.arc(x, y, r, 0, 7);
+  if (p.g === 'f') { g.fillStyle = an ? ROT : f + (ged ? '50' : ''); g.fill(); }
+  else { g.fillStyle = GRUND; g.fill(); g.strokeStyle = an ? ROT : f + (ged ? '50' : ''); g.lineWidth = 1.3; g.stroke(); }
+  if (BILDER[p.n] && !ged) { g.beginPath(); g.arc(x, y, r + 6, 0, 7); g.strokeStyle = GOLD + '90'; g.lineWidth = .7; g.stroke(); }
+  if (gelesen.has(p.n) && !an && !ged) { g.beginPath(); g.arc(x, y, r + 3.4, -Math.PI * .8, -Math.PI * .2); g.strokeStyle = ROT; g.lineWidth = 1.1; g.stroke(); }
+}
+
+// ---------- Bild zum zentralen Verfahren, als Bühne über allem ----------
+const buehne = document.getElementById('buehne'), rahmen = document.getElementById('rahmen');
+function zeigeBild(name) {
+  const b = BILDER[name]; if (!b) return;
+  rahmen.src = b.pfad; buehne.hidden = false;
+  if (!still && buehne.animate) buehne.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
+  document.getElementById('weg').focus();
+}
+function schliesseBild() {
+  if (buehne.hidden) return; buehne.hidden = true; rahmen.src = 'about:blank';
+  // Thema der Bilderseite übernehmen, falls dort umgeschaltet wurde
+  try { const t = localStorage.getItem('ow-modus'); if (t) setzeThema(t === 'hell'); } catch (e) {}
+  if (blatt.dataset.p) zeigePerson(P[+blatt.dataset.p]);
+}
+document.getElementById('weg').addEventListener('click', schliesseBild);
+addEventListener('keydown', e => { if (e.key === 'Escape') schliesseBild(); });
+
+// ---------- Weg 1: Rosette ----------
+const ros = { rot: 0, v: 0, c: { x: 0, y: 0 }, R: 0, r0: 1, wb: new Array(10).fill(1), pos: [] };
+function rosette(dt) {
+  const top = kopfH(), bot = blattH(), rechts = breitRechts(), hv = H - top - bot;
+  const zx = (W - rechts) / 2, zy = top + hv / 2, kc = ros.c.x ? Math.min(1, dt * 5) : 1;
+  ros.c = { x: ros.c.x + (zx - ros.c.x) * kc, y: ros.c.y + (zy - ros.c.y) * kc };
+  const zielR = Math.max(70, Math.min(rechts ? ((W - rechts) / 2 - 20) / 1.215 : (W - rechts) / 2 - 34, (hv / 2 - 16) / 1.215)); ros.R = ros.R > 1 ? ros.R + (zielR - ros.R) * Math.min(1, dt * 5) : zielR; ros.r0 = ros.R * .17;
+  if (!zug) { ros.rot += ros.v * dt; ros.v *= Math.pow(.12, dt); if (!still && Math.abs(ros.v) < .03) ros.rot += .02 * dt; }
+  if (S.ber && !zug && Math.abs(ros.v) < .2) { const ziel = -(S.ber - 1) * 2 * Math.PI / 9; let d = ziel - ros.rot; d = Math.atan2(Math.sin(d), Math.cos(d)); ros.rot += d * Math.min(1, dt * 2.2); }
+  const { c, R, r0 } = ros; hits = [];
+  for (let b = 1; b <= 9; b++) { const z = S.ber ? (S.ber === b ? 2.1 : .55) : 1; ros.wb[b] += (z - ros.wb[b]) * Math.min(1, dt * 4); }
+  const lage = (p, wb, sk) => {
+    const a = ros.rot + (p.b - 1) * 2 * Math.PI / 9 - Math.PI / 2, t = (p.k + 1) / 10;
+    const atem = still ? 1 : 1 + .07 * Math.sin(S.t * .7 + p.b * 1.3 + t * 3);
+    const r = r0 + (R - r0) * t, off = (p.g === 'f' ? -1 : 1) * wb * .2 * sk * Math.pow(Math.sin(Math.PI * t), .8) * atem * (R * .55 / r);
+    return { x: c.x + Math.cos(a + off) * r, y: c.y + Math.sin(a + off) * r };
+  };
+  for (const p of P) ros.pos[p.i] = lage(p, ros.wb[p.b], 1);
+  // Zierkreise: innen, aussen mit Zahnkranz
+  for (const [rr, al] of [[r0 * .55, .5], [r0 * .72, .25], [R * 1.17, .2], [R * 1.215, .1]]) { g.beginPath(); g.arc(c.x, c.y, rr, 0, 7); g.strokeStyle = GOLD; g.globalAlpha = al; g.lineWidth = .7; g.stroke(); g.globalAlpha = 1; }
+  g.beginPath();
+  for (let i = 0; i < 108; i++) { const a = -ros.rot * .5 + i * Math.PI / 54, r2 = R * (i % 3 ? 1.185 : 1.2); g.moveTo(c.x + Math.cos(a) * R * 1.17, c.y + Math.sin(a) * R * 1.17); g.lineTo(c.x + Math.cos(a) * r2, c.y + Math.sin(a) * r2); }
+  g.strokeStyle = GOLD + '40'; g.lineWidth = .6; g.stroke();
+  for (let b = 1; b <= 9; b++) {
+    const a = ros.rot + (b - 1) * 2 * Math.PI / 9 - Math.PI / 2, offen = S.ber === b, ged = S.ber && !offen;
+    const fuss = { x: c.x + Math.cos(a) * r0 * .8, y: c.y + Math.sin(a) * r0 * .8 }, spitze = { x: c.x + Math.cos(a) * R * 1.06, y: c.y + Math.sin(a) * R * 1.06 };
+    const fs = P.filter(p => p.b === b && p.g === 'f'), ms = P.filter(p => p.b === b && p.g === 'm');
+    // gravierte Schraffur: das Blatt wiederholt sich nach innen
+    for (const sk of [1, .76, .54, .32]) {
+      const f = fs.map(p => sk === 1 ? ros.pos[p.i] : lage(p, ros.wb[b], sk)), m = ms.map(p => sk === 1 ? ros.pos[p.i] : lage(p, ros.wb[b], sk));
+      const kette = [fuss, ...f, spitze, ...m.reverse(), fuss];
+      g.beginPath(); g.moveTo(fuss.x, fuss.y);
+      for (let i = 1; i < kette.length - 1; i++) { const q = kette[i], n = kette[i + 1]; g.quadraticCurveTo(q.x, q.y, (q.x + n.x) / 2, (q.y + n.y) / 2); }
+      g.lineTo(fuss.x, fuss.y);
+      if (sk === 1) {
+        const gr = g.createLinearGradient(fuss.x, fuss.y, spitze.x, spitze.y); gr.addColorStop(0, FARBE[b] + (offen ? '2a' : '12')); gr.addColorStop(1, FARBE[b] + '00');
+        g.fillStyle = gr; g.fill();
+        if (ged) { g.strokeStyle = FARBE[b] + '40'; g.lineWidth = .8; g.stroke(); } else glanz(FARBE[b] + (offen ? '' : 'c8'), offen ? 1.2 : .9, offen ? 1.4 : .8);
+      } else { g.strokeStyle = FARBE[b] + (ged ? '14' : offen ? '55' : '32'); g.lineWidth = .6; g.stroke(); }
+    }
+    g.beginPath(); g.moveTo(fuss.x, fuss.y); g.lineTo(spitze.x, spitze.y); g.strokeStyle = FARBE[b] + (ged ? '18' : '38'); g.lineWidth = .6; g.stroke();
+    const zx = c.x + Math.cos(a) * (R * 1.06 + 20), zy = c.y + Math.sin(a) * (R * 1.06 + 20);
+    g.fillStyle = offen ? ELF : MUT; g.font = `italic 400 ${offen ? 18 : 14}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ROEMISCH[b], zx, zy);
+  }
+  // roter Faden zu den Verwandten, er zeichnet sich nacheinander
+  const sp = S.sel >= 0 ? P[S.sel] : null, nb = sp ? verwandt(sp).filter(q => q.b !== sp.b).slice(0, 4) : [];
+  if (sp) {
+    const a = ros.pos[sp.i];
+    nb.forEach((q, j) => {
+      const e = ros.pos[q.i], an = still ? 1 : Math.min(1, Math.max(0, (S.t - wahlZeit) * 1.4 - j * .14)); if (an <= 0) return;
+      const kx = c.x + (a.x + e.x - 2 * c.x) * .18, ky = c.y + (a.y + e.y - 2 * c.y) * .18;
+      g.beginPath(); g.moveTo(a.x, a.y);
+      for (let s = 1; s <= 28; s++) { const t = s / 28 * an, u = 1 - t; g.lineTo(u * u * a.x + 2 * u * t * kx + t * t * e.x, u * u * a.y + 2 * u * t * ky + t * t * e.y); }
+      glanz(ROT, .9, 1.2);
+    });
+  }
+  for (const p of P) {
+    const q = ros.pos[p.i], an = p.i === S.sel, nah = nb.includes(p), ged = S.ber && S.ber !== p.b && !an && !nah;
+    punkt(p, q.x, q.y, an ? 5.5 : nah ? 4.2 : 3.1, ged, an);
+    if (!S.ber || S.ber === p.b || nah) hits.push({ x: q.x, y: q.y, r: S.ber === p.b ? 16 : 12, tun: () => waehle(p) });
+  }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = S.ber ? ELF : GOLD; g.font = `italic 400 ${S.ber ? 19 : 15}px ${SERIF}`;
+  g.fillText(S.ber ? ROEMISCH[S.ber] : '162', c.x, c.y + 1);
+}
+
+// ---------- Weg 2: Flechtband als Fries, Karte für Karte ----------
+// 81 Karten, je ein Paar (Frau oben, Mann unten). Zwei Schnüre bilden je Karte ein Auge und sind zwischen den Karten verknotet.
+const fl = { f: 0, ziel: 0, v: 0, zug: null };
+const karte = p => (p.b - 1) * 9 + p.k;
+const flZu = p => { fl.ziel = karte(p); };
+const paar = i => { const b = Math.floor(i / 9) + 1, k = i % 9; return [P.find(q => q.b === b && q.g === 'f' && q.k === k), P.find(q => q.b === b && q.g === 'm' && q.k === k)]; };
+function flechtband(dt) {
+  hits = [];
+  const top = kopfH(), bot = blattH(), rechts = breitRechts(), bw = W - rechts, hv = H - top - bot;
+  const D = Math.min(bw * .66, 330), cx = bw / 2, mitTafel = hv > 470, mitMass = hv > 360;
+  const gr = Math.round(Math.min(24, Math.max(19, D * .085))), yTop = top + (mitTafel ? 70 : 14), yBot = top + hv - (mitMass ? 46 : 12);
+  const lab = 16 + gr * 1.1 * 2 + 18, cy = (yTop + yBot) / 2, A = Math.max(20, Math.min(D * .3, (yBot - yTop) / 2 - lab)), nachbarNamen = D > 250;
+  if (!fl.zug) { const d = fl.ziel - fl.f; fl.f += d * Math.min(1, dt * (still ? 30 : 6)); }
+  const f = fl.f, aktiv = Math.max(0, Math.min(80, Math.round(f))), ba = Math.floor(aktiv / 9) + 1;
+  const u0 = f - (cx + 40) / D, u1 = f + (W - cx + 40) / D;
+  // Form der Augen je Bereich: Welle, Schlaufe am Knoten, Doppelauge
+  const form = (u, seite, sk) => {
+    const i = Math.round(u), b = Math.max(1, Math.min(9, Math.floor(Math.max(0, Math.min(80, i)) / 9) + 1)), art = (b - 1) % 3, x0 = u - i;
+    const auge = Math.pow(Math.max(0, Math.cos(Math.PI * x0)), [1.1, .7, 1.6][art]);
+    const atem = still ? 1 : 1 + .04 * Math.sin(S.t * .9 + i * .7);
+    let y = cy - seite * A * sk * auge * atem, x = cx + (u - f) * D;
+    if (art === 1) { const s = Math.sin(2 * Math.PI * x0); x += s * D * .07 * (1 - auge); y += seite * Math.abs(s) * A * .22 * sk * (1 - auge); }
+    if (art === 2) y -= seite * A * .1 * sk * Math.sin(3 * Math.PI * x0) * auge;
+    return [x, y, b];
+  };
+  const pfad = (seite, sk) => { const pts = []; for (let u = u0; u <= u1; u += .012) pts.push(form(u, seite, sk)); return pts; };
+  // Gravur in den Augen
+  for (const sk of [.72, .46, .22]) for (const seite of [1, -1]) {
+    const pts = pfad(seite, sk); g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+    g.strokeStyle = FARBE[ba] + '30'; g.lineWidth = .6; g.stroke();
+  }
+  // die beiden Schnüre: Körper, Farbe, Glanzkante; die Männerschnur gedreht
+  for (const seite of [1, -1]) {
+    const pts = pfad(seite, 1);
+    for (const [bre, fn] of [[7.5, () => GRUND], [5, b => FARBE[b] + '50'], [2.2, b => FARBE[b]], [.8, () => T.KANTE]]) {
+      g.beginPath(); let b0 = pts[0][2];
+      for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1, b] = pts[i]; if (b !== b0) { g.strokeStyle = fn(b0); g.lineWidth = bre; g.lineCap = 'round'; g.stroke(); g.beginPath(); b0 = b; } g.moveTo(x0, y0); g.lineTo(x1, y1); }
+      g.strokeStyle = fn(b0); g.lineWidth = bre; g.lineCap = 'round'; g.stroke();
+    }
+    if (seite < 0) { g.beginPath();
+      for (let i = 2; i < pts.length; i += 3) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1, nx = -dy / l * 2.4, ny = dx / l * 2.4;
+        g.moveTo(x1 - nx - dx / l * 1.5, y1 - ny - dy / l * 1.5); g.lineTo(x1 + nx + dx / l * 1.5, y1 + ny + dy / l * 1.5); }
+      g.strokeStyle = T.DREH; g.lineWidth = .9; g.stroke(); }
+    if (!still) { const w0 = ((S.t * .12) % 1 + 1) % 1;   // Licht wandert die Schnur entlang
+      for (let i = 1; i < pts.length; i++) { const w = (((i / pts.length) - w0) % 1 + 1) % 1; if (w > .04) continue;
+        g.beginPath(); g.moveTo(pts[i - 1][0], pts[i - 1][1]); g.lineTo(pts[i][0], pts[i][1]); g.globalAlpha = 1 - w / .04; glanz(T.LICHT, 1, 1); g.globalAlpha = 1; } }
+  }
+  // Knoten zwischen den Karten: gewickelte Bindung
+  for (let i = Math.ceil(u0 - .5); i <= u1; i++) {
+    const u = i + .5; if (u < -.5 || u > 80.5) continue; const [x, y, b] = form(u, 1, 1);
+    g.beginPath(); for (let j = -2; j <= 2; j++) { g.moveTo(x + j * 2.6, y - 6.5); g.lineTo(x + j * 2.6 + 1.2, y + 6.5); }
+    glanz(GOLD, .9, 1); g.beginPath(); g.ellipse(x, y, 8.5, 7.5, 0, 0, 7); g.strokeStyle = GOLD + '55'; g.lineWidth = .6; g.stroke();
+  }
+  // In jedem Auge die Zeichen des Paars übereinander, gegenläufig: dieselbe Figur kehrt anders wieder
+  for (let i = Math.max(0, Math.floor(u0)); i <= Math.min(80, Math.ceil(u1)); i++) {
+    const [pf, pm] = paar(i), nah = 1 - Math.min(1, Math.abs(i - f)), x = cx + (i - f) * D, rz = A * .52;
+    for (const p of [pf, pm]) if (p) maleZeichen(p, x, cy, rz, .28 + .5 * nah, still ? 0 : S.t * (p.g === 'f' ? .07 : -.07), 1, false);
+    g.beginPath(); for (let j = 0; j < 48; j++) { const a = j * Math.PI / 24; g.moveTo(x + Math.cos(a) * rz * 1.12, cy + Math.sin(a) * rz * 1.12); g.lineTo(x + Math.cos(a) * rz * (j % 4 ? 1.17 : 1.24), cy + Math.sin(a) * rz * (j % 4 ? 1.17 : 1.24)); }
+    g.strokeStyle = GOLD; g.globalAlpha = .15 + .3 * nah; g.lineWidth = .6; g.stroke(); g.globalAlpha = 1;
+  }
+  // Paare: Punkte an den Scheiteln, Namen gross darüber und darunter
+  for (let i = Math.max(0, Math.floor(u0)); i <= Math.min(80, Math.ceil(u1)); i++) {
+    const [pf, pm] = paar(i), nah = 1 - Math.min(1, Math.abs(i - f)), al = .35 + .65 * nah;
+    for (const [p, seite] of [[pf, 1], [pm, -1]]) {
+      if (!p) continue; const [x, y] = form(i, seite, 1), an = p.i === S.sel;
+      punkt(p, x, y, an ? 7 : 5.2, false, an);
+      const istAktiv = i === aktiv, zeigeName = istAktiv || nachbarNamen;
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `300 ${gr}px ${SERIF}`; if (LS) g.letterSpacing = '-0.4px';
+      const zz = zeilen(p.n, D * .84), ty = seite > 0 ? y - 18 - gr * .55 - (zz.length - 1) * gr * 1.1 : y + 18 + gr * .55;
+      if (zeigeName) { g.globalAlpha = istAktiv ? 1 : al * .7; g.fillStyle = an ? ROT : ELF; zz.forEach((z, j) => g.fillText(z, x, ty + j * gr * 1.1)); }
+      if (LS) g.letterSpacing = '0px';
+      if (p.j && istAktiv) { g.font = `300 12px ${MONO}`; g.fillStyle = MUT; g.fillText(p.j, x, seite > 0 ? ty - gr * .9 - 2 : ty + (zz.length - 1) * gr * 1.1 + gr * .9 + 2); }
+      g.globalAlpha = 1;
+      const ty0 = ty;
+      hits.push({ x, y: seite > 0 ? (y + ty0) / 2 - 6 : (y + ty0) / 2 + 8, r: Math.max(46, D * .32), tun: () => { if (i !== aktiv) { fl.ziel = i; return; } waehle(p); } });
+    }
+  }
+  // Tafel des Bereichs oben, Massstab unten
+  const tb = top + 30; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  if (mitTafel) {
+  g.fillStyle = ROT; g.font = `400 28px ${SERIF}`; g.fillText(ROEMISCH[ba], 18, tb + 6);
+  const nx = 18 + g.measureText(ROEMISCH[ba]).width + 14;
+  if (LS) g.letterSpacing = '2.4px'; g.font = `500 15px ${SANS}`; g.fillStyle = ELF; g.fillText(B[ba - 1].toUpperCase(), nx, tb + 2); if (LS) g.letterSpacing = '0px';
+  }
+  if (mitMass) {
+  const my = top + hv - 26, mw = Math.min(bw - 36, 520), mx0 = cx - mw / 2;
+  g.beginPath(); for (let i = 0; i < 81; i++) { const x = mx0 + i / 80 * mw, h = i % 9 === 0 ? 9 : 4; g.moveTo(x, my - h); g.lineTo(x, my); } g.strokeStyle = GOLD + '55'; g.lineWidth = .8; g.stroke();
+  const xa = mx0 + Math.max(0, Math.min(80, f)) / 80 * mw; g.beginPath(); g.moveTo(xa, my - 13); g.lineTo(xa, my + 3); g.strokeStyle = ROT; g.lineWidth = 1.6; g.stroke();
+  g.font = `300 12px ${MONO}`; g.fillStyle = MUT; g.textAlign = 'right'; g.fillText((aktiv + 1) + ' / 81', mx0 + mw, my + 16);
+  }
+  index.querySelectorAll('button').forEach((k, i) => k.classList.toggle('an', i + 1 === ba));
+}
+function zeilen(t, breit) {
+  const w = t.split(' '), out = []; let z = '';
+  for (const x of w) { const v = z ? z + ' ' + x : x; if (g.measureText(v).width > breit && z) { out.push(z); z = x; } else z = v; }
+  out.push(z); return out;
+}
+index.innerHTML = B.map((n, i) => `<button type="button" aria-label="${esc(n)}">${ROEMISCH[i + 1]}</button>`).join('');
+index.addEventListener('click', e => { const k = e.target.closest('button'); if (!k) return; fl.ziel = [...index.children].indexOf(k) * 9; });
+
+// ---------- Weg 3: Rapport ----------
+function zufall(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+const zeichenCache = new Map();
+function zeichen(p) {
+  if (zeichenCache.has(p.i)) return zeichenCache.get(p.i);
+  const r = zufall(p.n), k = p.b + 2, q = 1 / k, spuren = [], n = 1 + Math.min(2, p.z.length || (r() > .5 ? 1 : 0)), d0 = q * (1 + 2.2 * r());
+  for (let j = 0; j < n; j++) {
+    const d = d0 * (1 - .2 * j), sc = 1 - .3 * j, dreh = j * Math.PI / k, pts = []; let mx = 0;
+    for (let i = 0; i <= 900; i++) {
+      const t = i / 900 * 2 * Math.PI; let x, y;
+      if (p.g === 'f') { x = (1 - q) * Math.cos(t) + d * Math.cos((k - 1) * t); y = (1 - q) * Math.sin(t) - d * Math.sin((k - 1) * t); }
+      else { x = (1 + q) * Math.cos(t) - d * Math.cos((k + 1) * t); y = (1 + q) * Math.sin(t) - d * Math.sin((k + 1) * t); }
+      const c = Math.cos(dreh), s = Math.sin(dreh); pts.push([x * c - y * s, x * s + y * c]); mx = Math.max(mx, Math.hypot(x, y));
+    }
+    spuren.push(pts.map(([x, y]) => [x / mx * sc, y / mx * sc]));
+  }
+  zeichenCache.set(p.i, spuren); return spuren;
+}
+function maleZeichen(p, x, y, r, alpha, dreh, anteil, gross) {
+  const sp = zeichen(p);
+  g.save(); g.translate(x, y); g.rotate(dreh);
+  const weg = (pts, s) => { g.beginPath(); const bis = Math.max(2, Math.floor(pts.length * anteil)); for (let i = 0; i < bis; i++) { const [a, b] = pts[i]; i ? g.lineTo(a * r * s, b * r * s) : g.moveTo(a * r * s, b * r * s); } };
+  sp.forEach((pts, j) => {
+    if (gross && j === 0) {   // Gravur: die Linie wiederholt sich in feinen Abständen, wie bei einer Guilloche
+      for (let h = 1; h <= 5; h++) { weg(pts, 1 - h * .02); g.strokeStyle = FARBE[p.b]; g.globalAlpha = alpha * (.36 - h * .055); g.lineWidth = .5; g.stroke(); }
+      const k = p.b + 2;   // dieselbe Figur, leicht gedreht und kleiner, dreimal: die Wiederholung ist nie ganz dieselbe
+      for (let h = 1; h <= 3; h++) { g.save(); g.rotate(h * Math.PI / k / 3); weg(pts, 1 - h * .1); g.strokeStyle = FARBE[p.b]; g.globalAlpha = alpha * (.42 - h * .1); g.lineWidth = .55; g.stroke(); g.restore(); }
+      weg(pts, 1); g.globalAlpha = alpha; glanz(FARBE[p.b], 1.1, 1.3);
+    } else if (gross && j === sp.length - 1) { weg(pts, 1); g.globalAlpha = alpha * .9; glanz(ROT, .8, .9); }
+    else { weg(pts, 1); g.globalAlpha = alpha * (j ? .5 : 1); g.strokeStyle = FARBE[p.b]; g.lineWidth = j ? .6 : .95; g.stroke(); }
+  });
+  g.restore();
+}
+const rap = { mitte: null, ring: [], spur: [], vis: new Map(), seit: 0 };
+function rapportMitte(p) {
+  if (rap.mitte && rap.mitte !== p) { rap.spur = rap.spur.filter(q => q !== rap.mitte); rap.spur.push(rap.mitte); if (rap.spur.length > 14) rap.spur.shift(); }
+  rap.spur = rap.spur.filter(q => q !== p);
+  rap.mitte = p; rap.ring = verwandt(p); rap.seit = S.t;
+}
+function rapport(dt) {
+  if (!rap.mitte) rapportMitte(P.find(p => p.n === 'Ruth Asawa') || P[0]);
+  // Platz für die Spur oben nur, wenn es eine gibt; sonst steht der Rapport mittig in der freien Fläche
+  const n0 = rap.spur.length, rechts = innerWidth >= 900 ? 458 : 0, top = kopfH() + (n0 ? 58 : 10), bot = blattH(), bw = W - rechts, hv = H - top - bot;
+  const Rc = Math.max(22, Math.min(bw * .15, hv * .16)), rk = Math.max(13, Rc * .42);
+  // Ring als Kreis (gleiche Abstände), nicht als Ellipse
+  const R = Math.max(Rc * 1.8, Math.min(bw / 2 - 58, hv / 2 - rk - 40, Rc * 2.6)), Rx = R, Ry = R;
+  // Namen nur, wo sie Platz haben: Abstand der Nachbarn auf dem Ring
+  const nr = Math.max(1, rap.ring.length), platz = 2 * Math.PI * R / nr, mitNamen = platz > 92 && hv > 300;
+  // Mitte: waagrecht in der Fläche, senkrecht so, dass Zeichen samt Namen darunter gleich viel Rand oben und unten haben
+  const cx = bw / 2, cy = top + hv / 2 - (mitNamen ? 16 : 0);
+  hits = [];
+  for (const [rr, al] of [[Rc * 1.3, .22], [Rc * 1.4, .1]]) { g.beginPath(); g.arc(cx, cy, rr, 0, 7); g.strokeStyle = GOLD; g.globalAlpha = al; g.lineWidth = .7; g.stroke(); g.globalAlpha = 1; }
+  g.beginPath();
+  for (let i = 0; i < 120; i++) { const a = i * Math.PI / 60 + (still ? 0 : S.t * .01), r2 = Rc * (i % 5 ? 1.33 : 1.37); g.moveTo(cx + Math.cos(a) * Rc * 1.3, cy + Math.sin(a) * Rc * 1.3); g.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); }
+  g.strokeStyle = GOLD + '44'; g.lineWidth = .6; g.stroke();
+  const ziel = new Map();
+  ziel.set(rap.mitte.i, { x: cx, y: cy, r: Rc, a: 1 });
+  rap.ring.forEach((q, i) => { const w = -Math.PI / 2 + i * 2 * Math.PI / rap.ring.length + (still ? 0 : S.t * .015); ziel.set(q.i, { x: cx + Math.cos(w) * Rx, y: cy + Math.sin(w) * Ry, r: rk, a: 1 }); });
+  const n = rap.spur.length, schritt = Math.min(30, (bw - 40) / Math.max(1, n));
+  rap.spur.forEach((q, i) => { if (!ziel.has(q.i)) ziel.set(q.i, { x: cx + (i - (n - 1) / 2) * schritt, y: top - 28 + (i % 2 ? 5 : -5), r: 10, a: .95, spur: true }); });
+  for (const [i] of ziel) if (!rap.vis.has(i)) rap.vis.set(i, { x: cx, y: cy, r: 2, a: 0 });
+  for (const [i, v] of rap.vis) {
+    const z = ziel.get(i) || { x: v.x, y: v.y, r: v.r * .6, a: 0 }, k = 1 - Math.exp(-dt * (still ? 30 : 3.2));
+    v.x += (z.x - v.x) * k; v.y += (z.y - v.y) * k; v.r += (z.r - v.r) * k; v.a += (z.a - v.a) * k; v.spur = z.spur;
+    if (!ziel.has(i) && v.a < .02) rap.vis.delete(i);
+  }
+  const sv = rap.spur.map(q => rap.vis.get(q.i)).filter(v => v && v.spur);
+  if (sv.length > 1) { g.beginPath(); sv.forEach((v, i) => { if (!i) { g.moveTo(v.x, v.y); return; } const u = sv[i - 1], mx = (u.x + v.x) / 2; g.bezierCurveTo(mx, u.y, mx, v.y, v.x, v.y); }); glanz(ROT, 1, 1); }
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  
+  const m = rap.vis.get(rap.mitte.i);
+  g.beginPath();
+  for (const q of rap.ring) {
+    const v = rap.vis.get(q.i); if (!v) continue; const dx = v.x - m.x, dy = v.y - m.y;
+    for (const s of [-1, 1]) { g.moveTo(m.x + dx * .44, m.y + dy * .44); g.quadraticCurveTo(m.x + dx * .63 - dy * .15 * s, m.y + dy * .63 + dx * .15 * s, v.x - dx * .22, v.y - dy * .22); }
+  }
+  g.strokeStyle = GOLD + '3a'; g.lineWidth = .7; g.stroke();
+  const anteil = still ? 1 : Math.min(1, (S.t - rap.seit) / 2.4);
+  for (const [i, v] of rap.vis) {
+    const p = P[i], mitte = p === rap.mitte, dreh = still ? 0 : S.t * (p.g === 'f' ? .05 : -.05) * (mitte ? 1 : 1.6);
+    maleZeichen(p, v.x, v.y, v.r, v.a, dreh, mitte ? 1 - Math.pow(1 - anteil, 3) : 1, mitte);
+    if (!mitte && !v.spur && v.a > .3 && mitNamen) {
+      g.globalAlpha = v.a; g.font = `400 14px ${SERIF}`; g.fillStyle = ELF;
+      const zz = zeilen(p.n, 104), hb = Math.max(...zz.map(z => g.measureText(z).width)) / 2 + 6, lx = Math.max(hb, Math.min(bw - hb - (rechts ? 64 : 0), v.x)); zz.forEach((z, j) => g.fillText(z, lx, v.y + v.r + 13 + j * 16)); g.globalAlpha = 1;
+    }
+    if (v.a > .5) hits.push({ x: v.x, y: v.y, r: Math.max(v.r + 8, 22), tun: mitte ? () => zeigePerson(p) : () => waehle(p) });
+  }
+}
+
+// ---------- Wechsel ----------
+const HINWEIS = { faecher: 'Wischen dreht · Blatt antippen öffnet den Bereich', flechtband: 'Wischen führt von Paar zu Paar · Ziffern springen in einen Bereich', rapport: 'Antippen holt in die Mitte · oben wächst deine Spur' };
+function weg(w, ohneHash) {
+  if (w === 'rosette') w = 'faecher';
+  if (!HINWEIS[w]) w = 'rapport';
+  S.weg = w; document.body.classList.toggle('lauf', w === 'flechtband'); document.body.classList.toggle('rap', w === 'rapport');
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.w === w));
+  hinweis.textContent = HINWEIS[w];
+  const p = S.sel >= 0 ? P[S.sel] : null;
+  wahlZeit = S.t;
+  if (p) { if (w === 'rapport') rapportMitte(p); if (w === 'faecher') S.ber = p.b; zeigePerson(p); if (w === 'flechtband') flZu(p); }
+  else if (w === 'rapport') { if (!rap.mitte) rapportMitte(P.find(q => q.n === 'Ruth Asawa') || P[0]); S.sel = rap.mitte.i; zeigePerson(rap.mitte); }
+  else { S.ber = 0; zeigeStart(); }
+  if (!ohneHash && location.hash !== '#' + w) history.replaceState(null, '', '#' + w);
+}
+document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) weg(b.dataset.w); });
+addEventListener('hashchange', () => weg(location.hash.slice(1), true));
+addEventListener('keydown', e => { if (e.key === 'Escape') { S.sel = -1; S.ber = 0; zeigeStart(); } });
+
+let vorher = performance.now();
+function bild(jetzt) {
+  const dt = Math.min(.05, (jetzt - vorher) / 1000); vorher = jetzt; S.t += dt;
+  grund();
+  if (S.weg === 'faecher') rosette(dt); else if (S.weg === 'flechtband') flechtband(dt); else rapport(dt);
+  saum();
+  kornDarueber();
+  requestAnimationFrame(bild);
+}
+document.getElementById('thema').addEventListener('click', () => { const h = !document.documentElement.classList.contains('hell'); setzeThema(h); try { localStorage.setItem('ow-modus', h ? 'hell' : 'dunkel'); } catch (e) {} if (blatt.dataset.p) zeigePerson(P[+blatt.dataset.p]); });
+groesse(); weg(location.hash.slice(1) || 'rapport', true);
+requestAnimationFrame(bild);
+}
+</script>
+</body>
+</html>

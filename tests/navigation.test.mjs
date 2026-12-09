@@ -34,6 +34,7 @@ const AUSNAHMEN = [
   ["«Kunst», Hypertext der Facebook-Beiträge mit eigener Kopfzeile, steht für sich, nur per Direktlink (1. November 2026)", /^alpha\/kunst\//],
   ["«Theorie der Kunst zwischen Luhmann und Deleuze», Montage eigener Beiträge mit eigenem Kopf, steht für sich, nur per Direktlink, noindex (18. November 2026)", /^alpha\/kunsttheorie\//],
   ["Probeseite der neuen Kunsttheorie, ein Körper in der Mitte und Randwörter statt Kopfleiste, steht für sich, nur per Direktlink, noindex (26. November 2026)", /^alpha\/theorie\//],
+  ["ornament.world, Lexikon der Kunsttheorie mit eigener Kopfzeile (drei Wege, hell/dunkel) und Bilderseiten im Vollbild, steht für sich, nur per Direktlink, noindex; soll später auch auf eigener Adresse laufen (9. Dezember 2026)", /^world\//],
   ["ORNAMENT AV STUDIO 0.1 (Probe), Visualisierung des Composers, eigene Oberfläche wie Lab und Composer, nur per Direktlink, noindex (9. November 2026)", /^alpha\/av\//],
   ["ORNAMENT COMPOSER 0.1, Spuren und Plugins, mit eigener Oberfläche wie das Lab, steht für sich, nur per Direktlink, noindex (9. November 2026)", /^alpha\/composer\//],
   ["ORNAMENT FORMEN 0.1 (Katalog und Ornamentkörper) mit eigener Oberfläche wie das Lab, nur per Direktlink, noindex (26. November 2026; docs/formen.md)", /^alpha\/formen\//],
