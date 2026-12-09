@@ -335,7 +335,8 @@ test("b/en/: jede Seite auch auf Englisch (ohne die Werkstatt), lang=en, hreflan
     // Animations, Multiverse, Lab, Das 3. Rad und Gamma stehen auf der Seite «Atelier» statt im Menü; «Beta» gibt es im Menü nicht mehr.
     // Seit dem Nachmittag des 13. November 2026: Sehen vor Hören; ohne «Grids» (die Prüfraster sind nicht mehr öffentlich)
     // Seit 8. Dezember 2026 fünf Punkte: Angebot, Theorie, Werkzeuge, Werke, Über (mit Zuletzt); Hören und Atelier stehen im Fuss
-    assert.ok(/<nav class="hauptnav"[^>]*><a href="\/en\/angebot\/"[^>]*>Services<\/a><a href="\/en\/theorie\/"[^>]*>Theory<\/a><a href="\/en\/apps\/"[^>]*>Tools<\/a><a href="\/en\/werke\/"[^>]*>Works<\/a><details class="beta ueber"><summary[^>]*>About<\/summary><span class="beta-liste"><a href="\/en\/ueber\/"[^>]*>About<\/a><a href="\/en\/zuletzt\/"[^>]*>Latest<\/a><\/span><\/details><\/nav>/.test(html), `${p}: die Navigation auf Englisch unter /b/en/`);
+    // Seit 9. Dezember 2026 ohne «Werke» (Christian: «den link zu den werken vorerst unsichtbar auf der seite»; WERKE_SICHTBAR in tools/build-b.mjs)
+    assert.ok(/<nav class="hauptnav"[^>]*><a href="\/en\/angebot\/"[^>]*>Services<\/a><a href="\/en\/theorie\/"[^>]*>Theory<\/a><a href="\/en\/apps\/"[^>]*>Tools<\/a><details class="beta ueber"><summary[^>]*>About<\/summary><span class="beta-liste"><a href="\/en\/ueber\/"[^>]*>About<\/a><a href="\/en\/zuletzt\/"[^>]*>Latest<\/a><\/span><\/details><\/nav>/.test(html), `${p}: die Navigation auf Englisch unter /b/en/`);
     assert.ok(/<footer class="fuss">[\s\S]*href="\/en\/hoeren\/">Listen<\/a><a href="\/en\/atelier\/">Studio<\/a>/.test(html), `${p}: Hören und Atelier im Fuss`);
     assert.ok(!/<nav class="hauptnav"[\s\S]*?(animations|multiverse|gamma|beta\/)[\s\S]*?<\/nav>/.test(html.match(/<nav class="hauptnav"[\s\S]*?<\/nav>/)[0]), `${p}: nichts aus dem Atelier im Hauptmenü`);
   }
@@ -361,14 +362,16 @@ test("b/en/: jede Seite auch auf Englisch (ohne die Werkstatt), lang=en, hreflan
 
 
 // ---------- Schaufenster (13. November 2026, Entscheid von Christian: «Künstler zuerst»; Pakete «Schaufenster» und «Veröffentlichung») ----------
-test("Startseite nach Entwurf A (8. Dezember 2026, Christians Wahl): Titel und ein Werk, das Angebot als drei Zeilen, Theorie, Werkzeuge und Werke nebeneinander, zum Schluss der Kontakt", () => {
+// Seit 9. Dezember 2026 ohne den Abschnitt «Werke» (Christian: «den link zu den werken vorerst unsichtbar auf der seite»): Theorie und Werkzeuge
+// stehen zu zweit nebeneinander, und ornament.world führt die Werkzeuge an («Bitte die world-seite zuoberst bei den werkzeugen»).
+test("Startseite nach Entwurf A (8. Dezember 2026, Christians Wahl): Titel und ein Werk, das Angebot als drei Zeilen, Theorie und Werkzeuge nebeneinander (die Werke vorerst unverlinkt), zum Schluss der Kontakt", () => {
   for (const [datei, B, namen] of [["b/index.html", "/", ["Webdesign", "Vermittlung", "Kuration"]], ["b/en/index.html", "/en/", null], ["b/zh/index.html", "/zh/", null]]) {
     const html = lies(datei);
     const zeilen = html.match(/<ul class="a-zeilen">[\s\S]*?<\/ul>/)?.[0];
     assert.ok(zeilen, `${datei}: die drei Leistungen als Zeilen`);
     if (namen) assert.deepEqual([...zeilen.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), namen);
     assert.deepEqual([...zeilen.matchAll(/<li><a href="([^"]+)"/g)].map((m) => m[1]), ["webdesign", "vermittlung", "kuration"].map((x) => `${B}angebot/${x}/`), `${datei}: nur Webdesign, Vermittlung, Kuration`);
-    const folge = ['class="a-held"', 'id="beauftragen"', 'id="theorie"', 'id="werkzeuge"', 'id="werke"', 'id="kontakt"'].map((t) => html.indexOf(t));
+    const folge = ['class="a-held"', 'id="beauftragen"', 'id="theorie"', 'id="werkzeuge"', 'id="kontakt"'].map((t) => html.indexOf(t));
     assert.ok(folge.every((x, i) => x > 0 && (i === 0 || x > folge[i - 1])), `${datei}: Reihenfolge der Abschnitte`);
     assert.equal((html.match(/<section /g) || []).length, 4, `${datei}: genau vier Abschnitte`);
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${datei}: ein Titel`);
@@ -376,10 +379,12 @@ test("Startseite nach Entwurf A (8. Dezember 2026, Christians Wahl): Titel und e
     // keine Screenshots als Karten, kein Film, keine Farbkapitel: ein Feld (Christian: «alles verschiedener Stil bei den Vorschaukarten»)
     assert.ok(!html.includes('class="schau-stueck"') && !html.includes("<video ") && !/class="[^"]*kapitel-/.test(html), `${datei}: keine Schau-Karten, kein Film, keine Farbkapitel`);
     assert.ok(!/bilder\/schau\//.test(html.slice(html.indexOf("<main"))), `${datei}: keine Screenshots`);
-    assert.equal((html.match(/class="pp"/g) || []).length, 4, `${datei}: vier Werke im gleichen Passepartout`);
+    assert.ok(!html.includes('id="werke"') && !html.includes('class="pp"') && !/href="[^"]*\/werke\//.test(html), `${datei}: kein Abschnitt «Werke» und kein Weg zu den Werken, solange sie unverlinkt sind`);
+    assert.ok(html.includes('<div class="spalte a-daneben zwei">'), `${datei}: Theorie und Werkzeuge zu zweit nebeneinander`);
     if (B !== "/zh/") assert.ok(html.includes(`<a class="weiter" href="${B}theorie/">`), `${datei}: der Weg zur Theorie`);
     assert.ok(html.includes('<figure class="start-these"><blockquote><p>'), `${datei}: der Satz zum Ornament`);
-    const werkzeuge = html.slice(html.indexOf('id="werkzeuge"'), html.indexOf('id="werke"'));
+    const werkzeuge = html.slice(html.indexOf('id="werkzeuge"'), html.indexOf('id="kontakt"'));
+    assert.match(werkzeuge, new RegExp(`<ul class="a-namen"><li><a href="/world/${B === "/" ? "" : "en/"}" target="_blank" rel="noopener">ornament\\.world</a></li>`), `${datei}: ornament.world zuoberst, in der Sprache der Seite (chinesisch: die englische Fassung)`);
     for (const ziel of ["/animations/", "/alpha/deleuze/start/", "/alpha/composer/", "/beta/drittes-rad/", "/beta/lab/"]) assert.ok(werkzeuge.includes(`href="${ziel}`), `${datei}: Werkzeug ${ziel} mit Namen verlinkt`);
     assert.ok(!html.includes("different wiederkehren"), `${datei}: nicht mehr die alte Hauptthese (Christian, 8. Dezember 2026)`);
     assert.ok(!/eigene[nr]? Theorie|meine Theorie|my theory|own theory/i.test(html), `${datei}: nie «eigene Theorie»`);
@@ -418,7 +423,7 @@ test("Atelier: die Einträge mit \"atelier\": true aus src/register.json, jeder 
 
 // ---------- Visuelles zuerst (13. November 2026, Christian: «Erst principessa als website referenz und gamma», «Das Dritte Rad und OMNA COLOR scheinen mir
 // gelungene Bereiche zum zeigen. Grundsätzlich würd ich nicht mit der Musik beginnen, visuelles scheint mir zugänglicher») ----------
-test("Schaubilder: auf «Werkzeuge» fünf Werkzeuge mit Linienzeichen (bis 8. Dezember 2026 mittags Film und Standbilder, auch auf der Startseite); auf «Webdesign» Principesse und Gamma zum Anschauen; Bilder 1280 × 800 mit Versionsmarke", async () => {
+test("Schaubilder: auf «Werkzeuge» ornament.world und fünf Werkzeuge mit Linienzeichen (bis 8. Dezember 2026 mittags Film und Standbilder, auch auf der Startseite); auf «Webdesign» Principesse und Gamma zum Anschauen; Bilder 1280 × 800 mit Versionsmarke", async () => {
   const { SCHAUBILDER } = await import("../tools/b-schaubilder.mjs");
   for (const b of SCHAUBILDER) {
     const buf = readFileSync(new URL(`b/bilder/schau/${b.name}.jpg`, root));
@@ -427,7 +432,8 @@ test("Schaubilder: auf «Werkzeuge» fünf Werkzeuge mit Linienzeichen (bis 8. D
   for (const [datei, B] of [["b/apps/index.html", "/"], ["b/en/apps/index.html", "/en/"]]) {
     const html = lies(datei), abschnitt = html.slice(html.indexOf("<main"), html.indexOf('class="reihe'));
     const stuecke = [...abschnitt.matchAll(/<a class="schau-stueck" href="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(stuecke, ["/animations/", "/alpha/deleuze/start/", "/alpha/composer/", `/beta/drittes-rad/?sprache=${B === "/" ? "de" : "en"}`, "/beta/lab/"], `${datei}: Animations, The Deleuzian Scheme, Composer, Das Dritte Rad (in der Sprache der Seite), ORNAMENT LAB`);
+    // seit 9. Dezember 2026 zuoberst ornament.world (Christian: «Bitte die world-seite zuoberst bei den werkzeugen»), englisch unter /world/en/
+    assert.deepEqual(stuecke, [`/world/${B === "/" ? "" : "en/"}`, "/animations/", "/alpha/deleuze/start/", "/alpha/composer/", `/beta/drittes-rad/?sprache=${B === "/" ? "de" : "en"}`, "/beta/lab/"], `${datei}: ornament.world, Animations, The Deleuzian Scheme, Composer, Das Dritte Rad (in der Sprache der Seite), ORNAMENT LAB`);
     // seit 8. Dezember 2026 nachmittags eine Liste aus fünf Zeilen mit kleinen Standbildern (Entwurf A): kein Film mehr unter den Werkzeugen
     assert.equal((abschnitt.match(/<video /g) || []).length, 0, `${datei}: unter den Werkzeugen nur Standbilder`);
     // der Film aus Animations (von Christian, 13. November 2026) steht weiter auf «Sehen»: stumm, als Schlaufe, erst geladen, wenn er ins Bild kommt
@@ -437,7 +443,7 @@ test("Schaubilder: auf «Werkzeuge» fünf Werkzeuge mit Linienzeichen (bis 8. D
     assert.match(film, /<video class="kachel-film" muted loop playsinline preload="none" poster="\/b\/bilder\/schau\/animations\.jpg\?v=[0-9a-f]{10}" width="720" height="900" aria-label="[^"]{30,}"><source src="\/b\/bilder\/schau\/animations\.mp4\?v=[0-9a-f]{10}" type="video\/mp4">/, `${datei}: Film mit Standbild, Massen und Beschreibung`);
     assert.ok(!/autoplay|controls/.test(film), `${datei}: kein Autoplay-Attribut (tafeln-leben.js spielt nur im Bild und nie bei reduzierter Bewegung)`);
     // seit 8. Dezember 2026 abends statt Bildschirmbildern je ein Linienzeichen im gleichen Feld (Christian: Vorschaukarten «reduzierter und schöner», Wahl «Zeichen»)
-    assert.equal((abschnitt.match(/<span class="bild zeichen-feld"><svg class="zeichen/g) || []).length, 5, `${datei}: fünf Zeichen`);
+    assert.equal((abschnitt.match(/<span class="bild zeichen-feld"><svg class="zeichen/g) || []).length, 6, `${datei}: sechs Zeichen (ornament.world mit dem Fächer)`);
     assert.ok(!/<img /.test(abschnitt), `${datei}: keine Bildschirmbilder unter den Werkzeugen`);
   }
   for (const datei of ["b/angebot/webdesign/index.html", "b/en/angebot/webdesign/index.html"]) {
