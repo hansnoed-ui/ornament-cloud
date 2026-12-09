@@ -10,7 +10,7 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="ornament.world">
 <meta property="og:description" content="Ein Lexikon der Kunsttheorie mit 162 Personen in neun Bereichen, je mit einem bewegten Bild zum zentralen Verfahren.">
-<meta property="og:image" content="https://ornament.cloud/world/og-world.png">
+<meta property="og:image" content="https://ornament.cloud/world/og-world.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -77,12 +77,37 @@ body.rap .blatt{max-height:34vh}
 .buehne iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}
 .buehne .weg{position:absolute;top:10px;right:10px;width:44px;height:44px;font:300 26px/1 "IBM Plex Mono",monospace;color:var(--ink);opacity:.7;background:none;border:0;cursor:pointer}
 .kopfzeile{margin:0 0 2px!important;font:500 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--mut)}
-.kopfzeile span{color:var(--rot);letter-spacing:.06em}
+.kopfzeile span{color:var(--rot);letter-spacing:.06em;white-space:nowrap}
 .weiter{font:400 15px "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--blau);background:none;border:0;padding:6px 0;min-height:40px;cursor:pointer}
 .blatt .rest{display:none;padding-top:8px}
 .blatt.weit .rest{display:block}
 .blatt.weit{max-height:72vh}
 @media(min-width:900px){.blatt .rest{display:block}.blatt .weiter{display:none}}
+/* Langer Eintrag: Abschnitte mit Luft, ohne Flächen und Rahmen */
+.leiste{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.leiste .kopfzeile{padding-top:2px}
+.leiste .zu{float:none;flex:none;margin:-12px -12px -14px 0}
+.rest .etikett{margin-top:28px!important}
+.rest h3{margin:16px 0 3px;font:500 17px/1.3 "Hanken Grotesk",sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.rest .etikett+h3{margin-top:4px}
+.rest .satz{font-style:italic;font-weight:300;font-size:18px;line-height:1.5}
+.rest .zt{margin:-6px 0 6px}
+.rest .zt span{font-size:15px;color:var(--mut);min-height:0;padding:2px 14px 2px 0}
+.nachbarn{margin:0 0 14px}
+.nachbarn button{display:block;width:100%;text-align:left;font:400 16px/1.35 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--ink);background:none;border:0;padding:8px 0;min-height:42px;cursor:pointer}
+.nachbarn button i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.nachbarn button i.m{background:none!important;border:1px solid}
+.nachbarn small{font:300 15px/1.35 "Hanken Grotesk",sans-serif;letter-spacing:0;color:var(--mut);margin-left:10px}
+/* Am Handy wird «Eintrag lesen» zur Leseseite über den ganzen Schirm, direkt auf dem Seitengrund */
+@media(max-width:899px){
+.blatt.weit[data-p],body.rap .blatt.weit[data-p]{top:0;height:100%;max-height:none;z-index:4;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) max(6vw,22px) calc(40px + env(safe-area-inset-bottom));-webkit-mask-image:none;mask-image:none;overscroll-behavior:contain}
+.blatt.weit[data-p] .leiste{position:sticky;top:0;z-index:1;align-items:center;margin:calc(-14px - env(safe-area-inset-top)) calc(-1*max(6vw,22px)) 4px;padding:calc(10px + env(safe-area-inset-top)) max(6vw,22px) 12px;background:linear-gradient(var(--bg) 74%,var(--bg0))}
+.blatt.weit[data-p] .leiste .zu{margin:-6px -12px -6px 0;color:var(--ink)}
+.blatt.weit[data-p] h2{font-size:clamp(34px,10vw,44px);margin-top:6px}
+.blatt.weit[data-p] .weiter{display:none}
+.blatt.weit[data-p] .bild{margin-bottom:14px}
+.blatt:not(.weit) h2+.meta{display:none}
+}
 .klein{font:400 14px "Barlow Condensed",sans-serif!important;letter-spacing:.04em;color:var(--mut)}
 .etikett{margin:0 0 6px!important;font:500 12px "Barlow Condensed",sans-serif!important;text-transform:uppercase;letter-spacing:.18em;color:var(--mut)}
 /* Rollbalken: feine Goldlinie ohne Spur, passend zu hell und dunkel */
@@ -115,6 +140,16 @@ const P = __PERSONEN__;
 const ZD = __ZETTEL__;
 const B = ZD.B, Z = ZD.Z;
 const BILDER = __BILDER__;   // Bild zum zentralen Verfahren, je Name (aus dem Bilder-Thread)
+// Lange Einträge: je Bereich eine Datei (eintraege/bereich-N.js), erst geladen, wenn jemand aus dem Bereich gezeigt wird
+const EV = __EINTRAEGE__, EINTRAG = {}, LADE = {};
+window.OW_EINTRAEGE = (b, liste) => { for (const e of liste) EINTRAG[e.n] = e; };
+function ladeEintraege(b) {
+  if (!EV[b]) return Promise.resolve(false);
+  return LADE[b] || (LADE[b] = new Promise(ok => {
+    const s = document.createElement('script'); s.src = `eintraege/bereich-${b}.js?v=${EV[b]}`;
+    s.onload = () => ok(true); s.onerror = () => { delete LADE[b]; s.remove(); ok(false); }; document.head.appendChild(s);
+  }));
+}
 const GLOSSE = ['', 'percevoir · communiquer', 'la forme · l’ordre', 'l’ornement', 'le temps', 'la double fente', 'l’œuvre · l’adresse', 'la matière · le corps', 'le retrait', 'le tiers'];
 const ROEMISCH = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 // Zwei Fassungen: dunkel (Kino-Schwarz) und hell (Papier). Ohne Orange (Christian, 9.12.2026). Rot nur für den Faden.
@@ -206,23 +241,40 @@ function chip(q) { return `<button type="button" data-p="${q.i}"><i class="${q.g
 function tafel(b) { return `<p class="tafel"><b>${ROEMISCH[b]} · ${esc(B[b - 1])}</b></p>`; }
 // Farbe für «Zentrales Verfahren»: Bereichsfarbe; wo sie der Schrift zu nahe ist (I, VI), Gold
 const bildFarbe = b => (b === 1 || b === 6) ? GOLD : FARBE[b];
+const absaetze = t => String(t || '').split(/\n\s*\n/).filter(a => a.trim()).map(a => `<p>${esc(a.trim())}</p>`).join('');
+const zettelZeile = z => z.filter(x => Z[x] !== undefined).map(x => `<span><tt>${esc(x)}</tt>${esc(Z[x] || '')}</span>`).join('');
+// Der Teil unter «Eintrag lesen». e ist der lange Eintrag (kann noch fehlen: dann nur Kurzsatz, Zettel, Verwandte).
+function restHtml(p, e) {
+  const gg = gegen(p), ue = e && e.uebersetzungen || {};
+  const nachbarn = e ? (e.nachbarn || []).map(x => ({ q: P.find(q => q.n === x.n), warum: x.warum })).filter(x => x.q && x.q !== p) : [];
+  const satz = (e && e.satz) || p.s;
+  return `${e && e.verfahren ? `<div class="lead">${absaetze(e.verfahren)}</div>` : ''}
+  ${satz ? (e ? `<p class="etikett">In einem Satz</p><p class="satz">${esc(satz)}</p>` : `<p class="lead">${esc(satz)}</p>`) : ''}
+  ${e && e.leben ? `<p class="etikett">Leben</p>${absaetze(e.leben)}` : ''}
+  ${e && e.weitere && e.weitere.length ? `<p class="etikett">Weitere Verfahren</p>${e.weitere.map(w => `<h3>${esc(w.name)}</h3><p>${esc(w.text)}</p>${w.z && w.z.length ? `<div class="chips zt">${zettelZeile(w.z)}</div>` : ''}`).join('')}` : ''}
+  ${e && e.ort ? `<p class="etikett">Ort in der Theorie</p>${absaetze(e.ort)}` : ''}
+  ${e ? `<p class="etikett">Übersetzungen</p>${[['praxis', 'Eigene Praxis'], ['agogik', 'Kunstagogik'], ['therapie', 'Kunsttherapie'], ['bildung', 'Bildung']].filter(([k]) => ue[k]).map(([k, t]) => `<h3>${t}</h3>${absaetze(ue[k])}`).join('')}` : ''}
+  ${p.z.length ? `<p class="etikett">Zettel</p><div class="chips">${zettelZeile(p.z)}</div>` : ''}
+  ${gg ? `<p class="etikett">Gegenüber</p><div class="chips">${chip(gg)}</div>` : ''}
+  ${nachbarn.length ? `<p class="etikett">Nachbarn</p><div class="nachbarn">${nachbarn.map(x => `<button type="button" data-p="${x.q.i}"><i class="${x.q.g}" style="background:${FARBE[x.q.b]};color:${FARBE[x.q.b]}"></i>${esc(x.q.n)}${x.warum ? `<small>${esc(x.warum)}</small>` : ''}</button>`).join('')}</div>`
+    : `<p class="etikett">Verwandt</p><div class="chips">${verwandt(p).map(chip).join('')}</div>`}
+  <p class="klein">Wischen führt zum nächsten Eintrag · Entwurf: Auswahl vorläufig, noch nicht alle Angaben am Beleg geprüft.</p>`;
+}
 function zeigePerson(p, richtung) {
   merke(p);
-  const nb = verwandt(p), gg = gegen(p);
   const auf = blatt.classList.contains('weit');
-  blatt.innerHTML = `<button class="zu" type="button" aria-label="Schliessen">×</button>
-  <p class="kopfzeile">${ROEMISCH[p.b]} · ${esc(B[p.b - 1])}${p.j ? ` · <span>${esc(p.j)}</span>` : ''}</p>
-  <h2>${esc(p.n)}</h2>
+  blatt.innerHTML = `<div class="leiste"><p class="kopfzeile">${ROEMISCH[p.b]} · ${esc(B[p.b - 1])}${p.j ? ` · <span>${esc(p.j)}</span>` : ''}</p><button class="zu" type="button" aria-label="Schliessen">×</button></div>
+  <h2>${esc(p.n)}</h2>${p.r ? `<p class="meta">${esc(p.r)}</p>` : ''}
   ${BILDER[p.n] ? `<button type="button" class="bild" data-bild="${esc(p.n)}" style="--bf:${bildFarbe(p.b)}"><span>Zentrales Verfahren</span>${esc(BILDER[p.n].titel)}<b aria-hidden="true">→</b></button>` : ''}
-  <button type="button" class="weiter" aria-expanded="${auf}">${auf ? 'Weniger' : 'Mehr lesen'}</button>
-  <div class="rest"><p class="meta">${esc(p.r || '')}</p>
-  ${p.s ? `<p class="lead">${esc(p.s)}</p>` : ''}
-  ${p.z.length ? `<p class="etikett">Zettel</p><div class="chips">${p.z.map(z => `<span><tt>${esc(z)}</tt>${esc(Z[z] || '')}</span>`).join('')}</div>` : ''}
-  ${gg ? `<p class="etikett">Gegenüber</p><div class="chips">${chip(gg)}</div>` : ''}
-  <p class="etikett">Verwandt</p><div class="chips">${nb.map(chip).join('')}</div>
-  <p class="klein">Wischen führt zum nächsten Eintrag · Entwurf, Auswahl vorläufig.</p></div>`;
+  <button type="button" class="weiter" aria-expanded="${auf}">${auf ? 'Weniger' : 'Eintrag lesen'}</button>
+  <div class="rest">${restHtml(p, EINTRAG[p.n])}</div>`;
   blatt.dataset.p = p.i; delete blatt.dataset.b;
   blatt.hidden = false; blatt.scrollTop = 0; einfahren(richtung);
+  // langen Eintrag nachladen und einsetzen, solange diese Person noch gezeigt wird und niemand schon weiter unten liest
+  if (!EINTRAG[p.n]) ladeEintraege(p.b).then(() => {
+    const r = blatt.querySelector('.rest');
+    if (EINTRAG[p.n] && r && +blatt.dataset.p === p.i && blatt.scrollTop < 40) r.innerHTML = restHtml(p, EINTRAG[p.n]);
+  });
 }
 function einfahren(richtung) {
   if (!richtung || still || !blatt.animate) return;
@@ -282,7 +334,11 @@ blatt.addEventListener('click', e => {
   wahlZeit = S.t;
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.bild) { zeigeBild(b.dataset.bild); return; }
-  if (b.classList.contains('weiter')) { const w = !blatt.classList.contains('weit'); blatt.classList.toggle('weit', w); b.setAttribute('aria-expanded', w); b.textContent = w ? 'Weniger' : 'Mehr lesen'; return; }
+  if (b.classList.contains('weiter')) { const w = !blatt.classList.contains('weit'); blatt.classList.toggle('weit', w); b.setAttribute('aria-expanded', w); b.textContent = w ? 'Weniger' : 'Eintrag lesen'; blatt.scrollTop = 0;
+    if (w && !still && blatt.animate) blatt.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    return; }
+  // Leseseite am Handy: × führt zurück zum kurzen Blatt, erst das nächste × schliesst den Eintrag
+  if (b.classList.contains('zu') && blatt.dataset.p && blatt.classList.contains('weit') && innerWidth < 900) { blatt.classList.remove('weit'); zeigePerson(P[+blatt.dataset.p]); return; }
   if (b.classList.contains('mehr')) { const m = blatt.querySelector('.mehrtext'); m.hidden = !m.hidden; b.textContent = m.hidden ? 'Wie liest man das?' : 'Weniger'; return; }
   if (b.classList.contains('zu') && !blatt.querySelector('h2') && !blatt.querySelector('.abc')) { blatt.hidden = true; return; }
   if (b.classList.contains('zu')) { blatt.classList.remove('weit'); S.sel = -1; if (S.weg === 'faecher') S.ber = 0; zeigeStart(); return; }
@@ -303,7 +359,8 @@ function groesse() {
 }
 addEventListener('resize', groesse);
 const kopfH = () => document.querySelector('header').offsetHeight;
-const blattH = () => blatt.hidden ? 0 : (innerWidth >= 900 ? 0 : blatt.offsetHeight);
+const lesen = () => innerWidth < 900 && !blatt.hidden && !!blatt.dataset.p && blatt.classList.contains('weit');
+const blattH = () => blatt.hidden ? 0 : (innerWidth >= 900 ? 0 : Math.min(blatt.offsetHeight, innerHeight * .46));
 const breitRechts = () => innerWidth >= 900 && !blatt.hidden ? 458 : 0;
 
 // ---------- Zeiger ----------
@@ -673,11 +730,12 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { S.sel = -1; S.ber =
 let vorher = performance.now();
 function bild(jetzt) {
   const dt = Math.min(.05, (jetzt - vorher) / 1000); vorher = jetzt; S.t += dt;
+  requestAnimationFrame(bild);
+  if (!buehne.hidden || lesen()) return; // verdeckt: nicht zeichnen, das Eintragsbild oder der Text hat den Schirm
   grund();
   if (S.weg === 'faecher') rosette(dt); else if (S.weg === 'flechtband') flechtband(dt); else rapport(dt);
   saum();
   kornDarueber();
-  requestAnimationFrame(bild);
 }
 document.getElementById('thema').addEventListener('click', () => { const h = !document.documentElement.classList.contains('hell'); setzeThema(h); try { localStorage.setItem('ow-modus', h ? 'hell' : 'dunkel'); } catch (e) {} if (blatt.dataset.p) zeigePerson(P[+blatt.dataset.p]); });
 groesse(); weg(location.hash.slice(1) || 'rapport', true);
