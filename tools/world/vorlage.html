@@ -30,6 +30,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 header{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;padding:16px max(4vw,18px) 6px;background:var(--bg)}
 header::after{content:'';position:absolute;left:0;right:0;top:100%;height:32px;background:linear-gradient(var(--bg),var(--bg0));pointer-events:none}
 header h1{margin:0;font-size:24px;font-weight:300;letter-spacing:-.035em;line-height:1.1}
+header h1 a{color:inherit;text-decoration:none;position:relative}
+header h1 a::after{content:'';position:absolute;inset:-10px -12px}
+header h1 a:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 header h1 i{color:var(--blau);font-size:14px;font-weight:300;letter-spacing:0;display:block;margin-top:3px}
 nav{display:flex;gap:2px;margin-inline-start:auto;align-items:center}
 #thema{font:400 16px "Hanken Grotesk",sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);background:none;border:1px solid var(--gold);border-radius:999px;padding:8px 16px 8px 14px;min-height:44px;margin-left:8px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
@@ -121,7 +124,7 @@ html,.blatt{scrollbar-width:thin;scrollbar-color:var(--linie) transparent}
 </head>
 <body>
 <header>
-  <h1>ornament.world<i>Lexikon · Entwurf</i></h1>
+  <h1><a href="#rapport" id="heim" aria-label="ornament.world, zurück zum Start">ornament.world</a><i>Lexikon · Entwurf</i></h1>
   <nav aria-label="Darstellung">
     <button type="button" data-w="rapport">Rapport</button>
     <button type="button" data-w="faecher">Fächer</button>
@@ -460,7 +463,8 @@ function rosette(dt) {
   const top = kopfH(), bot = blattH(), rechts = breitRechts(), hv = H - top - bot;
   const zx = (W - rechts) / 2, zy = top + hv / 2, kc = ros.c.x ? Math.min(1, dt * 5) : 1;
   ros.c = { x: ros.c.x + (zx - ros.c.x) * kc, y: ros.c.y + (zy - ros.c.y) * kc };
-  const zielR = Math.max(70, Math.min(rechts ? ((W - rechts) / 2 - 20) / 1.215 : (W - rechts) / 2 - 34, (hv / 2 - 16) / 1.215)); ros.R = ros.R > 1 ? ros.R + (zielR - ros.R) * Math.min(1, dt * 5) : zielR; ros.r0 = ros.R * .17;
+  // der äussere Kreis (1,215 R) samt Zahlen bleibt ganz im Bild (Christian, 9.12.2026: «Etwas knapp», am Handy stiess der Ring an den Rand)
+  const zielR = Math.max(70, Math.min(((W - rechts) / 2 - (rechts ? 20 : 17)) / 1.215, (hv / 2 - 16) / 1.215)); ros.R = ros.R > 1 ? ros.R + (zielR - ros.R) * Math.min(1, dt * 5) : zielR; ros.r0 = ros.R * .17;
   if (!zug) { ros.rot += ros.v * dt; ros.v *= Math.pow(.12, dt); if (!still && Math.abs(ros.v) < .03) ros.rot += .02 * dt; }
   if (S.ber && !zug && Math.abs(ros.v) < .2) { const ziel = -(S.ber - 1) * 2 * Math.PI / 9; let d = ziel - ros.rot; d = Math.atan2(Math.sin(d), Math.cos(d)); ros.rot += d * Math.min(1, dt * 2.2); }
   const { c, R, r0 } = ros; hits = [];
@@ -472,10 +476,32 @@ function rosette(dt) {
     return { x: c.x + Math.cos(a + off) * r, y: c.y + Math.sin(a + off) * r };
   };
   for (const p of P) ros.pos[p.i] = lage(p, ros.wb[p.b], 1);
+  // Zahlen der Bereiche: Ist zwischen Blattspitze und Zahnkranz Platz, stehen sie davor. Ist der Fächer klein (Handy),
+  // sitzen sie im Zahnkranz, und der Kranz setzt dort aus, damit nichts übereinander liegt.
+  const eng = R * .11 < 32, rz = eng ? R * 1.1925 : Math.min(R * 1.06 + 20, R * 1.17 - 15), luecke = [];
+  if (eng) for (let b = 1; b <= 9; b++) {
+    const a = ros.rot + (b - 1) * 2 * Math.PI / 9 - Math.PI / 2, gr = S.ber === b ? 18 : 14;
+    g.font = `italic 400 ${gr}px ${SERIF}`;
+    // halbe Ausdehnung der aufrechten Zahl längs des Kreises, in Pixeln
+    luecke.push({ a, h: (g.measureText(ROEMISCH[b]).width / 2) * Math.abs(Math.sin(a)) + gr * .37 * Math.abs(Math.cos(a)) + 6 });
+  }
   // Zierkreise: innen, aussen mit Zahnkranz
-  for (const [rr, al] of [[r0 * .55, .5], [r0 * .72, .25], [R * 1.17, .2], [R * 1.215, .1]]) { g.beginPath(); g.arc(c.x, c.y, rr, 0, 7); g.strokeStyle = GOLD; g.globalAlpha = al; g.lineWidth = .7; g.stroke(); g.globalAlpha = 1; }
+  for (const [rr, al, aussen] of [[r0 * .55, .5], [r0 * .72, .25], [R * 1.17, .2, 1], [R * 1.215, .1, 1]]) {
+    g.beginPath();
+    if (aussen && eng) for (let i = 0; i < 9; i++) { const l = luecke[i], n = luecke[(i + 1) % 9], von = l.a + l.h / rr, bis = l.a + 2 * Math.PI / 9 - n.h / rr; g.moveTo(c.x + Math.cos(von) * rr, c.y + Math.sin(von) * rr); g.arc(c.x, c.y, rr, von, bis); }
+    else g.arc(c.x, c.y, rr, 0, 7);
+    g.strokeStyle = GOLD; g.globalAlpha = al; g.lineWidth = .7; g.stroke(); g.globalAlpha = 1;
+  }
   g.beginPath();
-  for (let i = 0; i < 108; i++) { const a = -ros.rot * .5 + i * Math.PI / 54, r2 = R * (i % 3 ? 1.185 : 1.2); g.moveTo(c.x + Math.cos(a) * R * 1.17, c.y + Math.sin(a) * R * 1.17); g.lineTo(c.x + Math.cos(a) * r2, c.y + Math.sin(a) * r2); }
+  for (let i = 0; i < 108; i++) {
+    const a = -ros.rot * .5 + i * Math.PI / 54;
+    // vor einer Zahl werden die Zähne kürzer und verschwinden, statt hart abzubrechen
+    let k = 1;
+    for (const l of luecke) { const d = Math.abs(Math.atan2(Math.sin(a - l.a), Math.cos(a - l.a))) * R * 1.19 - l.h; if (d < 9) k = Math.min(k, Math.max(0, d / 9)); }
+    if (k <= 0) continue;
+    const r2 = R * (1.17 + (i % 3 ? .015 : .03) * k);
+    g.moveTo(c.x + Math.cos(a) * R * 1.17, c.y + Math.sin(a) * R * 1.17); g.lineTo(c.x + Math.cos(a) * r2, c.y + Math.sin(a) * r2);
+  }
   g.strokeStyle = GOLD + '40'; g.lineWidth = .6; g.stroke();
   for (let b = 1; b <= 9; b++) {
     const a = ros.rot + (b - 1) * 2 * Math.PI / 9 - Math.PI / 2, offen = S.ber === b, ged = S.ber && !offen;
@@ -495,7 +521,7 @@ function rosette(dt) {
       } else { g.strokeStyle = FARBE[b] + (ged ? '14' : offen ? '55' : '32'); g.lineWidth = .6; g.stroke(); }
     }
     g.beginPath(); g.moveTo(fuss.x, fuss.y); g.lineTo(spitze.x, spitze.y); g.strokeStyle = FARBE[b] + (ged ? '18' : '38'); g.lineWidth = .6; g.stroke();
-    const zx = c.x + Math.cos(a) * (R * 1.06 + 20), zy = c.y + Math.sin(a) * (R * 1.06 + 20);
+    const zx = c.x + Math.cos(a) * rz, zy = c.y + Math.sin(a) * rz;
     g.fillStyle = offen ? ELF : MUT; g.font = `italic 400 ${offen ? 18 : 14}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ROEMISCH[b], zx, zy);
   }
   // roter Faden zu den Verwandten, er zeichnet sich nacheinander
@@ -725,6 +751,15 @@ function weg(w, ohneHash) {
 }
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) weg(b.dataset.w); });
 addEventListener('hashchange', () => weg(location.hash.slice(1), true));
+// Der Titel führt zurück zum Start (Christian, 9.12.2026: «Zurück zum start bei ornament.world»): Rapport, Ruth Asawa in der Mitte,
+// Bild und Leseseite zu. Die Lesespur bleibt, sie gehört der Leserin.
+function start() {
+  schliesseBild(); blatt.classList.remove('weit'); blatt.scrollTop = 0;
+  S.sel = -1; S.ber = 0;
+  rapportMitte(P.find(q => q.n === 'Ruth Asawa') || P[0]);
+  weg('rapport');
+}
+document.getElementById('heim').addEventListener('click', e => { e.preventDefault(); start(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { S.sel = -1; S.ber = 0; zeigeStart(); } });
 
 let vorher = performance.now();

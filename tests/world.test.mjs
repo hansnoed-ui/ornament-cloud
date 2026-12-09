@@ -50,3 +50,22 @@ test("ornament.world: lange Einträge für alle 162, Ausgabe passt zur Quelle un
   assert.equal(anzahl, 162);
   assert.deepEqual(readdirSync(new URL("world/eintraege/", root)).sort(), Array.from({ length: 9 }, (_, i) => `bereich-${i + 1}.js`));
 });
+
+// Christian, 9.12.2026 («Etwas knapp»): Am Handy (360 px breit) stiess der äussere Kreis des Fächers an den Bildrand,
+// die Zahlen IX und IV waren angeschnitten. Der Radius wird darum aus dem äusseren Kreis (1,215 R) gerechnet.
+test("ornament.world: der Fächer bleibt samt äusserem Kreis im Bild, auch am schmalen Handy", () => {
+  const formel = seite.match(/const zielR = (.+?); ros\.R = /);
+  assert.ok(formel, "Formel für den Radius des Fächers gefunden");
+  const radius = new Function("W", "rechts", "hv", `return ${formel[1]};`);
+  for (const W of [320, 360, 390, 412, 600]) {
+    const R = radius(W, 0, 2000);
+    assert.ok(R * 1.215 + 12 <= W / 2, `Breite ${W}: äusserer Kreis ${Math.round(R * 1.215)} px von der Mitte, halbe Breite ${W / 2}`);
+  }
+  // am Laptop mit offenem Eintrag (458 px rechts) gilt dasselbe für die freie Fläche
+  assert.ok(radius(1280, 458, 2000) * 1.215 + 12 <= (1280 - 458) / 2);
+});
+
+test("ornament.world: der Titel führt zurück zum Start", () => {
+  assert.match(seite, /<h1><a href="#rapport" id="heim"[^>]*>ornament\.world<\/a>/);
+  assert.match(seite, /getElementById\('heim'\)\.addEventListener\('click'/);
+});
