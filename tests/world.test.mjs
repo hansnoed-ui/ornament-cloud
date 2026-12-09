@@ -154,3 +154,41 @@ test("ornament.world englisch: lange Einträge für alle 162, gegliedert wie die
   }
   assert.equal(anzahl, 162);
 });
+
+// Vorschaukarte (9.12.2026, Christian: «Die Vorschaukarte wird nicht angezeigt bei Facebook»). Facebook merkt sich Seite und Bild je Adresse:
+// Die erste Karte hiess og-world.png und wurde beim Wechsel auf og-world.jpg gelöscht, wer die alte Adresse im Speicher hatte, sah kein Bild.
+// Darum: jede je veröffentlichte Karte bleibt liegen, und der Kopf nennt Art, Adresse, Bildtyp, Mass und Bildtext wie die übrigen Seiten.
+test("ornament.world: Vorschaukarte mit allen Angaben in beiden Sprachen, frühere Kartenadressen bleiben erreichbar", () => {
+  const masse = (pfad) => { // Breite und Höhe aus dem JPEG lesen (erster SOF-Abschnitt)
+    const b = readFileSync(new URL(pfad, root));
+    assert.deepEqual([b[0], b[1]], [0xff, 0xd8], `${pfad} ist ein JPEG`);
+    assert.ok(b.readUInt16BE(14) > 0 && b.readUInt16BE(16) > 0, `${pfad}: Dichte im JFIF-Kopf darf nicht 0 sein`);
+    for (let i = 2; i < b.length;) { const m = b[i + 1], l = b.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xc3) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + l; }
+    return [0, 0];
+  };
+  for (const [html, ordner, sprache] of [[seite, "world/", "de_CH"], [en, "world/en/", "en_GB"]]) {
+    const og = (name) => (html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`)) || [])[1];
+    const adresse = `https://ornament.cloud/${ordner}`;
+    assert.equal(og("og:type"), "website", `${ordner}: og:type`);
+    assert.equal(og("og:url"), adresse, `${ordner}: og:url ist die eigene Adresse`);
+    assert.equal(og("og:locale"), sprache, `${ordner}: og:locale`);
+    assert.equal(og("og:image"), `${adresse}og-world.jpg`, `${ordner}: og:image absolut und im eigenen Ordner`);
+    assert.equal(og("twitter:image"), og("og:image"), `${ordner}: twitter:image wie og:image`);
+    assert.equal(og("og:image:type"), "image/jpeg");
+    assert.deepEqual([og("og:image:width"), og("og:image:height")], ["1200", "630"]);
+    assert.ok(og("og:image:alt") && og("og:title") && og("og:description") && og("twitter:title") && og("twitter:description"), `${ordner}: Titel, Beschreibung, Bildtext`);
+    assert.deepEqual(masse(`${ordner}og-world.jpg`), [1200, 630], `${ordner}og-world.jpg ist 1200 × 630`);
+  }
+  assert.ok(existsSync(new URL("world/og-world.png", root)), "die erste Kartenadresse (og-world.png, PR 1021) bleibt liegen");
+});
+
+// Leseseite am Handy (9.12.2026, Bildschirmfoto aus dem Browser der Facebook-App): Die klebende Leiste stand mitten im Text, weil das Blatt oben
+// einen Innenabstand mit safe-area-inset-top hatte; eine klebende Zeile hält am Innenrand, und darüber lief der Text durch.
+test("ornament.world: die Leiste der Leseseite klebt ganz oben, ohne Innenabstand darüber", () => {
+  for (const html of [seite, en]) {
+    const css = html.slice(html.indexOf("<style>"), html.indexOf("</style>")).replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.ok(!css.includes("safe-area-inset-top"), "oben nicht mit safe-area-inset-top rechnen");
+    assert.match(css, /\.blatt\.weit\[data-p\],body\.rap \.blatt\.weit\[data-p\]\{[^}]*padding:0 /, "Leseseite ohne Innenabstand oben");
+    assert.match(css, /\.blatt\.weit\[data-p\] \.leiste\{position:sticky;top:0;[^}]*margin:0 /, "Leiste klebt bei 0 und hat keinen negativen Rand oben");
+  }
+});
