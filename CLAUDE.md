@@ -49,6 +49,9 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - **Chinesisch (seit 7.12.2026):** `/zh/` (Dateien `b/zh/`) nur für Start, Über, Angebot, Sehen, Werke, Zettelkasten (`ZH_SEITEN` in
   `tools/build-b.mjs`); andere Links führen dort auf `/en/`. Texte in `src/b/inhalt.zh.mjs`, `UI.zh` in `src/b/ui.mjs`, Zettel in
   `src/data/zu-seiner-zeit.zh.json`, Fotos in `src/b/fotos.mjs` (ZH). Wer Zettel oder Leistungen ändert, zieht zh nach. Karten: `CJK_SCHRIFT=<Ordner> … b-kacheln.mjs zh`.
+- **ornament.world (seit 9.12.2026):** `world/index.html` kommt aus `python3 tools/world/bau.py` (Vorlage `tools/world/vorlage.html`, Personen
+  `src/world/personen.json`, Zettel-Titel aus `alpha/theorie/theorie.js`). Die Bilder entstehen im Projektordner `kunsttheorie/lexikon/bilder/` und
+  kommen mit `--bilder <ordner>` ins Repo (Schriften lokal statt Google Fonts); `world/bilder/` nicht von Hand ändern. Pfade relativ halten (eigene Adresse geplant).
 - **Startseite:** `/` ist der Neubau. Vom 21. bis 22.11.2026 stand dort die Brillant-Seite und der Neubau-Start hiess `/start/`;
   `/start/` leitet seither per 301 auf `/`, die Brillant-Seite liegt wieder unter `/alpha/brillant/` (noindex, erste Webdesign-Referenz).
 - SEO: Gibt es eine Seite im Neubau und ältere Fassungen, zeigt das canonical der alten auf

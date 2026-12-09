@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ornament.world: Bilder zu Bereich 7 Material und Körper</title>
+<link rel="stylesheet" href="../../schrift/schriften.css?v=1">
+<style>
+  html,body{margin:0;height:100%;background:#070708;color:#f1e8d6;font-family:"Barlow Condensed",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+  .kopf,.fuss{position:fixed;left:0;right:0;padding:0 22px;pointer-events:none}
+  .kopf{top:22px}.fuss{bottom:18px}
+  .marke{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:#a58cc9;opacity:.8}
+  h1{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:300;font-size:25px;line-height:1.15;letter-spacing:-.04em;margin:8px 0 0}
+  .fuss p{margin:0 0 10px;font-size:15px;line-height:1.45;letter-spacing:.02em;color:#f1e8d6;max-width:34em;min-height:2.9em}
+  nav{display:flex;align-items:center;gap:6px;pointer-events:auto;font-family:"IBM Plex Mono",monospace;font-weight:300;font-size:12px;letter-spacing:.12em;color:#a59e90;margin-left:-12px}
+  nav button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:20px;color:#f1e8d6}
+  nav button:focus-visible{outline:1px solid #deb268;outline-offset:-6px}
+  nav #thema{margin-left:auto;width:auto;height:44px;padding:0 16px 0 13px;display:flex;gap:9px;align-items:center;border:1px solid rgba(241,232,214,.28);border-radius:22px;font-family:"Barlow Condensed",sans-serif;font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+  nav #thema i{font-style:normal;font-size:26px;letter-spacing:0;line-height:1}
+  body.hell nav #thema{border-color:rgba(28,26,23,.3)}
+  body.hell{background:#f2ede3;color:#1c1a17}body.hell .marke{color:#6b4fa0}body.hell .fuss p{color:#1c1a17}body.hell nav{color:#776f62}body.hell nav button{color:#1c1a17}body.hell nav button:focus-visible{outline-color:#9a7432}
+  @media(min-width:700px){.kopf,.fuss{padding:0 40px}.kopf{top:36px}.fuss{bottom:26px}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="kopf"><div class="marke" id="wer"></div><h1 id="titel"></h1></div>
+<div class="fuss"><p id="fuss"></p><nav aria-label="Bilder"><button id="zurueck" aria-label="Vorheriges Bild">‹</button><span id="zahl"></span><button id="weiter" aria-label="Nächstes Bild">›</button><span id="fass" style="font-family:'IBM Plex Mono',monospace;font-size:10px;opacity:.55;margin-left:6px">F1</span><button id="thema" aria-label="Hell oder dunkel umschalten"><i>◐</i><span id="themawort"></span></button></nav></div>
+<script src="basis.js?v=1"></script>
+<script src="hesse.js?v=1"></script>
+<script src="horn.js?v=1"></script>
+<script src="salcedo.js?v=1"></script>
+<script src="hatoum.js?v=1"></script>
+<script src="odundo.js?v=1"></script>
+<script src="hoech.js?v=1"></script>
+<script src="mukherjee.js?v=1"></script>
+<script src="mendieta.js?v=1"></script>
+<script src="scarry.js?v=1"></script>
+<script src="merleau-ponty.js?v=1"></script>
+<script src="ingold.js?v=1"></script>
+<script src="simondon.js?v=1"></script>
+<script src="hijikata.js?v=1"></script>
+<script src="nauman.js?v=1"></script>
+<script src="shiraga.js?v=1"></script>
+<script src="schlemmer.js?v=1"></script>
+<script src="kentridge.js?v=1"></script>
+<script src="anatsui.js?v=1"></script>
+<script>
+(function(){
+var LX=window.LX,cv=document.getElementById('c'),K=LX.K;K.cv=cv;K.ctx=cv.getContext('2d');
+var S=LX.szenen,nr=0,akt=null,inst={},off=0,anim=null,ta=1,tl=null;
+var eWer=document.getElementById('wer'),eTitel=document.getElementById('titel'),eFuss=document.getElementById('fuss'),eZahl=document.getElementById('zahl');
+function mod(i){return(i%S.length+S.length)%S.length}
+function hole(i){i=mod(i);if(!inst[i]){inst[i]=S[i].neu(K);inst[i].bauen()}return inst[i]}
+function mass(){K.D=Math.min(window.devicePixelRatio||1,3);K.W=cv.clientWidth;K.H=cv.clientHeight;cv.width=K.W*K.D;cv.height=K.H*K.D;
+  K.seite=K.W<700?16:40;
+  // Platz für das Bild: unter dem längsten Titel und über dem längsten Fusstext, mit Luft
+  var mo=0,mu=K.H,at=eTitel.textContent,af=eFuss.textContent;S.forEach(function(q){eTitel.textContent=q.titel;eFuss.textContent=q.fuss;mo=Math.max(mo,eTitel.getBoundingClientRect().bottom);mu=Math.min(mu,eFuss.getBoundingClientRect().top)});
+  eTitel.textContent=at;eFuss.textContent=af;K.oben=Math.round(mo+26);K.unten=Math.round(K.H-mu+22);K.grund=LX.grund(K.W,K.H,K.D);for(var k in inst)inst[k].bauen()}
+function zeigen(i){nr=mod(i);var s=S[nr];off=0;anim=null;
+  eWer.textContent=s.wer+' · Zentrales Verfahren';eTitel.textContent=s.titel;eFuss.textContent=s.fuss;eZahl.textContent=(nr+1)+' / '+S.length;
+  cv.setAttribute('aria-label',s.fuss);akt=hole(nr);if(location.hash!=='#'+s.id){try{history.replaceState(null,'','#'+s.id)}catch(e){location.hash=s.id}}
+  // Nachbarn in Ruhe vorbereiten, damit das Wischen nicht stockt
+  setTimeout(function(){hole(nr+1)},350);setTimeout(function(){hole(nr-1)},700)}
+function gleite(nach,dann){anim={von:off,nach:nach,t0:performance.now(),dauer:Math.max(220,Math.min(460,Math.abs(nach-off)*1.25)),dann:dann}}
+function blaettern(r){if(anim)return;hole(nr+r);gleite(-r*K.W,function(){zeigen(nr+r);ta=0})}
+function ausHash(){var h=location.hash.slice(1);for(var i=0;i<S.length;i++)if(S[i].id===h)return i;return 0}
+document.getElementById('zurueck').onclick=function(){blaettern(-1)};document.getElementById('weiter').onclick=function(){blaettern(1)};
+window.addEventListener('keydown',function(e){if(e.key==='ArrowRight')blaettern(1);if(e.key==='ArrowLeft')blaettern(-1)});
+window.addEventListener('hashchange',function(){var i=ausHash();if(i!==nr)zeigen(i)});
+// Gesten: seitlich wischen blättert überall, die Karte folgt dem Finger; antippen oder halten gehört dem Bild
+var st=null;function jetzt(){return performance.now()/1000}
+function halten(){if(!st||st.mode!=='?')return;st.mode='halt';clearTimeout(st.uhr);if(akt.tippen)akt.tippen(st.x,st.y,jetzt())}
+function ab(e){if(anim)return;st={x:e.clientX,y:e.clientY,mode:'?',lx:e.clientX,lt:performance.now(),v:0};try{cv.setPointerCapture(e.pointerId)}catch(f){}st.uhr=setTimeout(halten,240)}
+function zug(e){if(!st)return;var dx=e.clientX-st.x,dy=e.clientY-st.y;
+  if(st.mode==='?'){if(Math.abs(dx)>10&&Math.abs(dx)>1.2*Math.abs(dy)){st.mode='wisch';st.null=dx<0?-10:10;clearTimeout(st.uhr)}else if(Math.abs(dy)>14)halten()}
+  if(st.mode==='halt'&&akt.ziehen)akt.ziehen(e.clientX,e.clientY);
+  if(st.mode==='wisch'){off=dx-st.null;var n=performance.now();if(n>st.lt){st.v=.6*st.v+.4*(e.clientX-st.lx)/(n-st.lt);st.lx=e.clientX;st.lt=n}}}
+function auf(e){if(!st)return;clearTimeout(st.uhr);var m=st.mode,v=st.v;st=null;
+  if(m==='wisch'){var r=off<0?1:-1;if(Math.abs(off)>K.W*.2||(Math.abs(v)>.35&&v*off>0))gleite(-r*K.W,function(){zeigen(nr+r);ta=0});else gleite(0,null);return}
+  if(m==='?'&&e.type!=='pointercancel'&&e.type!=='touchcancel'){if(akt.tippen)akt.tippen(e.clientX,e.clientY,jetzt());if(akt.los)akt.los(jetzt(),true)}else if(m==='halt'&&akt.los)akt.los(jetzt(),false)}
+if(window.PointerEvent){cv.addEventListener('pointerdown',ab);cv.addEventListener('pointermove',zug);cv.addEventListener('pointerup',auf);cv.addEventListener('pointercancel',auf)}
+else{var tp=function(f){return function(e){var q=e.changedTouches[0];f({clientX:q.clientX,clientY:q.clientY,type:e.type});e.preventDefault()}};
+  cv.addEventListener('touchstart',tp(ab),{passive:false});cv.addEventListener('touchmove',tp(zug),{passive:false});cv.addEventListener('touchend',tp(auf));cv.addEventListener('touchcancel',tp(auf))}
+window.addEventListener('resize',mass);
+var gemerkt=null;try{gemerkt=localStorage.getItem('ow-modus')}catch(e){}LX.setze(gemerkt==='hell'?'hell':'dunkel');
+document.getElementById('thema').onclick=function(){LX.setze(LX.thema==='hell'?'dunkel':'hell');try{localStorage.setItem('ow-modus',LX.thema)}catch(e){}mass()};
+mass();zeigen(ausHash());
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mass);
+window.__lx=function(){return akt};
+(function schleife(ms){var c=K.ctx,t=ms/1000,jz=performance.now();
+  if(anim){var u=Math.min(1,(jz-anim.t0)/anim.dauer),e=1-Math.pow(1-u,3);off=anim.von+(anim.nach-anim.von)*e;if(u>=1){var d=anim.dann;anim=null;off=0;if(d)d();else off=0}}
+  // Schrift blendet mit der Karte aus und wieder ein
+  var zielA=Math.max(0,1-Math.abs(off)/(K.W*.45));if(tl===null)tl=jz;var dt=Math.min(.05,(jz-tl)/1000);tl=jz;ta=off!==0?Math.min(ta,zielA):ta+(1-ta)*Math.min(1,dt*7);
+  var op=ta.toFixed(3);if(eTitel.style.opacity!==op){eWer.style.opacity=eTitel.style.opacity=eFuss.style.opacity=op}
+  c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(K.grund,0,0);
+  c.setTransform(K.D,0,0,K.D,off*K.D,0);c.save();akt.bild(t);c.restore();
+  if(off!==0){var r=off<0?1:-1;c.setTransform(K.D,0,0,K.D,(off+r*K.W)*K.D,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.shadowBlur=0;c.save();hole(nr+r).bild(t);c.restore()}
+  requestAnimationFrame(schleife)})(performance.now());
+})();
+</script>
+</body>
+</html>

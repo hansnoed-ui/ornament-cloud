@@ -111,6 +111,16 @@
    "kurz": "Menüpunkt «Theorie» seit 8.12.2026: Leitsatz, Weg zur Theorie der Kunst (Probeseite), Zettelkasten und Hypertext."
   },
   {
+   "id": "world",
+   "name": "ornament.world",
+   "tuer": "spielen-denken",
+   "art": "Lexikon",
+   "status": "direktlink",
+   "adresse": "world/",
+   "kurz": "Lexikon der Kunsttheorie: 162 Personen, 81 Frauen und 81 Männer, in neun Bereichen, je mit einem bewegten Bild zum zentralen Verfahren; drei Wege Rapport, Fächer, Flechtband.",
+   "wartet": "Christians «live»; danach entscheiden, ob ornament.world unter «Theorie» verlinkt wird und ob therapie-und-praxis.ch es zeigt."
+  },
+  {
    "id": "kunst-hypertext",
    "name": "Hypertext",
    "tuer": "spielen-denken",
