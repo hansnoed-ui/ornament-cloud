@@ -33,7 +33,7 @@ export const UI = {
       ],
       tuerenAria: "Die drei Türen",
       // Startseite in fünf Abschnitten (8. Dezember 2026): Leistungen, Theorie, Werkzeuge, Werke, Kontakt
-      leistungenAria: "Die drei Leistungen", namen: { webdesign: "Webdesign", vermittlung: "Vermittlung", kuration: "Kuration" }, briefing: "Briefing", print: "Print", danebenAria: "Theorie, Werkzeuge, Werke",
+      leistungenAria: "Die drei Leistungen", namen: { webdesign: "Webdesign", vermittlung: "Vermittlung", kuration: "Kuration" }, briefing: "Briefing", print: "Print", danebenAria: "Theorie, Werkzeuge, Werke", danebenAriaOhneWerke: "Theorie und Werkzeuge",
       theorie: "Theorie", // Der Satz (8. Dezember 2026, Wahl von Christian statt der Hauptthese «Kunst baut Stellen …», die ihm «unglücklich formuliert» und zu gross war): Leitsatz 3/1, nach seinem Beitrag vom 10.12.2019
       these: "Das Ornament ordnet Zeit und Raum, auch ohne feste Bedeutung.", theseQuelle: "Aus der Theorie der Kunst",
       theorieText: "Eine Theorie der Kunst, die beim Ornament ansetzt. Dazu ein Zettelkasten mit 49 Zetteln, aus dem sie entsteht.", zurTheorie: "Zur Theorie",
@@ -98,12 +98,12 @@ export const UI = {
     },
     apps: {
       // Seit 8. Dezember 2026 heisst die Seite «Werkzeuge» (Entscheid von Christian, «1a»): die vier Werkzeuge zuerst, die sieben Apps darunter; die Adresse bleibt /apps/
-      titel: "Werkzeuge", small: "Fünf Werkzeuge für Bild, Klang und Begriff, darunter sieben Apps. Alles läuft im Browser und rechnet auf deinem Gerät; Bilder und Antworten verlassen es nicht.",
+      titel: "Werkzeuge", small: "Ein Lexikon in Bewegung und fünf Werkzeuge für Bild, Klang und Begriff, darunter sieben Apps. Alles läuft im Browser und rechnet auf deinem Gerät; Bilder und Antworten verlassen es nicht.",
       
       rad: "Zum Drehen", radText: "Ein Rad, das etwas zieht: einen Zettel, eine Begegnung, eine Übung.",
       ergebnis: "Was dabei herauskommt", ergebnisText: "Eine Konstellation und eine Übung. Die Filme der Bild-Apps stehen auf ihren Seiten.",
       seitenTitel: "Werkzeuge – fünf Werkzeuge für Bild, Klang und Begriff, sieben Apps",
-      beschreibung: "Werkzeuge im Browser: Animations, The Deleuzian Scheme, Composer, Das Dritte Rad und Ornament Lab. Dazu sieben Apps von ORNA bis The Fictory, die ohne Netz weiterarbeiten.", bildAlt: "Die Werkzeuge von ornament.cloud",
+      beschreibung: "Werkzeuge im Browser: ornament.world, Animations, The Deleuzian Scheme, Composer, Das Dritte Rad und Ornament Lab. Dazu sieben Apps von ORNA bis The Fictory, die ohne Netz weiterarbeiten.", bildAlt: "Die Werkzeuge von ornament.cloud",
       zu: (werk) => ` · zu «${werk}»`, oeffnen: (name) => `${name} öffnen`, installieren: "Als App installieren", feld: "Alle 326 im Feld", deutsch: "",
     },
     raster: {
@@ -193,7 +193,7 @@ export const UI = {
         { id: "spielen-denken", name: "Play and think", kurz: "A Zettelkasten and seven apps.", weiter: "To the Zettelkasten", ziel: "#spielen-denken", zeichen: "spielen" },
       ],
       tuerenAria: "The three doors",
-      leistungenAria: "The three services", namen: { webdesign: "Web design", vermittlung: "Education", kuration: "Curating" }, briefing: "Briefing", print: "print", danebenAria: "Theory, tools, works",
+      leistungenAria: "The three services", namen: { webdesign: "Web design", vermittlung: "Education", kuration: "Curating" }, briefing: "Briefing", print: "print", danebenAria: "Theory, tools, works", danebenAriaOhneWerke: "Theory and tools",
       theorie: "Theory", these: "Ornament orders time and space, even without fixed meaning.", theseQuelle: "From the Theory of Art",
       theorieText: "A theory of art that starts with the ornament. Plus the Zettelkasten of 49 notes it comes from.", zurTheorie: "To the theory",
       werkzeuge: "Tools", werkzeugeText: "Five tools for image, sound and concept. They run in the browser and compute on your own device.", alleWerkzeuge: "All tools",
@@ -256,12 +256,12 @@ export const UI = {
       beschreibung: (z) => `${z.bottom_line} Note ${z.number} of 49 from the Zettelkasten, cycle ${z.cycle.roman} ${z.cycle.name}.`, bildAlt: (z) => `Note ${z.number}, ${z.title}: ${z.bottom_line}`,
     },
     apps: {
-      titel: "Tools", small: "Five tools for image, sound and concept, and seven apps below. Everything runs in the browser and computes on your device; images and answers never leave it.",
+      titel: "Tools", small: "A lexicon in motion and five tools for image, sound and concept, with seven apps below. Everything runs in the browser and computes on your device; images and answers never leave it.",
       
       rad: "To spin", radText: "A wheel that draws something: a note, an encounter, an exercise.",
       ergebnis: "What comes out of it", ergebnisText: "A constellation and an exercise. The films of the image apps are on their pages.",
       seitenTitel: "Tools – five tools for image, sound and concept, seven apps",
-      beschreibung: "Tools in the browser: Animations, The Deleuzian Scheme, Composer, Das Dritte Rad and Ornament Lab. Plus seven apps from ORNA to The Fictory that keep working without a network.", bildAlt: "The tools of ornament.cloud",
+      beschreibung: "Tools in the browser: ornament.world, Animations, The Deleuzian Scheme, Composer, Das Dritte Rad and Ornament Lab. Plus seven apps from ORNA to The Fictory that keep working without a network.", bildAlt: "The tools of ornament.cloud",
       zu: (werk) => ` · on «${werk}»`, oeffnen: (name) => `Open ${name}`, installieren: "Install as an app", feld: "All 326 in the field", deutsch: "The app itself is in German.",
     },
     raster: {
@@ -371,7 +371,7 @@ UI.zh = mische(UI.en, {
       { id: "spielen-denken", name: "游戏与思考", kurz: "一个卡片盒和七个应用。", weiter: "查看应用", ziel: "#spielen-denken", zeichen: "spielen" },
     ],
     tuerenAria: "三扇门",
-    leistungenAria: "三项服务", namen: { webdesign: "网页设计", vermittlung: "艺术教育", kuration: "策展" }, briefing: "需求说明", print: "版画", danebenAria: "理论、工具、作品",
+    leistungenAria: "三项服务", namen: { webdesign: "网页设计", vermittlung: "艺术教育", kuration: "策展" }, briefing: "需求说明", print: "版画", danebenAria: "理论、工具、作品", danebenAriaOhneWerke: "理论与工具",
     theorie: "理论", these: "装饰安排时间与空间，即使没有固定的意义。", theseQuelle: "出自艺术理论",
     theorieText: "一套从装饰出发的艺术理论，以及作为其来源的 49 张卡片。", zurTheorie: "前往理论（英语）",
     werkzeuge: "工具", werkzeugeText: "五个处理图像、声音与概念的工具。它们在浏览器中运行，在你自己的设备上计算。", alleWerkzeuge: "全部工具（英语）",

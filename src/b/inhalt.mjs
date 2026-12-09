@@ -50,6 +50,10 @@ export const ZEIGEN_FILM = { slug: "animations", name: "Animations", kurz: "Ein 
 export const DENKEN = [   // der Hypertext ist seit 8. Dezember 2026 privat (privat/, Christian: «privat»)
   { slug: "zettelkasten", name: "Zettelkasten", kurz: "49 Zettel in sieben Zyklen: Operation, Kunst, Gesellschaft, künstliche Kommunikation. Jeder mit Leitsatz, Text und vier Verweisen; Fäden zeigen, wer dieselben Personen nennt.", ziel: "zettel/", bild: "b/bilder/schau/zettelkasten.jpg", bildAlt: "Der Zettelkasten: Titel und Einleitung, darunter das Feld der 49 Zettel mit ihren Namen", weiter: "Zum Zettelkasten" },
 ];
+// ornament.world steht zuoberst bei den Werkzeugen (9. Dezember 2026, Christian: «Bitte die world-seite zuoberst bei den werkzeugen»).
+// Die Seite selbst bleibt noindex und ausserhalb der Sitemap (Register: verlinkt).
+export const WELT = { slug: "world", name: "ornament.world", kurz: "Ein Lexikon in Bewegung: 162 Namen in neun Bereichen, jeder Eintrag beginnt mit einem bewegten Bild.",
+  ziel: "/world/", neuesFenster: true, bild: "world/og-world.jpg", mass: [1200, 630], ganz: true, bildAlt: "ornament.world: links der Titel, rechts ein Fächer aus neun farbigen Blättern mit 162 Punkten", weiter: "Öffnen" };
 // Die Werkzeuge (8. Dezember 2026, Christian: «von den Anwendungen finde ich die Animations, The Deleuzian Scheme, den Composer, das Dritte Rad … sehr wichtig
 // (in der Präsentation und zum Weiterentwickeln)»): Animations steht als Film davor (ZEIGEN_FILM), die anderen als Standbilder (tools/b-schaubilder.mjs).
 export const WERKZEUGE = [

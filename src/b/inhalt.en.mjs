@@ -35,6 +35,9 @@ export const ZEIGEN_FILM = { slug: "animations", name: "Animations", kurz: "One 
 export const DENKEN = [   // der Hypertext ist seit 8. Dezember 2026 privat (privat/, Christian: «privat»)
   { slug: "zettelkasten", name: "Zettelkasten", kurz: "49 notes in seven cycles: operation, art, society, artificial communication. Each with a lead sentence, a text and four references; threads show who names the same people.", ziel: "zettel/", bild: "b/bilder/schau/zettelkasten.jpg", bildAlt: "The Zettelkasten: title and introduction, below it the field of the 49 notes with their names", weiter: "To the Zettelkasten" },
 ];
+// ornament.world comes first among the tools (9 December 2026); the English version lives at /world/en/.
+export const WELT = { slug: "world", name: "ornament.world", kurz: "A lexicon in motion: 162 names in nine areas, and every entry begins with a moving image.",
+  ziel: "/world/en/", neuesFenster: true, bild: "world/en/og-world.jpg", mass: [1200, 630], ganz: true, bildAlt: "ornament.world: the title on the left, on the right a fan of nine coloured leaves with 162 points", weiter: "Open" };
 // The tools on the start page (8 December 2026): Animations as a film (ZEIGEN_FILM), these three as stills.
 export const WERKZEUGE = [
   { slug: "deleuze-start", name: "The Deleuzian Scheme", kurz: "Eight concepts of Deleuze as procedures: a crystal whose facets show your own image through one concept each.",

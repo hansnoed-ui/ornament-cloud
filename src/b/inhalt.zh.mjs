@@ -38,6 +38,8 @@ export const DENKEN = [
     bildAlt: "卡片盒：标题与导言，下面是 49 张卡片及其名称组成的场域", weiter: "前往卡片盒" },
 ];
 
+// ornament.world 排在工具之首（2026 年 12 月 9 日）；页面为英语和德语。
+export const WELT = { ...EN.WELT, kurz: "一部运动中的词典：九个领域，162 个名字，每个条目都以一幅动态图像开始。页面为英语和德语。", bildAlt: "ornament.world：左侧为标题，右侧是由九片彩色叶子和 162 个点组成的扇形" };
 export const WERKZEUGE = [
   { ...EN.WERKZEUGE[0], kurz: "把德勒兹的八个概念当作方法：一颗晶体，每个切面通过一个概念呈现你自己的图像。", bildAlt: "The Deleuzian Scheme：左侧是由八个图像切面组成的八边形，右侧是大字排列的八个概念", weiter: "打开（英语）" },
   { ...EN.WERKZEUGE[1], kurz: "生成、剪切并混合音轨：合成器、打击乐、自然声音和自制插件。", bildAlt: "ORNAMENT COMPOSER：带速度与循环的工具条，下面是生成音轨的栏目", weiter: "打开（英语）" },

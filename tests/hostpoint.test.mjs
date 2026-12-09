@@ -60,7 +60,8 @@ test("404-Seite: im Stil des Neubaus (aus tools/build-b.mjs), absolute Verweise,
   assert.match(s, /<meta name="robots" content="noindex">/);
   assert.match(s, /Erzeugt von tools\/build-b\.mjs/);
   assert.equal(s.match(/\/b\/b\.css\?v=(\d+)/)[1], lies("b/index.html").match(/\/b\/b\.css\?v=(\d+)/)[1], "dieselbe Versionsmarke wie der Neubau");
-  for (const href of ['href="/"', 'href="/en/"', 'href="/werke/"', 'href="/zettel/"', 'href="/apps/"', 'href="/impressum/"']) assert.ok(s.includes(href), href);
+  for (const href of ['href="/"', 'href="/en/"', 'href="/zettel/"', 'href="/apps/"', 'href="/impressum/"']) assert.ok(s.includes(href), href);
+  assert.ok(!s.includes('href="/werke/"'), "die Werke sind seit 9. Dezember 2026 vorerst nicht verlinkt (Christian; WERKE_SICHTBAR in tools/build-b.mjs)");
   assert.ok(!/(href|src)="(?!\/|https?:|mailto:|data:|#)/.test(s), "keine relativen Verweise (die Seite erscheint unter jeder Adresse)");
   assert.ok(!s.includes("/styles.css"), "nicht mehr die alte Gestaltung");
   assert.ok(!s.includes("goatcounter"), "Fehlerseiten werden nicht gezählt");

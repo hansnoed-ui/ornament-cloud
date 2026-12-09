@@ -8,12 +8,25 @@
 <title>ornament.world</title>
 <meta name="description" content="ornament.world: a lexicon of art theory with 162 people in nine areas, each with a moving image of their central procedure. Draft.">
 <meta name="robots" content="noindex">
+<!-- Vorschaukarte: dieselben Angaben wie auf den übrigen Seiten von ornament.cloud (Art, Adresse, Sprache, Bild mit Typ, Mass und Bildtext).
+     Facebook merkt sich das Bild unter seiner Adresse: eine neue Karte bekommt einen neuen Dateinamen, die alte Datei bleibt liegen (og-world.png). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ornament.cloud">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="de_CH">
+<meta property="og:url" content="https://ornament.cloud/world/en/">
 <meta property="og:title" content="ornament.world">
 <meta property="og:description" content="A lexicon of art theory with 162 people in nine areas, each with a moving image of their central procedure.">
 <meta property="og:image" content="https://ornament.cloud/world/en/og-world.jpg">
+<meta property="og:image:secure_url" content="https://ornament.cloud/world/en/og-world.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ornament.world, a lexicon in motion: the title on the left, on the right a fan of nine coloured leaves with 162 points">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ornament.world">
+<meta name="twitter:description" content="A lexicon of art theory with 162 people in nine areas, each with a moving image of their central procedure.">
+<meta name="twitter:image" content="https://ornament.cloud/world/en/og-world.jpg">
 <link rel="stylesheet" href="../schrift/schriften.css?v=1">
 <style>
 /* VOICE: still, kostbar, wie ein gravierter Druck im dunklen Saal; die Bildsprache der Reels, nur leiser.
@@ -111,8 +124,11 @@ body.rap .blatt{max-height:34vh}
 .nachbarn small{font:300 15px/1.35 "Hanken Grotesk",sans-serif;letter-spacing:0;color:var(--mut);margin-left:10px}
 /* Am Handy wird «Eintrag lesen» zur Leseseite über den ganzen Schirm, direkt auf dem Seitengrund */
 @media(max-width:899px){
-.blatt.weit[data-p],body.rap .blatt.weit[data-p]{top:0;height:100%;max-height:none;z-index:4;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) max(6vw,22px) calc(40px + env(safe-area-inset-bottom));-webkit-mask-image:none;mask-image:none;overscroll-behavior:contain}
-.blatt.weit[data-p] .leiste{position:sticky;top:0;z-index:1;align-items:center;margin:calc(-14px - env(safe-area-inset-top)) calc(-1*max(6vw,22px)) 4px;padding:calc(10px + env(safe-area-inset-top)) max(6vw,22px) 12px;background:linear-gradient(var(--bg) 74%,var(--bg0))}
+/* Die Leiste klebt am oberen Rand des Blatts. Darum hat das Blatt oben keinen Innenabstand (eine klebende Zeile hält am Innenrand, nicht am Rand:
+   darüber liefe sonst Text durch) und rechnet oben nicht mit safe-area-inset-top: der Browser in der Facebook-App meldet dort die Höhe der
+   Statusleiste, obwohl die Seite gar nicht darunter liegt (9.12.2026, die Leiste stand mitten im Text). */
+.blatt.weit[data-p],body.rap .blatt.weit[data-p]{top:0;height:100%;max-height:none;z-index:4;background:var(--bg);padding:0 max(6vw,22px) calc(40px + env(safe-area-inset-bottom));-webkit-mask-image:none;mask-image:none;overscroll-behavior:contain}
+.blatt.weit[data-p] .leiste{position:sticky;top:0;z-index:1;align-items:center;margin:0 calc(-1*max(6vw,22px)) 4px;padding:12px max(6vw,22px) 12px;background:linear-gradient(var(--bg) 74%,var(--bg0))}
 .blatt.weit[data-p] .leiste .zu{margin:-6px -12px -6px 0;color:var(--ink)}
 .blatt.weit[data-p] h2{font-size:clamp(34px,10vw,44px);margin-top:6px}
 .blatt.weit[data-p] .weiter{display:none}

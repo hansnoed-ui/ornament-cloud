@@ -34,7 +34,11 @@ const UNTER_UEBER = ["ueber/", "zuletzt/"];
 // im Menü, sondern auf der Seite «Atelier» (b/atelier/, aus src/register.json); «Beta» gibt es im Menü nicht mehr, «Raster» und «Angebot» stehen
 // wieder für sich. Das ersetzt die Wünsche vom 5. und 8. November 2026 (Animations zuvorderst, Multiverse im Hauptmenü, Raster unter Beta).
 // «Zettel» steht seit dem Abend des 13. November 2026 nicht mehr im Menü: der Zettelkasten wohnt im Atelier unter «Denken» (Christian: «so bauen»).
-const HAUPT = ["angebot/", "theorie/", "apps/", "werke/"];   // seit 8. Dezember 2026 fünf Punkte: Angebot, Theorie, Werkzeuge (apps/), Werke, Über; Hören und Atelier stehen im Fuss
+// Die Werke sind vorerst nicht verlinkt (9. Dezember 2026, Christian: «den link zu den werken vorerst unsichtbar auf der seite»): kein Punkt im Menü,
+// kein Abschnitt auf der Startseite, kein Verweis auf «Sehen» und auf der Fehlerseite. Die Seiten unter /werke/ bleiben, wie sie sind, und sind über
+// ihre Adresse erreichbar. Wieder sichtbar: WERKE_SICHTBAR = true.
+const WERKE_SICHTBAR = false;
+const HAUPT = ["angebot/", "theorie/", "apps/", ...(WERKE_SICHTBAR ? ["werke/"] : [])];   // seit 8. Dezember 2026: Angebot, Theorie, Werkzeuge (apps/), Werke, Über; Hören und Atelier stehen im Fuss
 // «Hören» steht am Schluss des Menüs, nach «Atelier» (Christian am selben Nachmittag: «Nimm das hören an den schluss»)
 // Menü seit dem Nachmittag des 13. November 2026 (Christian: «Im menu steht immer noch hören als erstes», und genauer: «Das meinte ich nicht wegen
 // "hören", sondern, dass das sehen nicht dabei ist»): Sehen, Hören, Zettel, Apps, Angebot, Über (mit Werke und Zuletzt), Atelier. «Sehen» ist eine
@@ -44,7 +48,7 @@ const HAUPT = ["angebot/", "theorie/", "apps/", "werke/"];   // seit 8. Dezember
 // Fäden, Dialog und Sitemap. Wer die Adresse kennt, erreicht sie; ein Passwortschutz wäre ein eigener Schritt auf dem Webspace.
 // Wieder öffentlich: RASTER_OEFFENTLICH = true.
 const RASTER_OEFFENTLICH = false;
-const V = 80;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
+const V = 81;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
 const BASIS = "https://ornament.cloud";
 // Dateipfad im Repo → Adresse der Seite (seit 16. November 2026 liegt der Neubau an der Wurzel, die Dateien bleiben unter b/): «b/zettel/» → «zettel/»
 const zuAdresse = (pfad) => String(pfad).replace(/^b\//, "");
@@ -134,7 +138,7 @@ const kachelSeiten = { de: [], en: [], zh: [] };    // je Sprache: die Vorschauk
 /* ========== Eine Sprache ========== */
 function bau(sprache) {
   const T = UI[sprache], I = INHALT[sprache];
-  const { SEITE, APPS, RASTER, ANGEBOTE, PRODUKTE, UEBER, ZEIGEN, ZEIGEN_FILM, DENKEN, WERKZEUGE, THEORIE } = I;
+  const { SEITE, APPS, RASTER, ANGEBOTE, PRODUKTE, UEBER, ZEIGEN, ZEIGEN_FILM, DENKEN, WERKZEUGE, WELT, THEORIE } = I;
   const B = T.praefix;                                   // Adresse der Seiten: "/" oder "/en/" (bis 16. November 2026 "/b/" und "/b/en/")
   const D = `/${T.ordner}`;                              // Ort der Dateien: "/b/" oder "/b/en/" (Vorschaukarten); .htaccess liefert die Seiten von dort aus
   const AUS = new URL(T.ordner, ROOT);
@@ -412,7 +416,7 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
   /** Ein Schaubild mit Name, Satz und Weg: auf der Startseite (ZEIGEN) und als Referenz auf einer Leistung (schau). Bild 1280 × 800 aus tools/b-schaubilder.mjs */
   // Werkzeuge, Theorie und Atelier zeigen statt kleiner Bildschirmbilder ein Linienzeichen (8. Dezember 2026, Christian: «Diese vorschaukarten
   // können auch noch reduzierter und schöner werden», Wahl «Zeichen»). Die Referenzen der Leistungen behalten ihre Bilder: dort zeigen sie die Arbeit.
-  const SCHAU_ZEICHEN = { animations: "linie", "deleuze-start": "scherbe", composer: "hoeren", "drittes-rad": "rad", lab: "teile", theorie: "denken", zettelkasten: "zettel" };
+  const SCHAU_ZEICHEN = { world: "faecher", animations: "linie", "deleuze-start": "scherbe", composer: "hoeren", "drittes-rad": "rad", lab: "teile", theorie: "denken", zettelkasten: "zettel" };
   const mitZeichen = (s) => (SCHAU_ZEICHEN[s.slug] ? { ...s, zeichen: SCHAU_ZEICHEN[s.slug] } : s);
   // Ohne Unterzeile unter dem Namen (8. Dezember 2026, Christian zu den Referenzen: «Keine Untertitel hier»); «von» und «jahr» bleiben in den Daten.
 function schauStueck(s) {
@@ -447,7 +451,7 @@ function schauStueck(s) {
     const vier = echteWerke.length
       ? echteWerke.slice(0, 4).map((w) => `<a class="pp" href="${B}werke/${w.slug}/"><img src="/art/bilder/${w.slug}-1-800.webp" alt="${attr(w.bilder[0].alt)}" loading="lazy" width="600" height="800"></a>`)
       : PRINTS.filter((f) => f !== held).slice(0, 4).map((f) => { const [b, h] = fotoMass[f.slug], k = 400 / Math.max(b, h); return `<a class="pp" href="${B}werke/" title="${attr(f.titel[sprache])}"><img src="${bild(f.slug)}" alt="${attr(f.alt[sprache])}" loading="lazy" width="${Math.round(b * k)}" height="${Math.round(h * k)}"></a>`; });
-    const werkzeugNamen = [{ name: ZEIGEN_FILM.name, ziel: ZEIGEN_FILM.ziel }, ...WERKZEUGE];
+    const werkzeugNamen = [WELT, { name: ZEIGEN_FILM.name, ziel: ZEIGEN_FILM.ziel }, ...WERKZEUGE];   // ornament.world zuoberst (9. Dezember 2026)
     // Kontakt (8. Dezember 2026, Christian: «Denkst du "Gespräch vereinbaren" soll so prominent sein (ist ja erst ein mail)», Wort «Kontakt»; «Bei kontakt füge ich
     // dann auch noch Telefon und insta dazu»): oben eine ruhige Zeile mit Pfeillinie, die hierher führt; hier jeder Weg als Zeile. Leere Felder in SEITE.person erscheinen nicht.
     const { mail, telefon, instagram } = SEITE.person, insta = (instagram || "").replace(/^@/, "");
@@ -474,11 +478,11 @@ function schauStueck(s) {
   </div>
 </section>
 
-<section class="a-teil a-daneben-teil" aria-label="${attr(T.start.danebenAria)}">
-  <div class="spalte a-daneben">
+<section class="a-teil a-daneben-teil" aria-label="${attr(WERKE_SICHTBAR ? T.start.danebenAria : T.start.danebenAriaOhneWerke)}">
+  <div class="spalte a-daneben${WERKE_SICHTBAR ? "" : " zwei"}">
     <div id="theorie"><h2>${esc(T.start.theorie)}</h2><figure class="start-these"><blockquote><p>${esc(T.start.these)}</p></blockquote></figure><a class="weiter" href="${B}theorie/">${esc(T.start.zurTheorie)}</a></div>
     <div id="werkzeuge"><h2>${esc(T.start.werkzeuge)}</h2><ul class="a-namen">${werkzeugNamen.map((w) => `<li><a href="${attr(w.ziel)}" target="_blank" rel="noopener">${esc(w.name)}</a></li>`).join("")}</ul><a class="weiter" href="${B}apps/">${esc(T.start.alleWerkzeuge)}</a></div>
-    <div id="werke"><h2 id="werke-titel">${esc(T.start.werke)}</h2><div class="a-vier">${vier.join("")}</div><a class="weiter" href="${B}werke/">${esc(T.start.alleWerke)}</a></div>
+    ${WERKE_SICHTBAR ? `<div id="werke"><h2 id="werke-titel">${esc(T.start.werke)}</h2><div class="a-vier">${vier.join("")}</div><a class="weiter" href="${B}werke/">${esc(T.start.alleWerke)}</a></div>` : ""}
   </div>
 </section>
 
@@ -509,7 +513,7 @@ function schauStueck(s) {
   ${fotoGalerie(FOTOS)}
 </div></section>
 <section class="abschnitt" aria-labelledby="sehen-prints-titel"><div class="spalte">
-  <div class="abschnitt-kopf"><h2 id="sehen-prints-titel">${zeichen("werke")}${esc(T.sehen.prints)}</h2><p>${esc(T.sehen.printsText)}</p><a class="weiter" href="${B}werke/">${esc(T.start.alleWerke)}</a></div>
+  <div class="abschnitt-kopf"><h2 id="sehen-prints-titel">${zeichen("werke")}${esc(T.sehen.prints)}</h2><p>${esc(T.sehen.printsText)}</p>${WERKE_SICHTBAR ? `<a class="weiter" href="${B}werke/">${esc(T.start.alleWerke)}</a>` : ""}</div>
   ${fotoGalerie(PRINTS, { ohneZeile: true })}
 </div></section>
 <section class="abschnitt" aria-labelledby="sehen-ausstellung-titel"><div class="spalte">
@@ -657,7 +661,7 @@ ${faeden(faedenListe)}`;
   <h1 class="titel">${esc(T.apps.titel)}<small>${esc(T.apps.small)}</small></h1>
 </div></section>
 <section class="abschnitt"><div class="spalte">
-  <div class="schau werkzeuge">${[{ ...ZEIGEN_FILM, film: null, neuesFenster: true, ganz: true }, ...WERKZEUGE].map(mitZeichen).map(schauStueck).join("")}</div>
+  <div class="schau werkzeuge">${[WELT, { ...ZEIGEN_FILM, film: null, neuesFenster: true, ganz: true }, ...WERKZEUGE].map(mitZeichen).map(schauStueck).join("")}</div>
 </div></section>
 <!-- kein Zwischentitel «Weitere Apps» mehr (Christian, 8. Dezember 2026: «das mit den apps scheint ein unnötiger zwischentitel») -->
 ${gruppen.map((g) => `<section class="abschnitt" aria-labelledby="g-${g.replace(/\W+/g, "-")}"><div class="spalte">
@@ -1110,7 +1114,7 @@ Schlagworte: ${p.schlagworte.map(esc).join("; ")}</pre>
   if (istDe) {
     const tueren = [
       { ziel: "/", zeichen: "denken", name: "Startseite", kurz: "Theorie, die man anfassen kann.", weiter: "Zur Startseite" },
-      { ziel: "/werke/", zeichen: "werke", name: "Werke", kurz: "Räder, Bilder, Texte und Musik.", weiter: "Zu den Werken" },
+      ...(WERKE_SICHTBAR ? [{ ziel: "/werke/", zeichen: "werke", name: "Werke", kurz: "Räder, Bilder, Texte und Musik.", weiter: "Zu den Werken" }] : []),
       { ziel: "/zettel/", zeichen: "zettel", name: "Zettelkasten", kurz: `${zettel.length} Zettel in sieben Zyklen.`, weiter: "Zum Zettelkasten" },
       { ziel: "/apps/", zeichen: "app", name: "Apps", kurz: "Werkzeuge zum Spielen und Denken.", weiter: "Zu den Apps" },
     ];

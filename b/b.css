@@ -957,6 +957,8 @@ body.ef-modal { overflow: hidden; }
 .a-zeilen a:hover h3, .a-zeilen a:focus-visible h3 { color: var(--faden); }
 .a-daneben { display: grid; gap: 48px; }
 @media (min-width: 700px) { .a-daneben { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; } }
+/* Ohne den Abschnitt «Werke» (9. Dezember 2026, vorerst nicht verlinkt) stehen Theorie und Werkzeuge zu zweit */
+@media (min-width: 700px) { .a-daneben.zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .a-daneben > div { display: grid; gap: 14px; align-content: start; justify-items: start; }
 .a-daneben h2 { font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; }
 .a-daneben .start-these { font-size: 1.5rem; max-width: 18ch; }
