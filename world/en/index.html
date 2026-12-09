@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<!-- Erzeugt von tools/world/bau.py aus tools/world/vorlage.html, src/world/personen.json, den Zetteln in alpha/theorie/theorie.js
+     und den Bildern in world/bilder/. Nicht von Hand ändern, sondern dort und neu bauen. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ornament.world</title>
+<meta name="description" content="ornament.world: a lexicon of art theory with 162 people in nine areas, each with a moving image of their central procedure. Draft.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="ornament.world">
+<meta property="og:description" content="A lexicon of art theory with 162 people in nine areas, each with a moving image of their central procedure.">
+<meta property="og:image" content="https://ornament.cloud/world/en/og-world.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../schrift/schriften.css?v=1">
+<style>
+/* VOICE: still, kostbar, wie ein gravierter Druck im dunklen Saal; die Bildsprache der Reels, nur leiser.
+   IDEA: das Lexikon bewegt sich wie ein Ornament: Drehung (Fächer), Lauf (Flechtband), Wiederkehr (Rapport); ein roter Faden ist die Spur der Leserin.
+   PICTURE: Gold-Gravur mit feinem Schein auf Kino-Schwarz, Korn und Vignette; Namen sind Punkte, Knoten, Zeichen darin.
+   COLOUR and TYPE: #070708, Elfenbein, Gold, ein Rot nur für den Faden, Blau für Glossen; Bodoni Moda, Barlow Condensed, Plex Mono.
+   LAYOUT: Kopf mit drei Wegen, Bühne über den ganzen Schirm, Blatt unten als dunkle Lage mit Haarlinie. */
+:root{color-scheme:dark;--bg:#070708;--ink:#f1e8d6;--mut:#8f887c;--gold:#deb268;--rot:#d8261c;--blau:#9fb4ff;--linie:rgba(222,178,104,.22);--lage:rgba(9,9,10,.97);--bg0:rgba(7,7,8,0)}
+:root.hell{color-scheme:light;--bg:#f2ede3;--ink:#1c1a17;--mut:#776f62;--gold:#9a7432;--rot:#c21f16;--blau:#3b55b8;--linie:rgba(154,116,50,.3);--lage:rgba(246,242,234,.97);--bg0:rgba(242,237,227,0)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{overflow-x:clip}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+header{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;padding:16px max(4vw,18px) 6px;background:var(--bg)}
+header::after{content:'';position:absolute;left:0;right:0;top:100%;height:32px;background:linear-gradient(var(--bg),var(--bg0));pointer-events:none}
+header h1{margin:0;font-size:24px;font-weight:300;letter-spacing:-.035em;line-height:1.1}
+header h1 a{color:inherit;text-decoration:none;position:relative}
+header h1 a::after{content:'';position:absolute;inset:-10px -12px}
+header h1 a:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+header h1 i{color:var(--blau);font-size:14px;font-weight:300;letter-spacing:0;display:block;margin-top:3px}
+nav{display:flex;gap:2px;margin-inline-start:auto;align-items:center}
+.sprache{display:flex;gap:0;margin:0 -8px 0 auto;font:500 14px "Barlow Condensed",sans-serif;letter-spacing:.14em}
+.sprache a,.sprache span{position:relative;min-width:34px;padding:0 6px;text-align:center;color:var(--mut);text-decoration:none}
+.sprache a::after{content:'';position:absolute;inset:-14px -3px}
+.sprache span{color:var(--ink)}
+.sprache a:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+/* schmal: Sprachwahl rechts neben dem Titel, die Wege in der Zeile darunter; breit: alles in einer Zeile, Sprachwahl ganz rechts */
+@media(max-width:759px){nav{flex-basis:100%;justify-content:flex-end}}
+@media(min-width:760px){.sprache{order:1;margin:0 -8px 0 10px}#hinweis,#index{order:2}}
+#thema{font:400 16px "Hanken Grotesk",sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);background:none;border:1px solid var(--gold);border-radius:999px;padding:8px 16px 8px 14px;min-height:44px;margin-left:8px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+#thema::before{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+@media(max-width:420px){nav button{padding:10px 6px;letter-spacing:.1em}#thema{padding:8px 12px 8px 10px}}
+nav button{font:500 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);background:none;border:0;padding:10px 8px;min-height:44px;cursor:pointer;position:relative}
+nav button[aria-current=true]{color:var(--ink)}
+nav button[aria-current=true]::after{content:'';position:absolute;left:8px;right:calc(8px + .14em);bottom:6px;height:1px;background:var(--rot)}
+nav button:focus-visible,.blatt button:focus-visible,#index button:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+#hinweis{flex-basis:100%;margin:0;font:400 14px "Barlow Condensed",sans-serif;letter-spacing:.03em;color:var(--mut)}
+#index{flex-basis:100%;display:none;gap:0;margin:2px 0 0}
+body.lauf #index{display:flex}
+#index button{font:italic 400 17px "Hanken Grotesk",sans-serif;color:var(--mut);background:none;border:0;min-width:34px;min-height:38px;cursor:pointer}
+#index button.an{color:var(--rot)}
+.blatt{touch-action:pan-y;position:fixed;left:0;right:0;bottom:0;z-index:3;max-height:42vh;overflow:auto;padding:20px max(4vw,18px) calc(18px + env(safe-area-inset-bottom));background:none;border:0}
+body.rap .blatt{max-height:34vh}
+@media(max-width:600px){header{padding-top:10px}header h1{font-size:21px}#hinweis{display:none}}
+@media(max-height:700px){header h1 i{display:none}}
+@media(min-width:900px){.blatt,body.rap .blatt{left:auto;top:calc(var(--kopf,110px) + 2px);bottom:auto;width:430px;right:28px;padding:20px 24px 22px;border:0;max-height:calc(100vh - var(--kopf,110px) - 40px)}}
+.blatt .zu{float:right;font:300 26px/1 "IBM Plex Mono",monospace;color:var(--mut);background:none;border:0;width:44px;height:44px;margin:-12px -12px 0 0;cursor:pointer}
+.tafel{margin:0 0 10px}
+.tafel b{display:block;font:500 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--ink)}
+.tafel i{display:block;font:italic 300 15px "Hanken Grotesk",sans-serif;color:var(--blau)}
+.blatt h2{margin:0 0 6px;font-size:clamp(28px,7.5vw,36px);line-height:1.02;font-weight:300;letter-spacing:-.045em;text-wrap:balance}
+.jahre{margin:0 0 2px!important;font:400 19px "Hanken Grotesk",sans-serif;color:var(--rot)}
+.blatt .meta{margin:0 0 12px;font:400 16px "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--mut)}
+.blatt p{margin:0 0 14px;max-width:62ch}
+.lead{font-size:18px;line-height:1.5;font-weight:300}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chips span,.chips button{font:400 16px "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--ink);background:none;border:0;padding:6px 14px 6px 0;min-height:38px;cursor:pointer;text-align:left}
+.chips span{cursor:default}
+.chips span tt{font:300 13px "IBM Plex Mono",monospace;color:var(--gold);margin-right:6px}
+.chips i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.chips i.m{background:none!important;border:1px solid}
+.abc{columns:2;column-gap:16px}
+.abc i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:2px}
+.abc i.m{background:none!important;border:1.2px solid}
+.abc button{display:block;width:100%;break-inside:avoid;font:300 18px "Hanken Grotesk",sans-serif;color:var(--ink);background:none;border:0;border-top:1px solid rgba(222,178,104,.12);padding:8px 0;min-height:42px;text-align:left;cursor:pointer}
+.abc button.gelesen::after{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--rot);margin-left:7px;vertical-align:2px}
+.mehr{font:inherit;color:var(--blau);background:none;border:0;padding:8px 0;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bild{display:block;width:100%;text-align:left;font:300 18px/1.25 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;color:var(--bf,var(--gold));background:none;border:0;border-left:2px solid var(--bf,var(--gold));padding:10px 40px 10px 14px;margin:2px 0 4px;min-height:52px;cursor:pointer;position:relative}
+.bild span{display:block;font:500 12px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--mut);margin-bottom:3px}
+.bild b{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-weight:300;color:var(--bf,var(--gold))}
+.buehne{position:fixed;inset:0;z-index:5;background:var(--bg)}
+.buehne iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}
+.buehne .weg{position:absolute;top:10px;right:10px;width:44px;height:44px;font:300 26px/1 "IBM Plex Mono",monospace;color:var(--ink);opacity:.7;background:none;border:0;cursor:pointer}
+.kopfzeile{margin:0 0 2px!important;font:500 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--mut)}
+.kopfzeile span{color:var(--rot);letter-spacing:.06em;white-space:nowrap}
+.weiter{font:400 15px "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--blau);background:none;border:0;padding:6px 0;min-height:40px;cursor:pointer}
+.blatt .rest{display:none;padding-top:8px}
+.blatt.weit .rest{display:block}
+.blatt.weit{max-height:72vh}
+@media(min-width:900px){.blatt .rest{display:block}.blatt .weiter{display:none}}
+/* Langer Eintrag: Abschnitte mit Luft, ohne Flächen und Rahmen */
+.leiste{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.leiste .kopfzeile{padding-top:2px}
+.leiste .zu{float:none;flex:none;margin:-12px -12px -14px 0}
+.rest .etikett{margin-top:28px!important}
+.rest h3{margin:16px 0 3px;font:500 17px/1.3 "Hanken Grotesk",sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.rest .etikett+h3{margin-top:4px}
+.rest .satz{font-style:italic;font-weight:300;font-size:18px;line-height:1.5}
+.rest .zt{margin:-6px 0 6px}
+.rest .zt span{font-size:15px;color:var(--mut);min-height:0;padding:2px 14px 2px 0}
+.nachbarn{margin:0 0 14px}
+.nachbarn button{display:block;width:100%;text-align:left;font:400 16px/1.35 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--ink);background:none;border:0;padding:8px 0;min-height:42px;cursor:pointer}
+.nachbarn button i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.nachbarn button i.m{background:none!important;border:1px solid}
+.nachbarn small{font:300 15px/1.35 "Hanken Grotesk",sans-serif;letter-spacing:0;color:var(--mut);margin-left:10px}
+/* Am Handy wird «Eintrag lesen» zur Leseseite über den ganzen Schirm, direkt auf dem Seitengrund */
+@media(max-width:899px){
+.blatt.weit[data-p],body.rap .blatt.weit[data-p]{top:0;height:100%;max-height:none;z-index:4;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) max(6vw,22px) calc(40px + env(safe-area-inset-bottom));-webkit-mask-image:none;mask-image:none;overscroll-behavior:contain}
+.blatt.weit[data-p] .leiste{position:sticky;top:0;z-index:1;align-items:center;margin:calc(-14px - env(safe-area-inset-top)) calc(-1*max(6vw,22px)) 4px;padding:calc(10px + env(safe-area-inset-top)) max(6vw,22px) 12px;background:linear-gradient(var(--bg) 74%,var(--bg0))}
+.blatt.weit[data-p] .leiste .zu{margin:-6px -12px -6px 0;color:var(--ink)}
+.blatt.weit[data-p] h2{font-size:clamp(34px,10vw,44px);margin-top:6px}
+.blatt.weit[data-p] .weiter{display:none}
+.blatt.weit[data-p] .bild{margin-bottom:14px}
+.blatt:not(.weit) h2+.meta{display:none}
+}
+.klein{font:400 14px "Barlow Condensed",sans-serif!important;letter-spacing:.04em;color:var(--mut)}
+.etikett{margin:0 0 6px!important;font:500 12px "Barlow Condensed",sans-serif!important;text-transform:uppercase;letter-spacing:.18em;color:var(--mut)}
+/* Rollbalken: feine Goldlinie ohne Spur, passend zu hell und dunkel */
+html,.blatt{scrollbar-width:thin;scrollbar-color:var(--linie) transparent}
+.blatt{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 16px),transparent)}
+::-webkit-scrollbar{width:4px;height:4px;background:transparent}::-webkit-scrollbar-thumb{background:var(--linie);border-radius:2px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+</style>
+<script>try{if(localStorage.getItem('ow-modus')==='hell')document.documentElement.classList.add('hell')}catch(e){}</script>
+<!-- Besuchsstatistik ohne Cookies: https://ornament-cloud.goatcounter.com (zählt nur Seitenaufrufe, kein Material) -->
+<script data-goatcounter="https://ornament-cloud.goatcounter.com/count" async src="/vendor/goatcounter/count.js"></script>
+</head>
+<body>
+<header>
+  <h1><a href="#rapport" id="heim" aria-label="ornament.world, back to the start">ornament.world</a><i>Lexicon · Draft</i></h1>
+  <p class="sprache" id="sprache" aria-label="Language"><a href="../" lang="de" hreflang="de" aria-label="Deutsch">DE</a><span aria-current="true">EN</span></p>
+  <nav aria-label="View">
+    <button type="button" data-w="rapport">Repeat</button>
+    <button type="button" data-w="faecher">Fan</button>
+    <button type="button" data-w="flechtband">Braid</button>
+    <button type="button" id="thema" aria-label="Light or dark">light</button>
+  </nav>
+  <p id="hinweis"></p>
+  <div id="index" aria-label="Areas"></div>
+</header>
+<canvas id="c" aria-hidden="true"></canvas>
+<section class="blatt" id="blatt" aria-live="polite"></section>
+<div class="buehne" id="buehne" hidden><iframe id="rahmen" title="Image of the central procedure"></iframe><button type="button" class="weg" id="weg" aria-label="Close image">×</button></div>
+<script>
+{
+const P = [{"n": "Susanne K. Langer", "j": "1895–1985", "g": "f", "b": 1, "z": ["1/1"], "r": "Philosopher", "s": "She showed that pictures and music speak differently from sentences: they show everything at once."}, {"n": "Susan Sontag", "j": "1933–2004", "g": "f", "b": 1, "z": ["1/2"], "r": "Essayist", "s": "She warned against explaining works of art instead of looking at them."}, {"n": "Berthe Morisot", "j": "1841–1895", "g": "f", "b": 1, "z": ["1/4"], "r": "Painter", "s": "She painted a mother beside a cradle: no one shares her gaze, and yet everyone sees something in it."}, {"n": "Nalini Malani", "j": "*1946", "g": "f", "b": 1, "z": ["1/3", "4/2"], "r": "Artist, video and shadow play, India", "s": "She builds shadow plays on turning cylinders whose image only forms as you walk past."}, {"n": "Donna Haraway", "j": "*1944", "g": "f", "b": 1, "z": ["7/4", "1/6"], "r": "Theorist of science", "s": "She showed that all knowledge is seen from a particular place and never from nowhere."}, {"n": "Oyèrónkẹ́ Oyěwùmí", "j": "*1957", "g": "f", "b": 1, "z": ["2/4", "1/6"], "r": "Sociologist, Nigeria", "s": "She showed that not every culture orders the world first of all with the eyes."}, {"n": "Yayoi Kusama", "j": "*1929", "g": "f", "b": 1, "z": ["2/5"], "r": "Artist", "s": "She builds rooms of mirrors and dots in which you see yourself seeing."}, {"n": "Nasreen Mohamedi", "j": "1937–1990", "g": "f", "b": 1, "z": ["3/4", "2/1"], "r": "Draughtswoman, India", "s": "She drew lines so fine that the eye is never done with them."}, {"n": "Etel Adnan", "j": "1925–2021", "g": "f", "b": 1, "z": ["5/2", "3/2"], "r": "Poet and painter, Lebanon", "s": "She painted the same mountain for decades, seen anew each time."}, {"n": "Niklas Luhmann", "j": "1927–1998", "g": "m", "b": 1, "z": ["1/1", "1/4", "2/1"], "r": "Sociologist, founder of sociological systems theory, slip box", "s": "He described art as a way of sharing perception with one another without putting it into words."}, {"n": "Konrad Fiedler", "j": "1841–1895", "g": "m", "b": 1, "z": ["7/2", "1/1"], "r": "Art theorist", "s": "He understood painting and shaping as a kind of knowing in its own right, one that continues seeing."}, {"n": "Max Imdahl", "j": "1925–1988", "g": "m", "b": 1, "z": ["1/1"], "r": "Art historian", "s": "He distinguished two ways of seeing: recognising what you already know, and seeing what the picture itself builds."}, {"n": "Abhinavagupta", "j": "c. 950–1016", "g": "m", "b": 1, "z": ["1/4", "1/1"], "r": "Philosopher and art theorist, Kashmir, India", "s": "A thousand years ago he described how an audience in the theatre lives through a feeling together."}, {"n": "Paul Cézanne", "j": "1839–1906", "g": "m", "b": 1, "z": ["1/3", "7/2"], "r": "Painter", "s": "He painted the same mountain again and again and showed that seeing is never finished."}, {"n": "Jacques Rancière", "j": "*1940", "g": "m", "b": 1, "z": ["7/4", "2/2", "1/6"], "r": "Philosopher", "s": "He asks who in a society is allowed to see and say something, and who is not."}, {"n": "Shitao", "j": "1642–1707", "g": "m", "b": 1, "z": ["2/1", "7/2"], "r": "Painter and theorist of ink painting, China", "s": "He taught that all painting comes out of a single brushstroke."}, {"n": "Ibn al-Haytham", "j": "c. 965–1040", "g": "m", "b": 1, "z": ["1/3", "1/4"], "r": "Scholar, founder of optics, Iraq, Egypt", "s": "A thousand years ago he recognised that seeing is a judging and not a mere receiving of light."}, {"n": "Lee Ufan", "j": "*1936", "g": "m", "b": 1, "z": ["7/1", "5/6"], "r": "Painter, sculptor and author, Korea, Japan", "s": "He places stones and steel plates in a room so that the work comes about in the encounter."}, {"n": "Agnes Martin", "j": "1912–2004", "g": "f", "b": 2, "z": ["2/1", "2/4", "9/2"], "r": "Canadian-American painter", "s": "She drew fine grids across the canvas with pencil and ruler, so exactly and so quietly that order falls silent."}, {"n": "Ruth Asawa", "j": "1926–2013", "g": "f", "b": 2, "z": ["2/7", "2/8", "5/5", "7/7"], "r": "American sculptor, wire sculptures", "s": "She looped wire into hanging forms that enter themselves without a seam."}, {"n": "Caroline Levine", "j": "*1970", "g": "f", "b": 2, "z": ["2/4"], "r": "American literary scholar", "s": "She showed that forms such as rhythm, hierarchy and network order art and society alike."}, {"n": "Atsuko Tanaka", "j": "1932–2005", "g": "f", "b": 2, "z": ["2/4", "7/6"], "r": "Artist of the Gutai group, Japan", "s": "She made pictures out of circles and wires and wore a dress of glowing light bulbs."}, {"n": "Saloua Raouda Choucair", "j": "1916–2017", "g": "f", "b": 2, "z": ["2/2", "7/5"], "r": "Sculptor and painter, Lebanon", "s": "She built sculptures from parts that can be stacked and rearranged like verses."}, {"n": "Yoko Ono", "j": "*1933", "g": "f", "b": 2, "z": ["2/2"], "r": "Artist", "s": "She wrote instructions instead of pictures: the work comes about with whoever carries them out."}, {"n": "Alison Knowles", "j": "1933–2025", "g": "f", "b": 2, "z": ["2/2", "6/1"], "r": "Fluxus artist", "s": "She wrote one of the shortest scores in art: make a salad."}, {"n": "Sophie Taeuber-Arp", "j": "1889–1943", "g": "f", "b": 2, "z": ["5/3", "2/4"], "r": "Swiss artist and designer", "s": "She joined painting, weaving, dance and puppetry and took play seriously as a form."}, {"n": "Gego", "j": "1912–1994", "g": "f", "b": 2, "z": ["2/1", "5/2"], "r": "Artist, drawings in space made of wire, Venezuela", "s": "She stretched nets of wire across the room: forms without a centre."}, {"n": "George Spencer-Brown", "j": "1923–2016", "g": "m", "b": 2, "z": ["2/1", "9/2"], "r": "British mathematician, ‘Laws of Form’", "s": "He showed that all forming begins with a single gesture: drawing a distinction."}, {"n": "Rasheed Araeen", "j": "*1935", "g": "m", "b": 2, "z": ["2/2", "2/4"], "r": "Artist and editor, Pakistan", "s": "He builds wooden lattices that the public may rearrange."}, {"n": "Gregory Bateson", "j": "1904–1980", "g": "m", "b": 2, "z": ["2/1"], "r": "Anthropologist and cyberneticist", "s": "He called information a difference that makes a difference."}, {"n": "Immanuel Kant", "j": "1724–1804", "g": "m", "b": 2, "z": ["2/3", "3/5", "3/8"], "r": "Philosopher", "s": "He described a beauty that need not mean anything: flowers, wallpaper patterns, music without words."}, {"n": "John Cage", "j": "1912–1992", "g": "m", "b": 2, "z": ["2/2"], "r": "Composer", "s": "He wrote a piece made of silence and showed that silence, too, needs a form."}, {"n": "Bodys Isek Kingelez", "j": "1948–2015", "g": "m", "b": 2, "z": ["2/2", "4/6"], "r": "Sculptor, city models made of paper, DR Congo", "s": "He built invented cities out of cardboard: order as a proposal."}, {"n": "Hélio Oiticica", "j": "1937–1980", "g": "m", "b": 2, "z": ["4/1", "7/3"], "r": "Artist, Brazil", "s": "He carried the painted grid over into rooms you can walk through and capes you can wear."}, {"n": "Tōru Takemitsu", "j": "1930–1996", "g": "m", "b": 2, "z": ["4/5", "5/6"], "r": "Composer, Japan", "s": "He composed the space between the sounds as carefully as the sounds themselves."}, {"n": "Zeami", "j": "c. 1363–1443", "g": "m", "b": 2, "z": ["4/5", "7/6"], "r": "Actor and theorist of Noh theatre, Japan", "s": "He gave Japanese theatre a rule for every movement: begin slowly, build, end quickly."}, {"n": "Sonia Delaunay", "j": "1885–1979", "g": "f", "b": 3, "z": ["3/1", "3/2", "7/6"], "r": "Painter and designer", "s": "She carried her colour circles from the picture onto dresses, cars and book covers."}, {"n": "Anni Albers", "j": "1899–1994", "g": "f", "b": 3, "z": ["3/2", "7/1", "3/1"], "r": "Weaver at the Bauhaus", "s": "She showed at the loom: the pattern is not put onto the cloth, it is the cloth."}, {"n": "Andrea Fraser", "j": "*1965", "g": "f", "b": 3, "z": ["3/5", "6/1"], "r": "Artist", "s": "As an invented museum guide she leads through the institution and shows what it frames."}, {"n": "Frida Kahlo", "j": "1907–1954", "g": "f", "b": 3, "z": ["3/2", "3/3", "6/2"], "r": "Painter", "s": "She painted herself again and again until her face became a pattern."}, {"n": "Gertrude Stein", "j": "1874–1946", "g": "f", "b": 3, "z": ["3/8", "3/9", "3/2"], "r": "Writer", "s": "She wrote in repetitions and said there is no repetition, only insistence."}, {"n": "Monir Shahroudy Farmanfarmaian", "j": "1922–2019", "g": "f", "b": 3, "z": ["3/2", "2/5", "3/4"], "r": "Artist, mirror mosaics, Iran", "s": "She set cut mirrors into mosaics following the geometry of Persian shrines."}, {"n": "Diggeress Te Kanawa", "j": "1920–2009", "g": "f", "b": 3, "z": ["3/1", "6/1", "3/9"], "r": "Māori weaver, Aotearoa New Zealand", "s": "She wove Māori cloaks and passed the knowledge of the patterns on to those who came next."}, {"n": "Emily Kame Kngwarreye", "j": "c. 1910–1996", "g": "f", "b": 3, "z": ["3/4", "3/2", "4/1"], "r": "Anmatyerre painter, Australia", "s": "She brought the lines of her people's body painting onto canvas."}, {"n": "Esther Mahlangu", "j": "*1935", "g": "f", "b": 3, "z": ["2/1", "3/2", "3/1", "6/1"], "r": "Ndebele painter, South Africa", "s": "She carries Ndebele wall painting from the house wall onto canvas and cars."}, {"n": "Alois Riegl", "j": "1858–1905", "g": "m", "b": 3, "z": ["3/1", "3/2", "3/3"], "r": "Viennese art historian, ‘Stilfragen’ (Problems of Style)", "s": "He showed that ornament has a history of its own: a tendril travels across thousands of years."}, {"n": "Ananda K. Coomaraswamy", "j": "1877–1947", "g": "m", "b": 3, "z": ["3/1", "3/3", "3/9"], "r": "Art historian and philosopher, Sri Lanka", "s": "He showed that ornament once meant equipment: it made a thing complete."}, {"n": "Wilhelm Worringer", "j": "1881–1965", "g": "m", "b": 3, "z": ["3/6", "3/4", "3/7"], "r": "Art historian, ‘Abstraction and Empathy’", "s": "He described a line that never comes to rest and read it as an expression of unrest."}, {"n": "Adolf Loos", "j": "1870–1933", "g": "m", "b": 3, "z": ["3/1", "3/2", "3/6"], "r": "Viennese architect", "s": "He called ornament a crime, and in the stone of his walls it came back."}, {"n": "Yanagi Sōetsu", "j": "1889–1961", "g": "m", "b": 3, "z": ["6/2", "3/5", "3/2", "3/9"], "r": "Philosopher, founder of the Mingei folk craft movement, Japan", "s": "He found beauty in nameless bowls and cloths made to be used."}, {"n": "Ibrahim El-Salahi", "j": "*1930", "g": "m", "b": 3, "z": ["3/3", "3/1", "3/7"], "r": "Painter, Sudan", "s": "He broke Arabic letters open until animals, faces and plants came out of them."}, {"n": "Alfred Gell", "j": "1945–1997", "g": "m", "b": 3, "z": ["3/4", "6/2"], "r": "Anthropologist, ‘Art and Agency’", "s": "He explained why patterns hold us: they give the eye more to do than it can finish."}, {"n": "Siegfried Kracauer", "j": "1889–1966", "g": "m", "b": 3, "z": ["3/6", "2/4"], "r": "Journalist and sociologist", "s": "He saw in the rows of a dance troupe the same pattern as on the assembly line."}, {"n": "Uche Okeke", "j": "1933–2016", "g": "m", "b": 3, "z": ["3/2", "3/9", "3/7"], "r": "Painter and draughtsman, Nigeria", "s": "He brought the painted line of Igbo women from skin and house wall onto paper."}, {"n": "Hilma af Klint", "j": "1862–1944", "g": "f", "b": 4, "z": ["4/4", "4/6"], "r": "Swedish painter", "s": "She decreed that her abstract pictures should not be shown until decades after her death."}, {"n": "Emily Dickinson", "j": "1830–1886", "g": "f", "b": 4, "z": ["4/4"], "r": "Poet", "s": "She wrote almost 1,800 poems, laid them in a chest and showed them to hardly anyone."}, {"n": "Julie Mehretu", "j": "*1970", "g": "f", "b": 4, "z": ["5/1", "4/3"], "r": "Painter, Ethiopia, USA", "s": "She layers plans, lines and traces until several times lie in one picture."}, {"n": "Chantal Akerman", "j": "1950–2015", "g": "f", "b": 4, "z": ["4/5"], "r": "Film-maker", "s": "She filmed housework in its real duration, minute by minute."}, {"n": "Charlotte Salomon", "j": "1917–1943", "g": "f", "b": 4, "z": ["4/2", "6/2"], "r": "Painter", "s": "She painted her whole life in more than a thousand sheets before she was murdered in Auschwitz."}, {"n": "Carmen Herrera", "j": "1915–2022", "g": "f", "b": 4, "z": ["4/4", "2/1"], "r": "Painter, Cuba", "s": "She painted for sixty years almost unnoticed and sold her first picture at 89."}, {"n": "Zarina", "j": "1937–2020", "g": "f", "b": 4, "z": ["4/1", "5/3"], "r": "Printmaker, India", "s": "She printed the floor plans of the houses she had lived in."}, {"n": "Elena Esposito", "j": "*1960", "g": "f", "b": 4, "z": ["1/3", "4/6"], "r": "Italian sociologist, student of Luhmann", "s": "She shows how modernity learned to reckon with an open future."}, {"n": "Clarice Lispector", "j": "1920–1977", "g": "f", "b": 4, "z": ["4/2", "1/1"], "r": "Writer, Brazil", "s": "She wrote in such a way that the instant itself finds words."}, {"n": "George Kubler", "j": "1912–1996", "g": "m", "b": 4, "z": ["4/1"], "r": "Art historian, ‘The Shape of Time’", "s": "He told the history of things as series of solutions that answer one another."}, {"n": "Walter Benjamin", "j": "1892–1940", "g": "m", "b": 4, "z": ["4/4", "7/5"], "r": "Philosopher and critic", "s": "He showed that the past only becomes readable at a particular moment."}, {"n": "Henri Bergson", "j": "1859–1941", "g": "m", "b": 4, "z": ["4/2"], "r": "French philosopher", "s": "He described lived time as duration that cannot be cut up into instants."}, {"n": "Dōgen", "j": "1200–1253", "g": "m", "b": 4, "z": ["4/1", "5/1"], "r": "Zen master and author, Japan", "s": "He taught that every thing is its own time."}, {"n": "On Kawara", "j": "1932–2014", "g": "m", "b": 4, "z": ["4/1"], "r": "Japanese artist", "s": "On each picture he painted only the date of the day it was made."}, {"n": "Roman Opalka", "j": "1931–2011", "g": "m", "b": 4, "z": ["4/5", "5/2"], "r": "Polish-French painter", "s": "He painted numbers, from one onwards, until his death, and each picture became a little lighter."}, {"n": "John S. Mbiti", "j": "1931–2019", "g": "m", "b": 4, "z": ["4/6", "4/3"], "r": "Theologian and philosopher, Kenya", "s": "He described a time made of lived present and deep past rather than of future."}, {"n": "Jorge Luis Borges", "j": "1899–1986", "g": "m", "b": 4, "z": ["4/3"], "r": "Argentine writer", "s": "He told of a garden in which all possible courses of time exist side by side."}, {"n": "Hiroshi Sugimoto", "j": "*1948", "g": "m", "b": 4, "z": ["5/1", "4/5"], "r": "Photographer, Japan", "s": "He exposes a whole cinema film onto a single photograph: what remains is a white surface."}, {"n": "Karen Barad", "j": "*1956", "g": "f", "b": 5, "z": ["5/3", "9/1"], "r": "Physics and philosophy, ‘Meeting the Universe Halfway’", "s": "Barad shows that a measuring device is part of what it measures."}, {"n": "Hanne Darboven", "j": "1941–2009", "g": "f", "b": 5, "z": ["3/4", "5/2"], "r": "Conceptual artist", "s": "She wrote time down in rows of numbers, sheet after sheet, until they filled walls."}, {"n": "Trisha Brown", "j": "1936–2017", "g": "f", "b": 5, "z": ["5/1"], "r": "Choreographer", "s": "She had a movement passed on from roof to roof, right across a city."}, {"n": "Lina Bo Bardi", "j": "1914–1992", "g": "f", "b": 5, "z": ["5/4"], "r": "Architect", "s": "She stood a museum's pictures freely in the room, on panes of glass."}, {"n": "Dorothy Napangardi", "j": "c. 1950–2013", "g": "f", "b": 5, "z": ["5/2", "5/1"], "r": "Warlpiri painter, Australia", "s": "She painted her people's country as a net of paths: space as time that has been walked."}, {"n": "Pauline Oliveros", "j": "1932–2016", "g": "f", "b": 5, "z": ["7/3", "5/6"], "r": "Composer", "s": "She made listening an art and played in a cistern with 45 seconds of reverberation."}, {"n": "Shahzia Sikander", "j": "*1969", "g": "f", "b": 5, "z": ["5/3", "3/2"], "r": "Artist, miniature painting and animation, Pakistan", "s": "She sets old miniature painting in motion: side by side becomes one after another."}, {"n": "Lygia Pape", "j": "1927–2004", "g": "f", "b": 5, "z": ["7/1", "5/6"], "r": "Brazilian artist", "s": "She stretched golden threads through the room that stand like rays of light."}, {"n": "Cecilia Vicuña", "j": "*1948", "g": "f", "b": 5, "z": ["3/1", "5/3"], "r": "Poet and artist, Chile", "s": "She knots cords after the model of the knotted script of the Andes: writing in space."}, {"n": "Gotthold Ephraim Lessing", "j": "1729–1781", "g": "m", "b": 5, "z": ["5/1"], "r": "Poet and critic", "s": "He drew a distinction: painting shows things side by side, poetry tells them one after another."}, {"n": "Aby Warburg", "j": "1866–1929", "g": "m", "b": 5, "z": ["5/4"], "r": "Art historian, picture atlas ‘Mnemosyne’", "s": "He arranged pictures from all ages on black panels and showed how gestures travel."}, {"n": "Abbas Kiarostami", "j": "1940–2016", "g": "m", "b": 5, "z": ["5/2", "4/2"], "r": "Film-maker, Iran", "s": "He filmed the same path again and again, and each time it is a different one."}, {"n": "Katsushika Hokusai", "j": "1760–1849", "g": "m", "b": 5, "z": ["5/2", "3/2"], "r": "Painter and woodblock print designer, Japan", "s": "He showed the same mountain in 36 views: one after another as side by side."}, {"n": "Apichatpong Weerasethakul", "j": "*1970", "g": "m", "b": 5, "z": ["5/1", "4/3"], "r": "Film-maker, Thailand", "s": "He makes films in which two times lie in the same room."}, {"n": "Christian Marclay", "j": "*1955", "g": "m", "b": 5, "z": ["4/5", "7/5"], "r": "Swiss-American artist and musician", "s": "He cut a clock out of thousands of film scenes that shows the real time for 24 hours."}, {"n": "Robert Smithson", "j": "1938–1973", "g": "m", "b": 5, "z": ["4/1", "7/1"], "r": "Land artist", "s": "He built a spiral of stone into a salt lake; it sank and surfaced again."}, {"n": "György Ligeti", "j": "1923–2006", "g": "m", "b": 5, "z": ["4/7", "4/5"], "r": "Composer", "s": "He set a hundred metronomes ticking until the last one falls silent."}, {"n": "Nam June Paik", "j": "1932–2006", "g": "m", "b": 5, "z": ["7/1", "8/6"], "r": "Video artist", "s": "He held a magnet to the television: the set shows itself."}, {"n": "Mierle Laderman Ukeles", "j": "*1939", "g": "f", "b": 6, "z": ["6/1"], "r": "Artist", "s": "She declared cleaning and maintaining to be art and thanked every refuse worker in the city with a handshake."}, {"n": "Adrian Piper", "j": "*1948", "g": "f", "b": 6, "z": ["6/3"], "r": "Artist and philosopher", "s": "She handed cards to people who made racist remarks: the address is the work."}, {"n": "Marina Abramović", "j": "*1946", "g": "f", "b": 6, "z": ["6/3"], "r": "Performance artist", "s": "She sat in the museum for months and looked into the eyes of every person who sat down opposite her."}, {"n": "Otobong Nkanga", "j": "*1974", "g": "f", "b": 6, "z": ["7/1", "6/6"], "r": "Artist, Nigeria", "s": "She makes works out of raw materials, exchange and passing on."}, {"n": "Tania Bruguera", "j": "*1968", "g": "f", "b": 6, "z": ["6/3", "6/1"], "r": "Artist, performance, Cuba", "s": "She makes art that is used rather than only looked at."}, {"n": "Marta Minujín", "j": "*1943", "g": "f", "b": 6, "z": ["6/1", "2/2"], "r": "Artist, Argentina", "s": "She built a temple out of banned books and at the end gave them away to the public."}, {"n": "Geeta Kapur", "j": "*1943", "g": "f", "b": 6, "z": ["6/1", "4/3"], "r": "Art critic and curator, India", "s": "As a critic she asks who decides what counts as modern art, and from where."}, {"n": "Hélène Cixous", "j": "*1937", "g": "f", "b": 6, "z": ["4/4", "6/6"], "r": "Writer and theorist", "s": "She thinks a gift that expects nothing in return."}, {"n": "Hannah Arendt", "j": "1906–1975", "g": "f", "b": 6, "z": ["6/3", "4/2"], "r": "Political thinker", "s": "She distinguished labour, which leaves nothing behind, from work, which puts things into the world."}, {"n": "Arthur Danto", "j": "1924–2013", "g": "m", "b": 6, "z": ["6/1"], "r": "Philosopher", "s": "He showed that a thing only becomes art through the talk and knowledge around it."}, {"n": "Okwui Enwezor", "j": "1963–2019", "g": "m", "b": 6, "z": ["6/1", "5/4"], "r": "Curator and critic, Nigeria", "s": "As a curator he opened the great exhibitions to art from every continent."}, {"n": "Meschac Gaba", "j": "*1961", "g": "m", "b": 6, "z": ["6/1", "3/5"], "r": "Artist, Benin", "s": "He built a museum of his own as a work of art, with shop, library and restaurant."}, {"n": "Cildo Meireles", "j": "*1948", "g": "m", "b": 6, "z": ["3/5", "6/6"], "r": "Artist, Brazil", "s": "He printed messages on returnable bottles and banknotes and put them back into circulation."}, {"n": "Rirkrit Tiravanija", "j": "*1961", "g": "m", "b": 6, "z": ["3/5", "6/6"], "r": "Artist, Thailand", "s": "He cooks for the public: the work is the encounter."}, {"n": "Felix Gonzalez-Torres", "j": "1957–1996", "g": "m", "b": 6, "z": ["6/2"], "r": "Cuban-American artist", "s": "He heaped up sweets that the public takes away and that are refilled again and again."}, {"n": "Michel Foucault", "j": "1926–1984", "g": "m", "b": 6, "z": ["2/5", "6/2"], "r": "Philosopher and historian", "s": "He asked what an author is, and how a picture can claim that it does not show what it shows."}, {"n": "Gotthard Günther", "j": "1900–1984", "g": "m", "b": 6, "z": ["6/4"], "r": "Philosopher and logician", "s": "He showed that something can hold true in several contexts at once."}, {"n": "Marcel Mauss", "j": "1872–1950", "g": "m", "b": 6, "z": ["2/4", "6/6"], "r": "Ethnologist", "s": "He described giving as a circle: give, accept, return."}, {"n": "Eva Hesse", "j": "1936–1970", "g": "f", "b": 7, "z": ["7/1"], "r": "Sculptor", "s": "She worked with latex, which sags and decays: the material plays its part."}, {"n": "Rebecca Horn", "j": "1944–2024", "g": "f", "b": 7, "z": ["7/3", "7/5"], "r": "Artist", "s": "She extended fingers and head with apparatus and felt out the room with them."}, {"n": "Doris Salcedo", "j": "*1958", "g": "f", "b": 7, "z": ["7/4"], "r": "Colombian sculptor", "s": "She gives people who have disappeared a form made of furniture and concrete."}, {"n": "Mona Hatoum", "j": "*1952", "g": "f", "b": 7, "z": ["7/4"], "r": "Palestinian-British artist", "s": "She turns familiar household things into images of border and danger."}, {"n": "Magdalene Odundo", "j": "*1950", "g": "f", "b": 7, "z": ["7/1", "7/3", "7/2"], "r": "Ceramic artist, Kenya", "s": "She builds vessels by hand that stand there like bodies."}, {"n": "Hannah Höch", "j": "1889–1978", "g": "f", "b": 7, "z": ["7/5", "3/1"], "r": "Dada collagist", "s": "She cut pictures out of newspapers and put them together anew without hiding the cuts."}, {"n": "Mrinalini Mukherjee", "j": "1949–2015", "g": "f", "b": 7, "z": ["7/2", "7/1"], "r": "Sculptor, India", "s": "She knotted hemp into large figures: the material grows into a shape."}, {"n": "Ana Mendieta", "j": "1948–1985", "g": "f", "b": 7, "z": ["4/2", "7/1"], "r": "Cuban-American artist", "s": "She pressed the outline of her body into earth, grass and snow."}, {"n": "Elaine Scarry", "j": "*1946", "g": "f", "b": 7, "z": ["7/4", "7/3"], "r": "Literary scholar, ‘The Body in Pain’", "s": "She showed that pain destroys language and that making builds the world up again."}, {"n": "Maurice Merleau-Ponty", "j": "1908–1961", "g": "m", "b": 7, "z": ["7/3"], "r": "Phenomenologist", "s": "He showed that we see with the whole body and not only with the eyes."}, {"n": "Tim Ingold", "j": "*1948", "g": "m", "b": 7, "z": ["7/1", "2/1", "7/2"], "r": "Anthropologist", "s": "He understands making as a back and forth with the material."}, {"n": "Gilbert Simondon", "j": "1924–1989", "g": "m", "b": 7, "z": ["7/1", "9/3", "7/5"], "r": "Philosopher of technology", "s": "He showed with the brick that the clay, too, brings forces of its own into the form."}, {"n": "Tatsumi Hijikata", "j": "1928–1986", "g": "m", "b": 7, "z": ["7/3", "7/2"], "r": "Dancer, founder of Butoh, Japan", "s": "He invented a dance in which the body resists instead of expressing something."}, {"n": "Bruce Nauman", "j": "*1941", "g": "m", "b": 7, "z": ["7/3", "7/2"], "r": "American artist", "s": "He paced out a square in his studio and made his own walking the work."}, {"n": "Kazuo Shiraga", "j": "1924–2008", "g": "m", "b": 7, "z": ["7/1", "7/3", "7/6"], "r": "Painter of the Gutai group", "s": "He hung from a rope and painted with his feet."}, {"n": "Oskar Schlemmer", "j": "1888–1943", "g": "m", "b": 7, "z": ["7/3", "3/2", "7/6"], "r": "Painter and stage designer at the Bauhaus", "s": "He put dancers into geometric costumes: the body as a figure in the pattern."}, {"n": "William Kentridge", "j": "*1955", "g": "m", "b": 7, "z": ["7/2", "3/2"], "r": "South African draughtsman and film-maker", "s": "He draws in charcoal, rubs out and films every step."}, {"n": "El Anatsui", "j": "*1944", "g": "m", "b": 7, "z": ["7/1", "7/2"], "r": "Sculptor, Ghana, Nigeria", "s": "He sews cloths out of bottle caps that fold anew each time they are hung."}, {"n": "Hito Steyerl", "j": "*1966", "g": "f", "b": 8, "z": ["7/5", "8/5", "8/1"], "r": "Artist and theorist", "s": "She defends the poor, much-copied image and asks how to stay invisible on the net."}, {"n": "Lee Lozano", "j": "1930–1999", "g": "f", "b": 8, "z": ["8/5"], "r": "Painter", "s": "In 1970 she stopped taking part in the art world and called that a work."}, {"n": "Wendy Hui Kyong Chun", "j": "*1969", "g": "f", "b": 8, "z": ["8/3", "8/1", "8/6"], "r": "Media scholar", "s": "She shows how networks turn our habits into profiles."}, {"n": "Shu Lea Cheang", "j": "*1954", "g": "f", "b": 8, "z": ["8/2", "8/1", "7/4"], "r": "Artist and film-maker, Taiwan", "s": "She made the internet a place and a material for art early on."}, {"n": "Ada Lovelace", "j": "1815–1852", "g": "f", "b": 8, "z": ["8/6", "8/4"], "r": "Mathematician", "s": "Around 1843 she wrote that the calculating engine weaves patterns of numbers as the loom weaves flowers."}, {"n": "Vera Molnár", "j": "1924–2023", "g": "f", "b": 8, "z": ["8/6", "3/2", "1/1"], "r": "Pioneer of computer art", "s": "She had the computer draw squares and gave it a little disorder to go with them."}, {"n": "Morehshin Allahyari", "j": "*1985", "g": "f", "b": 8, "z": ["8/2", "8/1", "3/2"], "r": "Artist, Iran", "s": "She reprinted destroyed figures in 3D and released the data."}, {"n": "Joy Buolamwini", "j": "*1990", "g": "f", "b": 8, "z": ["8/6", "1/2", "8/1"], "r": "Computer scientist and poet, Ghana, Canada, USA", "s": "She showed that face recognition programs recognise dark faces less well."}, {"n": "Cao Fei", "j": "*1978", "g": "f", "b": 8, "z": ["6/2", "8/1", "6/3"], "r": "Artist, China", "s": "She built a city in an online world: life on the platform as material."}, {"n": "Tehching Hsieh", "j": "*1950", "g": "m", "b": 8, "z": ["8/5", "7/1", "6/2"], "r": "Taiwanese-American artist, performance", "s": "For a year he punched a time clock every hour, and later made art for thirteen years that he showed to no one."}, {"n": "Vilém Flusser", "j": "1920–1991", "g": "m", "b": 8, "z": ["8/6", "8/4", "9/2", "7/2"], "r": "Media philosopher", "s": "He described how images from apparatus change writing and thinking."}, {"n": "Claude Shannon", "j": "1916–2001", "g": "m", "b": 8, "z": ["4/4", "2/1", "8/6"], "r": "Mathematician", "s": "He showed that every transmission comes with noise."}, {"n": "Yuk Hui", "j": "*1985", "g": "m", "b": 8, "z": ["8/4", "8/6", "9/1"], "r": "Philosopher from Hong Kong", "s": "He shows that every culture has its own way of joining technology and world."}, {"n": "Boris Groys", "j": "*1947", "g": "m", "b": 8, "z": ["6/1", "8/3", "8/1"], "r": "Art theorist, ‘On the New’", "s": "He described the new as an exchange: what was worthless enters the archive."}, {"n": "Achille Mbembe", "j": "*1957", "g": "m", "b": 8, "z": ["6/3", "9/3", "6/2"], "r": "Historian and philosopher, Cameroon", "s": "He thinks the digital and the future from Africa."}, {"n": "Dan Graham", "j": "1942–2022", "g": "m", "b": 8, "z": ["2/5", "6/1", "3/2", "1/3"], "r": "American artist", "s": "He built pavilions of mirrored glass in which you watch yourself seeing."}, {"n": "al-Khwarizmi", "j": "c. 780–850", "g": "m", "b": 8, "z": ["2/1", "2/3", "3/1"], "r": "Mathematician and astronomer, Khwarazm, Baghdad", "s": "In the ninth century he wrote down methods of calculation; the word algorithm comes from his name.", "d": "al-Chwarizmi"}, {"n": "Byung-Chul Han", "j": "*1959", "g": "m", "b": 8, "z": ["8/2", "8/4", "4/1", "8/5"], "r": "Philosopher, South Korea", "s": "He describes how platforms make everything smooth and transparent, and praises lingering."}, {"n": "Gloria Anzaldúa", "j": "1942–2004", "g": "f", "b": 9, "z": ["9/1", "2/5"], "r": "Poet and theorist, ‘Borderlands/La Frontera’", "s": "She described the border as a place where one lives."}, {"n": "Susan Leigh Star", "j": "1954–2010", "g": "f", "b": 9, "z": ["6/1", "2/5", "7/2"], "r": "Sociologist", "s": "She showed that pipes and standards stay invisible as long as they work."}, {"n": "Lygia Clark", "j": "1920–1988", "g": "f", "b": 9, "z": ["7/1", "7/2", "6/2"], "r": "Brazilian artist", "s": "She gave the public a paper strip and a pair of scissors: the cutting is the work."}, {"n": "Judith Butler", "j": "*1956", "g": "f", "b": 9, "z": ["6/3", "7/2", "3/5"], "r": "Philosophy, teaches at Berkeley", "s": "Butler shows that gender comes about through repetition and is not simply given."}, {"n": "Adriana Cavarero", "j": "*1947", "g": "f", "b": 9, "z": ["6/2", "7/2", "6/3"], "r": "Philosopher", "s": "She shows that every voice is unique, even before it says anything."}, {"n": "María Lugones", "j": "1944–2020", "g": "f", "b": 9, "z": ["1/2", "9/1", "6/3"], "r": "Philosopher, Argentina", "s": "She described how one lives between several worlds without merging them."}, {"n": "Sylvia Wynter", "j": "*1928", "g": "f", "b": 9, "z": ["9/1", "2/5", "6/1"], "r": "Writer and cultural theorist, Jamaica", "s": "She looks for an image of the human beyond the old oppositions."}, {"n": "Trinh T. Minh-ha", "j": "*1952", "g": "f", "b": 9, "z": ["4/2", "6/1", "3/2"], "r": "Film-maker and theorist, Vietnam", "s": "She films and writes so as to speak nearby people rather than about them."}, {"n": "Gayatri Chakravorty Spivak", "j": "*1942", "g": "f", "b": 9, "z": ["6/2", "7/2", "6/1"], "r": "Literary scholar, India", "s": "She asks who can be heard at all, and what is lost in translation."}, {"n": "Gilles Deleuze", "j": "1925–1995", "g": "m", "b": 9, "z": ["9/2", "9/1", "4/2"], "r": "French philosopher, ‘Difference and Repetition’, ‘The Fold’, the cinema books", "s": "He showed that every repetition brings forth something new."}, {"n": "Epeli Hauʻofa", "j": "1939–2009", "g": "m", "b": 9, "z": ["6/1", "6/2", "2/5"], "r": "Writer and anthropologist, Tonga, Fiji", "s": "He saw in the ocean a sea of islands that connects and does not divide."}, {"n": "Michel Serres", "j": "1930–2019", "g": "m", "b": 9, "z": ["9/1", "9/3", "7/1"], "r": "Philosopher", "s": "He thought about the third that sets itself between two sides and changes both."}, {"n": "Marcel Duchamp", "j": "1887–1968", "g": "m", "b": 9, "z": ["2/2", "4/4", "6/1", "9/4"], "r": "Artist", "s": "He exhibited ordinary things as art and later made silence his form."}, {"n": "Joseph Beuys", "j": "1921–1986", "g": "m", "b": 9, "z": ["2/2", "9/4", "6/1", "7/1"], "r": "Artist", "s": "He said every human being is an artist, and made talking itself into art."}, {"n": "Jacques Derrida", "j": "1930–2004", "g": "m", "b": 9, "z": ["3/5", "4/4", "6/2"], "r": "Philosopher", "s": "He showed that the frame belongs neither wholly to the picture nor wholly to the wall."}, {"n": "Nāgārjuna", "j": "2nd/3rd century", "g": "m", "b": 9, "z": ["9/1", "9/2"], "r": "Buddhist philosopher, India", "s": "In ancient India he thought about what is neither the one thing nor its opposite."}, {"n": "Édouard Glissant", "j": "1928–2011", "g": "m", "b": 9, "z": ["9/1", "9/3", "2/5"], "r": "Poet and philosopher, Martinique", "s": "He defended the right not to be seen through completely."}, {"n": "Homi K. Bhabha", "j": "*1949", "g": "m", "b": 9, "z": ["3/2", "9/1", "6/1"], "r": "Literary scholar, India", "s": "He described a third space that arises where cultures meet."}];
+const ZD = {"B":["Perception and Communication","Form and Order","Ornament","Time","Double Slit","Work, Address, System","Material and Body","Platform, AI, Withdrawal","The Third"],"Z":{"1/1":"Language without language","1/2":"Through and about art","1/3":"The second world","1/4":"Forms instead of perceptions","1/5":"Art as a wager","1/6":"No view from nowhere","2/1":"First distinction","2/2":"Proving ground","2/3":"Form unavoidable","2/4":"Forms travel","2/5":"Form of distinction","2/6":"What never comes out even","2/7":"Inside without a seam","2/8":"Dividing instead of adding","3/1":"Ornament as the script of art","3/2":"Varied redundancy","3/3":"Attributed ornament","3/4":"Ornament never finished","3/5":"Frame","3/6":"The feed as mass ornament","3/7":"Gothic line","3/8":"What need not mean anything","3/9":"Crippled symmetry","4/1":"Place","4/2":"The work as event","4/3":"Time-place","4/4":"Ribordo","4/5":"Colliding beats","4/6":"Future","4/7":"Phase","4/8":"The centre no one enters","5/1":"Side by side and one after another","5/2":"Space and time from repetition","5/3":"Translating","5/4":"Constellation","5/5":"The shadow counts","5/6":"What carries in between","6/1":"Art as observation","6/2":"Attribution","6/3":"Addressability","6/4":"Fit","6/5":"The first system","6/6":"What cannot be settled","7/1":"Material","7/2":"Making","7/3":"The body goes first","7/4":"The body’s distribution apparatus","7/5":"Recombination","7/6":"The body writes","7/7":"Tying and looping","8/1":"Platforms","8/2":"Land of plenty","8/3":"Feed","8/4":"AI images","8/5":"Withdrawal","8/6":"Algorithms as ornaments","9/1":"The third","9/2":"Spencer-Brown","9/3":"Selection","9/4":"Duchamp"}};
+const B = ZD.B, Z = ZD.Z;
+const BILDER = {"Abhinavagupta": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#abhinavagupta", "titel": "Tasting a feeling together"}, "Etel Adnan": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#adnan", "titel": "Seeing the same mountain anew"}, "Paul Cézanne": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#cezanne", "titel": "Seeing in small steps"}, "Konrad Fiedler": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#fiedler", "titel": "Seeing on with the hand"}, "Donna Haraway": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#haraway", "titel": "Seeing from one's own place"}, "Ibn al-Haytham": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#ibn-al-haytham", "titel": "Seeing as judging"}, "Max Imdahl": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#imdahl", "titel": "Seeing what the picture itself builds"}, "Yayoi Kusama": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#kusama", "titel": "Seeing oneself seeing"}, "Susanne K. Langer": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#langer", "titel": "Showing everything at once"}, "Lee Ufan": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#lee-ufan", "titel": "Encounter instead of object"}, "Niklas Luhmann": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#luhmann", "titel": "Sharing perception without saying it"}, "Nalini Malani": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#malani", "titel": "The image in passing"}, "Nasreen Mohamedi": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#mohamedi", "titel": "The line the eye is never done with"}, "Berthe Morisot": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#morisot", "titel": "Painting another person's gaze"}, "Oyèrónkẹ́ Oyěwùmí": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#oyewumi", "titel": "Ordering the world not only with the eyes"}, "Jacques Rancière": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#ranciere", "titel": "Redistributing what is visible"}, "Shitao": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#shitao", "titel": "The one brushstroke"}, "Susan Sontag": {"pfad": "../bilder/bereich-1/index.html?v=8d873ec9&l=en#sontag", "titel": "Looking instead of explaining"}, "Rasheed Araeen": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#araeen", "titel": "Lattices to rearrange"}, "Ruth Asawa": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#asawa", "titel": "The loop that enters itself"}, "Gregory Bateson": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#bateson", "titel": "The difference that makes a difference"}, "John Cage": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#cage", "titel": "Time brackets"}, "Saloua Raouda Choucair": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#choucair", "titel": "Parts that can be rearranged"}, "Gego": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#gego", "titel": "A net without a centre"}, "Immanuel Kant": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#kant", "titel": "Beauty without purpose"}, "Bodys Isek Kingelez": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#kingelez", "titel": "The city as a model"}, "Alison Knowles": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#knowles", "titel": "Making a salad"}, "Caroline Levine": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#levine", "titel": "Four forms, the same points"}, "Agnes Martin": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#martin", "titel": "Drawing the grid by hand"}, "Hélio Oiticica": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#oiticica", "titel": "Taking the colour out of the picture"}, "Yoko Ono": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#ono", "titel": "The instruction as the work"}, "George Spencer-Brown": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#spencer-brown", "titel": "Drawing a distinction"}, "Sophie Taeuber-Arp": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#taeuber-arp", "titel": "The same form in every material"}, "Tōru Takemitsu": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#takemitsu", "titel": "Composing the space between"}, "Atsuko Tanaka": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#tanaka", "titel": "Circles and wires"}, "Zeami": {"pfad": "../bilder/bereich-2/index.html?v=ec27ad08&l=en#zeami", "titel": "Begin slowly, build, end quickly"}, "Anni Albers": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#albers", "titel": "The weave as picture"}, "Ananda K. Coomaraswamy": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#coomaraswamy", "titel": "Reading ornament as equipment"}, "Sonia Delaunay": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#delaunay", "titel": "Changing the carrier"}, "Ibrahim El-Salahi": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#el-salahi", "titel": "Breaking the letter open"}, "Monir Shahroudy Farmanfarmaian": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#farmanfarmaian", "titel": "Cutting and setting mirrors"}, "Andrea Fraser": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#fraser", "titel": "The guided tour"}, "Alfred Gell": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#gell", "titel": "Reading the pattern as a trap"}, "Frida Kahlo": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#kahlo", "titel": "The self-image in series"}, "Emily Kame Kngwarreye": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#kngwarreye", "titel": "The line from the body onto the canvas"}, "Siegfried Kracauer": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#kracauer", "titel": "Reading the surface"}, "Adolf Loos": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#loos", "titel": "Leaving out"}, "Esther Mahlangu": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#mahlangu", "titel": "Carrying the house wall further"}, "Uche Okeke": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#okeke", "titel": "Bringing the uli line onto paper"}, "Alois Riegl": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#riegl", "titel": "Following the tendril"}, "Gertrude Stein": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#stein", "titel": "Insisting"}, "Diggeress Te Kanawa": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#te-kanawa", "titel": "Preparing the thread and passing it on"}, "Wilhelm Worringer": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#worringer", "titel": "The line that never comes to rest"}, "Yanagi Sōetsu": {"pfad": "../bilder/bereich-3/index.html?v=3d2b742f&l=en#yanagi", "titel": "Looking for the beautiful in quantity"}, "Hilma af Klint": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#af-klint", "titel": "Painting for later"}, "Chantal Akerman": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#akerman", "titel": "Enduring duration"}, "Walter Benjamin": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#benjamin", "titel": "The constellation"}, "Henri Bergson": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#bergson", "titel": "Duration"}, "Jorge Luis Borges": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#borges", "titel": "The forking"}, "Emily Dickinson": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#dickinson", "titel": "Sewing booklets"}, "Dōgen": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#dogen", "titel": "Every thing is its time"}, "Elena Esposito": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#esposito", "titel": "Reckoning with an open future"}, "Carmen Herrera": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#herrera", "titel": "The edge"}, "George Kubler": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#kubler", "titel": "The series"}, "Clarice Lispector": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#lispector", "titel": "Writing the instant"}, "John S. Mbiti": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#mbiti", "titel": "Two times"}, "Julie Mehretu": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#mehretu", "titel": "Layers"}, "On Kawara": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#on-kawara", "titel": "The picture of the day"}, "Roman Opalka": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#opalka", "titel": "Counting"}, "Charlotte Salomon": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#salomon", "titel": "A life in three colours"}, "Hiroshi Sugimoto": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#sugimoto", "titel": "The long exposure"}, "Zarina": {"pfad": "../bilder/bereich-4/index.html?v=ee0ce9c5&l=en#zarina", "titel": "Printing floor plans"}, "Apichatpong Weerasethakul": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#apichatpong", "titel": "Two times in one room"}, "Karen Barad": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#barad", "titel": "The apparatus is part of it"}, "Lina Bo Bardi": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#bo-bardi", "titel": "Standing pictures freely in the room"}, "Trisha Brown": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#brown", "titel": "Passing on"}, "Hanne Darboven": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#darboven", "titel": "Writing time down"}, "Katsushika Hokusai": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#hokusai", "titel": "One mountain, many views"}, "Abbas Kiarostami": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#kiarostami", "titel": "The same path once more"}, "Gotthold Ephraim Lessing": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#lessing", "titel": "Side by side, one after another"}, "György Ligeti": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#ligeti", "titel": "A hundred metronomes"}, "Christian Marclay": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#marclay", "titel": "The clock made of films"}, "Dorothy Napangardi": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#napangardi", "titel": "Paths as a net"}, "Pauline Oliveros": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#oliveros", "titel": "Deep listening"}, "Nam June Paik": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#paik", "titel": "Intervening in the device"}, "Lygia Pape": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#pape", "titel": "Stretching threads like light"}, "Shahzia Sikander": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#sikander", "titel": "Setting the miniature in motion"}, "Robert Smithson": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#smithson", "titel": "Giving decay a form"}, "Cecilia Vicuña": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#vicuna", "titel": "Writing made of knots"}, "Aby Warburg": {"pfad": "../bilder/bereich-5/index.html?v=c51e5ed2&l=en#warburg", "titel": "The picture panel"}, "Marina Abramović": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#abramovic", "titel": "Sitting opposite"}, "Hannah Arendt": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#arendt", "titel": "Distinguishing three activities"}, "Tania Bruguera": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#bruguera", "titel": "One minute of free speech"}, "Hélène Cixous": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#cixous", "titel": "Giving without reckoning"}, "Arthur Danto": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#danto", "titel": "Comparing two identical things"}, "Okwui Enwezor": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#enwezor", "titel": "Distributing the exhibition"}, "Michel Foucault": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#foucault", "titel": "Seeing the author as a function"}, "Meschac Gaba": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#gaba", "titel": "A museum without a building"}, "Felix Gonzalez-Torres": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#gonzalez-torres", "titel": "A heap that dwindles and grows again"}, "Gotthard Günther": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#guenther", "titel": "Thinking several contexts at once"}, "Geeta Kapur": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#kapur", "titel": "Turning the question round"}, "Marcel Mauss": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#mauss", "titel": "The circle of the gift"}, "Cildo Meireles": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#meireles", "titel": "Slipping into circulation"}, "Marta Minujín": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#minujin", "titel": "A temple of banned books"}, "Otobong Nkanga": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#nkanga", "titel": "Following the material on its way"}, "Adrian Piper": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#piper", "titel": "Handing over the card"}, "Rirkrit Tiravanija": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#tiravanija", "titel": "Cooking instead of exhibiting"}, "Mierle Laderman Ukeles": {"pfad": "../bilder/bereich-6/index.html?v=afae0d8e&l=en#ukeles", "titel": "Shaking everyone's hand"}, "El Anatsui": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#anatsui", "titel": "A cloth without a fixed form"}, "Mona Hatoum": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#hatoum", "titel": "Enlarging a thing until it threatens"}, "Eva Hesse": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#hesse", "titel": "Letting it hang"}, "Tatsumi Hijikata": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#hijikata", "titel": "Dancing with word images"}, "Hannah Höch": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#hoech", "titel": "Cutting and putting together anew"}, "Rebecca Horn": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#horn", "titel": "Extending the body"}, "Tim Ingold": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#ingold", "titel": "Following the line"}, "William Kentridge": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#kentridge", "titel": "Drawing, wiping, drawing on"}, "Ana Mendieta": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#mendieta", "titel": "Leaving the outline behind"}, "Maurice Merleau-Ponty": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#merleau-ponty", "titel": "The hand that touches is touched"}, "Mrinalini Mukherjee": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#mukherjee", "titel": "Knot upon knot"}, "Bruce Nauman": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#nauman", "titel": "Walking the square"}, "Magdalene Odundo": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#odundo", "titel": "Building up by hand, firing twice"}, "Doris Salcedo": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#salcedo", "titel": "Chairs for the absent"}, "Elaine Scarry": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#scarry", "titel": "A thing as an answer to a pain"}, "Oskar Schlemmer": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#schlemmer", "titel": "Dressing the body in a figure"}, "Kazuo Shiraga": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#shiraga", "titel": "Painting with the feet"}, "Gilbert Simondon": {"pfad": "../bilder/bereich-7/index.html?v=94577eab&l=en#simondon", "titel": "Watching the brick come into being"}, "al-Khwarizmi": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#al-chwarizmi", "titel": "Completing the square"}, "Morehshin Allahyari": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#allahyari", "titel": "Reprinting and passing on the data"}, "Joy Buolamwini": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#buolamwini", "titel": "Testing the machine"}, "Cao Fei": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#cao-fei", "titel": "Building a city on the net"}, "Shu Lea Cheang": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#cheang", "titel": "Telling a story on the net for a year"}, "Wendy Hui Kyong Chun": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#chun", "titel": "Making habit visible"}, "Vilém Flusser": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#flusser", "titel": "Playing against the program"}, "Dan Graham": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#graham", "titel": "Watching oneself seeing"}, "Boris Groys": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#groys", "titel": "Shifting the border of the archive"}, "Byung-Chul Han": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#han", "titel": "Lingering"}, "Tehching Hsieh": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#hsieh", "titel": "Punching the clock every hour"}, "Ada Lovelace": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#lovelace", "titel": "Calculating like weaving"}, "Lee Lozano": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#lozano", "titel": "Withdrawing"}, "Achille Mbembe": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#mbembe", "titel": "Thinking a place from its movements"}, "Vera Molnár": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#molnar", "titel": "One per cent disorder"}, "Claude Shannon": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#shannon", "titel": "Getting it through the noise"}, "Hito Steyerl": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#steyerl", "titel": "Following the poor image"}, "Yuk Hui": {"pfad": "../bilder/bereich-8/index.html?v=c73ab766&l=en#yuk-hui", "titel": "Thinking technology in the plural"}, "Gloria Anzaldúa": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#anzaldua", "titel": "Living on the border"}, "Joseph Beuys": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#beuys", "titel": "A stone for every tree"}, "Homi K. Bhabha": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#bhabha", "titel": "Describing the third space"}, "Judith Butler": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#butler", "titel": "Showing the repetition"}, "Adriana Cavarero": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#cavarero", "titel": "Hearing the voice before it says anything"}, "Lygia Clark": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#clark", "titel": "Cutting along the strip"}, "Gilles Deleuze": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#deleuze", "titel": "Repeating so that something differs"}, "Jacques Derrida": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#derrida", "titel": "Questioning the frame"}, "Marcel Duchamp": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#duchamp", "titel": "Taking chance as the measure"}, "Édouard Glissant": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#glissant", "titel": "The right to opacity"}, "Epeli Hauʻofa": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#hauofa", "titel": "Seeing the sea as connection"}, "María Lugones": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#lugones", "titel": "Travelling between worlds"}, "Nāgārjuna": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#nagarjuna", "titel": "Negating four answers"}, "Michel Serres": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#serres", "titel": "Looking for the third on the line"}, "Gayatri Chakravorty Spivak": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#spivak", "titel": "Asking who is heard"}, "Susan Leigh Star": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#star", "titel": "Finding the thing in the middle"}, "Trinh T. Minh-ha": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#trinh", "titel": "Speaking nearby"}, "Sylvia Wynter": {"pfad": "../bilder/bereich-9/index.html?v=876ccdce&l=en#wynter", "titel": "Retelling the story of the human"}};   // Bild zum zentralen Verfahren, je Name (aus dem Bilder-Thread)
+// Lange Einträge: je Bereich eine Datei (eintraege/bereich-N.js), erst geladen, wenn jemand aus dem Bereich gezeigt wird
+const EV = {"1":"cc414155","2":"1951972f","3":"f5a10031","4":"05bb3dae","5":"fe8c4021","6":"2aa13798","7":"55ceeb7e","8":"a391ac91","9":"d5bebf99"}, EINTRAG = {}, LADE = {};
+window.OW_EINTRAEGE = (b, liste) => { for (const e of liste) EINTRAG[e.n] = e; };
+function ladeEintraege(b) {
+  if (!EV[b]) return Promise.resolve(false);
+  return LADE[b] || (LADE[b] = new Promise(ok => {
+    const s = document.createElement('script'); s.src = `eintraege/bereich-${b}.js?v=${EV[b]}`;
+    s.onload = () => ok(true); s.onerror = () => { delete LADE[b]; s.remove(); ok(false); }; document.head.appendChild(s);
+  }));
+}
+const GLOSSE = ['', 'percevoir · communiquer', 'la forme · l’ordre', 'l’ornement', 'le temps', 'la double fente', 'l’œuvre · l’adresse', 'la matière · le corps', 'le retrait', 'le tiers'];
+const ROEMISCH = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+// Zwei Fassungen: dunkel (Kino-Schwarz) und hell (Papier). Ohne Orange (Christian, 9.12.2026). Rot nur für den Faden.
+const THEMA = {
+  dunkel: { FARBE: ['', '#f1e8d6', '#deb268', '#8fb39a', '#9fb4ff', '#6fa3b8', '#b9b2a4', '#a58cc9', '#cf9aa0', '#b8b678'], GOLD: '#deb268', ROT: '#d8261c', ELF: '#f1e8d6', MUT: '#8f887c', GRUND: '#070708', BLAU: '#9fb4ff',
+    KANTE: 'rgba(255,248,232,.7)', DREH: 'rgba(7,7,8,.7)', LICHT: '#ffe9c4', SCHILD: 'rgba(7,7,8,.9)', MISCH: 'lighter', VIG: ['rgba(70,52,30,.22)', 'rgba(20,15,10,.08)', 'rgba(0,0,0,.6)'], KORN: .05 },
+  hell: { FARBE: ['', '#4a443a', '#9a7432', '#4f7d63', '#3b55b8', '#2f6f86', '#6f685c', '#6b4fa0', '#a35a66', '#6c6a2c'], GOLD: '#9a7432', ROT: '#c21f16', ELF: '#1c1a17', MUT: '#776f62', GRUND: '#f2ede3', BLAU: '#3b55b8',
+    KANTE: 'rgba(255,255,255,.75)', DREH: 'rgba(242,237,227,.85)', LICHT: '#ffffff', SCHILD: 'rgba(246,242,234,.95)', MISCH: 'multiply', VIG: ['rgba(255,252,244,.5)', 'rgba(250,245,235,.1)', 'rgba(120,100,70,.18)'], KORN: .07 }
+};
+let FARBE, GOLD, ROT, ELF, MUT, GRUND, BLAU, T;
+function setzeThema(hell, frueh) {
+  T = THEMA[hell ? 'hell' : 'dunkel']; ({ FARBE, GOLD, ROT, ELF, MUT, GRUND, BLAU } = T);
+  document.documentElement.classList.toggle('hell', hell);
+  const k = document.getElementById('thema'); if (k) k.textContent = hell ? 'dark' : 'light';
+  if (!frueh && W) licht();
+}
+let hellWahl = null; try { hellWahl = localStorage.getItem('ow-modus'); } catch (e) {}
+const dt0 = document.documentElement.dataset.theme;
+// Speicher 'ow-modus' (neu seit 9.12.2026, damit alte Wahl «hell» nicht hängen bleibt)
+setzeThema(hellWahl === 'hell', true); // Voreinstellung dunkel (Christian 9.12.2026)
+const SERIF = '"Hanken Grotesk",system-ui,sans-serif', SANS = '"Barlow Condensed",system-ui,sans-serif', MONO = '"IBM Plex Mono",monospace';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const blatt = document.getElementById('blatt'), hinweis = document.getElementById('hinweis'), index = document.getElementById('index');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = 'letterSpacing' in g;
+let W = 0, H = 0, DPR = 1, wahlZeit = 0;
+const S = { weg: 'rapport', sel: -1, ber: 0, t: 0 };
+let gelesen = new Set(); try { gelesen = new Set(JSON.parse(localStorage.getItem('lexikon-gelesen') || '[]')); } catch (e) {}
+// Kennung einer Person: der deutsche Name (in der englischen Fassung trägt ihn d, wenn der Name dort anders geschrieben wird)
+const kennung = p => p.d || p.n;
+const merke = p => { gelesen.add(kennung(p)); try { localStorage.setItem('lexikon-gelesen', JSON.stringify([...gelesen])); } catch (e) {} };
+
+P.forEach((p, i) => { p.i = i; });
+for (let b = 1; b <= 9; b++) for (const gg of 'fm') P.filter(p => p.b === b && p.g === gg).forEach((p, k) => { p.k = k; });
+
+function verwandt(p) {
+  return P.filter(q => q !== p).map(q => {
+    let w = 0; for (const z of q.z) if (p.z.includes(z)) w += 2;
+    if (q.b === p.b) w += 1; if (q.b === p.b && q.k === p.k) w += 1.5;
+    for (const z of q.z) if (p.z.some(y => y[0] === z[0])) w += .2;
+    return [w + (q.i % 7) * .001, q];
+  }).filter(a => a[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 8).map(a => a[1]);
+}
+const gegen = p => P.find(q => q.b === p.b && q.k === p.k && q.g !== p.g);
+
+// ---------- Bühnenlicht: Vignette und Korn ----------
+let vign = null, kornMuster = null;
+function licht() {
+  vign = document.createElement('canvas'); vign.width = Math.max(1, Math.ceil(W / 2)); vign.height = Math.max(1, Math.ceil(H / 2));
+  const v = vign.getContext('2d'), r = Math.hypot(W, H) / 4;
+  const gr = v.createRadialGradient(vign.width * .5, vign.height * .45, 0, vign.width * .5, vign.height * .45, r);
+  gr.addColorStop(0, T.VIG[0]); gr.addColorStop(.55, T.VIG[1]); gr.addColorStop(1, T.VIG[2]);
+  v.fillStyle = gr; v.fillRect(0, 0, vign.width, vign.height);
+  if (!kornMuster) { const korn = document.createElement('canvas'); korn.width = korn.height = 160; const k = korn.getContext('2d'), d = k.createImageData(160, 160);
+    for (let i = 0; i < d.data.length; i += 4) { const x = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = x; d.data[i + 3] = 255; } k.putImageData(d, 0, 0); kornMuster = g.createPattern(korn, 'repeat'); }
+}
+let saumC = null, saumM = null, saumKey = '';
+function saum() {
+  const rechts = S.weg === 'rapport' ? (innerWidth >= 900 ? 458 : 0) : breitRechts(), bot = Math.round(blattH());
+  if (!rechts && !bot) return;
+  const key = [W, H, rechts, bot, GRUND].join();
+  if (key !== saumKey) {
+    saumKey = key; saumC = saumC || document.createElement('canvas'); saumM = saumM || document.createElement('canvas');
+    saumC.width = saumM.width = W; saumC.height = saumM.height = H;
+    const m = saumM.getContext('2d'); m.clearRect(0, 0, W, H);
+    if (rechts) { const x = W - rechts, gr = m.createLinearGradient(x - 70, 0, x - 4, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, '#000'); m.fillStyle = gr; m.fillRect(0, 0, W, H); }
+    if (bot) { const y = H - bot, gr = m.createLinearGradient(0, y - 34, 0, y - 2); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, '#000'); m.fillStyle = gr; m.fillRect(0, 0, W, H); }
+    const s = saumC.getContext('2d'); s.globalCompositeOperation = 'source-over'; s.clearRect(0, 0, W, H);
+    s.fillStyle = GRUND; s.fillRect(0, 0, W, H); s.drawImage(vign, 0, 0, W, H);
+    s.globalCompositeOperation = 'destination-in'; s.drawImage(saumM, 0, 0);
+  }
+  g.drawImage(saumC, 0, 0, W, H);
+}
+function grund() { g.fillStyle = GRUND; g.fillRect(0, 0, W, H); g.drawImage(vign, 0, 0, W, H); }
+function kornDarueber() {
+  g.save(); g.globalAlpha = T.KORN; g.globalCompositeOperation = 'overlay';
+  const dx = still ? 0 : (Math.random() * 160) | 0, dy = still ? 0 : (Math.random() * 160) | 0;
+  g.translate(-dx, -dy); g.fillStyle = kornMuster; g.fillRect(0, 0, W + 160, H + 160); g.restore();
+}
+// Linie mit feinem Schein: breit und schwach, dann fein
+function glanz(farbe, breite, schein = 1) {
+  const a = g.globalAlpha; g.save(); g.globalCompositeOperation = T.MISCH; g.strokeStyle = farbe;
+  g.globalAlpha = a * .07 * schein; g.lineWidth = breite * 6; g.stroke();
+  g.globalAlpha = a * .16 * schein; g.lineWidth = breite * 2.6; g.stroke(); g.restore();
+  g.strokeStyle = farbe; g.lineWidth = breite; g.stroke();
+}
+
+// ---------- Blatt (unten) ----------
+function chip(q) { return `<button type="button" data-p="${q.i}"><i class="${q.g}" style="background:${FARBE[q.b]};color:${FARBE[q.b]}"></i>${esc(q.n)}</button>`; }
+function tafel(b) { return `<p class="tafel"><b>${ROEMISCH[b]} · ${esc(B[b - 1])}</b></p>`; }
+// Farbe für «Zentrales Verfahren»: Bereichsfarbe; wo sie der Schrift zu nahe ist (I, VI), Gold
+const bildFarbe = b => (b === 1 || b === 6) ? GOLD : FARBE[b];
+const absaetze = t => String(t || '').split(/\n\s*\n/).filter(a => a.trim()).map(a => `<p>${esc(a.trim())}</p>`).join('');
+const zettelZeile = z => z.filter(x => Z[x] !== undefined).map(x => `<span><tt>${esc(x)}</tt>${esc(Z[x] || '')}</span>`).join('');
+// Der Teil unter «Eintrag lesen». e ist der lange Eintrag (kann noch fehlen: dann nur Kurzsatz, Zettel, Verwandte).
+function restHtml(p, e) {
+  const gg = gegen(p), ue = e && e.uebersetzungen || {};
+  const nachbarn = e ? (e.nachbarn || []).map(x => ({ q: P.find(q => q.n === x.n), warum: x.warum })).filter(x => x.q && x.q !== p) : [];
+  const satz = (e && e.satz) || p.s;
+  return `${e && e.verfahren ? `<div class="lead">${absaetze(e.verfahren)}</div>` : ''}
+  ${satz ? (e ? `<p class="etikett">In one sentence</p><p class="satz">${esc(satz)}</p>` : `<p class="lead">${esc(satz)}</p>`) : ''}
+  ${e && e.leben ? `<p class="etikett">Life</p>${absaetze(e.leben)}` : ''}
+  ${e && e.weitere && e.weitere.length ? `<p class="etikett">Further procedures</p>${e.weitere.map(w => `<h3>${esc(w.name)}</h3><p>${esc(w.text)}</p>${w.z && w.z.length ? `<div class="chips zt">${zettelZeile(w.z)}</div>` : ''}`).join('')}` : ''}
+  ${e && e.ort ? `<p class="etikett">Place in the theory</p>${absaetze(e.ort)}` : ''}
+  ${e ? `<p class="etikett">Translations</p>${[['praxis', 'Own practice'], ['agogik', 'Arts facilitation'], ['therapie', 'Art therapy'], ['bildung', 'Education']].filter(([k]) => ue[k]).map(([k, t]) => `<h3>${t}</h3>${absaetze(ue[k])}`).join('')}` : ''}
+  ${p.z.length ? `<p class="etikett">Notes</p><div class="chips">${zettelZeile(p.z)}</div>` : ''}
+  ${gg ? `<p class="etikett">Counterpart</p><div class="chips">${chip(gg)}</div>` : ''}
+  ${nachbarn.length ? `<p class="etikett">Neighbours</p><div class="nachbarn">${nachbarn.map(x => `<button type="button" data-p="${x.q.i}"><i class="${x.q.g}" style="background:${FARBE[x.q.b]};color:${FARBE[x.q.b]}"></i>${esc(x.q.n)}${x.warum ? `<small>${esc(x.warum)}</small>` : ''}</button>`).join('')}</div>`
+    : `<p class="etikett">Related</p><div class="chips">${verwandt(p).map(chip).join('')}</div>`}
+  <p class="klein">Swipe for the next entry · Draft: the selection is provisional, and not every detail has been checked against sources yet.</p>`;
+}
+function zeigePerson(p, richtung) {
+  merke(p);
+  const auf = blatt.classList.contains('weit');
+  blatt.innerHTML = `<div class="leiste"><p class="kopfzeile">${ROEMISCH[p.b]} · ${esc(B[p.b - 1])}${p.j ? ` · <span>${esc(p.j)}</span>` : ''}</p><button class="zu" type="button" aria-label="Close">×</button></div>
+  <h2>${esc(p.n)}</h2>${p.r ? `<p class="meta">${esc(p.r)}</p>` : ''}
+  ${BILDER[p.n] ? `<button type="button" class="bild" data-bild="${esc(p.n)}" style="--bf:${bildFarbe(p.b)}"><span>Central procedure</span>${esc(BILDER[p.n].titel)}<b aria-hidden="true">→</b></button>` : ''}
+  <button type="button" class="weiter" aria-expanded="${auf}">${auf ? 'Less' : 'Read entry'}</button>
+  <div class="rest">${restHtml(p, EINTRAG[p.n])}</div>`;
+  blatt.dataset.p = p.i; delete blatt.dataset.b;
+  blatt.hidden = false; blatt.scrollTop = 0; einfahren(richtung);
+  // langen Eintrag nachladen und einsetzen, solange diese Person noch gezeigt wird und niemand schon weiter unten liest
+  if (!EINTRAG[p.n]) ladeEintraege(p.b).then(() => {
+    const r = blatt.querySelector('.rest');
+    if (EINTRAG[p.n] && r && +blatt.dataset.p === p.i && blatt.scrollTop < 40) r.innerHTML = restHtml(p, EINTRAG[p.n]);
+  });
+}
+function einfahren(richtung) {
+  if (!richtung || still || !blatt.animate) return;
+  blatt.animate([{ transform: `translateX(${richtung * 46}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+}
+// Wischen über Karten: Eintrag → nächster Eintrag (im Rapport der nächste im Kreis), Bereich → nächster Bereich
+let wisch = null;
+blatt.addEventListener('touchstart', e => { const t = e.touches[0]; wisch = { x: t.clientX, y: t.clientY, zeit: performance.now() }; }, { passive: true });
+blatt.addEventListener('touchmove', e => { if (!wisch) return; const t = e.touches[0], dx = t.clientX - wisch.x, dy = t.clientY - wisch.y;
+  if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) { wisch.seit = true; blatt.style.transform = `translateX(${dx * .35}px)`; } }, { passive: true });
+blatt.addEventListener('touchend', e => {
+  if (!wisch) return; const t = e.changedTouches[0], dx = t.clientX - wisch.x, dy = t.clientY - wisch.y, w = wisch; wisch = null; blatt.style.transform = '';
+  if (!w.seit || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+  blaettern(dx < 0 ? 1 : -1);
+});
+function blaettern(d) {
+  if (blatt.dataset.b) { const b = ((+blatt.dataset.b - 1 + d + 9) % 9) + 1; S.ber = b; zeigeBereich(b, d); return; }
+  if (!blatt.dataset.p) return;
+  const p = P[+blatt.dataset.p];
+  let q;
+  if (S.weg === 'rapport' && rap.ring.length) q = d > 0 ? (rap.ring.find(x => !rap.spur.includes(x)) || rap.ring[0]) : (rap.spur[rap.spur.length - 1] || rap.ring[rap.ring.length - 1]);
+  else if (S.weg === 'faecher') q = ABC[(p.abc + d + ABC.length) % ABC.length];
+  else q = P[(p.i + d + P.length) % P.length];
+  S.sel = q.i; wahlZeit = S.t;
+  if (S.weg === 'faecher') S.ber = q.b;
+  if (S.weg === 'flechtband') flZu(q);
+  if (S.weg === 'rapport') rapportMitte(q);
+  zeigePerson(q, d);
+}
+addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; if (S.weg === 'flechtband' && !blatt.dataset.p) fl.ziel = Math.max(0, Math.min(80, fl.ziel + d)); else blaettern(d); });
+// Alphabet nach Familienname; wo der Familienname vorne steht, zählt der erste Teil
+const VORNE = new Set(['Lee Ufan', 'Yanagi Sōetsu', 'Cao Fei', 'Katsushika Hokusai', 'Trinh T. Minh-ha', 'Ibn al-Haytham']);
+const BESONDERS = { 'Lina Bo Bardi': 'Bo Bardi', 'Hilma af Klint': 'Klint', 'al-Chwarizmi': 'Chwarizmi', 'al-Khwarizmi': 'Khwarizmi' };
+function schluessel(n) { if (VORNE.has(n)) return n; if (BESONDERS[n]) return BESONDERS[n] + ' ' + n; const t = n.split(' '); return t[t.length - 1] + ' ' + n; }
+const ABC = P.slice().sort((a, b) => a.b - b.b || schluessel(a.n).localeCompare(schluessel(b.n), 'en'));
+ABC.forEach((p, k) => p.abc = k);
+function zeigeBereich(b, richtung) {
+  const li = ABC.filter(p => p.b === b).map(p => `<button type="button" data-p="${p.i}" class="${p.g}${gelesen.has(kennung(p)) ? ' gelesen' : ''}"><i class="${p.g}" style="background:${FARBE[b]};color:${FARBE[b]}"></i>${esc(p.n)}</button>`).join('');
+  blatt.innerHTML = `<button class="zu" type="button" aria-label="Close">×</button>${tafel(b)}
+  <div class="abc">${li}</div><p class="klein" style="margin-top:10px">Swipe for the next area.</p>`;
+  blatt.dataset.b = b; delete blatt.dataset.p;
+  blatt.hidden = false; blatt.scrollTop = 0; einfahren(richtung);
+}
+function zeigeStart() {
+  const t = {
+    faecher: 'Nine engraved leaves, one for each area of the theory. In each leaf the women are on the left, the men on the right. Swipe to turn the fan, tap a leaf to open its area, tap a dot to open an entry. The red thread shows who is linked to whom through the same notes.',
+    flechtband: 'Two cords run as a frieze through the whole lexicon: the smooth one above for the women, the twisted one below for the men. Each card is an eye in which a pair face each other; between the cards the cords are knotted. Each area has its own eye shape. Swipe to move from pair to pair; the numerals at the top jump to an area.',
+    rapport: 'Every person has a sign of their own. The number of points comes from the area, the density from the notes; women swing inwards, men outwards. Tap a person to bring them to the centre. At the top, your reading trail becomes a red frieze.'
+  }[S.weg];
+  delete blatt.dataset.p; delete blatt.dataset.b;
+  const kurz = { faecher: 'Tap a leaf to open an area, a dot to open an entry.', flechtband: 'Swipe from pair to pair, tap a name.', rapport: '' }[S.weg];
+  blatt.innerHTML = `<button class="zu" type="button" aria-label="Hide explanation">×</button><p class="klein" style="margin:0">${kurz} <button type="button" class="mehr">How do I read this?</button></p>
+  <div class="mehrtext" hidden><p class="lead" style="margin-top:12px">${t}</p><p class="klein">Draft · the selection is provisional; half of the names come from outside Europe and North America.</p></div>`;
+  blatt.hidden = false;
+}
+blatt.addEventListener('click', e => {
+  wahlZeit = S.t;
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.bild) { zeigeBild(b.dataset.bild); return; }
+  if (b.classList.contains('weiter')) { const w = !blatt.classList.contains('weit'); blatt.classList.toggle('weit', w); b.setAttribute('aria-expanded', w); b.textContent = w ? 'Less' : 'Read entry'; blatt.scrollTop = 0;
+    if (w && !still && blatt.animate) blatt.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    return; }
+  // Leseseite am Handy: × führt zurück zum kurzen Blatt, erst das nächste × schliesst den Eintrag
+  if (b.classList.contains('zu') && blatt.dataset.p && blatt.classList.contains('weit') && innerWidth < 900) { blatt.classList.remove('weit'); zeigePerson(P[+blatt.dataset.p]); return; }
+  if (b.classList.contains('mehr')) { const m = blatt.querySelector('.mehrtext'); m.hidden = !m.hidden; b.textContent = m.hidden ? 'How do I read this?' : 'Less'; return; }
+  if (b.classList.contains('zu') && !blatt.querySelector('h2') && !blatt.querySelector('.abc')) { blatt.hidden = true; return; }
+  if (b.classList.contains('zu')) { blatt.classList.remove('weit'); S.sel = -1; if (S.weg === 'faecher') S.ber = 0; zeigeStart(); return; }
+  if (b.dataset.p) waehle(P[+b.dataset.p]);
+});
+function waehle(p) {
+  S.sel = p.i; wahlZeit = S.t;
+  if (S.weg === 'faecher') S.ber = p.b;
+  if (S.weg === 'flechtband') flZu(p);
+  if (S.weg === 'rapport') rapportMitte(p);
+  zeigePerson(p);
+}
+
+function groesse() {
+  DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); licht();
+  document.documentElement.style.setProperty('--kopf', document.querySelector('header').offsetHeight + 'px');
+}
+addEventListener('resize', groesse);
+const kopfH = () => document.querySelector('header').offsetHeight;
+const lesen = () => innerWidth < 900 && !blatt.hidden && !!blatt.dataset.p && blatt.classList.contains('weit');
+const blattH = () => blatt.hidden ? 0 : (innerWidth >= 900 ? 0 : Math.min(blatt.offsetHeight, innerHeight * .46));
+const breitRechts = () => innerWidth >= 900 && !blatt.hidden ? 458 : 0;
+
+// ---------- Zeiger ----------
+let hits = [], zug = null;
+cv.addEventListener('pointerdown', e => { zug = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), weit: false }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  if (!zug) return;
+  if (Math.hypot(e.clientX - zug.x0, e.clientY - zug.y0) > 8) zug.weit = true;
+  if (S.weg === 'flechtband' && zug.weit) {
+    const D = Math.min((W - breitRechts()) * .66, 330); if (fl.zug == null) fl.zug = fl.f;
+    const dx = e.clientX - zug.x0, jetzt = performance.now(); fl.v = (e.clientX - zug.x) / Math.max(1, jetzt - zug.t) * 1000 / D; zug.t = jetzt;
+    fl.f = Math.max(-.4, Math.min(80.4, fl.zug - dx / D));
+  }
+  if (S.weg === 'faecher' && zug.weit) {
+    const c = ros.c, a0 = Math.atan2(zug.y - c.y, zug.x - c.x), a1 = Math.atan2(e.clientY - c.y, e.clientX - c.x);
+    let d = a1 - a0; d = Math.atan2(Math.sin(d), Math.cos(d));
+    ros.rot += d; ros.v = d / Math.max(.008, (performance.now() - zug.t) / 1000); zug.t = performance.now();
+  }
+  zug.x = e.clientX; zug.y = e.clientY;
+});
+cv.addEventListener('pointerup', e => { if (zug && !zug.weit) tippe(e.clientX, e.clientY);
+  if (fl.zug != null) { const w = fl.f - Math.max(-1.2, Math.min(1.2, fl.v * .18)); fl.ziel = Math.max(0, Math.min(80, Math.round(w))); fl.zug = null; fl.v = 0; }
+  zug = null; });
+cv.addEventListener('pointercancel', () => { zug = null; if (fl.zug != null) { fl.ziel = Math.max(0, Math.min(80, Math.round(fl.f))); fl.zug = null; } });
+function tippe(x, y) {
+  let best = null, bd = 1e9;
+  for (const h of hits) { const d = Math.hypot(h.x - x, h.y - y); if (d < h.r && d < bd) { bd = d; best = h; } }
+  if (best) { best.tun(); return; }
+  if (S.weg === 'faecher') {
+    const c = ros.c, d = Math.hypot(x - c.x, y - c.y);
+    if (d > ros.r0 * .8 && d < ros.R * 1.1) {
+      let a = Math.atan2(y - c.y, x - c.x) - ros.rot + Math.PI / 2; a = ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      const b = Math.round(a / (2 * Math.PI / 9)) % 9 + 1; S.ber = S.ber === b ? 0 : b; S.sel = -1;
+      S.ber ? zeigeBereich(b) : zeigeStart(); return;
+    }
+    S.ber = 0; S.sel = -1; zeigeStart();
+  }
+}
+function schild(t, x, y) {
+  g.font = `500 14px ${SANS}`; if (LS) g.letterSpacing = '1.8px';
+  const w = g.measureText(t.toUpperCase()).width + 20; x = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, x));
+  g.fillStyle = T.SCHILD; g.fillRect(x - w / 2, y - 12, w, 24); g.strokeStyle = ROT; g.lineWidth = 1; g.strokeRect(x - w / 2 + .5, y - 11.5, w - 1, 23);
+  g.fillStyle = ELF; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t.toUpperCase(), x + .9, y + 1); if (LS) g.letterSpacing = '0px';
+}
+function punkt(p, x, y, r, ged, an) {
+  const f = FARBE[p.b];
+  if (!ged) { g.beginPath(); g.arc(x, y, r * 2.8, 0, 7); const gr = g.createRadialGradient(x, y, 0, x, y, r * 2.8); gr.addColorStop(0, (an ? ROT : f) + '44'); gr.addColorStop(1, f + '00'); g.fillStyle = gr; g.fill(); }
+  g.beginPath(); g.arc(x, y, r, 0, 7);
+  if (p.g === 'f') { g.fillStyle = an ? ROT : f + (ged ? '50' : ''); g.fill(); }
+  else { g.fillStyle = GRUND; g.fill(); g.strokeStyle = an ? ROT : f + (ged ? '50' : ''); g.lineWidth = 1.3; g.stroke(); }
+  if (BILDER[p.n] && !ged) { g.beginPath(); g.arc(x, y, r + 6, 0, 7); g.strokeStyle = GOLD + '90'; g.lineWidth = .7; g.stroke(); }
+  if (gelesen.has(kennung(p)) && !an && !ged) { g.beginPath(); g.arc(x, y, r + 3.4, -Math.PI * .8, -Math.PI * .2); g.strokeStyle = ROT; g.lineWidth = 1.1; g.stroke(); }
+}
+
+// ---------- Bild zum zentralen Verfahren, als Bühne über allem ----------
+const buehne = document.getElementById('buehne'), rahmen = document.getElementById('rahmen');
+function zeigeBild(name) {
+  const b = BILDER[name]; if (!b) return;
+  rahmen.src = b.pfad; buehne.hidden = false;
+  if (!still && buehne.animate) buehne.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
+  document.getElementById('weg').focus();
+}
+// Die Bilderseite blättert selbst (Wischen) und führt die Szene im Anker: so weiss die Navigation, wer gerade auf der Bühne steht.
+const BILD_ZU = {}; for (const [n, b] of Object.entries(BILDER)) { const m = b.pfad.match(/(bilder\/[^/]+)\/.*#(.+)$/); if (m) BILD_ZU[m[1] + '#' + m[2]] = n; }
+function buehnePerson() {
+  try {
+    const l = rahmen.contentWindow.location, m = l.pathname.match(/(bilder\/[^/]+)\/[^/]*$/);
+    const n = m && BILD_ZU[m[1] + '#' + decodeURIComponent(l.hash.slice(1))];
+    return n ? P.find(p => p.n === n) || null : null;
+  } catch (e) { return null; }
+}
+// zumEintrag: der Name im Bild wurde angetippt, der Eintrag öffnet sich gleich ganz
+function schliesseBild(zumEintrag) {
+  if (buehne.hidden) return;
+  const p = buehnePerson(); buehne.hidden = true; rahmen.src = 'about:blank';
+  // Thema der Bilderseite übernehmen, falls dort umgeschaltet wurde
+  try { const t = localStorage.getItem('ow-modus'); if (t) setzeThema(t === 'hell'); } catch (e) {}
+  if (zumEintrag === true) blatt.classList.add('weit');
+  // Wer im Bild weitergewischt hat, landet beim Eintrag der Person, die zuletzt zu sehen war
+  if (p && p.i !== +blatt.dataset.p) waehle(p); else if (blatt.dataset.p) zeigePerson(P[+blatt.dataset.p]);
+}
+// Name und Titel im Bild führen zum Eintrag (Christian, 9.12.2026: «bei einem neuen Namen lande, kann ich diesen nicht klicken»)
+rahmen.addEventListener('load', () => {
+  try {
+    const d = rahmen.contentDocument; if (!d || !d.getElementById('wer')) return;
+    const st = d.createElement('style'); st.textContent = '#wer,#titel{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}';
+    d.head.appendChild(st);
+    for (const id of ['wer', 'titel']) { const e = d.getElementById(id); if (e) e.addEventListener('click', () => schliesseBild(true)); }
+  } catch (e) {}
+});
+document.getElementById('weg').addEventListener('click', () => schliesseBild());
+addEventListener('keydown', e => { if (e.key === 'Escape') schliesseBild(); });
+
+// ---------- Weg 1: Rosette ----------
+const ros = { rot: 0, v: 0, c: { x: 0, y: 0 }, R: 0, r0: 1, wb: new Array(10).fill(1), pos: [] };
+function rosette(dt) {
+  const top = kopfH(), bot = blattH(), rechts = breitRechts(), hv = H - top - bot;
+  const zx = (W - rechts) / 2, zy = top + hv / 2, kc = ros.c.x ? Math.min(1, dt * 5) : 1;
+  ros.c = { x: ros.c.x + (zx - ros.c.x) * kc, y: ros.c.y + (zy - ros.c.y) * kc };
+  // der äussere Kreis (1,215 R) samt Zahlen bleibt ganz im Bild (Christian, 9.12.2026: «Etwas knapp», am Handy stiess der Ring an den Rand)
+  const zielR = Math.max(70, Math.min(((W - rechts) / 2 - (rechts ? 20 : 17)) / 1.215, (hv / 2 - 16) / 1.215)); ros.R = ros.R > 1 ? ros.R + (zielR - ros.R) * Math.min(1, dt * 5) : zielR; ros.r0 = ros.R * .17;
+  if (!zug) { ros.rot += ros.v * dt; ros.v *= Math.pow(.12, dt); if (!still && Math.abs(ros.v) < .03) ros.rot += .02 * dt; }
+  if (S.ber && !zug && Math.abs(ros.v) < .2) { const ziel = -(S.ber - 1) * 2 * Math.PI / 9; let d = ziel - ros.rot; d = Math.atan2(Math.sin(d), Math.cos(d)); ros.rot += d * Math.min(1, dt * 2.2); }
+  const { c, R, r0 } = ros; hits = [];
+  for (let b = 1; b <= 9; b++) { const z = S.ber ? (S.ber === b ? 2.1 : .55) : 1; ros.wb[b] += (z - ros.wb[b]) * Math.min(1, dt * 4); }
+  const lage = (p, wb, sk) => {
+    const a = ros.rot + (p.b - 1) * 2 * Math.PI / 9 - Math.PI / 2, t = (p.k + 1) / 10;
+    const atem = still ? 1 : 1 + .07 * Math.sin(S.t * .7 + p.b * 1.3 + t * 3);
+    const r = r0 + (R - r0) * t, off = (p.g === 'f' ? -1 : 1) * wb * .2 * sk * Math.pow(Math.sin(Math.PI * t), .8) * atem * (R * .55 / r);
+    return { x: c.x + Math.cos(a + off) * r, y: c.y + Math.sin(a + off) * r };
+  };
+  for (const p of P) ros.pos[p.i] = lage(p, ros.wb[p.b], 1);
+  // Zahlen der Bereiche: Ist zwischen Blattspitze und Zahnkranz Platz, stehen sie davor. Ist der Fächer klein (Handy),
+  // sitzen sie im Zahnkranz, und der Kranz setzt dort aus, damit nichts übereinander liegt.
+  const eng = R * .11 < 32, rz = eng ? R * 1.1925 : Math.min(R * 1.06 + 20, R * 1.17 - 15), luecke = [];
+  if (eng) for (let b = 1; b <= 9; b++) {
+    const a = ros.rot + (b - 1) * 2 * Math.PI / 9 - Math.PI / 2, gr = S.ber === b ? 18 : 14;
+    g.font = `italic 400 ${gr}px ${SERIF}`;
+    // halbe Ausdehnung der aufrechten Zahl längs des Kreises, in Pixeln
+    luecke.push({ a, h: (g.measureText(ROEMISCH[b]).width / 2) * Math.abs(Math.sin(a)) + gr * .37 * Math.abs(Math.cos(a)) + 6 });
+  }
+  // Zierkreise: innen, aussen mit Zahnkranz
+  for (const [rr, al, aussen] of [[r0 * .55, .5], [r0 * .72, .25], [R * 1.17, .2, 1], [R * 1.215, .1, 1]]) {
+    g.beginPath();
+    if (aussen && eng) for (let i = 0; i < 9; i++) { const l = luecke[i], n = luecke[(i + 1) % 9], von = l.a + l.h / rr, bis = l.a + 2 * Math.PI / 9 - n.h / rr; g.moveTo(c.x + Math.cos(von) * rr, c.y + Math.sin(von) * rr); g.arc(c.x, c.y, rr, von, bis); }
+    else g.arc(c.x, c.y, rr, 0, 7);
+    g.strokeStyle = GOLD; g.globalAlpha = al; g.lineWidth = .7; g.stroke(); g.globalAlpha = 1;
+  }
+  g.beginPath();
+  for (let i = 0; i < 108; i++) {
+    const a = -ros.rot * .5 + i * Math.PI / 54;
+    // vor einer Zahl werden die Zähne kürzer und verschwinden, statt hart abzubrechen
+    let k = 1;
+    for (const l of luecke) { const d = Math.abs(Math.atan2(Math.sin(a - l.a), Math.cos(a - l.a))) * R * 1.19 - l.h; if (d < 9) k = Math.min(k, Math.max(0, d / 9)); }
+    if (k <= 0) continue;
+    const r2 = R * (1.17 + (i % 3 ? .015 : .03) * k);
+    g.moveTo(c.x + Math.cos(a) * R * 1.17, c.y + Math.sin(a) * R * 1.17); g.lineTo(c.x + Math.cos(a) * r2, c.y + Math.sin(a) * r2);
+  }
+  g.strokeStyle = GOLD + '40'; g.lineWidth = .6; g.stroke();
+  for (let b = 1; b <= 9; b++) {
+    const a = ros.rot + (b - 1) * 2 * Math.PI / 9 - Math.PI / 2, offen = S.ber === b, ged = S.ber && !offen;
+    const fuss = { x: c.x + Math.cos(a) * r0 * .8, y: c.y + Math.sin(a) * r0 * .8 }, spitze = { x: c.x + Math.cos(a) * R * 1.06, y: c.y + Math.sin(a) * R * 1.06 };
+    const fs = P.filter(p => p.b === b && p.g === 'f'), ms = P.filter(p => p.b === b && p.g === 'm');
+    // gravierte Schraffur: das Blatt wiederholt sich nach innen
+    for (const sk of [1, .76, .54, .32]) {
+      const f = fs.map(p => sk === 1 ? ros.pos[p.i] : lage(p, ros.wb[b], sk)), m = ms.map(p => sk === 1 ? ros.pos[p.i] : lage(p, ros.wb[b], sk));
+      const kette = [fuss, ...f, spitze, ...m.reverse(), fuss];
+      g.beginPath(); g.moveTo(fuss.x, fuss.y);
+      for (let i = 1; i < kette.length - 1; i++) { const q = kette[i], n = kette[i + 1]; g.quadraticCurveTo(q.x, q.y, (q.x + n.x) / 2, (q.y + n.y) / 2); }
+      g.lineTo(fuss.x, fuss.y);
+      if (sk === 1) {
+        const gr = g.createLinearGradient(fuss.x, fuss.y, spitze.x, spitze.y); gr.addColorStop(0, FARBE[b] + (offen ? '2a' : '12')); gr.addColorStop(1, FARBE[b] + '00');
+        g.fillStyle = gr; g.fill();
+        if (ged) { g.strokeStyle = FARBE[b] + '40'; g.lineWidth = .8; g.stroke(); } else glanz(FARBE[b] + (offen ? '' : 'c8'), offen ? 1.2 : .9, offen ? 1.4 : .8);
+      } else { g.strokeStyle = FARBE[b] + (ged ? '14' : offen ? '55' : '32'); g.lineWidth = .6; g.stroke(); }
+    }
+    g.beginPath(); g.moveTo(fuss.x, fuss.y); g.lineTo(spitze.x, spitze.y); g.strokeStyle = FARBE[b] + (ged ? '18' : '38'); g.lineWidth = .6; g.stroke();
+    const zx = c.x + Math.cos(a) * rz, zy = c.y + Math.sin(a) * rz;
+    g.fillStyle = offen ? ELF : MUT; g.font = `italic 400 ${offen ? 18 : 14}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ROEMISCH[b], zx, zy);
+  }
+  // roter Faden zu den Verwandten, er zeichnet sich nacheinander
+  const sp = S.sel >= 0 ? P[S.sel] : null, nb = sp ? verwandt(sp).filter(q => q.b !== sp.b).slice(0, 4) : [];
+  if (sp) {
+    const a = ros.pos[sp.i];
+    nb.forEach((q, j) => {
+      const e = ros.pos[q.i], an = still ? 1 : Math.min(1, Math.max(0, (S.t - wahlZeit) * 1.4 - j * .14)); if (an <= 0) return;
+      const kx = c.x + (a.x + e.x - 2 * c.x) * .18, ky = c.y + (a.y + e.y - 2 * c.y) * .18;
+      g.beginPath(); g.moveTo(a.x, a.y);
+      for (let s = 1; s <= 28; s++) { const t = s / 28 * an, u = 1 - t; g.lineTo(u * u * a.x + 2 * u * t * kx + t * t * e.x, u * u * a.y + 2 * u * t * ky + t * t * e.y); }
+      glanz(ROT, .9, 1.2);
+    });
+  }
+  for (const p of P) {
+    const q = ros.pos[p.i], an = p.i === S.sel, nah = nb.includes(p), ged = S.ber && S.ber !== p.b && !an && !nah;
+    punkt(p, q.x, q.y, an ? 5.5 : nah ? 4.2 : 3.1, ged, an);
+    if (!S.ber || S.ber === p.b || nah) hits.push({ x: q.x, y: q.y, r: S.ber === p.b ? 16 : 12, tun: () => waehle(p) });
+  }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = S.ber ? ELF : GOLD; g.font = `italic 400 ${S.ber ? 19 : 15}px ${SERIF}`;
+  g.fillText(S.ber ? ROEMISCH[S.ber] : '162', c.x, c.y + 1);
+}
+
+// ---------- Weg 2: Flechtband als Fries, Karte für Karte ----------
+// 81 Karten, je ein Paar (Frau oben, Mann unten). Zwei Schnüre bilden je Karte ein Auge und sind zwischen den Karten verknotet.
+const fl = { f: 0, ziel: 0, v: 0, zug: null };
+const karte = p => (p.b - 1) * 9 + p.k;
+const flZu = p => { fl.ziel = karte(p); };
+const paar = i => { const b = Math.floor(i / 9) + 1, k = i % 9; return [P.find(q => q.b === b && q.g === 'f' && q.k === k), P.find(q => q.b === b && q.g === 'm' && q.k === k)]; };
+function flechtband(dt) {
+  hits = [];
+  const top = kopfH(), bot = blattH(), rechts = breitRechts(), bw = W - rechts, hv = H - top - bot;
+  const D = Math.min(bw * .66, 330), cx = bw / 2, mitTafel = hv > 470, mitMass = hv > 360;
+  const gr = Math.round(Math.min(24, Math.max(19, D * .085))), yTop = top + (mitTafel ? 70 : 14), yBot = top + hv - (mitMass ? 46 : 12);
+  const lab = 16 + gr * 1.1 * 2 + 18, cy = (yTop + yBot) / 2, A = Math.max(20, Math.min(D * .3, (yBot - yTop) / 2 - lab)), nachbarNamen = D > 250;
+  if (!fl.zug) { const d = fl.ziel - fl.f; fl.f += d * Math.min(1, dt * (still ? 30 : 6)); }
+  const f = fl.f, aktiv = Math.max(0, Math.min(80, Math.round(f))), ba = Math.floor(aktiv / 9) + 1;
+  const u0 = f - (cx + 40) / D, u1 = f + (W - cx + 40) / D;
+  // Form der Augen je Bereich: Welle, Schlaufe am Knoten, Doppelauge
+  const form = (u, seite, sk) => {
+    const i = Math.round(u), b = Math.max(1, Math.min(9, Math.floor(Math.max(0, Math.min(80, i)) / 9) + 1)), art = (b - 1) % 3, x0 = u - i;
+    const auge = Math.pow(Math.max(0, Math.cos(Math.PI * x0)), [1.1, .7, 1.6][art]);
+    const atem = still ? 1 : 1 + .04 * Math.sin(S.t * .9 + i * .7);
+    let y = cy - seite * A * sk * auge * atem, x = cx + (u - f) * D;
+    if (art === 1) { const s = Math.sin(2 * Math.PI * x0); x += s * D * .07 * (1 - auge); y += seite * Math.abs(s) * A * .22 * sk * (1 - auge); }
+    if (art === 2) y -= seite * A * .1 * sk * Math.sin(3 * Math.PI * x0) * auge;
+    return [x, y, b];
+  };
+  const pfad = (seite, sk) => { const pts = []; for (let u = u0; u <= u1; u += .012) pts.push(form(u, seite, sk)); return pts; };
+  // Gravur in den Augen
+  for (const sk of [.72, .46, .22]) for (const seite of [1, -1]) {
+    const pts = pfad(seite, sk); g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+    g.strokeStyle = FARBE[ba] + '30'; g.lineWidth = .6; g.stroke();
+  }
+  // die beiden Schnüre: Körper, Farbe, Glanzkante; die Männerschnur gedreht
+  for (const seite of [1, -1]) {
+    const pts = pfad(seite, 1);
+    for (const [bre, fn] of [[7.5, () => GRUND], [5, b => FARBE[b] + '50'], [2.2, b => FARBE[b]], [.8, () => T.KANTE]]) {
+      g.beginPath(); let b0 = pts[0][2];
+      for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1, b] = pts[i]; if (b !== b0) { g.strokeStyle = fn(b0); g.lineWidth = bre; g.lineCap = 'round'; g.stroke(); g.beginPath(); b0 = b; } g.moveTo(x0, y0); g.lineTo(x1, y1); }
+      g.strokeStyle = fn(b0); g.lineWidth = bre; g.lineCap = 'round'; g.stroke();
+    }
+    if (seite < 0) { g.beginPath();
+      for (let i = 2; i < pts.length; i += 3) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1, nx = -dy / l * 2.4, ny = dx / l * 2.4;
+        g.moveTo(x1 - nx - dx / l * 1.5, y1 - ny - dy / l * 1.5); g.lineTo(x1 + nx + dx / l * 1.5, y1 + ny + dy / l * 1.5); }
+      g.strokeStyle = T.DREH; g.lineWidth = .9; g.stroke(); }
+    if (!still) { const w0 = ((S.t * .12) % 1 + 1) % 1;   // Licht wandert die Schnur entlang
+      for (let i = 1; i < pts.length; i++) { const w = (((i / pts.length) - w0) % 1 + 1) % 1; if (w > .04) continue;
+        g.beginPath(); g.moveTo(pts[i - 1][0], pts[i - 1][1]); g.lineTo(pts[i][0], pts[i][1]); g.globalAlpha = 1 - w / .04; glanz(T.LICHT, 1, 1); g.globalAlpha = 1; } }
+  }
+  // Knoten zwischen den Karten: gewickelte Bindung
+  for (let i = Math.ceil(u0 - .5); i <= u1; i++) {
+    const u = i + .5; if (u < -.5 || u > 80.5) continue; const [x, y, b] = form(u, 1, 1);
+    g.beginPath(); for (let j = -2; j <= 2; j++) { g.moveTo(x + j * 2.6, y - 6.5); g.lineTo(x + j * 2.6 + 1.2, y + 6.5); }
+    glanz(GOLD, .9, 1); g.beginPath(); g.ellipse(x, y, 8.5, 7.5, 0, 0, 7); g.strokeStyle = GOLD + '55'; g.lineWidth = .6; g.stroke();
+  }
+  // In jedem Auge die Zeichen des Paars übereinander, gegenläufig: dieselbe Figur kehrt anders wieder
+  for (let i = Math.max(0, Math.floor(u0)); i <= Math.min(80, Math.ceil(u1)); i++) {
+    const [pf, pm] = paar(i), nah = 1 - Math.min(1, Math.abs(i - f)), x = cx + (i - f) * D, rz = A * .52;
+    for (const p of [pf, pm]) if (p) maleZeichen(p, x, cy, rz, .28 + .5 * nah, still ? 0 : S.t * (p.g === 'f' ? .07 : -.07), 1, false);
+    g.beginPath(); for (let j = 0; j < 48; j++) { const a = j * Math.PI / 24; g.moveTo(x + Math.cos(a) * rz * 1.12, cy + Math.sin(a) * rz * 1.12); g.lineTo(x + Math.cos(a) * rz * (j % 4 ? 1.17 : 1.24), cy + Math.sin(a) * rz * (j % 4 ? 1.17 : 1.24)); }
+    g.strokeStyle = GOLD; g.globalAlpha = .15 + .3 * nah; g.lineWidth = .6; g.stroke(); g.globalAlpha = 1;
+  }
+  // Paare: Punkte an den Scheiteln, Namen gross darüber und darunter
+  for (let i = Math.max(0, Math.floor(u0)); i <= Math.min(80, Math.ceil(u1)); i++) {
+    const [pf, pm] = paar(i), nah = 1 - Math.min(1, Math.abs(i - f)), al = .35 + .65 * nah;
+    for (const [p, seite] of [[pf, 1], [pm, -1]]) {
+      if (!p) continue; const [x, y] = form(i, seite, 1), an = p.i === S.sel;
+      punkt(p, x, y, an ? 7 : 5.2, false, an);
+      const istAktiv = i === aktiv, zeigeName = istAktiv || nachbarNamen;
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `300 ${gr}px ${SERIF}`; if (LS) g.letterSpacing = '-0.4px';
+      const zz = zeilen(p.n, D * .84), ty = seite > 0 ? y - 18 - gr * .55 - (zz.length - 1) * gr * 1.1 : y + 18 + gr * .55;
+      if (zeigeName) { g.globalAlpha = istAktiv ? 1 : al * .7; g.fillStyle = an ? ROT : ELF; zz.forEach((z, j) => g.fillText(z, x, ty + j * gr * 1.1)); }
+      if (LS) g.letterSpacing = '0px';
+      if (p.j && istAktiv) { g.font = `300 12px ${MONO}`; g.fillStyle = MUT; g.fillText(p.j, x, seite > 0 ? ty - gr * .9 - 2 : ty + (zz.length - 1) * gr * 1.1 + gr * .9 + 2); }
+      g.globalAlpha = 1;
+      const ty0 = ty;
+      hits.push({ x, y: seite > 0 ? (y + ty0) / 2 - 6 : (y + ty0) / 2 + 8, r: Math.max(46, D * .32), tun: () => { if (i !== aktiv) { fl.ziel = i; return; } waehle(p); } });
+    }
+  }
+  // Tafel des Bereichs oben, Massstab unten
+  const tb = top + 30; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  if (mitTafel) {
+  g.fillStyle = ROT; g.font = `400 28px ${SERIF}`; g.fillText(ROEMISCH[ba], 18, tb + 6);
+  const nx = 18 + g.measureText(ROEMISCH[ba]).width + 14;
+  if (LS) g.letterSpacing = '2.4px'; g.font = `500 15px ${SANS}`; g.fillStyle = ELF; g.fillText(B[ba - 1].toUpperCase(), nx, tb + 2); if (LS) g.letterSpacing = '0px';
+  }
+  if (mitMass) {
+  const my = top + hv - 26, mw = Math.min(bw - 36, 520), mx0 = cx - mw / 2;
+  g.beginPath(); for (let i = 0; i < 81; i++) { const x = mx0 + i / 80 * mw, h = i % 9 === 0 ? 9 : 4; g.moveTo(x, my - h); g.lineTo(x, my); } g.strokeStyle = GOLD + '55'; g.lineWidth = .8; g.stroke();
+  const xa = mx0 + Math.max(0, Math.min(80, f)) / 80 * mw; g.beginPath(); g.moveTo(xa, my - 13); g.lineTo(xa, my + 3); g.strokeStyle = ROT; g.lineWidth = 1.6; g.stroke();
+  g.font = `300 12px ${MONO}`; g.fillStyle = MUT; g.textAlign = 'right'; g.fillText((aktiv + 1) + ' / 81', mx0 + mw, my + 16);
+  }
+  index.querySelectorAll('button').forEach((k, i) => k.classList.toggle('an', i + 1 === ba));
+}
+function zeilen(t, breit) {
+  const w = t.split(' '), out = []; let z = '';
+  for (const x of w) { const v = z ? z + ' ' + x : x; if (g.measureText(v).width > breit && z) { out.push(z); z = x; } else z = v; }
+  out.push(z); return out;
+}
+index.innerHTML = B.map((n, i) => `<button type="button" aria-label="${esc(n)}">${ROEMISCH[i + 1]}</button>`).join('');
+index.addEventListener('click', e => { const k = e.target.closest('button'); if (!k) return; fl.ziel = [...index.children].indexOf(k) * 9; });
+
+// ---------- Weg 3: Rapport ----------
+function zufall(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+const zeichenCache = new Map();
+function zeichen(p) {
+  if (zeichenCache.has(p.i)) return zeichenCache.get(p.i);
+  const r = zufall(p.n), k = p.b + 2, q = 1 / k, spuren = [], n = 1 + Math.min(2, p.z.length || (r() > .5 ? 1 : 0)), d0 = q * (1 + 2.2 * r());
+  for (let j = 0; j < n; j++) {
+    const d = d0 * (1 - .2 * j), sc = 1 - .3 * j, dreh = j * Math.PI / k, pts = []; let mx = 0;
+    for (let i = 0; i <= 900; i++) {
+      const t = i / 900 * 2 * Math.PI; let x, y;
+      if (p.g === 'f') { x = (1 - q) * Math.cos(t) + d * Math.cos((k - 1) * t); y = (1 - q) * Math.sin(t) - d * Math.sin((k - 1) * t); }
+      else { x = (1 + q) * Math.cos(t) - d * Math.cos((k + 1) * t); y = (1 + q) * Math.sin(t) - d * Math.sin((k + 1) * t); }
+      const c = Math.cos(dreh), s = Math.sin(dreh); pts.push([x * c - y * s, x * s + y * c]); mx = Math.max(mx, Math.hypot(x, y));
+    }
+    spuren.push(pts.map(([x, y]) => [x / mx * sc, y / mx * sc]));
+  }
+  zeichenCache.set(p.i, spuren); return spuren;
+}
+function maleZeichen(p, x, y, r, alpha, dreh, anteil, gross) {
+  const sp = zeichen(p);
+  g.save(); g.translate(x, y); g.rotate(dreh);
+  const weg = (pts, s) => { g.beginPath(); const bis = Math.max(2, Math.floor(pts.length * anteil)); for (let i = 0; i < bis; i++) { const [a, b] = pts[i]; i ? g.lineTo(a * r * s, b * r * s) : g.moveTo(a * r * s, b * r * s); } };
+  sp.forEach((pts, j) => {
+    if (gross && j === 0) {   // Gravur: die Linie wiederholt sich in feinen Abständen, wie bei einer Guilloche
+      for (let h = 1; h <= 5; h++) { weg(pts, 1 - h * .02); g.strokeStyle = FARBE[p.b]; g.globalAlpha = alpha * (.36 - h * .055); g.lineWidth = .5; g.stroke(); }
+      const k = p.b + 2;   // dieselbe Figur, leicht gedreht und kleiner, dreimal: die Wiederholung ist nie ganz dieselbe
+      for (let h = 1; h <= 3; h++) { g.save(); g.rotate(h * Math.PI / k / 3); weg(pts, 1 - h * .1); g.strokeStyle = FARBE[p.b]; g.globalAlpha = alpha * (.42 - h * .1); g.lineWidth = .55; g.stroke(); g.restore(); }
+      weg(pts, 1); g.globalAlpha = alpha; glanz(FARBE[p.b], 1.1, 1.3);
+    } else if (gross && j === sp.length - 1) { weg(pts, 1); g.globalAlpha = alpha * .9; glanz(ROT, .8, .9); }
+    else { weg(pts, 1); g.globalAlpha = alpha * (j ? .5 : 1); g.strokeStyle = FARBE[p.b]; g.lineWidth = j ? .6 : .95; g.stroke(); }
+  });
+  g.restore();
+}
+const rap = { mitte: null, ring: [], spur: [], vis: new Map(), seit: 0 };
+function rapportMitte(p) {
+  if (rap.mitte && rap.mitte !== p) { rap.spur = rap.spur.filter(q => q !== rap.mitte); rap.spur.push(rap.mitte); if (rap.spur.length > 14) rap.spur.shift(); }
+  rap.spur = rap.spur.filter(q => q !== p);
+  rap.mitte = p; rap.ring = verwandt(p); rap.seit = S.t;
+}
+function rapport(dt) {
+  if (!rap.mitte) rapportMitte(P.find(p => p.n === 'Ruth Asawa') || P[0]);
+  // Platz für die Spur oben nur, wenn es eine gibt; sonst steht der Rapport mittig in der freien Fläche
+  const n0 = rap.spur.length, rechts = innerWidth >= 900 ? 458 : 0, top = kopfH() + (n0 ? 58 : 10), bot = blattH(), bw = W - rechts, hv = H - top - bot;
+  const Rc = Math.max(22, Math.min(bw * .15, hv * .16)), rk = Math.max(13, Rc * .42);
+  // Ring als Kreis (gleiche Abstände), nicht als Ellipse
+  const R = Math.max(Rc * 1.8, Math.min(bw / 2 - 58, hv / 2 - rk - 40, Rc * 2.6)), Rx = R, Ry = R;
+  // Namen nur, wo sie Platz haben: Abstand der Nachbarn auf dem Ring
+  const nr = Math.max(1, rap.ring.length), platz = 2 * Math.PI * R / nr, mitNamen = platz > 92 && hv > 300;
+  // Mitte: waagrecht in der Fläche, senkrecht so, dass Zeichen samt Namen darunter gleich viel Rand oben und unten haben
+  const cx = bw / 2, cy = top + hv / 2 - (mitNamen ? 16 : 0);
+  hits = [];
+  for (const [rr, al] of [[Rc * 1.3, .22], [Rc * 1.4, .1]]) { g.beginPath(); g.arc(cx, cy, rr, 0, 7); g.strokeStyle = GOLD; g.globalAlpha = al; g.lineWidth = .7; g.stroke(); g.globalAlpha = 1; }
+  g.beginPath();
+  for (let i = 0; i < 120; i++) { const a = i * Math.PI / 60 + (still ? 0 : S.t * .01), r2 = Rc * (i % 5 ? 1.33 : 1.37); g.moveTo(cx + Math.cos(a) * Rc * 1.3, cy + Math.sin(a) * Rc * 1.3); g.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); }
+  g.strokeStyle = GOLD + '44'; g.lineWidth = .6; g.stroke();
+  const ziel = new Map();
+  ziel.set(rap.mitte.i, { x: cx, y: cy, r: Rc, a: 1 });
+  rap.ring.forEach((q, i) => { const w = -Math.PI / 2 + i * 2 * Math.PI / rap.ring.length + (still ? 0 : S.t * .015); ziel.set(q.i, { x: cx + Math.cos(w) * Rx, y: cy + Math.sin(w) * Ry, r: rk, a: 1 }); });
+  const n = rap.spur.length, schritt = Math.min(30, (bw - 40) / Math.max(1, n));
+  rap.spur.forEach((q, i) => { if (!ziel.has(q.i)) ziel.set(q.i, { x: cx + (i - (n - 1) / 2) * schritt, y: top - 28 + (i % 2 ? 5 : -5), r: 10, a: .95, spur: true }); });
+  for (const [i] of ziel) if (!rap.vis.has(i)) rap.vis.set(i, { x: cx, y: cy, r: 2, a: 0 });
+  for (const [i, v] of rap.vis) {
+    const z = ziel.get(i) || { x: v.x, y: v.y, r: v.r * .6, a: 0 }, k = 1 - Math.exp(-dt * (still ? 30 : 3.2));
+    v.x += (z.x - v.x) * k; v.y += (z.y - v.y) * k; v.r += (z.r - v.r) * k; v.a += (z.a - v.a) * k; v.spur = z.spur;
+    if (!ziel.has(i) && v.a < .02) rap.vis.delete(i);
+  }
+  const sv = rap.spur.map(q => rap.vis.get(q.i)).filter(v => v && v.spur);
+  if (sv.length > 1) { g.beginPath(); sv.forEach((v, i) => { if (!i) { g.moveTo(v.x, v.y); return; } const u = sv[i - 1], mx = (u.x + v.x) / 2; g.bezierCurveTo(mx, u.y, mx, v.y, v.x, v.y); }); glanz(ROT, 1, 1); }
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  
+  const m = rap.vis.get(rap.mitte.i);
+  g.beginPath();
+  for (const q of rap.ring) {
+    const v = rap.vis.get(q.i); if (!v) continue; const dx = v.x - m.x, dy = v.y - m.y;
+    for (const s of [-1, 1]) { g.moveTo(m.x + dx * .44, m.y + dy * .44); g.quadraticCurveTo(m.x + dx * .63 - dy * .15 * s, m.y + dy * .63 + dx * .15 * s, v.x - dx * .22, v.y - dy * .22); }
+  }
+  g.strokeStyle = GOLD + '3a'; g.lineWidth = .7; g.stroke();
+  const anteil = still ? 1 : Math.min(1, (S.t - rap.seit) / 2.4);
+  for (const [i, v] of rap.vis) {
+    const p = P[i], mitte = p === rap.mitte, dreh = still ? 0 : S.t * (p.g === 'f' ? .05 : -.05) * (mitte ? 1 : 1.6);
+    maleZeichen(p, v.x, v.y, v.r, v.a, dreh, mitte ? 1 - Math.pow(1 - anteil, 3) : 1, mitte);
+    if (!mitte && !v.spur && v.a > .3 && mitNamen) {
+      g.globalAlpha = v.a; g.font = `400 14px ${SERIF}`; g.fillStyle = ELF;
+      const zz = zeilen(p.n, 104), hb = Math.max(...zz.map(z => g.measureText(z).width)) / 2 + 6, lx = Math.max(hb, Math.min(bw - hb - (rechts ? 64 : 0), v.x)); zz.forEach((z, j) => g.fillText(z, lx, v.y + v.r + 13 + j * 16)); g.globalAlpha = 1;
+    }
+    if (v.a > .5) hits.push({ x: v.x, y: v.y, r: Math.max(v.r + 8, 22), tun: mitte ? () => zeigePerson(p) : () => waehle(p) });
+  }
+}
+
+// ---------- Wechsel ----------
+const HINWEIS = { faecher: 'Swipe to turn · tap a leaf to open its area', flechtband: 'Swipe from pair to pair · numerals jump to an area', rapport: 'Tap to bring to the centre · your trail grows at the top' };
+function weg(w, ohneHash) {
+  if (w === 'rosette') w = 'faecher';
+  if (!HINWEIS[w]) w = 'rapport';
+  S.weg = w; document.body.classList.toggle('lauf', w === 'flechtband'); document.body.classList.toggle('rap', w === 'rapport');
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.w === w));
+  hinweis.textContent = HINWEIS[w];
+  const p = S.sel >= 0 ? P[S.sel] : null;
+  wahlZeit = S.t;
+  if (p) { if (w === 'rapport') rapportMitte(p); if (w === 'faecher') S.ber = p.b; zeigePerson(p); if (w === 'flechtband') flZu(p); }
+  else if (w === 'rapport') { if (!rap.mitte) rapportMitte(P.find(q => q.n === 'Ruth Asawa') || P[0]); S.sel = rap.mitte.i; zeigePerson(rap.mitte); }
+  else { S.ber = 0; zeigeStart(); }
+  if (!ohneHash && location.hash !== '#' + w) history.replaceState(null, '', '#' + w);
+}
+document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) weg(b.dataset.w); });
+addEventListener('hashchange', () => weg(location.hash.slice(1), true));
+// Der Titel führt zurück zum Start (Christian, 9.12.2026: «Zurück zum start bei ornament.world»): Rapport, Ruth Asawa in der Mitte,
+// Bild und Leseseite zu. Die Lesespur bleibt, sie gehört der Leserin.
+function start() {
+  schliesseBild(); blatt.classList.remove('weit'); blatt.scrollTop = 0;
+  S.sel = -1; S.ber = 0;
+  rapportMitte(P.find(q => q.n === 'Ruth Asawa') || P[0]);
+  weg('rapport');
+}
+document.getElementById('heim').addEventListener('click', e => { e.preventDefault(); start(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { S.sel = -1; S.ber = 0; zeigeStart(); } });
+
+let vorher = performance.now();
+function bild(jetzt) {
+  const dt = Math.min(.05, (jetzt - vorher) / 1000); vorher = jetzt; S.t += dt;
+  requestAnimationFrame(bild);
+  if (!buehne.hidden || lesen()) return; // verdeckt: nicht zeichnen, das Eintragsbild oder der Text hat den Schirm
+  grund();
+  if (S.weg === 'faecher') rosette(dt); else if (S.weg === 'flechtband') flechtband(dt); else rapport(dt);
+  saum();
+  kornDarueber();
+}
+document.getElementById('thema').addEventListener('click', () => { const h = !document.documentElement.classList.contains('hell'); setzeThema(h); try { localStorage.setItem('ow-modus', h ? 'hell' : 'dunkel'); } catch (e) {} if (blatt.dataset.p) zeigePerson(P[+blatt.dataset.p]); });
+// Sprachwahl (DE/EN) führt zur selben Stelle: gleicher Weg, gleiche Person oder gleicher Bereich. Die Stelle reist im Sitzungsspeicher mit.
+const andere = document.querySelector('#sprache a');
+if (andere) andere.addEventListener('click', () => {
+  try { sessionStorage.setItem('ow-stelle', JSON.stringify({ n: S.sel >= 0 ? kennung(P[S.sel]) : '', ber: S.ber, weit: blatt.classList.contains('weit') })); } catch (e) {}
+  andere.href = andere.getAttribute('href').split('#')[0] + '#' + S.weg;
+});
+let stelle = null; try { stelle = JSON.parse(sessionStorage.getItem('ow-stelle') || 'null'); sessionStorage.removeItem('ow-stelle'); } catch (e) {}
+if (stelle && stelle.n) { const q = P.find(p => kennung(p) === stelle.n); if (q) { S.sel = q.i; if (stelle.weit) blatt.classList.add('weit'); } }
+groesse(); weg(location.hash.slice(1) || 'rapport', true);
+if (stelle && stelle.ber && S.weg === 'faecher' && S.sel < 0) { S.ber = stelle.ber; zeigeBereich(stelle.ber); }
+requestAnimationFrame(bild);
+}
+</script>
+</body>
+</html>

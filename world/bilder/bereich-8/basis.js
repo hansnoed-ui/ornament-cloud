@@ -75,3 +75,19 @@ LX.schatten=function(){var k='s'+LX.thema;if(lager[k])return lager[k];var o=LX.l
 LX.koerper=function(c,x,y,rx,ry,col,hl,glanz){var s=LX.schatten();c.drawImage(s,x-rx*.75,y+ry*.45,rx*2.5,ry*1.1);var d=col.map(function(v){return v*.42|0});
   if(hl<1)c.drawImage(LX.kugel(d,glanz?glanz*.4:0),x-rx,y-ry,rx*2,ry*2);if(hl>0){c.globalAlpha=Math.min(1,hl);c.drawImage(LX.kugel(col,glanz),x-rx,y-ry,rx*2,ry*2);c.globalAlpha=1}};
 })();
+// ---- Englisch: Bilderseite mit ?l=en oder &l=en; Texte je Bereich in en.js (Titel, Fusstext, Etiketten, Wörter im Bild) ----
+(function(){var LX=window.LX;LX.en=/[?&]l=en(&|$)/.test(location.search);LX.EN={S:{},T:{},R:[]};LX.fehlt={};
+var merk={},nm=0;
+LX.ue=function(s){if(!LX.en||typeof s!=='string')return s;var m=merk[s];if(m!==undefined)return m;var E=LX.EN,r=E.T[s],i;
+  if(r===undefined)for(i=0;i<E.R.length;i++)if(E.R[i][0].test(s)){r=s.replace(E.R[i][0],E.R[i][1]);break}
+  if(r===undefined){r=s;if(/[A-Za-zÄÖÜäöü]{3}/.test(s))LX.fehlt[s]=1}
+  if(nm++>3000){merk={};nm=0}merk[s]=r;return r};
+if(!LX.en)return;
+var e0=LX.etikett;LX.etikett=function(K,txt,a){txt=LX.ue(txt);LX._roh=1;try{e0(K,txt,a)}finally{LX._roh=0}};
+var P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(P)['fillText','strokeText','measureText'].forEach(function(n){var f=P[n];P[n]=function(s){if(!LX._roh&&typeof s==='string')arguments[0]=LX.ue(s);return f.apply(this,arguments)}});
+var s0=LX.setze;LX.setze=function(n){s0(n);var w=document.getElementById('themawort');if(w)w.textContent=LX.thema==='hell'?'Dark':'Light'};
+LX.zv='Central procedure';
+LX.enFertig=function(){LX.szenen.forEach(function(q){var e=LX.EN.S[q.id];if(e){q.titel=e[0];q.fuss=e[1]}else LX.fehlt['Szene '+q.id]=1;if(LX.EN.W&&LX.EN.W[q.wer])q.wer=LX.EN.W[q.wer]});
+  document.documentElement.lang='en';var A={zurueck:'Previous picture',weiter:'Next picture',thema:'Switch between light and dark'},k,el;
+  for(k in A){el=document.getElementById(k);if(el)el.setAttribute('aria-label',A[k])}el=document.querySelector('nav');if(el)el.setAttribute('aria-label','Pictures')};
+})();

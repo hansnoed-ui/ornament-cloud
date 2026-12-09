@@ -1,6 +1,6 @@
 // Gertrude Stein: beharren. Ein Satz kehrt wieder, jedes Mal um ein Wort verschoben, bis ein Teppich aus Text entsteht.
 (function(){'use strict';var LX=window.LX,ease=LX.ease;
-var WORT=['Ein','Satz','kehrt','wieder','und','ist','nicht','derselbe'];
+var WORT=LX.en?['A','sentence','returns','and','is','not','the','same']:['Ein','Satz','kehrt','wieder','und','ist','nicht','derselbe'];
 LX.szenen.push({id:'stein',wer:'Gertrude Stein',titel:'Beharren',
  fuss:'Mit der Schreibmaschine getippt: Ein Satz kehrt wieder, bei jedem Durchlauf rückt ein Wort um eine Stelle, die alten Fassungen bleiben stehen und verblassen. Antippen schreibt die nächste Zeile.',
  neu:function(K){var Z=[],fs,rh,cw,Fd,naechste=null,roll=0,nr=0,ZEI=44;
