@@ -114,7 +114,8 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
   (`fictory.e2e.mjs` braucht `LANG=de_CH.UTF-8`, sonst läuft die Seite englisch).
 - Nach Änderungen an Kopf, Menü oder neuen Seiten: `tests/struktur.test.mjs`,
   `tests/navigation.test.mjs`; nach Änderungen am Deploy: `tests/hostpoint.test.mjs`.
-- Sichtbares mit Playwright als Bild prüfen, auch in Handybreite (390 px) und dunkel.
+- Sichtbares mit Playwright als Bild prüfen, auch in Handybreite (390 px) und dunkel. Christians Handy ist nur 360 px breit
+  (1080 px bei dreifacher Dichte): auch in 360 × 640 prüfen (9.12.2026, der Fächer von ornament.world stiess dort an den Rand).
 - WebGL kann am Handy jederzeit verloren gehen (Speicher, Tab im Hintergrund): Chrome zeigt dann eine weisse Fläche mit
   traurigem Symbol. Liegt Schrift mit `mix-blend-mode: difference` darüber, wird sie unlesbar (Theorie-Probeseite, 26.11.2026).
   Auf `webglcontextlost` reagieren: `preventDefault()` und auf eine 2D-Fassung wechseln oder die Leinwand ausblenden.
