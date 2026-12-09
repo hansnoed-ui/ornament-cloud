@@ -52,6 +52,8 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - **ornament.world (seit 9.12.2026):** `world/index.html` kommt aus `python3 tools/world/bau.py` (Vorlage `tools/world/vorlage.html`, Personen
   `src/world/personen.json`, Zettel-Titel aus `alpha/theorie/theorie.js`). Die Bilder entstehen im Projektordner `kunsttheorie/lexikon/bilder/` und
   kommen mit `--bilder <ordner>` ins Repo (Schriften lokal statt Google Fonts); `world/bilder/` nicht von Hand ändern. Pfade relativ halten (eigene Adresse geplant).
+  Die langen Einträge liegen in `src/world/eintraege/bereich-N.json` (aus dem Projektordner mit `--eintraege <ordner>`); daraus entsteht `world/eintraege/bereich-N.js`,
+  das die Seite je Bereich nachlädt. Keine Belege und keine internen Notizen in diese Dateien (`tests/world.test.mjs`).
 - **Startseite:** `/` ist der Neubau. Vom 21. bis 22.11.2026 stand dort die Brillant-Seite und der Neubau-Start hiess `/start/`;
   `/start/` leitet seither per 301 auf `/`, die Brillant-Seite liegt wieder unter `/alpha/brillant/` (noindex, erste Webdesign-Referenz).
 - SEO: Gibt es eine Seite im Neubau und ältere Fassungen, zeigt das canonical der alten auf
