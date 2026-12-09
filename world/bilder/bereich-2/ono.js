@@ -2,7 +2,7 @@
 (function(){'use strict';var LX=window.LX,ease=LX.ease;
 LX.szenen.push({id:'ono',wer:'Yoko Ono',titel:'Die Anweisung als Werk',
  fuss:'Oben steht ein Satz, der sagt, was zu tun ist. Darunter wird er ausgeführt, wieder und wieder, und keine Ausführung gleicht der anderen: Der Satz bleibt, das Werk entsteht jedes Mal neu. Antippen führt ihn noch einmal aus.',
- neu:function(K){var F,t0=null,r=LX.rng(90),A=[],naechste=null,zahl=0,TX=['Zeichne einen Kreis in die Luft.','Behalte ihn.'];
+ neu:function(K){var F,t0=null,r=LX.rng(90),A=[],naechste=null,zahl=0,TX=LX.en?['Draw a circle in the air.','Keep it.']:['Zeichne einen Kreis in die Luft.','Behalte ihn.'];
   function neu(t){zahl++;A.push({t:t,cx:(r()-.5)*.16,cy:(r()-.5)*.12,R:.2+r()*.13,a0:r()*6.28,dir:r()<.5?1:-1,el:.82+r()*.3,ro:r()*3,w1:.02+r()*.05,k1:2+(r()*3|0),p1:r()*6,dr:(r()-.5)*.14,ue:-.25+r()*.6,dau:3+r()*3.5,br:.9+r()*.9});if(A.length>7)A.shift();naechste=t+7.5}
   return{bauen:function(){F=LX.feld(K)},
    tippen:function(){},los:function(t,tipp){if(tipp&&t0!==null&&t-t0>3)neu(t)},

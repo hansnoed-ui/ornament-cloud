@@ -19,6 +19,16 @@ world/eintraege/bereich-N.js je Bereich, mit Prüfsumme als ?v=. Belege stehen n
 Die Bilder entstehen im Projektordner (kunsttheorie/lexikon/bilder/); im Repo liegen sie als Kopie,
 weil die Seite ohne Build ausgeliefert wird. Die Versionsmarke ?v= jeder Bilderseite ist eine Prüfsumme
 ihres Ordners: Sie ändert sich nur, wenn sich ein Bild ändert.
+
+Englische Fassung (world/en/, seit 9.12.2026, Christian: «Nachher: englisch»): dieselbe Vorlage, jeder sichtbare
+Text steht dort als ⟦deutsch¦english⟧. Die englischen Texte liegen in src/world/en/: personen.json
+({"<deutscher Name>": {"s", "r", "bild", dazu "n" und "j", wo sie englisch anders lauten}}) und
+eintraege/bereich-N.json (gleiche Felder wie deutsch, die Namen bleiben die deutschen Schlüssel).
+
+  python3 tools/world/bau.py --en ORDNER            zuerst die englischen Texte aus ORDNER übernehmen
+                                                    (personen-en.json, eintraege/bereich-N.json)
+
+Bereichsnamen und Zettel-Titel kommen aus alpha/theorie/en/daten.js. Die Bilderseiten schalten mit &l=en um.
 """
 import argparse, glob, hashlib, json, os, re, shutil, sys
 
@@ -27,6 +37,8 @@ WELT = os.path.join(WURZEL, 'world')
 BILDER = os.path.join(WELT, 'bilder')
 PERSONEN = os.path.join(WURZEL, 'src', 'world', 'personen.json')
 EINTRAEGE = os.path.join(WURZEL, 'src', 'world', 'eintraege')
+EN = os.path.join(WURZEL, 'src', 'world', 'en')  # englische Texte: personen.json, eintraege/bereich-N.json
+MARKE = re.compile(r'⟦(.*?)¦(.*?)⟧', re.S)  # ⟦deutsch¦english⟧ in der Vorlage
 EINTRAG_FELDER = ('n', 'titel', 'verfahren', 'satz', 'leben', 'weitere', 'ort', 'uebersetzungen', 'nachbarn')
 UEBERSETZUNGEN = ('praxis', 'agogik', 'therapie', 'bildung')
 FELDER = ('n', 'j', 'g', 'b', 'z', 'r', 's')  # nur diese gehen auf die Seite (zx, zv usw. bleiben intern)
@@ -71,6 +83,39 @@ def zettel():
     return {'B': [b['name'] for b in d['B']], 'Z': {z['id']: (z.get('kurz') or z.get('lt')) for z in d['Z']}}
 
 
+def zettel_en(ZD):
+    """Bereichsnamen und Zettel-Titel der englischen Theorie-Seite, in der Reihenfolge und mit den Ids der deutschen."""
+    s = open(os.path.join(WURZEL, 'alpha', 'theorie', 'en', 'daten.js'), encoding='utf-8').read()
+    i = s.index('window.THEORIE_EN = ') + len('window.THEORIE_EN = ')
+    d, _ = json.JSONDecoder().raw_decode(s[i:])
+    fehlt = [z for z in ZD['Z'] if not (d['Z'].get(z) or {}).get('kurz') and not (d['Z'].get(z) or {}).get('lt')]
+    if fehlt:
+        sys.exit(f"alpha/theorie/en/daten.js: Zettel {', '.join(fehlt)} haben keinen englischen Titel")
+    return {'B': [d['B'][str(n)]['name'] for n in range(1, len(ZD['B']) + 1)],
+            'Z': {z: (d['Z'][z].get('kurz') or d['Z'][z].get('lt')) for z in ZD['Z']}}
+
+
+def personen_en(P):
+    """Englische Fassung der Personen. Der Name bleibt, ausser die Übersetzung nennt einen anderen; dann hält d den deutschen fest."""
+    datei = os.path.join(EN, 'personen.json')
+    U = json.load(open(datei, encoding='utf-8')) if os.path.exists(datei) else {}
+    fremd = [n for n in U if n not in {q['n'] for q in P}]
+    if fremd:
+        sys.exit(f"src/world/en/personen.json: unbekannte Namen {', '.join(fremd)}")
+    aus, namen, bild, fehlt = [], {}, {}, []
+    for q in P:
+        u = U.get(q['n']) or {}
+        e = dict(q, s=text(u.get('s')), r=', '.join(x for x in [text(u.get('r')), text(u.get('h'))] if x), j=text(u.get('j')) or q['j'])
+        if text(u.get('n')) and text(u['n']) != q['n']:
+            e['n'], e['d'] = text(u['n']), q['n']
+        if not e['s'] or not e['r']:
+            fehlt.append(q['n'])
+        namen[q['n']] = e['n']
+        bild[q['n']] = text(u.get('bild'))
+        aus.append(e)
+    return aus, namen, bild, fehlt
+
+
 def personen(Z):
     P = json.load(open(PERSONEN, encoding='utf-8'))
     for q in P:
@@ -85,7 +130,22 @@ def personen(Z):
     return [{k: q[k] for k in FELDER} for q in P]
 
 
-def bilder():
+SZENE_EN = re.compile(r'^(?:"([^"]+)"|([A-Za-z0-9_-]+)):\[("(?:[^"\\]|\\.)*")\s*,', re.M)
+
+
+def szenen_en(ordner):
+    """Englische Bildtitel je Szene aus bilder/bereich-N/en.js (Block S: id:["Titel","Fusstext"]); dieselben Wörter wie auf der Bilderseite."""
+    datei = os.path.join(ordner, 'en.js')
+    if not os.path.exists(datei):
+        return {}
+    js = open(datei, encoding='utf-8').read()
+    block = js[js.find('S:{'):js.find('},T:{')] if '},T:{' in js else js
+    return {m.group(1) or m.group(2): text(json.loads(m.group(3))) for m in SZENE_EN.finditer(block)}
+
+
+def bilder(sprache='de', namen=None, titel=None, ohne=None):
+    """Bild zum zentralen Verfahren je Person. Englisch: Pfad eine Ebene höher, &l=en, Titel aus en.js der Bilderseite
+    (sonst aus src/world/en/personen.json, sonst deutsch; solche Namen sammelt «ohne»)."""
     B = {}
     for ordner in sorted(glob.glob(os.path.join(BILDER, 'bereich-*/'))):
         name = os.path.basename(ordner.rstrip('/'))
@@ -93,9 +153,16 @@ def bilder():
         for datei in sorted(os.listdir(ordner)):
             h.update(datei.encode() + open(os.path.join(ordner, datei), 'rb').read())
         marke = h.hexdigest()[:8]
+        en = szenen_en(ordner) if sprache == 'en' else {}
         for js in sorted(glob.glob(ordner + '*.js')):
             for m in re.finditer(r"id:'([^']*)',wer:'([^']*)',titel:'([^']*)'", open(js, encoding='utf-8').read()):
-                B[m.group(2)] = {'pfad': f'bilder/{name}/index.html?v={marke}#{m.group(1)}', 'titel': m.group(3)}
+                if sprache == 'de':
+                    B[m.group(2)] = {'pfad': f'bilder/{name}/index.html?v={marke}#{m.group(1)}', 'titel': m.group(3)}
+                elif m.group(2) in namen:
+                    t = en.get(m.group(1)) or (titel or {}).get(m.group(2))
+                    if not t and ohne is not None:
+                        ohne.append(m.group(2))
+                    B[namen[m.group(2)]] = {'pfad': f'../bilder/{name}/index.html?v={marke}&l=en#{m.group(1)}', 'titel': t or m.group(3)}
     return B
 
 
@@ -109,23 +176,49 @@ def eintraege_uebernehmen(quelle):
         open(ziel, 'a').write('\n')
 
 
+def en_uebernehmen(quelle):
+    """Englische Texte aus dem Projektordner (kunsttheorie/lexikon/en/) ins Repo: personen-en.json und eintraege/bereich-N.json."""
+    os.makedirs(os.path.join(EN, 'eintraege'), exist_ok=True)
+    paare = [(os.path.join(quelle, 'personen-en.json'), os.path.join(EN, 'personen.json'))]
+    paare += [(d, os.path.join(EN, 'eintraege', os.path.basename(d))) for d in sorted(glob.glob(os.path.join(quelle, 'eintraege', 'bereich-[1-9].json')))]
+    for von, nach in paare:
+        if not os.path.exists(von):
+            continue
+        json.dump(json.load(open(von, encoding='utf-8')), open(nach, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        open(nach, 'a').write('\n')
+
+
+def seite(vorlage, sprache, P, ZD, B, EV):
+    """Die Vorlage für eine Sprache füllen: ⟦deutsch¦english⟧ auflösen, Daten einsetzen."""
+    s = MARKE.sub(lambda m: m.group(1 if sprache == 'de' else 2), vorlage)
+    if '⟦' in s or '⟧' in s or '¦' in s:
+        sys.exit('Vorlage: eine Sprachmarke ⟦deutsch¦english⟧ ist nicht geschlossen')
+    return (s.replace('__WURZEL__', '' if sprache == 'de' else '../')
+             .replace('__PERSONEN__', json.dumps(P, ensure_ascii=False))
+             .replace('__ZETTEL__', json.dumps(ZD, ensure_ascii=False, separators=(',', ':')))
+             .replace('__BILDER__', json.dumps(B, ensure_ascii=False))
+             .replace('__EINTRAEGE__', json.dumps(EV, separators=(',', ':'))))
+
+
 def text(x):
     return re.sub(r'[ \t]+', ' ', str(x or '')).strip()
 
 
-def eintraege(P, Z):
-    """Schreibt world/eintraege/bereich-N.js und gibt die Versionsmarken je Bereich zurück."""
-    ziel = os.path.join(WELT, 'eintraege')
+def eintraege(P, Z, quelle=EINTRAEGE, ziel=None, namen=None):
+    """Schreibt world/eintraege/bereich-N.js und gibt die Versionsmarken je Bereich zurück.
+    Englisch: quelle src/world/en/eintraege, ziel world/en/eintraege; namen übersetzt die deutschen Schlüssel in die gezeigten Namen."""
+    ziel = ziel or os.path.join(WELT, 'eintraege')
     shutil.rmtree(ziel, ignore_errors=True)
     bereich = {q['n']: q['b'] for q in P}
+    zeig = (lambda n: namen[n]) if namen else (lambda n: n)
     marken, anzahl = {}, 0
-    for datei in sorted(glob.glob(os.path.join(EINTRAEGE, 'bereich-[1-9].json'))):
+    for datei in sorted(glob.glob(os.path.join(quelle, 'bereich-[1-9].json'))):
         b = int(re.search(r'bereich-(\d)\.json$', datei).group(1))
         aus = []
         for e in json.load(open(datei, encoding='utf-8')):
             n = e.get('n')
             if bereich.get(n) != b:
-                sys.exit(f'{os.path.basename(datei)}: «{n}» steht nicht in Bereich {b} von src/world/personen.json')
+                sys.exit(f'{os.path.relpath(datei, WURZEL)}: «{n}» steht nicht in Bereich {b} von src/world/personen.json')
             fremd = [k for k in e if k not in EINTRAG_FELDER]
             if fremd:
                 sys.exit(f'{n}: unbekannte Felder {", ".join(fremd)} (Belege und interne Notizen gehören nicht auf die Seite)')
@@ -140,14 +233,14 @@ def eintraege(P, Z):
             for x in e.get('nachbarn') or []:
                 if x.get('n') not in bereich:
                     sys.exit(f'{n}: Nachbar «{x.get("n")}» fehlt in src/world/personen.json')
-                nachbarn.append({'n': x['n'], **({'warum': text(x['warum'])} if text(x.get('warum')) else {})})
+                nachbarn.append({'n': zeig(x['n']), **({'warum': text(x['warum'])} if text(x.get('warum')) else {})})
             ue = e.get('uebersetzungen') or {}
-            aus.append({'n': n, 'titel': text(e.get('titel')), 'verfahren': text(e.get('verfahren')), 'satz': text(e.get('satz')),
+            aus.append({'n': zeig(n), 'titel': text(e.get('titel')), 'verfahren': text(e.get('verfahren')), 'satz': text(e.get('satz')),
                         'leben': text(e.get('leben')), 'weitere': weitere, 'ort': text(e.get('ort')),
                         'uebersetzungen': {k: text(ue[k]) for k in UEBERSETZUNGEN if text(ue.get(k))}, 'nachbarn': nachbarn})
         if not aus:
             continue
-        js = (f'/* ornament.world: lange Einträge, Bereich {b}. Erzeugt von tools/world/bau.py aus src/world/eintraege/; nicht von Hand ändern. */\n'
+        js = (f'/* ornament.world: lange Einträge, Bereich {b}. Erzeugt von tools/world/bau.py aus {os.path.relpath(quelle, WURZEL)}/; nicht von Hand ändern. */\n'
               f'OW_EINTRAEGE({b},' + json.dumps(aus, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ');\n')
         os.makedirs(ziel, exist_ok=True)
         open(os.path.join(ziel, f'bereich-{b}.js'), 'w', encoding='utf-8').write(js)
@@ -161,6 +254,7 @@ def main():
     a.add_argument('--personen', help='personen-auswahl.json übernehmen')
     a.add_argument('--bilder', help='Ordner mit bereich-N/ übernehmen')
     a.add_argument('--eintraege', help='Ordner mit bereich-N.json (lange Einträge) übernehmen')
+    a.add_argument('--en', help='Ordner mit den englischen Texten übernehmen (personen-en.json, eintraege/bereich-N.json)')
     o = a.parse_args()
     if o.personen:
         P = json.load(open(o.personen, encoding='utf-8'))
@@ -170,18 +264,27 @@ def main():
         bilder_uebernehmen(o.bilder)
     if o.eintraege:
         eintraege_uebernehmen(o.eintraege)
+    if o.en:
+        en_uebernehmen(o.en)
     ZD = zettel()
     P = personen(ZD['Z'])
     B = bilder()
     EV, lang = eintraege(P, ZD['Z'])
     ohne = [q['n'] for q in P if q['n'] not in B]
-    s = open(os.path.join(WURZEL, 'tools', 'world', 'vorlage.html'), encoding='utf-8').read()
-    s = (s.replace('__PERSONEN__', json.dumps(P, ensure_ascii=False))
-          .replace('__ZETTEL__', json.dumps(ZD, ensure_ascii=False, separators=(',', ':')))
-          .replace('__BILDER__', json.dumps(B, ensure_ascii=False))
-          .replace('__EINTRAEGE__', json.dumps(EV, separators=(',', ':'))))
-    open(os.path.join(WELT, 'index.html'), 'w', encoding='utf-8').write(s)
+    vorlage = open(os.path.join(WURZEL, 'tools', 'world', 'vorlage.html'), encoding='utf-8').read()
+    open(os.path.join(WELT, 'index.html'), 'w', encoding='utf-8').write(seite(vorlage, 'de', P, ZD, B, EV))
     print(f'{len(P)} Personen, {len(B)} Bilder, {lang} lange Einträge' + (f'; ohne Bild: {", ".join(ohne)}' if ohne else ''))
+
+    # Englische Fassung: world/en/index.html und world/en/eintraege/bereich-N.js
+    PE, namen, titel, fehlt = personen_en(P)
+    ZE = zettel_en(ZD)
+    os.makedirs(os.path.join(WELT, 'en'), exist_ok=True)
+    EVE, lang_en = eintraege(P, ZD['Z'], os.path.join(EN, 'eintraege'), os.path.join(WELT, 'en', 'eintraege'), namen)
+    ohne_titel = []
+    BE = bilder('en', namen, titel, ohne_titel)
+    open(os.path.join(WELT, 'en', 'index.html'), 'w', encoding='utf-8').write(seite(vorlage, 'en', PE, ZE, BE, EVE))
+    print(f'englisch: {len(PE) - len(fehlt)} von {len(PE)} Personen übersetzt, {len(BE) - len(ohne_titel)} Bildtitel, {lang_en} lange Einträge'
+          + (f'; es fehlen noch: {", ".join(fehlt[:6])}{" …" if len(fehlt) > 6 else ""}' if fehlt else ''))
 
 
 if __name__ == '__main__':
