@@ -2,7 +2,7 @@
 (function(){'use strict';
 var LX=window.LX={szenen:[],K:{},ROT:[143,179,154],ELF:[241,232,214],GOLD:[222,178,104]};
 LX.themen={dunkel:{g:'#070708',gr:[7,7,8],schrift:[241,232,214],rot:[241,232,214],gold:[222,178,104],s:1,sf:'0,0,0'},
-  hell:{g:'#f2ede3',gr:[242,237,227],schrift:[28,26,23],rot:[74,68,58],gold:[154,116,50],s:.45,sf:'70,52,28'}};
+  hell:{g:'#ffffff',gr:[255,255,255],schrift:[28,26,23],rot:[74,68,58],gold:[154,116,50],s:.45,sf:'70,52,28'}};
 LX.setze=function(n){LX.thema=LX.themen[n]?n:'dunkel';LX.T=LX.themen[LX.thema];LX.ROT=LX.T.rot;LX.ELF=LX.T.schrift;LX.GOLD=LX.T.gold;if(document.body)document.body.classList.toggle('hell',LX.thema==='hell');var w=document.getElementById('themawort');if(w)w.textContent=LX.thema==='hell'?'Dunkel':'Hell'};
 LX.setze('dunkel');
 LX.sch=function(a){return 'rgba('+LX.T.sf+','+(a*LX.T.s).toFixed(3)+')'};
@@ -17,9 +17,9 @@ LX.korn=function(){if(korn)return korn;korn=document.createElement('canvas');kor
 LX.grund=function(W,H,D){var o=document.createElement('canvas');o.width=W*D;o.height=H*D;var c=o.getContext('2d');
   c.fillStyle=LX.T.g;c.fillRect(0,0,W*D,H*D);var hell=LX.thema==='hell';
   var g=c.createRadialGradient(W*D*.2,H*D*.22,0,W*D*.2,H*D*.22,Math.max(W,H)*D*.95);
-  if(hell){g.addColorStop(0,'rgba(255,252,244,.5)');g.addColorStop(.55,'rgba(255,252,244,.1)');g.addColorStop(1,'rgba(120,100,70,.18)')}
+  if(hell){g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,0)')}/* hell: reines Weiss ohne Vignette und Korn (Christian 10.12.2026: «weiss als hintergrund der hellen version») */
   else{g.addColorStop(0,'rgba(58,46,36,.5)');g.addColorStop(.5,'rgba(30,24,20,.25)');g.addColorStop(1,'rgba(0,0,0,0)')}
-  c.fillStyle=g;c.fillRect(0,0,W*D,H*D);if(hell)c.globalCompositeOperation='multiply';c.fillStyle=c.createPattern(LX.korn(),'repeat');c.fillRect(0,0,W*D,H*D);return o};
+  if(hell)return o;c.fillStyle=g;c.fillRect(0,0,W*D,H*D);c.fillStyle=c.createPattern(LX.korn(),'repeat');c.fillRect(0,0,W*D,H*D);return o};
 // Feld für das Bild und kleines Etikett darunter
 LX.feld=function(K){var x0=K.seite,y0=K.oben,w=K.W-2*K.seite,h=K.H-K.oben-K.unten-30;return{x0:x0,y0:y0,w:w,h:h,cx:x0+w/2,cy:y0+h/2,m:Math.min(w,h)}};
 LX.etikett=function(K,txt,a){var c=K.ctx,F=LX.feld(K);c.save();c.fillStyle=LX.rgba(LX.ELF,.6*(a===undefined?1:a));c.font='500 11px "Barlow Condensed",sans-serif';c.textAlign='center';c.textBaseline='alphabetic';try{c.letterSpacing='3px'}catch(e){}c.fillText(txt.toUpperCase(),F.cx,F.y0+F.h+24);try{c.letterSpacing='0px'}catch(e){}c.restore()};
@@ -67,7 +67,7 @@ LX.glut=function(col){var hell=LX.thema==='hell',k='g'+col.join(',')+hell;if(lag
 LX.raum=function(K,F){var c=K.ctx;c.save();c.beginPath();c.rect(F.x0,F.y0,F.w,F.h);c.clip()};
 LX.raumEnde=function(K,F){K.ctx.restore();LX.saum(K,F.x0,F.y0,F.w,F.h)};
 // Lichtboden im hellen wie im dunklen Thema: weicher See aus Licht
-LX.see=function(c,x,y,R,fl,a){c.save();c.translate(x,y);c.scale(1,fl||.22);var hell=LX.thema==='hell',g=c.createRadialGradient(0,0,0,0,0,R),s=hell?'255,250,236,':'222,178,104,';g.addColorStop(0,'rgba('+s+((a||1)*(hell?.85:.14))+')');g.addColorStop(1,'rgba('+s+'0)');c.fillStyle=g;c.beginPath();c.arc(0,0,R,0,6.3);c.fill();c.restore()};
+LX.see=function(c,x,y,R,fl,a){c.save();c.translate(x,y);c.scale(1,fl||.22);var hell=LX.thema==='hell',g=c.createRadialGradient(0,0,0,0,0,R),s=hell?'255,255,255,':'222,178,104,';g.addColorStop(0,'rgba('+s+((a||1)*(hell?.85:.14))+')');g.addColorStop(1,'rgba('+s+'0)');c.fillStyle=g;c.beginPath();c.arc(0,0,R,0,6.3);c.fill();c.restore()};
 // Weicher Bodenschatten als Sprite (für viele kleine Körper)
 LX.schatten=function(){var k='s'+LX.thema;if(lager[k])return lager[k];var o=LX.lw(96,96),c=o.getContext('2d'),g=c.createRadialGradient(48,48,0,48,48,48),hell=LX.thema==='hell',s=hell?'70,52,28,':'0,0,0,';
   g.addColorStop(0,'rgba('+s+(hell?.5:.8)+')');g.addColorStop(.45,'rgba('+s+(hell?.26:.5)+')');g.addColorStop(1,'rgba('+s+'0)');c.fillStyle=g;c.fillRect(0,0,96,96);return lager[k]=o};

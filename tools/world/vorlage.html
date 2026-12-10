@@ -35,7 +35,7 @@
    COLOUR and TYPE: #070708, Elfenbein, Gold, ein Rot nur für den Faden, Blau für Glossen; Bodoni Moda, Barlow Condensed, Plex Mono.
    LAYOUT: Kopf mit drei Wegen, Bühne über den ganzen Schirm, Blatt unten als dunkle Lage mit Haarlinie. */
 :root{color-scheme:dark;--bg:#070708;--ink:#f1e8d6;--mut:#8f887c;--gold:#deb268;--rot:#d8261c;--blau:#9fb4ff;--linie:rgba(222,178,104,.22);--lage:rgba(9,9,10,.97);--bg0:rgba(7,7,8,0)}
-:root.hell{color-scheme:light;--bg:#f2ede3;--ink:#1c1a17;--mut:#776f62;--gold:#9a7432;--rot:#c21f16;--blau:#3b55b8;--linie:rgba(154,116,50,.3);--lage:rgba(246,242,234,.97);--bg0:rgba(242,237,227,0)}
+:root.hell{color-scheme:light;--bg:#ffffff;--ink:#1c1a17;--mut:#776f62;--gold:#9a7432;--rot:#c21f16;--blau:#3b55b8;--linie:rgba(154,116,50,.3);--lage:rgba(255,255,255,.97);--bg0:rgba(255,255,255,0)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{overflow-x:clip}
@@ -203,12 +203,12 @@ function ladeEintraege(b) {
 }
 const GLOSSE = ['', 'percevoir · communiquer', 'la forme · l’ordre', 'l’ornement', 'le temps', 'la double fente', 'l’œuvre · l’adresse', 'la matière · le corps', 'le retrait', 'le tiers'];
 const ROEMISCH = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
-// Zwei Fassungen: dunkel (Kino-Schwarz) und hell (Papier). Ohne Orange (Christian, 9.12.2026). Rot nur für den Faden.
+// Zwei Fassungen: dunkel (Kino-Schwarz) und hell (reines Weiss seit 10.12.2026, Christian: «ich möchte gerne weiss als hintergrund der hellen version»; vorher ein warmer Papierton, darum ohne Vignette). Ohne Orange (Christian, 9.12.2026). Rot nur für den Faden.
 const THEMA = {
   dunkel: { FARBE: ['', '#f1e8d6', '#deb268', '#8fb39a', '#9fb4ff', '#6fa3b8', '#b9b2a4', '#a58cc9', '#cf9aa0', '#b8b678'], GOLD: '#deb268', ROT: '#d8261c', ELF: '#f1e8d6', MUT: '#8f887c', GRUND: '#070708', BLAU: '#9fb4ff',
     KANTE: 'rgba(255,248,232,.7)', DREH: 'rgba(7,7,8,.7)', LICHT: '#ffe9c4', SCHILD: 'rgba(7,7,8,.9)', MISCH: 'lighter', VIG: ['rgba(70,52,30,.22)', 'rgba(20,15,10,.08)', 'rgba(0,0,0,.6)'], KORN: .05 },
-  hell: { FARBE: ['', '#4a443a', '#9a7432', '#4f7d63', '#3b55b8', '#2f6f86', '#6f685c', '#6b4fa0', '#a35a66', '#6c6a2c'], GOLD: '#9a7432', ROT: '#c21f16', ELF: '#1c1a17', MUT: '#776f62', GRUND: '#f2ede3', BLAU: '#3b55b8',
-    KANTE: 'rgba(255,255,255,.75)', DREH: 'rgba(242,237,227,.85)', LICHT: '#ffffff', SCHILD: 'rgba(246,242,234,.95)', MISCH: 'multiply', VIG: ['rgba(255,252,244,.5)', 'rgba(250,245,235,.1)', 'rgba(120,100,70,.18)'], KORN: .07 }
+  hell: { FARBE: ['', '#4a443a', '#9a7432', '#4f7d63', '#3b55b8', '#2f6f86', '#6f685c', '#6b4fa0', '#a35a66', '#6c6a2c'], GOLD: '#9a7432', ROT: '#c21f16', ELF: '#1c1a17', MUT: '#776f62', GRUND: '#ffffff', BLAU: '#3b55b8',
+    KANTE: 'rgba(255,255,255,.75)', DREH: 'rgba(255,255,255,.85)', LICHT: '#ffffff', SCHILD: 'rgba(255,255,255,.95)', MISCH: 'multiply', VIG: ['rgba(255,255,255,0)', 'rgba(255,255,255,0)', 'rgba(255,255,255,0)'], KORN: .07 }
 };
 let FARBE, GOLD, ROT, ELF, MUT, GRUND, BLAU, T;
 function setzeThema(hell, frueh) {
