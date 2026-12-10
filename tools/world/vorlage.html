@@ -165,7 +165,7 @@ html,.blatt{scrollbar-width:thin;scrollbar-color:var(--linie) transparent}
 .blatt{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 16px),transparent)}
 ::-webkit-scrollbar{width:4px;height:4px;background:transparent}::-webkit-scrollbar-thumb{background:var(--linie);border-radius:2px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
 </style>
-<script>try{if(localStorage.getItem('ow-modus')==='hell')document.documentElement.classList.add('hell')}catch(e){}</script>
+<script>try{if(localStorage.getItem('ow-farbe')!=='dunkel')document.documentElement.classList.add('hell')}catch(e){document.documentElement.classList.add('hell')}</script>
 <!-- Besuchsstatistik ohne Cookies: https://ornament-cloud.goatcounter.com (zählt nur Seitenaufrufe, kein Material) -->
 <script data-goatcounter="https://ornament-cloud.goatcounter.com/count" async src="/vendor/goatcounter/count.js"></script>
 </head>
@@ -217,10 +217,11 @@ function setzeThema(hell, frueh) {
   const k = document.getElementById('thema'); if (k) k.textContent = hell ? '⟦dunkel¦dark⟧' : '⟦hell¦light⟧';
   if (!frueh && W) licht();
 }
-let hellWahl = null; try { hellWahl = localStorage.getItem('ow-modus'); } catch (e) {}
+let hellWahl = null; try { hellWahl = localStorage.getItem('ow-farbe'); } catch (e) {}
 const dt0 = document.documentElement.dataset.theme;
-// Speicher 'ow-modus' (neu seit 9.12.2026, damit alte Wahl «hell» nicht hängen bleibt)
-setzeThema(hellWahl === 'hell', true); // Voreinstellung dunkel (Christian 9.12.2026)
+// Voreinstellung hell (Christian 10.12.2026: «bitte wieder hell als default auf der world seite»; vom 9. bis 10.12. war es dunkel). Neuer Speicher
+// 'ow-farbe' (vorher 'ow-modus', davor 'ow-thema'), damit eine alte Wahl «dunkel» nicht hängen bleibt; die Bilderseiten lesen denselben Schlüssel.
+setzeThema(hellWahl !== 'dunkel', true);
 const SERIF = '"Hanken Grotesk",system-ui,sans-serif', SANS = '"Barlow Condensed",system-ui,sans-serif', MONO = '"IBM Plex Mono",monospace';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv = document.getElementById('c'), g = cv.getContext('2d');
@@ -529,7 +530,7 @@ function stelleBuehne(q) {
 // Läuft, solange die Bühne offen ist: übernimmt das Thema der Bilderseite und lässt den Eintrag dem Bild folgen
 function folge() {
   if (buehne.hidden) return;
-  try { const hell = localStorage.getItem('ow-modus') === 'hell'; if (hell !== document.documentElement.classList.contains('hell')) setzeThema(hell); } catch (e) {}
+  try { const hell = localStorage.getItem('ow-farbe') !== 'dunkel'; if (hell !== document.documentElement.classList.contains('hell')) setzeThema(hell); } catch (e) {}
   // am Handy ersetzt die Zeile der Navigation die der Bilderseite (Klasse ow-b blendet deren Zeile aus)
   try { rahmen.contentDocument.documentElement.classList.toggle('ow-b', innerWidth < 900); } catch (e) {}
   const p = buehnePerson(); if (!p) return;
@@ -561,7 +562,7 @@ function schliesseBild(zumEintrag) {
   const p = buehnePerson(); buehne.hidden = true; rahmen.src = 'about:blank';
   document.body.classList.remove('bo'); clearInterval(folgeUhr); erwartet = null; blatt.classList.remove('ueber');
   // Thema der Bilderseite übernehmen, falls dort umgeschaltet wurde
-  try { const t = localStorage.getItem('ow-modus'); if (t) setzeThema(t === 'hell'); } catch (e) {}
+  try { const t = localStorage.getItem('ow-farbe'); if (t) setzeThema(t === 'hell'); } catch (e) {}
   if (zumEintrag === true) blatt.classList.add('weit');
   // Wer im Bild weitergewischt hat, landet beim Eintrag der Person, die zuletzt zu sehen war
   if (p && p.i !== +blatt.dataset.p) waehle(p); else if (blatt.dataset.p) zeigePerson(P[+blatt.dataset.p]);
@@ -904,7 +905,7 @@ function bild(jetzt) {
   saum();
   kornDarueber();
 }
-document.getElementById('thema').addEventListener('click', () => { const h = !document.documentElement.classList.contains('hell'); setzeThema(h); try { localStorage.setItem('ow-modus', h ? 'hell' : 'dunkel'); } catch (e) {} if (blatt.dataset.p) zeigePerson(P[+blatt.dataset.p]); });
+document.getElementById('thema').addEventListener('click', () => { const h = !document.documentElement.classList.contains('hell'); setzeThema(h); try { localStorage.setItem('ow-farbe', h ? 'hell' : 'dunkel'); } catch (e) {} if (blatt.dataset.p) zeigePerson(P[+blatt.dataset.p]); });
 // Sprachwahl (DE/EN) führt zur selben Stelle: gleicher Weg, gleiche Person oder gleicher Bereich. Die Stelle reist im Sitzungsspeicher mit.
 const andere = document.querySelector('#sprache a');
 if (andere) andere.addEventListener('click', () => {
