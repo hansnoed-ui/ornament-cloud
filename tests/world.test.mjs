@@ -260,3 +260,26 @@ test("ornament.world: die helle Fassung hat einen weissen Grund, Navigation und 
     assert.ok(!/f2ede3|242,\s*237,\s*227/.test(bild + basis), `Bereich ${b}: kein Papierton mehr`);
   }
 });
+
+test("ornament.world: jede Person hat eine Teilen-Seite mit eigener Vorschaukarte, deutsch und englisch", () => {
+  // Christian 10.12.2026, Wahl «Eigene Adresse und Karte je Person»: world/p/<kurz>/ und world/en/p/<kurz>/, Karte world/karten/<kurz>.jpg
+  const BILDER = JSON.parse(seite.match(/^const BILDER = (.*?);\s*(\/\/.*)?$/m)[1]);
+  const kurz = Object.values(BILDER).map(b => b.pfad.split("#")[1]);
+  assert.equal(new Set(kurz).size, kurz.length, "jede Kennung nur einmal");
+  assert.equal(kurz.length, 162);
+  for (const k of kurz) {
+    assert.ok(existsSync(new URL(`world/karten/${k}.jpg`, root)), `Karte für ${k} fehlt (tools/world/karten.mjs)`);
+    for (const [ordner, adresse] of [["world/p", "https://ornament.cloud/world/"], ["world/en/p", "https://ornament.cloud/world/en/"]]) {
+      const t = lies(`${ordner}/${k}/index.html`);
+      assert.ok(t.includes('<meta name="robots" content="noindex">'), `${ordner}/${k}: noindex`);
+      assert.ok(t.includes(`<meta property="og:url" content="${adresse}p/${k}/">`), `${ordner}/${k}: eigene Adresse`);
+      assert.ok(t.includes(`<meta property="og:image" content="https://ornament.cloud/world/karten/${k}.jpg">`), `${ordner}/${k}: eigene Karte`);
+      assert.ok(t.includes(`location.replace("../../?p=${k}#faecher")`) && t.includes(`href="../../?p=${k}#faecher"`), `${ordner}/${k}: führt in die Navigation`);
+    }
+  }
+  assert.equal(readdirSync(new URL("world/p/", root)).length, 162, "keine alten Teilen-Seiten");
+  for (const html of [seite, lies("world/en/index.html")]) {
+    assert.ok(html.includes("new URLSearchParams(location.search).get('p')") && html.includes("zeigeBild(geteilt.n, true)"), "Ankunft über ?p öffnet das Bild der Person");
+    assert.ok(html.includes('class="teilen"') && html.includes("navigator.share") && html.includes("navigator.clipboard.writeText(url)"), "Knopf «Teilen» im Eintrag");
+  }
+});

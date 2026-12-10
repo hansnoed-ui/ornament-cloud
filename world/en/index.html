@@ -158,6 +158,13 @@ body.bo .blatt .bild,body.bo .blatt .zu{display:none}
 .blatt.ueber[data-p],body.rap .blatt.ueber.weit[data-p]{z-index:6}
 .blatt .zu.zb{width:auto;height:44px;padding:0 12px;font:500 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--ink)}
 .blatt .zu.zb b{font:300 17px/1 "IBM Plex Mono",monospace;color:var(--gold);margin-left:8px}
+/* Teilen (10.12.2026): neben × bzw. «Bild ↓»; ohne Teilen-Menü wird der Link kopiert, sonst steht er darunter zum Markieren */
+.leiste .knoepfe{display:flex;align-items:center;flex:none}
+.blatt .teilen{height:44px;margin:-12px 0 -14px;padding:0 10px;background:none;border:0;cursor:pointer;font:500 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--mut);white-space:nowrap}
+.blatt .teilen b{font:300 15px/1 "IBM Plex Mono",monospace;color:var(--gold);margin-left:6px}
+.blatt .teilen:focus-visible{outline:1px solid var(--gold);outline-offset:-6px}
+.blatt.weit[data-p] .leiste .teilen{margin:-6px 0;color:var(--ink)}
+.teillink{margin:4px 0 8px!important;font:400 14px "IBM Plex Mono",monospace!important;color:var(--ink);word-break:break-all;user-select:all;-webkit-user-select:all}
 .klein{font:400 14px "Barlow Condensed",sans-serif!important;letter-spacing:.04em;color:var(--mut)}
 .etikett{margin:0 0 6px!important;font:500 12px "Barlow Condensed",sans-serif!important;text-transform:uppercase;letter-spacing:.18em;color:var(--mut)}
 /* Rollbalken: feine Goldlinie ohne Spur, passend zu hell und dunkel */
@@ -233,6 +240,11 @@ const S = { weg: 'faecher', sel: -1, ber: 0, t: 0 };
 let gelesen = new Set(); try { gelesen = new Set(JSON.parse(localStorage.getItem('lexikon-gelesen') || '[]')); } catch (e) {}
 // Kennung einer Person: der deutsche Name (in der englischen Fassung trägt ihn d, wenn der Name dort anders geschrieben wird)
 const kennung = p => p.d || p.n;
+// Teilen (Christian 10.12.2026, Wahl «Eigene Adresse und Karte je Person»): jede Person hat eine kleine Seite p/<kurz>/ mit eigener
+// Vorschaukarte (world/karten/<kurz>.jpg); sie führt mit ?p=<kurz> hierher, und die Seite öffnet gleich das Bild dieser Person.
+// <kurz> ist die Kennung der Szene in der Bilderseite, in beiden Sprachen gleich.
+const kurz = p => { const b = BILDER[p.n]; return b ? b.pfad.split('#')[1] : ''; };
+let geteilt = null;
 // Der Zufallsanfang (start, erster Aufruf) zählt nicht zur Lesespur: Die Leserin hat die Person nicht gewählt. Sie kommt dazu, sobald sie
 // den Eintrag aufklappt oder das Bild öffnet.
 let zufallsStart = null;
@@ -325,8 +337,9 @@ function restHtml(p, e) {
 }
 function zeigePerson(p, richtung) {
   merke(p);
+  if (geteilt && p !== geteilt) { geteilt = null; try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
   const auf = blatt.classList.contains('weit');
-  blatt.innerHTML = `<div class="leiste"><p class="kopfzeile">${ROEMISCH[p.b]} · ${esc(B[p.b - 1])}${p.j ? ` · <span>${esc(p.j)}</span>` : ''}</p>${blatt.classList.contains('ueber') ? '<button class="zu zb" type="button">Image<b aria-hidden="true">↓</b></button>' : '<button class="zu" type="button" aria-label="Close">×</button>'}</div>
+  blatt.innerHTML = `<div class="leiste"><p class="kopfzeile">${ROEMISCH[p.b]} · ${esc(B[p.b - 1])}${p.j ? ` · <span>${esc(p.j)}</span>` : ''}</p><span class="knoepfe">${kurz(p) ? '<button class="teilen" type="button">Share<b aria-hidden="true">↗</b></button>' : ''}${blatt.classList.contains('ueber') ? '<button class="zu zb" type="button">Image<b aria-hidden="true">↓</b></button>' : '<button class="zu" type="button" aria-label="Close">×</button>'}</span></div>
   <h2>${esc(p.n)}</h2>${p.r ? `<p class="meta">${esc(p.r)}</p>` : ''}
   ${BILDER[p.n] ? `<button type="button" class="bild" data-bild="${esc(p.n)}" style="--bf:${bildFarbe(p.b)}"><span>Central procedure</span>${esc(BILDER[p.n].titel)}<b aria-hidden="true">→</b></button>` : ''}
   <button type="button" class="weiter" aria-expanded="${auf}">${auf ? 'Less' : 'Read entry'}</button>
@@ -338,6 +351,18 @@ function zeigePerson(p, richtung) {
     const r = blatt.querySelector('.rest');
     if (EINTRAG[p.n] && r && +blatt.dataset.p === p.i && blatt.scrollTop < 40) r.innerHTML = restHtml(p, EINTRAG[p.n]);
   });
+}
+// Teilen: am Handy das Teilen-Menü des Systems (WhatsApp, Facebook, Mail …), sonst den Link kopieren; geht auch das nicht, steht er zum Markieren da
+async function teile(p, knopf) {
+  const url = new URL('p/' + kurz(p) + '/', location.href).href, titel = BILDER[p.n] ? BILDER[p.n].titel : '';
+  if (navigator.share) {
+    try { await navigator.share({ title: p.n + ' · ornament.world', text: titel ? p.n + ': ' + titel : p.n, url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  let kopiert = false; try { await navigator.clipboard.writeText(url); kopiert = true; } catch (e) {}
+  if (kopiert) { const alt = knopf.innerHTML; knopf.textContent = 'Link copied'; setTimeout(() => { if (knopf.isConnected) knopf.innerHTML = alt; }, 2400); return; }
+  const l = blatt.querySelector('.leiste'); if (!l || blatt.querySelector('.teillink')) return;
+  l.insertAdjacentHTML('afterend', `<p class="teillink">${esc(url)}</p>`);
 }
 function einfahren(richtung) {
   if (!richtung || still || !blatt.animate) return;
@@ -402,6 +427,7 @@ function zeigeStart() {
 blatt.addEventListener('click', e => {
   wahlZeit = S.t;
   const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('teilen')) { if (blatt.dataset.p) teile(P[+blatt.dataset.p], b); return; }
   // Eintrag über der Bühne: «Bild» und der Knopf zum Verfahren lassen den Text sinken, das Bild steht noch da
   if (blatt.classList.contains('ueber') && (b.classList.contains('zu') || b.dataset.bild)) { zurueckZumBild(); return; }
   if ((b.dataset.bild || b.classList.contains('weiter')) && blatt.dataset.p && zufallsStart === P[+blatt.dataset.p]) { zufallsStart = null; merke(P[+blatt.dataset.p]); }
@@ -495,13 +521,13 @@ const bZahl = document.getElementById('bn');
 const bildKnopf = id => { try { rahmen.contentDocument.getElementById(id).click(); } catch (e) {} };
 document.getElementById('bz').addEventListener('click', () => bildKnopf('zurueck'));
 document.getElementById('bw').addEventListener('click', () => bildKnopf('weiter'));
-function zeigeBild(name) {
+function zeigeBild(name, ohneFokus) {
   const b = BILDER[name]; if (!b) return;
   rahmen.src = b.pfad; buehne.hidden = false; document.body.classList.add('bo'); bZahl.textContent = '';
   bp = P.find(p => p.n === name) || null; erwartet = bp && { p: bp, bis: performance.now() + 4000 };
   clearInterval(folgeUhr); folgeUhr = setInterval(folge, 160);
   if (!still && buehne.animate) buehne.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
-  document.getElementById('weg').focus();
+  if (!ohneFokus) document.getElementById('weg').focus(); // beim Ankommen über einen geteilten Link kein Fokusrahmen um ×
 }
 // Die Bilderseite blättert selbst (Wischen) und führt die Szene im Anker: so weiss die Navigation, wer gerade auf der Bühne steht.
 const BILD_ZU = {}; for (const [n, b] of Object.entries(BILDER)) { const m = b.pfad.match(/(bilder\/[^/]+)\/.*#(.+)$/); if (m) BILD_ZU[m[1] + '#' + m[2]] = n; }
@@ -914,10 +940,14 @@ if (andere) andere.addEventListener('click', () => {
 });
 let stelle = null; try { stelle = JSON.parse(sessionStorage.getItem('ow-stelle') || 'null'); sessionStorage.removeItem('ow-stelle'); } catch (e) {}
 if (stelle && stelle.n) { const q = P.find(p => kennung(p) === stelle.n); if (q) { S.sel = q.i; if (stelle.weit) blatt.classList.add('weit'); } }
+// geteilter Link (p/<kurz>/ führt mit ?p=<kurz> hierher): diese Person statt Zufallsanfang, ihr Bild gleich offen
+try { const k = new URLSearchParams(location.search).get('p'); if (k && !stelle) geteilt = P.find(q => kurz(q) === k) || null; } catch (e) {}
+if (geteilt) { S.sel = geteilt.i; S.ber = geteilt.b; }
 groesse();
 const ersterWeg = location.hash.slice(1) || 'faecher';
-if (!stelle && (['faecher', 'rosette'].includes(ersterWeg) || !HINWEIS[ersterWeg])) zufallsAnfang();
+if (!stelle && !geteilt && (['faecher', 'rosette'].includes(ersterWeg) || !HINWEIS[ersterWeg])) zufallsAnfang();
 weg(ersterWeg, true);
+if (geteilt) zeigeBild(geteilt.n, true);
 if (stelle && stelle.ber && S.weg === 'faecher' && S.sel < 0) { S.ber = stelle.ber; zeigeBereich(stelle.ber); }
 requestAnimationFrame(bild);
 }

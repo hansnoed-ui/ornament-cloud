@@ -29,8 +29,13 @@ eintraege/bereich-N.json (gleiche Felder wie deutsch, die Namen bleiben die deut
                                                     (personen-en.json, eintraege/bereich-N.json)
 
 Bereichsnamen und Zettel-Titel kommen aus alpha/theorie/en/daten.js. Die Bilderseiten schalten mit &l=en um.
+
+Teilen (seit 10.12.2026, Christian: «Eigene Adresse und Karte je Person»): Jede Person hat eine kleine Seite
+world/p/<kurz>/ (englisch world/en/p/<kurz>/) mit eigener Vorschaukarte world/karten/<kurz>.jpg; <kurz> ist die Kennung
+der Szene in der Bilderseite. Die Seite trägt nur den Kopf für Facebook, WhatsApp und Co. und führt mit ?p=<kurz> in die
+Navigation, die dann das Bild dieser Person öffnet. Die Karten rechnet tools/world/karten.mjs (Playwright), nicht dieses Skript.
 """
-import argparse, glob, hashlib, json, os, re, shutil, sys
+import argparse, glob, hashlib, html, json, os, re, shutil, sys
 
 WURZEL = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WELT = os.path.join(WURZEL, 'world')
@@ -188,6 +193,69 @@ def en_uebernehmen(quelle):
         open(nach, 'a').write('\n')
 
 
+def teilseiten(P, B, sprache):
+    """Je Person eine kleine Seite p/<kurz>/ mit eigenem Kopf für die Vorschau (og, twitter), die in die Navigation führt."""
+    ziel = os.path.join(WELT, 'p') if sprache == 'de' else os.path.join(WELT, 'en', 'p')
+    shutil.rmtree(ziel, ignore_errors=True)
+    adresse = 'https://ornament.cloud/world/' + ('' if sprache == 'de' else 'en/')
+    de = sprache == 'de'
+    gesehen, ohne_karte = {}, []
+    for q in P:
+        b = B.get(q['n'])
+        if not b:
+            continue
+        k = b['pfad'].split('#')[1]
+        if k in gesehen:
+            sys.exit(f'Teilen: Kennung «{k}» doppelt ({gesehen[k]}, {q["n"]})')
+        gesehen[k] = q['n']
+        karte = os.path.join(WELT, 'karten', k + '.jpg')
+        bild = f'https://ornament.cloud/world/karten/{k}.jpg' if os.path.exists(karte) else adresse + 'og-world.jpg'
+        if not os.path.exists(karte):
+            ohne_karte.append(k)
+        e = lambda x: html.escape(str(x), quote=True)
+        titel = f"{q['n']}: {b['titel']}"
+        satz = q['s'] or b['titel']
+        alt = (f"Vorschau: {b['titel']}, ein bewegtes Bild zum zentralen Verfahren von {q['n']}" if de
+               else f"Preview: {b['titel']}, a moving image of the central procedure of {q['n']}")
+        weiter = f'../../?p={k}#faecher'
+        seite = f'''<!DOCTYPE html>
+<html lang="{'de-CH' if de else 'en-GB'}">
+<head>
+<meta charset="utf-8">
+<!-- Erzeugt von tools/world/bau.py: Teilen-Seite für {e(q['n'])}. Nur der Kopf für die Vorschau; führt in die Navigation. -->
+<title>{e(titel)} · ornament.world</title>
+<meta name="description" content="{e(satz)}">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ornament.world">
+<meta property="og:locale" content="{'de_CH' if de else 'en_GB'}">
+<meta property="og:url" content="{adresse}p/{k}/">
+<meta property="og:title" content="{e(titel)}">
+<meta property="og:description" content="{e(satz)}">
+<meta property="og:image" content="{bild}">
+<meta property="og:image:secure_url" content="{bild}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(titel)}">
+<meta name="twitter:description" content="{e(satz)}">
+<meta name="twitter:image" content="{bild}">
+<style>html{{color-scheme:light dark}}body{{margin:0;padding:24px;font:17px/1.5 system-ui,sans-serif}}a{{color:inherit}}</style>
+<script>location.replace({json.dumps(weiter)})</script>
+</head>
+<body>
+<p><a href="{weiter}">ornament.world · {e(titel)}</a></p>
+</body>
+</html>
+'''
+        os.makedirs(os.path.join(ziel, k), exist_ok=True)
+        open(os.path.join(ziel, k, 'index.html'), 'w', encoding='utf-8').write(seite)
+    return len(gesehen), ohne_karte
+
+
 def seite(vorlage, sprache, P, ZD, B, EV):
     """Die Vorlage für eine Sprache füllen: ⟦deutsch¦english⟧ auflösen, Daten einsetzen."""
     s = MARKE.sub(lambda m: m.group(1 if sprache == 'de' else 2), vorlage)
@@ -274,6 +342,8 @@ def main():
     vorlage = open(os.path.join(WURZEL, 'tools', 'world', 'vorlage.html'), encoding='utf-8').read()
     open(os.path.join(WELT, 'index.html'), 'w', encoding='utf-8').write(seite(vorlage, 'de', P, ZD, B, EV))
     print(f'{len(P)} Personen, {len(B)} Bilder, {lang} lange Einträge' + (f'; ohne Bild: {", ".join(ohne)}' if ohne else ''))
+    zahl, ohne_karte = teilseiten(P, B, 'de')
+    print(f'Teilen: {zahl} Seiten unter world/p/' + (f'; noch ohne Karte (tools/world/karten.mjs): {len(ohne_karte)}' if ohne_karte else ''))
 
     # Englische Fassung: world/en/index.html und world/en/eintraege/bereich-N.js
     PE, namen, titel, fehlt = personen_en(P)
@@ -283,6 +353,7 @@ def main():
     ohne_titel = []
     BE = bilder('en', namen, titel, ohne_titel)
     open(os.path.join(WELT, 'en', 'index.html'), 'w', encoding='utf-8').write(seite(vorlage, 'en', PE, ZE, BE, EVE))
+    teilseiten(PE, BE, 'en')
     print(f'englisch: {len(PE) - len(fehlt)} von {len(PE)} Personen übersetzt, {len(BE) - len(ohne_titel)} Bildtitel, {lang_en} lange Einträge'
           + (f'; es fehlen noch: {", ".join(fehlt[:6])}{" …" if len(fehlt) > 6 else ""}' if fehlt else ''))
 
