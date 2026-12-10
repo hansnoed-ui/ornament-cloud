@@ -4,7 +4,7 @@
 // Die Dateiliste und die Version setzt tools/build-orma.ts zwischen die Marken.
 
 // <!-- ORMA:START -->
-const VERSION = "c52a7651162a";
+const VERSION = "dd8b2a1a16b3";
 const PRECACHE = [
   "./",
   "app/",
@@ -13,18 +13,18 @@ const PRECACHE = [
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
   "icons/icon.svg",
-  "js/app.js?v=c52a7651162a",
-  "js/card.js?v=c52a7651162a",
-  "js/data.js?v=c52a7651162a",
-  "js/draw.js?v=c52a7651162a",
-  "js/intro.js?v=c52a7651162a",
-  "js/sprache.js?v=c52a7651162a",
-  "js/store.js?v=c52a7651162a",
-  "js/symbols.js?v=c52a7651162a",
-  "js/wheel.js?v=c52a7651162a",
+  "js/app.js?v=dd8b2a1a16b3",
+  "js/card.js?v=dd8b2a1a16b3",
+  "js/data.js?v=dd8b2a1a16b3",
+  "js/draw.js?v=dd8b2a1a16b3",
+  "js/intro.js?v=dd8b2a1a16b3",
+  "js/sprache.js?v=dd8b2a1a16b3",
+  "js/store.js?v=dd8b2a1a16b3",
+  "js/symbols.js?v=dd8b2a1a16b3",
+  "js/wheel.js?v=dd8b2a1a16b3",
   "manifest.webmanifest",
   "og-orma.png",
-  "orma.css?v=c52a7651162a",
+  "orma.css?v=dd8b2a1a16b3",
   "schrift/instrument-sans-normal-latin-ext.woff2",
   "schrift/instrument-sans-normal-latin.woff2",
   "schrift/newsreader-italic-latin.woff2",
