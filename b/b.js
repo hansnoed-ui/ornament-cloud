@@ -159,6 +159,29 @@ if (rahmen) {
   const esc = (e) => { if (e.key === "Escape" && zurueck) location.href = zurueck.href; };
   addEventListener("keydown", esc);
   rahmen.addEventListener("load", () => { try { rahmen.contentWindow.addEventListener("keydown", esc); } catch {} });   // auch wenn die App den Fokus hat (gleiche Herkunft)
+  // Die Leiste trägt die Farben der App, nicht Flieder oder Nachtblau der Website (10. Dezember 2026, Christians Bildschirmfoto von ORMA: Flieder über
+  // weisser App). Die Apps haben ihr eigenes Aussehen (schwarz, oder hell/dunkel nach dem Gerät); gelesen wird, was die App gerade zeigt.
+  const farbe = (s) => { const m = s && s.match(/[\d.]+/g); return m && (m.length < 4 || +m[3] > 0) ? m.slice(0, 3).map(Number) : null; };
+  const appFarben = () => {
+    try {
+      const d = rahmen.contentDocument; if (!d || !d.body || d.URL === "about:blank") return false;
+      const w = rahmen.contentWindow, b = w.getComputedStyle(d.body), h = w.getComputedStyle(d.documentElement);
+      const grund = farbe(b.backgroundColor) || farbe(h.backgroundColor) || [255, 255, 255];
+      const schrift = farbe(b.color) || [0, 0, 0];
+      const mische = (k) => `rgb(${grund.map((g, i) => Math.round(g + (schrift[i] - g) * k)).join(", ")})`;
+      const dunkel = grund.reduce((a, g) => a + g, 0) < 384;
+      const s = document.body.style;
+      s.setProperty("--papier", `rgb(${grund.join(", ")})`); s.setProperty("--tinte", `rgb(${schrift.join(", ")})`);
+      s.setProperty("--linie", mische(0.18)); s.setProperty("--flaeche", mische(0.08)); s.setProperty("--grau", mische(0.6));
+      s.setProperty("--faden", dunkel ? "#8fb0ff" : "#1d3fd6");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", `rgb(${grund.join(", ")})`);
+      w.matchMedia?.("(prefers-color-scheme: dark)").addEventListener?.("change", () => setTimeout(appFarben, 50), { once: true });
+      return true;
+    } catch { return false; }   // fremde Herkunft: die Leiste bleibt in den Farben der Website
+  };
+  let versuche = 0;
+  const warten = setInterval(() => { if ((rahmen.contentDocument?.readyState !== "loading" && appFarben()) || ++versuche > 100) clearInterval(warten); }, 50);
+  rahmen.addEventListener("load", () => setTimeout(appFarben, 50));   // nach dem Laden noch einmal: manche Apps setzen ihre Farben erst mit dem Skript
 }
 
 /* ---------- Die Titel der Apps: Buchstaben aus «ornament» (20. Oktober 2026, Wunsch: «bei diesen Titeln … sollen sich diese Wörter bzw. Buchstaben

@@ -50,7 +50,7 @@ const HAUPT = ["angebot/", "theorie/", "apps/", ...(WERKE_SICHTBAR ? ["werke/"] 
 // Fäden, Dialog und Sitemap. Wer die Adresse kennt, erreicht sie; ein Passwortschutz wäre ein eigener Schritt auf dem Webspace.
 // Wieder öffentlich: RASTER_OEFFENTLICH = true.
 const RASTER_OEFFENTLICH = false;
-const V = 81;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
+const V = 83;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
 const BASIS = "https://ornament.cloud";
 // Dateipfad im Repo → Adresse der Seite (seit 16. November 2026 liegt der Neubau an der Wurzel, die Dateien bleiben unter b/): «b/zettel/» → «zettel/»
 const zuAdresse = (pfad) => String(pfad).replace(/^b\//, "");
@@ -107,8 +107,10 @@ const signetPfad = (() => {
 })();
 // der Punkt läuft die Schlaufe entlang (SMIL; startet nur ohne «weniger Bewegung», b.js ruft beginElement): die Bahn relativ zum Punkt
 const SIGNET_BAHN = signetPfad.d.replace(/([ML])([\d.]+) ([\d.]+)/g, (m, b, x, y) => `${b}${(+x - signetPfad.punkt[0]).toFixed(2)} ${(+y - signetPfad.punkt[1]).toFixed(2)}`);
-// Schalter hell/dunkel im Kopf (8. Dezember 2026): ein Kreis, halb gefüllt; src/b/thema.js schaltet und merkt sich die Wahl
-const THEMA_KNOPF = (T) => `<button class="thema" type="button" aria-pressed="false" aria-label="${T.thema}" title="${T.thema}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.3"/><path d="M8 1.7a6.3 6.3 0 0 1 0 12.6z"/></svg></button>`;
+// Schalter hell/dunkel im Kopf (8. Dezember 2026): ein Kreis, halb gefüllt; src/b/thema.js schaltet und merkt sich die Wahl.
+// Seit 10. Dezember 2026 ist hell der Standard (Christian: «bitte die helle version der website als default»): die Seiten kommen mit
+// data-theme="light", hellem theme-color und den dunklen Bildquellen auf media="not all"; thema.js nimmt das nur bei gespeichertem «dunkel» zurück.
+const THEMA_KNOPF = (T) => `<button class="thema" type="button" aria-pressed="true" aria-label="${T.thema}" title="${T.thema}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.3"/><path d="M8 1.7a6.3 6.3 0 0 1 0 12.6z"/></svg></button>`;
 const SIGNET = `<svg viewBox="0 0 34 24" aria-hidden="true" focusable="false"><path class="schlaufe" d="${signetPfad.d}"/><circle class="punkt" cx="${signetPfad.punkt[0]}" cy="${signetPfad.punkt[1]}" r="2.2"><animateMotion class="lauf" begin="indefinite" dur="16s" repeatCount="indefinite" path="${SIGNET_BAHN}"/></circle></svg>`;
 const ICON = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 24"><path d="${signetPfad.d}" fill="none" stroke="#000" stroke-width="1.8"/><circle cx="${signetPfad.punkt[0]}" cy="${signetPfad.punkt[1]}" r="2.6" fill="#1d3fd6"/></svg>`)}`;
 
@@ -126,12 +128,12 @@ const TRENNUNG = { Beobachter: "Beob&shy;achter", Verspätung: "Ver&shy;spätung
 const weich = (titel) => esc(titel).replace(/\S+$/, (w) => `<span class="w${w.length >= 14 ? " sehr-lang" : w.length >= 11 ? " lang" : ""}">${TRENNUNG[w] || w}</span>`);
 
 /** Das Signet in Bewegung (tools/b-app-bilder.mjs schreibt das Ruhebild; b/tafeln-leben.js lässt es leben) */
-const SIGNET_TAFEL = `<figure class="tafel-lebt signet-tafel" data-tafel="signet"><picture><source srcset="/b/bilder/signet/signet-dunkel.svg"><img src="/b/bilder/signet/signet.svg" alt="Das Signet von ornament.cloud, gezeichnet: die Re-entry-Schlaufe mit dem Punkt, der sie abläuft" width="1200" height="1200"></picture></figure>`;
+const SIGNET_TAFEL = `<figure class="tafel-lebt signet-tafel" data-tafel="signet"><picture><source srcset="/b/bilder/signet/signet-dunkel.svg" media="not all"><img src="/b/bilder/signet/signet.svg" alt="Das Signet von ornament.cloud, gezeichnet: die Re-entry-Schlaufe mit dem Punkt, der sie abläuft" width="1200" height="1200"></picture></figure>`;
 /** Das Bild einer App: die gezeichnete Tafel (tools/b-app-bilder.mjs), hell oder dunkel nach dem Modus des Geräts */
 /** Bild-Apps, deren Kachel einen Ausschnitt aus dem Beispielfilm zeigt (b/bilder/apps/filme/<slug>.mp4 und .jpg) */
 const KACHEL_FILME = new Set(["the-fictory", "phorma-i", "phorma-ii", "phorma-iii"]);
 function appBild(a, extra = "") {
-  return `<picture><source srcset="/${attr(a.bildDunkel)}"><img src="/${attr(a.bild)}" alt="${attr(a.bildAlt)}" width="1200" height="1200"${extra}></picture>`;
+  return `<picture><source srcset="/${attr(a.bildDunkel)}" media="not all"><img src="/${attr(a.bild)}" alt="${attr(a.bildAlt)}" width="1200" height="1200"${extra}></picture>`;
 }
 
 const sitemapSeiten = [];   // b/… und b/en/… für die Sitemap
@@ -263,7 +265,7 @@ function bau(sprache) {
     const og = bild || `${BASIS}${k}`;
     const ld = [{ "@context": "https://schema.org", "@type": "WebSite", name: "ornament.cloud", url: `${BASIS}${B}`, inLanguage: T.inLanguage, author: { "@type": "Person", name: SEITE.person.name } }, ...jsonld];
     return `<!DOCTYPE html>
-<html lang="${T.lang}">
+<html lang="${T.lang}" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -272,7 +274,7 @@ function bau(sprache) {
   ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${attr(url)}">`}${kopfMehr ? `\n  ${kopfMehr}` : ""}
   ${noindex || nurDe ? "" : `<link rel="alternate" hreflang="de" href="${BASIS}/${pfad}">\n  <link rel="alternate" hreflang="en" href="${BASIS}/en/${pfad}">\n${hatZh(pfad) ? `  <link rel="alternate" hreflang="zh-Hans" href="${BASIS}/zh/${pfad}">\n` : ""}  <link rel="alternate" hreflang="x-default" href="${BASIS}/${pfad}">`}
   <meta name="author" content="${attr(SEITE.person.name)}">
-  <meta name="theme-color" content="#121b30">
+  <meta name="theme-color" content="#e9e2f7">
   <link rel="icon" href="${ICON}">
   <!-- Vorschaukarte beim Teilen (Open Graph, X); Bild: tools/b-kacheln.mjs -->
   <meta property="og:type" content="${typ}">
@@ -348,14 +350,14 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
      die Anwendung blendet mit ?b=1 ihre alte Navigation aus (Skript und Stil im Kopf ihrer Seite). noindex, nicht in der Sitemap; die App-Seite bleibt kanonisch. */
   function buehne({ pfad, name, ziel, zurueck }) {
     const html = `<!DOCTYPE html>
-<html lang="${T.lang}">
+<html lang="${T.lang}" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(name)} – ornament.cloud</title>
   <meta name="robots" content="noindex">
   <link rel="canonical" href="${BASIS}${B}${zurueck}">
-  <meta name="theme-color" content="#121b30">
+  <meta name="theme-color" content="#e9e2f7">
   <link rel="icon" href="${ICON}">
   <link rel="stylesheet" href="/vendor/fonts/fonts.css">
   <link rel="stylesheet" href="/b/b.css?v=${V}">
@@ -917,7 +919,7 @@ ${form}</div>`;
         `<link rel="stylesheet" href="/social-media/social.css?v=3">`,
         `<link rel="stylesheet" href="/social-media/redaktion/redaktion.css?v=4">`,
       ].join("\n  "),
-      skripte: ["/social-media/js/redaktion/app.js?v=5", "/social-media/js/redaktion/schritte.js?v=2"] });
+      skripte: ["/social-media/js/redaktion/app.js?v=6", "/social-media/js/redaktion/schritte.js?v=2"] });
 
     /* Rahmen für den Zettelkasten «Social Media» (seit 14. November 2026, Wunsch: die Seiten unter /social-media/ im neuen Design): Kopf und Fuss
        des Neubaus als Modul b/rahmen.js. social-media/js/darstellung.js setzt damit die Seiten zusammen, in Node und in der Redaktion im Browser,

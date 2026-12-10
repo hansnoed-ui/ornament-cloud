@@ -10,7 +10,7 @@ import { PLATTFORMEN, PLATTFORM_NAME, profilUrl } from "./quelle.js";
 
 export const ADRESSE = "https://ornament.cloud/";
 export const BEREICH = "social-media/";
-export const MARKE = { social: 3 };   // ?v= von social.css und den Skripten in social-media/js/ (b.css und b.js: V aus b/rahmen.js)
+export const MARKE = { social: 4 };   // ?v= von social.css und den Skripten in social-media/js/ (b.css und b.js: V aus b/rahmen.js)
 export const KENNZAHLEN = ["antworten", "reposts", "likes", "ansichten", "lesezeichen", "reaktionen", "kommentare", "teilungen"];
 /** Arten von Verweisen: [vom Zettel aus gelesen, vom Ziel aus gelesen] */
 export const VERWEIS_ARTEN = { antwort: ["Antwort auf", "Antwort darauf"], widerspruch: ["Widerspruch zu", "Widerspruch dazu"], ergaenzung: ["Ergänzung zu", "Ergänzung dazu"],
@@ -404,8 +404,9 @@ export function seite({ pfad, titel, beschreibung, kopf, inhalt, og = null, skri
   <meta property="og:image:height" content="${og.hoehe}">` : ""}
   <meta property="og:image:alt" content="${esc(og.alt ?? "")}">` : ""}
   <meta name="twitter:card" content="summary_large_image">` : "";
+  // hell ist Standard wie im ganzen Neubau (10. Dezember 2026); /b/thema.js macht den Schalter im Kopf wirksam und holt eine gespeicherte Wahl «dunkel»
   return `<!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -414,7 +415,7 @@ export function seite({ pfad, titel, beschreibung, kopf, inhalt, og = null, skri
   <meta name="robots" content="noindex">` : `
   <link rel="canonical" href="${esc(url)}">`}
   <meta name="author" content="Christian Strickler">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#e9e2f7">
   <link rel="icon" href="${ICON}">${ogBlock}
   <link rel="alternate" type="application/rss+xml" title="ornament.cloud – Social Media" href="/${BEREICH}feed.xml">
   <link rel="preload" href="/vendor/fonts/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -422,6 +423,7 @@ export function seite({ pfad, titel, beschreibung, kopf, inhalt, og = null, skri
   <link rel="stylesheet" href="/vendor/fonts/fonts.css">
   <link rel="stylesheet" href="/b/b.css?v=${V}">
   <link rel="stylesheet" href="/${BEREICH}social.css?v=${MARKE.social}">
+  <script src="/b/thema.js?v=${V}"></script>
 </head>
 <body class="sm" data-bereich="zuletzt">
   <!-- Erzeugt aus social-media/daten/eintraege.json (social-media/js/darstellung.js; Redaktion oder tools/build-social-media.mjs). Nicht von Hand ändern. -->
