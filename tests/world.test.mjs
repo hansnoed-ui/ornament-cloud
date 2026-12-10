@@ -192,3 +192,28 @@ test("ornament.world: die Leiste der Leseseite klebt ganz oben, ohne Innenabstan
     assert.match(css, /\.blatt\.weit\[data-p\] \.leiste\{position:sticky;top:0;[^}]*margin:0 /, "Leiste klebt bei 0 und hat keinen negativen Rand oben");
   }
 });
+
+// Bühne mit Text (9.12.2026, Christian: «mich durch die Verfahren durchzuwischen und darunter (entweder fix oder ausklappbar) den längeren Text
+// zu bekommen (ohne Umweg über den Namen etc)»): am Handy ein Griff in der Blätterzeile des Bildes, am Laptop der Eintrag fest neben dem Bild.
+test("ornament.world: auf der Bühne führt «Eintrag lesen» zum Text der gezeigten Person, ohne die Bühne zu schliessen", () => {
+  for (const [html, griff, zurueck] of [[seite, "Eintrag lesen", "Bild"], [en, "Read entry", "Image"]]) {
+    const buehne = html.match(/<div class="buehne" id="buehne" hidden>[\s\S]*?<\/div><button[^>]*id="weg"/)?.[0];
+    assert.ok(buehne, "die Bühne mit ihrer Zeile");
+    assert.match(buehne, new RegExp(`<div class="bleiste" id="bleiste"><button type="button" id="bz"[^>]*>‹</button><span id="bn"></span><button type="button" id="bw"[^>]*>›</button><button type="button" class="griff" id="griff"><span>${griff}</span>`), "blättern und Griff in einer Zeile");
+    assert.ok(html.includes(`<button class="zu zb" type="button">${zurueck}<b aria-hidden="true">↓</b></button>`), "über der Bühne führt die Leiste zurück zum Bild");
+    const css = html.slice(html.indexOf("<style>"), html.indexOf("</style>")).replace(/\/\*[\s\S]*?\*\//g, "");
+    // das Bild behält am Handy seine ganze Höhe: die Zeile liegt im Bild, an der Stelle der Zeile der Bilderseite
+    assert.match(css, /\.buehne iframe\{position:absolute;inset:0;width:100%;height:100%;/, "das Bild füllt die Bühne");
+    assert.match(css, /\.bleiste\{position:absolute;left:10px;right:22px;bottom:19px;height:44px;/, "die Zeile sitzt, wo die Bilderseite ihre hat");
+    assert.match(css, /@media\(min-width:900px\)\{\s*\.bleiste\{display:none\}\s*\.buehne iframe\{width:calc\(100% - 486px\)\}/, "am Laptop steht der Eintrag neben dem Bild");
+    assert.ok(html.includes(".ow-b nav{visibility:hidden}") && html.includes("classList.toggle('ow-b', innerWidth < 900)"), "die Zeile der Bilderseite ist nur am Handy ausgeblendet");
+    // Name und Titel im Bild holen den Eintrag herauf, statt die Bühne zu schliessen
+    assert.ok(html.includes("e.addEventListener('click', leseAufBuehne)") && !html.includes("schliesseBild(true)"), "Tipp auf den Namen: Eintrag über dem Bild");
+  }
+  // die Zeile der Bilderseiten, die am Handy ersetzt wird, sitzt noch dort (sonst die Masse in .bleiste nachführen)
+  for (let b = 1; b <= 9; b++) {
+    const bild = readFileSync(new URL(`world/bilder/bereich-${b}/index.html`, root), "utf8");
+    assert.ok(bild.includes(".kopf,.fuss{position:fixed;left:0;right:0;padding:0 22px;pointer-events:none}") && bild.includes(".fuss{bottom:18px}") && bild.includes("nav button{all:unset;cursor:pointer;width:44px;height:44px;"), `bereich-${b}: Zeile der Bilderseite unverändert`);
+    assert.ok(bild.includes('id="zurueck"') && bild.includes('id="weiter"') && bild.includes("LX.szenen"), `bereich-${b}: Knöpfe und Szenenliste, auf die die Bühne zugreift`);
+  }
+});

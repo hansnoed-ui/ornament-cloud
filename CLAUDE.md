@@ -57,6 +57,9 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
   Englisch (`world/en/`) entsteht im selben Lauf: sichtbare Texte stehen in der Vorlage als `⟦deutsch¦english⟧`, Personen in `src/world/en/personen.json`,
   lange Einträge in `src/world/en/eintraege/` (aus dem Projektordner mit `--en <ordner>`), Bereichs- und Zettelnamen aus `alpha/theorie/en/daten.js`,
   Bildtexte je Bereich in `bilder/bereich-N/en.js` (Schalter `&l=en`). Wer deutschen Text der Seite, der Personen oder der Einträge ändert, zieht Englisch nach.
+  Bühne mit Text (10.12.2026): am Handy legt die Navigation ihre Zeile «‹ n / 18 › Eintrag lesen» genau über die Blätterzeile der Bilderseite und blendet deren
+  `nav` aus (Klasse `ow-b`), damit das Bild keine Höhe verliert; am Laptop steht der Eintrag neben dem Bild. Wer in den Bilderseiten `nav`, `.fuss`, die ids
+  `zurueck`/`weiter` oder `LX.szenen` ändert, führt `.bleiste` in `tools/world/vorlage.html` nach (`tests/world.test.mjs` wacht darüber).
 - **Startseite:** `/` ist der Neubau. Vom 21. bis 22.11.2026 stand dort die Brillant-Seite und der Neubau-Start hiess `/start/`;
   `/start/` leitet seither per 301 auf `/`, die Brillant-Seite liegt wieder unter `/alpha/brillant/` (noindex, erste Webdesign-Referenz).
 - SEO: Gibt es eine Seite im Neubau und ältere Fassungen, zeigt das canonical der alten auf

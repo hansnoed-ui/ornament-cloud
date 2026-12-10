@@ -100,6 +100,26 @@ body.rap .blatt{max-height:34vh}
 .buehne{position:fixed;inset:0;z-index:5;background:var(--bg)}
 .buehne iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}
 .buehne .weg{position:absolute;top:10px;right:10px;width:44px;height:44px;font:300 26px/1 "IBM Plex Mono",monospace;color:var(--ink);opacity:.7;background:none;border:0;cursor:pointer}
+/* Bühne mit Text (Christian, 9.12.2026: «mich durch die Verfahren durchzuwischen und darunter (entweder fix oder ausklappbar) den längeren Text
+   zu bekommen (ohne Umweg über den Namen etc)»). Am Handy steht unten im Bild eine Zeile der Navigation an der Stelle, an der die Bilderseite
+   ihre eigene hat (die wird dort ausgeblendet, siehe rahmen 'load'): blättern wie bisher, daneben der Griff «Eintrag lesen». Er holt den Eintrag der
+   gerade gezeigten Person von unten herauf, «Bild» lässt ihn wieder sinken, das Bild steht noch da. So verliert das Bild keine Höhe (in Bereich IX
+   bleiben ihm am Handy ohnehin nur rund 200 px). Am Laptop steht der Eintrag fest neben dem Bild und folgt dem Wischen. */
+.bleiste{position:absolute;left:10px;right:22px;bottom:19px;height:44px;display:flex;align-items:center;gap:6px;font:300 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--mut)}
+.bleiste button{flex:none;width:44px;height:44px;display:grid;place-items:center;font:300 20px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--ink);background:none;border:0;padding:0;cursor:pointer}
+.bleiste button:focus-visible{outline:1px solid var(--gold);outline-offset:-6px}
+.bleiste .griff{width:auto;margin-left:auto;display:flex;gap:10px;padding:0 0 0 14px;font:500 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.18em;touch-action:none}
+.bleiste .griff b{font:300 17px/1 "IBM Plex Mono",monospace;letter-spacing:0;color:var(--gold)}
+@media(max-width:345px){.bleiste .griff{letter-spacing:.1em;padding-left:6px}}
+@media(min-width:700px){.bleiste{left:28px;right:40px;bottom:27px}}
+@media(min-width:900px){
+.bleiste{display:none}
+.buehne iframe{width:calc(100% - 486px)}
+/* der Grund des Bildes läuft weich in den Seitengrund aus, auf dem der Text steht */
+.buehne::after{content:'';position:absolute;top:0;bottom:0;right:486px;width:90px;background:linear-gradient(90deg,var(--bg0),var(--bg));pointer-events:none}
+body.bo .blatt[data-p]{z-index:6}
+body.bo .blatt .bild,body.bo .blatt .zu{display:none}
+}
 .kopfzeile{margin:0 0 2px!important;font:500 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--mut)}
 .kopfzeile span{color:var(--rot);letter-spacing:.06em;white-space:nowrap}
 .weiter{font:400 15px "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--blau);background:none;border:0;padding:6px 0;min-height:40px;cursor:pointer}
@@ -135,6 +155,10 @@ body.rap .blatt{max-height:34vh}
 .blatt.weit[data-p] .bild{margin-bottom:14px}
 .blatt:not(.weit) h2+.meta{display:none}
 }
+/* Der Eintrag über der Bühne: gleiche Leseseite, statt × der Weg zurück zum Bild */
+.blatt.ueber[data-p],body.rap .blatt.ueber.weit[data-p]{z-index:6}
+.blatt .zu.zb{width:auto;height:44px;padding:0 12px;font:500 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--ink)}
+.blatt .zu.zb b{font:300 17px/1 "IBM Plex Mono",monospace;color:var(--gold);margin-left:8px}
 .klein{font:400 14px "Barlow Condensed",sans-serif!important;letter-spacing:.04em;color:var(--mut)}
 .etikett{margin:0 0 6px!important;font:500 12px "Barlow Condensed",sans-serif!important;text-transform:uppercase;letter-spacing:.18em;color:var(--mut)}
 /* Rollbalken: feine Goldlinie ohne Spur, passend zu hell und dunkel */
@@ -161,7 +185,7 @@ html,.blatt{scrollbar-width:thin;scrollbar-color:var(--linie) transparent}
 </header>
 <canvas id="c" aria-hidden="true"></canvas>
 <section class="blatt" id="blatt" aria-live="polite"></section>
-<div class="buehne" id="buehne" hidden><iframe id="rahmen" title="⟦Bild zum zentralen Verfahren¦Image of the central procedure⟧"></iframe><button type="button" class="weg" id="weg" aria-label="⟦Bild schliessen¦Close image⟧">×</button></div>
+<div class="buehne" id="buehne" hidden><iframe id="rahmen" title="⟦Bild zum zentralen Verfahren¦Image of the central procedure⟧"></iframe><div class="bleiste" id="bleiste"><button type="button" id="bz" aria-label="⟦Vorheriges Bild¦Previous image⟧">‹</button><span id="bn"></span><button type="button" id="bw" aria-label="⟦Nächstes Bild¦Next image⟧">›</button><button type="button" class="griff" id="griff"><span>⟦Eintrag lesen¦Read entry⟧</span><b aria-hidden="true">↑</b></button></div><button type="button" class="weg" id="weg" aria-label="⟦Bild schliessen¦Close image⟧">×</button></div>
 <script>
 {
 const P = __PERSONEN__;
@@ -293,7 +317,7 @@ function restHtml(p, e) {
 function zeigePerson(p, richtung) {
   merke(p);
   const auf = blatt.classList.contains('weit');
-  blatt.innerHTML = `<div class="leiste"><p class="kopfzeile">${ROEMISCH[p.b]} · ${esc(B[p.b - 1])}${p.j ? ` · <span>${esc(p.j)}</span>` : ''}</p><button class="zu" type="button" aria-label="⟦Schliessen¦Close⟧">×</button></div>
+  blatt.innerHTML = `<div class="leiste"><p class="kopfzeile">${ROEMISCH[p.b]} · ${esc(B[p.b - 1])}${p.j ? ` · <span>${esc(p.j)}</span>` : ''}</p>${blatt.classList.contains('ueber') ? '<button class="zu zb" type="button">⟦Bild¦Image⟧<b aria-hidden="true">↓</b></button>' : '<button class="zu" type="button" aria-label="⟦Schliessen¦Close⟧">×</button>'}</div>
   <h2>${esc(p.n)}</h2>${p.r ? `<p class="meta">${esc(p.r)}</p>` : ''}
   ${BILDER[p.n] ? `<button type="button" class="bild" data-bild="${esc(p.n)}" style="--bf:${bildFarbe(p.b)}"><span>⟦Zentrales Verfahren¦Central procedure⟧</span>${esc(BILDER[p.n].titel)}<b aria-hidden="true">→</b></button>` : ''}
   <button type="button" class="weiter" aria-expanded="${auf}">${auf ? '⟦Weniger¦Less⟧' : '⟦Eintrag lesen¦Read entry⟧'}</button>
@@ -321,6 +345,12 @@ blatt.addEventListener('touchend', e => {
   blaettern(dx < 0 ? 1 : -1);
 });
 function blaettern(d) {
+  // Solange die Bühne offen ist, führt sie: der Eintrag darüber oder daneben zeigt, wer im Bild steht
+  if (!buehne.hidden) {
+    if (innerWidth < 900 && blatt.classList.contains('ueber')) { const q = buehneNachbar(d); if (q && stelleBuehne(q)) waehle(q, d); }
+    else bildKnopf(d > 0 ? 'weiter' : 'zurueck');
+    return;
+  }
   if (blatt.dataset.b) { const b = ((+blatt.dataset.b - 1 + d + 9) % 9) + 1; S.ber = b; zeigeBereich(b, d); return; }
   if (!blatt.dataset.p) return;
   const p = P[+blatt.dataset.p];
@@ -363,6 +393,8 @@ function zeigeStart() {
 blatt.addEventListener('click', e => {
   wahlZeit = S.t;
   const b = e.target.closest('button'); if (!b) return;
+  // Eintrag über der Bühne: «Bild» und der Knopf zum Verfahren lassen den Text sinken, das Bild steht noch da
+  if (blatt.classList.contains('ueber') && (b.classList.contains('zu') || b.dataset.bild)) { zurueckZumBild(); return; }
   if (b.dataset.bild) { zeigeBild(b.dataset.bild); return; }
   if (b.classList.contains('weiter')) { const w = !blatt.classList.contains('weit'); blatt.classList.toggle('weit', w); b.setAttribute('aria-expanded', w); b.textContent = w ? '⟦Weniger¦Less⟧' : '⟦Eintrag lesen¦Read entry⟧'; blatt.scrollTop = 0;
     if (w && !still && blatt.animate) blatt.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' });
@@ -372,14 +404,14 @@ blatt.addEventListener('click', e => {
   if (b.classList.contains('mehr')) { const m = blatt.querySelector('.mehrtext'); m.hidden = !m.hidden; b.textContent = m.hidden ? '⟦Wie liest man das?¦How do I read this?⟧' : '⟦Weniger¦Less⟧'; return; }
   if (b.classList.contains('zu') && !blatt.querySelector('h2') && !blatt.querySelector('.abc')) { blatt.hidden = true; return; }
   if (b.classList.contains('zu')) { blatt.classList.remove('weit'); S.sel = -1; if (S.weg === 'faecher') S.ber = 0; zeigeStart(); return; }
-  if (b.dataset.p) waehle(P[+b.dataset.p]);
+  if (b.dataset.p) { const q = P[+b.dataset.p]; if (!buehne.hidden) stelleBuehne(q); waehle(q); }
 });
-function waehle(p) {
+function waehle(p, richtung) {
   S.sel = p.i; wahlZeit = S.t;
   if (S.weg === 'faecher') S.ber = p.b;
   if (S.weg === 'flechtband') flZu(p);
   if (S.weg === 'rapport') rapportMitte(p);
-  zeigePerson(p);
+  zeigePerson(p, richtung);
 }
 
 function groesse() {
@@ -447,9 +479,17 @@ function punkt(p, x, y, r, ged, an) {
 
 // ---------- Bild zum zentralen Verfahren, als Bühne über allem ----------
 const buehne = document.getElementById('buehne'), rahmen = document.getElementById('rahmen');
+// bp: wer auf der Bühne steht; erwartet: wen die Navigation selbst dorthin gestellt hat (bis die Bilderseite so weit ist)
+let bp = null, erwartet = null, folgeUhr = 0;
+const bZahl = document.getElementById('bn');
+const bildKnopf = id => { try { rahmen.contentDocument.getElementById(id).click(); } catch (e) {} };
+document.getElementById('bz').addEventListener('click', () => bildKnopf('zurueck'));
+document.getElementById('bw').addEventListener('click', () => bildKnopf('weiter'));
 function zeigeBild(name) {
   const b = BILDER[name]; if (!b) return;
-  rahmen.src = b.pfad; buehne.hidden = false;
+  rahmen.src = b.pfad; buehne.hidden = false; document.body.classList.add('bo'); bZahl.textContent = '';
+  bp = P.find(p => p.n === name) || null; erwartet = bp && { p: bp, bis: performance.now() + 4000 };
+  clearInterval(folgeUhr); folgeUhr = setInterval(folge, 160);
   if (!still && buehne.animate) buehne.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
   document.getElementById('weg').focus();
 }
@@ -462,10 +502,55 @@ function buehnePerson() {
     return n ? P.find(p => p.n === n) || null : null;
   } catch (e) { return null; }
 }
-// zumEintrag: der Name im Bild wurde angetippt, der Eintrag öffnet sich gleich ganz
+// Reihenfolge der Bilder im Bereich, wie die Bilderseite sie führt
+function buehneFolge() {
+  try { const w = rahmen.contentWindow, m = w.location.pathname.match(/(bilder\/[^/]+)\/[^/]*$/); return w.LX.szenen.map(s => P.find(p => p.n === BILD_ZU[m[1] + '#' + s.id]) || null); } catch (e) { return []; }
+}
+function buehneNachbar(d) {
+  const f = buehneFolge(), k = f.indexOf(bp || buehnePerson());
+  return k < 0 ? null : f[(k + d + f.length) % f.length];
+}
+// Die Navigation stellt jemanden auf die Bühne (Wischen im Text, ein Nachbar): im selben Bereich nur der Anker, sonst die andere Bilderseite
+function stelleBuehne(q) {
+  const b = BILDER[q.n]; if (!b) return false;
+  bp = q; erwartet = { p: q, bis: performance.now() + 4000 };
+  try { rahmen.contentWindow.location.replace(new URL(b.pfad, location.href).href); } catch (e) { rahmen.src = b.pfad; }
+  return true;
+}
+// Läuft, solange die Bühne offen ist: übernimmt das Thema der Bilderseite und lässt den Eintrag dem Bild folgen
+function folge() {
+  if (buehne.hidden) return;
+  try { const hell = localStorage.getItem('ow-modus') === 'hell'; if (hell !== document.documentElement.classList.contains('hell')) setzeThema(hell); } catch (e) {}
+  // am Handy ersetzt die Zeile der Navigation die der Bilderseite (Klasse ow-b blendet deren Zeile aus)
+  try { rahmen.contentDocument.documentElement.classList.toggle('ow-b', innerWidth < 900); } catch (e) {}
+  const p = buehnePerson(); if (!p) return;
+  if (erwartet) { if (p !== erwartet.p && performance.now() < erwartet.bis) return; erwartet = null; }
+  const f = buehneFolge(), nach = f.indexOf(p), zahl = nach < 0 ? '' : `${nach + 1} / ${f.length}`;
+  if (bZahl.textContent !== zahl) bZahl.textContent = zahl;
+  if (p === bp) return;
+  const von = f.indexOf(bp), d = von < 0 || nach < 0 ? 0 : ((nach - von + f.length) % f.length === 1 ? 1 : -1);
+  bp = p;
+  // am Laptop steht der Eintrag neben dem Bild, am Handy liegt er nur darüber, wenn er heraufgeholt wurde
+  if (innerWidth >= 900 || blatt.classList.contains('ueber')) waehle(p, d);
+}
+// Am Handy: der Eintrag der gezeigten Person kommt von unten über das Bild
+function leseAufBuehne() {
+  if (buehne.hidden || innerWidth >= 900 || blatt.classList.contains('ueber')) return;
+  const p = buehnePerson() || bp; if (!p) return;
+  bp = p; blatt.classList.add('weit', 'ueber'); waehle(p);
+  if (!still && blatt.animate) blatt.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  const k = blatt.querySelector('.zu'); if (k) k.focus({ preventScroll: true });
+}
+function zurueckZumBild() {
+  if (!blatt.classList.contains('ueber')) return;
+  const fertig = () => { blatt.classList.remove('weit', 'ueber'); if (blatt.dataset.p) zeigePerson(P[+blatt.dataset.p]); if (!buehne.hidden) document.getElementById('griff').focus({ preventScroll: true }); };
+  if (!still && blatt.animate) blatt.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: 260, easing: 'cubic-bezier(.5,0,.8,.4)' }).onfinish = fertig; else fertig();
+}
+// zumEintrag: der Eintrag öffnet sich nach dem Schliessen gleich ganz
 function schliesseBild(zumEintrag) {
   if (buehne.hidden) return;
   const p = buehnePerson(); buehne.hidden = true; rahmen.src = 'about:blank';
+  document.body.classList.remove('bo'); clearInterval(folgeUhr); erwartet = null; blatt.classList.remove('ueber');
   // Thema der Bilderseite übernehmen, falls dort umgeschaltet wurde
   try { const t = localStorage.getItem('ow-modus'); if (t) setzeThema(t === 'hell'); } catch (e) {}
   if (zumEintrag === true) blatt.classList.add('weit');
@@ -476,13 +561,20 @@ function schliesseBild(zumEintrag) {
 rahmen.addEventListener('load', () => {
   try {
     const d = rahmen.contentDocument; if (!d || !d.getElementById('wer')) return;
-    const st = d.createElement('style'); st.textContent = '#wer,#titel{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}';
+    const st = d.createElement('style'); st.textContent = '#wer,#titel{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}.ow-b nav{visibility:hidden}';
+    d.documentElement.classList.toggle('ow-b', innerWidth < 900);
     d.head.appendChild(st);
-    for (const id of ['wer', 'titel']) { const e = d.getElementById(id); if (e) e.addEventListener('click', () => schliesseBild(true)); }
+    for (const id of ['wer', 'titel']) { const e = d.getElementById(id); if (e) e.addEventListener('click', leseAufBuehne); }
   } catch (e) {}
 });
 document.getElementById('weg').addEventListener('click', () => schliesseBild());
-addEventListener('keydown', e => { if (e.key === 'Escape') schliesseBild(); });
+// Der Griff unten im Bild: antippen oder nach oben ziehen
+const griff = document.getElementById('griff'); let griffZug = null;
+griff.addEventListener('click', leseAufBuehne);
+griff.addEventListener('pointerdown', e => { griffZug = e.clientY; });
+griff.addEventListener('pointermove', e => { if (griffZug !== null && griffZug - e.clientY > 22) { griffZug = null; leseAufBuehne(); } });
+griff.addEventListener('pointerup', () => { griffZug = null; }); griff.addEventListener('pointercancel', () => { griffZug = null; });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (blatt.classList.contains('ueber')) { e.stopImmediatePropagation(); zurueckZumBild(); } else schliesseBild(); });
 
 // ---------- Weg 1: Rosette ----------
 const ros = { rot: 0, v: 0, c: { x: 0, y: 0 }, R: 0, r0: 1, wb: new Array(10).fill(1), pos: [] };
