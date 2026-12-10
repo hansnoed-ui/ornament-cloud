@@ -74,6 +74,7 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - Wöchentlicher Rundgang → Skill `wochenpflege` (findet und berichtet, merged nie).
 - Film auf gemieteter Grafikkarte (Runpod, Blender) → Skill `gpu-film`: nur mit Christians OK für diesen Lauf, Pod danach sofort löschen, Kosten notieren.
 - Reel von Anfang bis Ende (Text, Stimme, Bild) in einem Thread → Skill `reel`: zwei Haltepunkte (Text ok, Stimme ok). Die Tonspur kommt vom Workflow «Stimme» (Runpod, mit Höhen); in der Sitzung rechnen nur für Proben. Das Bild folgt dem Skill `reel-aus-eigener-stimme` (Canvas, roter Faden, 4:5).
+- Reel-Bilder stilvoll, kein Cartoon (10.12.2026): Personen-Szenen aus den Bildern von ornament.world (`world/bilder/`), eingebunden über `welt.js` im Skill `reel-aus-eigener-stimme`; keine Piktogramme.
 - Sprechtexte: Titel und Absätze enden immer mit Punkt, danach braucht es eine Pause, mindestens wie an einem Satzende
   (8.12.2026: ohne Punkt hing die Stimme in allen sechs Reels 16–21 den Titel ohne Pause an den ersten Satz).
 - Text für die geklonte Stimme → Skill `stimme` (Aussprache, `[en: …]`, Standard-Mix); den Lauf startet Christian, Vorlagen und Aufnahmen nie in dieses Repo.
