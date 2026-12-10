@@ -217,3 +217,11 @@ test("ornament.world: auf der Bühne führt «Eintrag lesen» zum Text der gezei
     assert.ok(bild.includes('id="zurueck"') && bild.includes('id="weiter"') && bild.includes("LX.szenen"), `bereich-${b}: Knöpfe und Szenenliste, auf die die Bühne zugreift`);
   }
 });
+
+test("ornament.world: kein Abschnitt «In einem Satz» im Eintrag, in beiden Sprachen", () => {
+  // Christian 10.12.2026: «Diese ‹in einem Satz› Sache verstehe ich nicht. Oben sinds drei. Bitte weg.» Das Feld satz bleibt in den Daten.
+  const en = lies("world/en/index.html");
+  assert.ok(!/>In einem Satz</i.test(seite), "deutsch: «In einem Satz» steht noch auf der Seite");
+  assert.ok(!/>In one sentence</i.test(en), "englisch: «In one sentence» steht noch auf der Seite");
+  assert.ok(!/e\.satz|class="satz"|\.rest \.satz/.test(seite + en), "das Feld satz wird nirgends mehr gezeigt");
+});
