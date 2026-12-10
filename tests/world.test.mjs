@@ -246,3 +246,17 @@ test("ornament.world: hell ist die Voreinstellung, in der Navigation und in alle
     assert.ok(!bild.includes("'ow-modus'"), `Bereich ${b}: alter Schlüssel weg`);
   }
 });
+
+test("ornament.world: die helle Fassung hat einen weissen Grund, Navigation und Bilderseiten gleich", () => {
+  // Christian 10.12.2026: «ich möchte gerne weiss als hintergrund der hellen version» (vorher Papierton #f2ede3 mit Vignette)
+  for (const html of [seite, lies("world/en/index.html")]) {
+    assert.ok(html.includes(":root.hell{color-scheme:light;--bg:#ffffff;") && html.includes("--bg0:rgba(255,255,255,0)}") && html.includes("GRUND: '#ffffff'"), "Navigation: weisser Grund");
+    assert.ok(!/f2ede3|242,\s*237,\s*227/.test(html), "Navigation: kein Papierton mehr");
+  }
+  for (let b = 1; b <= 9; b++) {
+    const bild = lies(`world/bilder/bereich-${b}/index.html`), basis = lies(`world/bilder/bereich-${b}/basis.js`);
+    assert.ok(bild.includes("body.hell{background:#ffffff;"), `Bereich ${b}: Seite weiss`);
+    assert.ok(basis.includes("hell:{g:'#ffffff',gr:[255,255,255],") && basis.includes("if(hell)return o;"), `Bereich ${b}: Bildgrund weiss, ohne Vignette und Korn`);
+    assert.ok(!/f2ede3|242,\s*237,\s*227/.test(bild + basis), `Bereich ${b}: kein Papierton mehr`);
+  }
+});
