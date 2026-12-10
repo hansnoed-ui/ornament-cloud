@@ -46,7 +46,7 @@ export const WERKZEUGE = [
   { ...EN.WERKZEUGE[2], kurz: "时间、形式与色彩彼此逆向转动。每转一次，抽出一张卡片、一次相遇和一个练习。", bildAlt: "Das Dritte Rad：黄色背景上的三个圆环，外圈是符号，中间是一个色轮", weiter: "转一转" },
   { ...EN.WERKZEUGE[3], kurz: "一张图像成为材料，操作改变它，整个过程都被保留。界面为德语。", bildAlt: "ORNAMENT LAB：红色背景上一张画出的面孔的五个版本，下面是一句话「Ein Bild wird Material.」", weiter: "打开（德语）" },
 ];
-export const THEORIE = { ...EN.THEORIE, name: "艺术理论", kurz: "一篇核心文本、九个领域和 57 张相互连接的卡片，中心是一个装饰。试行页面：它还在生长和变化。", ziel: "/alpha/theorie/zh/", bild: "alpha/theorie/og-theorie-zh.png",
+export const THEORIE = { ...EN.THEORIE, name: "艺术理论", kurz: "一篇核心文本、九个领域和 60 张相互连接的卡片，中心是一个装饰。试行页面：它还在生长和变化。", ziel: "/alpha/theorie/zh/", bild: "alpha/theorie/og-theorie-zh.png",
   bildAlt: "艺术理论：左侧是标题与主命题，右侧是由细线构成的理论之体", weiter: "前往艺术理论" };
 export const ZEIGEN = [
   { ...EN.ZEIGEN[0], kurz: "时间、形式与色彩彼此逆向转动。每转一次，抽出一张卡片、一次来自 ORNA 的相遇和一个来自 OMNA COLOR 的练习。德语与英语。",
@@ -121,7 +121,6 @@ const ANGEBOTE_ZH = {
     ablauf: ["带着主题走一遍空间。", "把构想、作品选择和活动安排写在纸上，包括预算和日期。", "布展、开幕、配套活动、撤展。"],
     referenzen: [["2026", "《Supervisionen》，凯泽斯图尔上塔：六个月，九位艺术家；为 Pro Kaiserstuhl 与楚尔察赫市镇。展览与网站。", "https://www.oberer-turm.ch/", "oberer-turm.ch"], ["2024", "服务对象作品展，阿劳 Behmen：为期一年；为阿尔高 BKS 与 FARO 基金会"]],
     schau: [{ von: "展览网站", bildAlt: "手机上的《Supervisionen》展览网站：黄色页头，标题“Der Obere Turm als Ausstellungsraum”，以及凯泽斯图尔屋顶上方塔楼的照片", text: "这场展览的网站：节目、开幕，以及作为展览空间的塔楼。它同样出自 Christian Strickler 之手。" }],
-    fotosTitel: "《Supervisionen》现场，凯泽斯图尔上塔，2026。作品出自参展艺术家之手。",
     dialog: [
       { frage: "什么空间？", wahlen: ["一栋有历史的房子", "白立方", "公共场所", "办公室或店铺"] },
       { frage: "谁来展出？", wahlen: ["一个人", "一个团体", "一项收藏", "待定"] },

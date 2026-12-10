@@ -49,7 +49,7 @@ export const WERKZEUGE = [
   { slug: "lab", name: "Ornament Lab", kurz: "An image becomes material, operations change it, the whole course is kept. In German.",
     ziel: "/beta/lab/", neuesFenster: true, bild: "beta/lab/og-lab.jpg", mass: [1200, 630], ganz: true, bildAlt: "ORNAMENT LAB: five versions of a painted face on a red ground, below them the sentence «Ein Bild wird Material.»", weiter: "Open" },
 ];
-export const THEORIE = { slug: "theorie", name: "Theory of Art", kurz: "A core text, nine areas and 57 linked notes, with an ornament at the centre. A trial page: it grows and changes.",
+export const THEORIE = { slug: "theorie", name: "Theory of Art", kurz: "A core text, nine areas and 60 linked notes, with an ornament at the centre. A trial page: it grows and changes.",
   ziel: "/alpha/theorie/en/", neuesFenster: true, bild: "alpha/theorie/og-theorie-en.png", mass: [1200, 630], ganz: true, bildAlt: "Theory of Art: title and guiding sentence on the left, the body of the theory in fine lines on the right", weiter: "To the Theory of Art" };
 export const ZEIGEN = [
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Time, form and colour turn against each other. Each spin draws a note, an encounter from ORNA and an exercise from OMNA COLOR. In German and English.",
@@ -229,7 +229,7 @@ export const ANGEBOTE = [
     referenzen: [["2026", "«Supervisionen», Oberer Turm, Kaiserstuhl: six months, nine artists; for Pro Kaiserstuhl, municipality of Zurzach. Exhibition and website.", "https://www.oberer-turm.ch/", "oberer-turm.ch"], ["2024", "Exhibition of clients' works, Behmen, Aarau: one year; for the BKS Aargau and the FARO Foundation"]],
     // Bildschirmfoto vom Handy, von Christian am 13. November 2026 geschickt («Supervisionen website smartphone»)
     schau: [{ name: "Supervisionen", von: "Exhibition website", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen.jpg", bildAlt: "The website of the exhibition «Supervisionen» on a phone: yellow header, the title «Der Obere Turm als Ausstellungsraum» and a photo of the tower above the roofs of Kaiserstuhl", text: "The website for the exhibition: programme, openings and the tower as an exhibition space. It too was made by Christian Strickler." }],
-    fotos: "supervisionen", fotosTitel: "Views of «Supervisionen», Oberer Turm Kaiserstuhl, 2026. The works are by the exhibiting artists.",   // Ansichten der Ausstellung (src/b/fotos.mjs, AUSSTELLUNG), seit 13. November 2026
+    // Ansichten aus «Supervisionen» (fotos, fotosTitel) standen vom 13. November bis 10. Dezember 2026 hier; Christian: «Ansichten bitte weg». Die Website bleibt unter «Zum Anschauen».
     dialog: [
       { frage: "Which space?", wahlen: ["a house with a history", "a white cube", "a public place", "an office or a business"] },
       { frage: "Who exhibits?", wahlen: ["one person", "a group", "a collection", "open"] },
