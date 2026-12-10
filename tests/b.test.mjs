@@ -22,7 +22,7 @@ test("b/: alle Seiten (seit 13. November 2026 mit «Hören», «Atelier», «Seh
   assert.equal(seiten.length, 1 + 1 + 49 + 1 + APPS.length + 1 + RASTER.length + 1 + ANGEBOTE.length + 4 + 3 + 1);   // + Theorie (8. Dezember 2026)
   for (const p of seiten) {
     const html = lies(`b/${p}index.html`);
-    assert.match(html, /<html lang="de">/, p);
+    assert.match(html, /<html lang="de" data-theme="light">/, p);
     const titel = html.match(/<title>([^<]+)<\/title>/)?.[1];
     assert.ok(titel && titel.length >= 10 && titel.length <= 110, `${p}: Titel «${titel}»`);
     const b = meta(html, "description");
@@ -197,7 +197,7 @@ test("b/apps: die Bilder der sieben Apps sind gezeichnete Tafeln (tools/b-app-bi
       assert.ok(!/<script|<image|href=/.test(s), `${datei}: nur Zeichnung`);
     }
     assert.ok(a.bildAlt.startsWith(`${a.name}, gezeichnet:`), `${a.slug}: Alt-Text beschreibt die Zeichnung`);
-    const bild = `<picture><source srcset="/${a.bildDunkel}"><img src="/${a.bild}" alt="${a.bildAlt}" width="1200" height="1200"`;
+    const bild = `<picture><source srcset="/${a.bildDunkel}" media="not all"><img src="/${a.bild}" alt="${a.bildAlt}" width="1200" height="1200"`;
     // die Kachel lebt (30. Oktober 2026): Bild-Apps mit einem Ausschnitt aus dem Beispielfilm, die übrigen mit ihrer Tafel in Bewegung
     const uebersicht = lies("b/apps/index.html");
     if (["the-fictory", "phorma-i", "phorma-ii", "phorma-iii"].includes(a.slug)) {
@@ -329,7 +329,7 @@ test("b/en/: jede Seite auch auf Englisch (ohne die Werkstatt), lang=en, hreflan
   const deutsch = ["Zum Inhalt", "Hauptnavigation", ">Fäden<", "Zettel lesen", "Noch einer", "Eintragen lassen", ">Teilen<", "Zur bisherigen Website", "Impressum und Datenschutz", "Diese Seite lädt nichts", "Weiterdenken", "Was dabei herauskommt", "Prompt kopieren", "Briefing beginnen", "Alle Zettel", "Vorher: das Ausgangsbild"];
   for (const p of seitenEn) {
     const html = lies(`b/en/${p}index.html`);
-    assert.match(html, /<html lang="en">/, p);
+    assert.match(html, /<html lang="en" data-theme="light">/, p);
     const gesperrt = p.startsWith("raster/");   // die Prüfraster sind seit 13. November 2026 nicht öffentlich: noindex, ohne Canonical und hreflang
     if (!gesperrt) assert.ok(html.includes(`<link rel="canonical" href="https://ornament.cloud/en/${p}">`), `${p}: canonical unter /en/`);
     if (!gesperrt) assert.ok(html.includes(`<link rel="alternate" hreflang="de" href="https://ornament.cloud/${p}">`) && html.includes(`<link rel="alternate" hreflang="en" href="https://ornament.cloud/en/${p}">`), `${p}: hreflang`);
@@ -590,14 +590,19 @@ test("Angebot: die Übersicht führt Webdesign, Vermittlung und Kuration; Fotogr
   }
 });
 
-test("Hell und dunkel (8. Dezember 2026, Christian: «Flieder, live»): Nachtblau ist Standard, der Schalter im Kopf holt Flieder und merkt sich die Wahl", () => {
+test("Hell und dunkel (8. Dezember 2026, Christian: «Flieder, live»; seit 10. Dezember 2026 «bitte die helle version der website als default»): Flieder ist Standard, der Schalter im Kopf holt Nachtblau und merkt sich die Wahl", () => {
   const css = lies("src/b/b.css");
   assert.match(css, /:root \{\n  --papier: #e9e2f7;\n  --tinte: #121b30;/, "hell: Flieder mit nachtblauer Schrift");
-  assert.match(css, /:root:not\(\[data-theme="light"\]\) \{\n  --papier: #121b30;\n  --tinte: #eeeae2;/, "dunkel (Standard): Nachtblau");
+  assert.match(css, /:root:not\(\[data-theme="light"\]\) \{\n  --papier: #121b30;\n  --tinte: #eeeae2;/, "dunkel (mit dem Schalter): Nachtblau");
+  const thema = lies("src/b/thema.js");
+  assert.match(thema, /gespeichert\(\) === "dunkel" \? "dunkel" : "hell"/, "ohne gespeicherte Wahl hell, eine gespeicherte Wahl «dunkel» gilt weiter");
   assert.equal(lies("b/thema.js"), lies("src/b/thema.js"), "thema.js ist die Kopie der Quelle");
-  for (const datei of ["b/index.html", "b/en/apps/index.html", "b/zh/index.html"]) {
+  for (const datei of ["b/index.html", "b/en/apps/index.html", "b/zh/index.html", "social-media/index.html"]) {
     const html = lies(datei);
+    assert.match(html, /<html lang="[^"]+" data-theme="light">/, `${datei}: kommt hell aus dem Bau (kein dunkles Aufblitzen)`);
+    assert.match(html, /<meta name="theme-color" content="#e9e2f7">/, `${datei}: Browserleiste Flieder`);
+    assert.ok(!/<source srcset="[^"]*-dunkel[^"]*">/.test(html), `${datei}: dunkle Bildquellen ruhen (media="not all"), bis jemand dunkel wählt`);
     assert.ok(html.indexOf('<script src="/b/thema.js?v=') > 0 && html.indexOf('<script src="/b/thema.js?v=') < html.indexOf("</head>"), `${datei}: thema.js im Kopf, vor dem ersten Bild`);
-    assert.match(html, /<button class="thema" type="button" aria-pressed="false" aria-label="[^"]+"/, `${datei}: der Schalter`);
+    assert.match(html, /<button class="thema" type="button" aria-pressed="true" aria-label="[^"]+"/, `${datei}: der Schalter (gedrückt = hell)`);
   }
 });
