@@ -68,7 +68,7 @@ export const WERKZEUGE = [
     ziel: "/beta/lab/", neuesFenster: true, bild: "beta/lab/og-lab.jpg", mass: [1200, 630], ganz: true, bildAlt: "ORNAMENT LAB: fünf Fassungen eines gemalten Gesichts auf rotem Grund, darunter der Satz «Ein Bild wird Material.»", weiter: "Öffnen" },
 ];
 // Die Theorie der Kunst (Probeseite alpha/theorie/, vier Sprachen) als Stück auf der Seite «Theorie»
-export const THEORIE = { slug: "theorie", name: "Theorie der Kunst", kurz: "Ein Kerntext, neun Bereiche und 57 verknüpfte Zettel, als Ornament in der Mitte. Probeseite: Sie wächst und verändert sich.",
+export const THEORIE = { slug: "theorie", name: "Theorie der Kunst", kurz: "Ein Kerntext, neun Bereiche und 60 verknüpfte Zettel, als Ornament in der Mitte. Probeseite: Sie wächst und verändert sich.",
   ziel: "/alpha/theorie/", neuesFenster: true, bild: "alpha/theorie/og-theorie.png", mass: [1200, 630], ganz: true, bildAlt: "Theorie der Kunst: links Titel und Leitsatz, rechts der Körper der Theorie aus feinen Linien", weiter: "Zur Theorie der Kunst" };
 export const ZEIGEN = [
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Zeit, Form und Farbe drehen gegeneinander. Jede Drehung zieht einen Zettel, eine Begegnung aus ORNA und eine Übung aus OMNA COLOR.",
@@ -270,7 +270,7 @@ export const ANGEBOTE = [
     referenzen: [["2026", "«Supervisionen», Oberer Turm, Kaiserstuhl: sechs Monate, neun Künstler:innen; für Pro Kaiserstuhl, Gemeinde Zurzach. Ausstellung und Website.", "https://www.oberer-turm.ch/", "oberer-turm.ch"], ["2024", "Ausstellung mit Werken von Klient:innen, Behmen, Aarau: ein Jahr; für das BKS Aargau und die Stiftung FARO"]],
     // Bildschirmfoto vom Handy, von Christian am 13. November 2026 geschickt («Supervisionen website smartphone»)
     schau: [{ name: "Supervisionen", von: "Website der Ausstellung", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen.jpg", bildAlt: "Die Website der Ausstellung «Supervisionen» auf dem Handy: gelbes Kopfband, der Titel «Der Obere Turm als Ausstellungsraum» und ein Foto des Turms über den Dächern von Kaiserstuhl", text: "Die Website zur Ausstellung: Programm, Vernissagen und der Turm als Ausstellungsraum. Auch sie stammt von Christian Strickler." }],
-    fotos: "supervisionen", fotosTitel: "Ansichten aus «Supervisionen», Oberer Turm Kaiserstuhl, 2026. Die Werke stammen von den ausstellenden Künstler:innen.",   // Ansichten der Ausstellung (src/b/fotos.mjs, AUSSTELLUNG), seit 13. November 2026
+    // Ansichten aus «Supervisionen» (fotos, fotosTitel) standen vom 13. November bis 10. Dezember 2026 hier; Christian: «Ansichten bitte weg». Die Website bleibt unter «Zum Anschauen».
     dialog: [
       { frage: "Welcher Raum?", wahlen: ["ein Haus mit Geschichte", "ein White Cube", "ein öffentlicher Ort", "ein Büro oder Betrieb"] },
       { frage: "Wer stellt aus?", wahlen: ["eine Person", "eine Gruppe", "eine Sammlung", "offen"] },

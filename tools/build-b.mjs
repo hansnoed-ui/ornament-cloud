@@ -451,7 +451,8 @@ function schauStueck(s) {
     const vier = echteWerke.length
       ? echteWerke.slice(0, 4).map((w) => `<a class="pp" href="${B}werke/${w.slug}/"><img src="/art/bilder/${w.slug}-1-800.webp" alt="${attr(w.bilder[0].alt)}" loading="lazy" width="600" height="800"></a>`)
       : PRINTS.filter((f) => f !== held).slice(0, 4).map((f) => { const [b, h] = fotoMass[f.slug], k = 400 / Math.max(b, h); return `<a class="pp" href="${B}werke/" title="${attr(f.titel[sprache])}"><img src="${bild(f.slug)}" alt="${attr(f.alt[sprache])}" loading="lazy" width="${Math.round(b * k)}" height="${Math.round(h * k)}"></a>`; });
-    const werkzeugNamen = [WELT, { name: ZEIGEN_FILM.name, ziel: ZEIGEN_FILM.ziel }, ...WERKZEUGE];   // ornament.world zuoberst (9. Dezember 2026)
+    // ornament.world stand vom 9. bis 10. Dezember 2026 hier zuoberst; seither auf «Theorie» (Christian: «Bitte die Theorie weg von den Werkzeugen, auf die Theorie seite»)
+    const werkzeugNamen = [{ name: ZEIGEN_FILM.name, ziel: ZEIGEN_FILM.ziel }, ...WERKZEUGE];
     // Kontakt (8. Dezember 2026, Christian: «Denkst du "Gespräch vereinbaren" soll so prominent sein (ist ja erst ein mail)», Wort «Kontakt»; «Bei kontakt füge ich
     // dann auch noch Telefon und insta dazu»): oben eine ruhige Zeile mit Pfeillinie, die hierher führt; hier jeder Weg als Zeile. Leere Felder in SEITE.person erscheinen nicht.
     const { mail, telefon, instagram } = SEITE.person, insta = (instagram || "").replace(/^@/, "");
@@ -544,7 +545,9 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
 
   /* ---------- Theorie (seit 8. Dezember 2026, Entscheid von Christian: Menüpunkt «Theorie», der Zettelkasten darunter): die Theorie der Kunst (Probeseite
      alpha/theorie/, bis zur Durchsicht noindex) und der Zettelkasten, in einer Liste ohne Zwischentitel; der Hypertext steht nur noch im Atelier
-     (Christian, 8. Dezember 2026: «den hypertext würde ich hier wieder raus. den zwischentitel scheints nicht zu brauchen»). Es heisst nie «eigene Theorie» (Christian: «es gibt keine ‹eigene Theorie›»). ---------- */
+     (Christian, 8. Dezember 2026: «den hypertext würde ich hier wieder raus. den zwischentitel scheints nicht zu brauchen»). Es heisst nie «eigene Theorie» (Christian: «es gibt keine ‹eigene Theorie›»).
+     Seit 10. Dezember 2026 auch ornament.world, Reihenfolge Zettelkasten, Theorie der Kunst, ornament.world (Christian: «Bitte die Theorie weg von den Werkzeugen,
+     auf die Theorie seite. Dort: zuerst Zettelkasten, dann Theorie der Kunst, dann ornament.world»). ---------- */
   if (T.theorie) {
     const body = `
 <section class="stueck-kopf"><div class="spalte">
@@ -553,7 +556,7 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
 <section class="abschnitt" aria-labelledby="kern-titel"><div class="spalte">
   <div class="abschnitt-kopf"><h2 id="kern-titel">${zeichen("zettel")}${esc(T.theorie.kern)}</h2></div>
   <figure class="start-these"><blockquote><p>${esc(T.start.these)}</p></blockquote><figcaption>${esc(T.start.theseQuelle)}</figcaption></figure>
-  <div class="schau">${[THEORIE, DENKEN.find((d) => d.slug === "zettelkasten")].map(mitZeichen).map(schauStueck).join("")}</div>
+  <div class="schau">${[DENKEN.find((d) => d.slug === "zettelkasten"), THEORIE, WELT].map(mitZeichen).map(schauStueck).join("")}</div>
 </div></section>
 <section class="spalte">${teilen({ pfad: "theorie/", titel: T.theorie.teilenTitel, text: T.theorie.teilenText })}</section>`;
     veroeffentliche({ pfad: "theorie/", aktiv: "theorie/", titel: T.theorie.seitenTitel, beschreibung: T.theorie.beschreibung, body, bildAlt: T.theorie.bildAlt, module: ["tafeln-leben.js"] });
@@ -661,7 +664,8 @@ ${faeden(faedenListe)}`;
   <h1 class="titel">${esc(T.apps.titel)}<small>${esc(T.apps.small)}</small></h1>
 </div></section>
 <section class="abschnitt"><div class="spalte">
-  <div class="schau werkzeuge">${[WELT, { ...ZEIGEN_FILM, film: null, neuesFenster: true, ganz: true }, ...WERKZEUGE].map(mitZeichen).map(schauStueck).join("")}</div>
+  <!-- ornament.world steht seit 10. Dezember 2026 auf «Theorie», nicht mehr hier -->
+  <div class="schau werkzeuge">${[{ ...ZEIGEN_FILM, film: null, neuesFenster: true, ganz: true }, ...WERKZEUGE].map(mitZeichen).map(schauStueck).join("")}</div>
 </div></section>
 <!-- kein Zwischentitel «Weitere Apps» mehr (Christian, 8. Dezember 2026: «das mit den apps scheint ein unnötiger zwischentitel») -->
 ${gruppen.map((g) => `<section class="abschnitt" aria-labelledby="g-${g.replace(/\W+/g, "-")}"><div class="spalte">

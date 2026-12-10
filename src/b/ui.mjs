@@ -73,9 +73,9 @@ export const UI = {
     },
     theorie: {
       titel: "Theorie", small: "Eine Theorie der Kunst, die beim Ornament ansetzt. Dazu die Quellen, aus denen sie entsteht. Nichts davon ist abgeschlossen.",
-      seitenTitel: "Theorie – Theorie der Kunst und Zettelkasten", beschreibung: "Theorie der Kunst vom Ornament aus: ein Kerntext mit neun Bereichen und ein Zettelkasten mit 49 Zetteln.", bildAlt: "Theorie",
+      seitenTitel: "Theorie – Zettelkasten, Theorie der Kunst, ornament.world", beschreibung: "Theorie der Kunst vom Ornament aus: ein Zettelkasten mit 49 Zetteln, ein Kerntext mit neun Bereichen und ornament.world, ein Lexikon mit 162 Namen.", bildAlt: "Theorie",
       kern: "Theorie der Kunst",
-      teilenTitel: "Theorie – ornament.cloud", teilenText: "Theorie der Kunst und Zettelkasten.",
+      teilenTitel: "Theorie – ornament.cloud", teilenText: "Zettelkasten, Theorie der Kunst und ornament.world.",
     },
     atelier: {
       titel: "Atelier", small: "Wo gearbeitet wird: Werkzeuge im Bau, Proben und andere Fassungen dieser Website. Nicht alles ist fertig, manches verändert sich von Tag zu Tag.",
@@ -232,9 +232,9 @@ export const UI = {
     },
     theorie: {
       titel: "Theory", small: "A theory of art that starts with the ornament. Plus the sources it comes from. None of it is finished.",
-      seitenTitel: "Theory – Theory of Art and Zettelkasten", beschreibung: "A theory of art starting from the ornament: a core text with nine areas and a Zettelkasten of 49 notes.", bildAlt: "Theory",
+      seitenTitel: "Theory – Zettelkasten, Theory of Art, ornament.world", beschreibung: "A theory of art starting from the ornament: a Zettelkasten of 49 notes, a core text with nine areas and ornament.world, a lexicon of 162 names.", bildAlt: "Theory",
       kern: "Theory of Art",
-      teilenTitel: "Theory – ornament.cloud", teilenText: "Theory of Art and Zettelkasten.",
+      teilenTitel: "Theory – ornament.cloud", teilenText: "Zettelkasten, Theory of Art and ornament.world.",
     },
     atelier: {
       titel: "Studio", small: "Where the work happens: tools under construction, trials and other versions of this website. Not everything is finished, some of it changes from day to day.",
