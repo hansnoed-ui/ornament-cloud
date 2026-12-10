@@ -86,8 +86,8 @@ if(window.PointerEvent){cv.addEventListener('pointerdown',ab);cv.addEventListene
 else{var tp=function(f){return function(e){var q=e.changedTouches[0];f({clientX:q.clientX,clientY:q.clientY,type:e.type});e.preventDefault()}};
   cv.addEventListener('touchstart',tp(ab),{passive:false});cv.addEventListener('touchmove',tp(zug),{passive:false});cv.addEventListener('touchend',tp(auf));cv.addEventListener('touchcancel',tp(auf))}
 window.addEventListener('resize',mass);
-var gemerkt=null;try{gemerkt=localStorage.getItem('ow-modus')}catch(e){}LX.setze(gemerkt==='hell'?'hell':'dunkel');
-document.getElementById('thema').onclick=function(){LX.setze(LX.thema==='hell'?'dunkel':'hell');try{localStorage.setItem('ow-modus',LX.thema)}catch(e){}mass()};
+var gemerkt=null;try{gemerkt=localStorage.getItem('ow-farbe')}catch(e){}LX.setze(gemerkt==='dunkel'?'dunkel':'hell');/* Voreinstellung hell seit 10.12.2026 (Christian: «bitte wieder hell als default auf der world seite»), Schlüssel wie die Navigation */
+document.getElementById('thema').onclick=function(){LX.setze(LX.thema==='hell'?'dunkel':'hell');try{localStorage.setItem('ow-farbe',LX.thema)}catch(e){}mass()};
 mass();zeigen(ausHash());
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mass);
 window.__lx=function(){return akt};

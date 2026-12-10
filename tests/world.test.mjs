@@ -232,3 +232,17 @@ test("ornament.world: kein Abschnitt «In einem Satz» im Eintrag, in beiden Spr
   assert.ok(!/>In one sentence</i.test(en), "englisch: «In one sentence» steht noch auf der Seite");
   assert.ok(!/e\.satz|class="satz"|\.rest \.satz/.test(seite + en), "das Feld satz wird nirgends mehr gezeigt");
 });
+
+test("ornament.world: hell ist die Voreinstellung, in der Navigation und in allen Bilderseiten (Schlüssel ow-farbe)", () => {
+  // Christian 10.12.2026: «bitte wieder hell als default auf der world seite» (vom 9. bis 10.12. war dunkel die Voreinstellung, Schlüssel ow-modus)
+  for (const html of [seite, lies("world/en/index.html")]) {
+    assert.ok(html.includes("<script>try{if(localStorage.getItem('ow-farbe')!=='dunkel')document.documentElement.classList.add('hell')}catch(e){document.documentElement.classList.add('hell')}</script>"), "hell schon vor dem ersten Bild");
+    assert.ok(html.includes("setzeThema(hellWahl !== 'dunkel', true);") && html.includes("localStorage.setItem('ow-farbe', h ? 'hell' : 'dunkel')"), "hell, ausser die Leserin hat dunkel gewählt");
+    assert.ok(!/Item\('ow-(modus|thema)'/.test(html), "alte Schlüssel werden nicht mehr gelesen");
+  }
+  for (let b = 1; b <= 9; b++) {
+    const bild = lies(`world/bilder/bereich-${b}/index.html`);
+    assert.ok(bild.includes("gemerkt=localStorage.getItem('ow-farbe')") && bild.includes("LX.setze(gemerkt==='dunkel'?'dunkel':'hell')") && bild.includes("localStorage.setItem('ow-farbe',LX.thema)"), `Bereich ${b}: hell als Voreinstellung, derselbe Schlüssel wie die Navigation`);
+    assert.ok(!bild.includes("'ow-modus'"), `Bereich ${b}: alter Schlüssel weg`);
+  }
+});
