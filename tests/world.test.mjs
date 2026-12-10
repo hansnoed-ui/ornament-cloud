@@ -65,9 +65,16 @@ test("ornament.world: der Fächer bleibt samt äusserem Kreis im Bild, auch am s
   assert.ok(radius(1280, 458, 2000) * 1.215 + 12 <= (1280 - 458) / 2);
 });
 
-test("ornament.world: der Titel führt zurück zum Start", () => {
-  assert.match(seite, /<h1><a href="#rapport" id="heim"[^>]*>ornament\.world<\/a>/);
-  assert.match(seite, /getElementById\('heim'\)\.addEventListener\('click'/);
+test("ornament.world: der Titel führt zurück zum Start; der Start ist der Fächer mit einem Zufallsanfang", () => {
+  // Christian 10.12.2026: «Ornament.world soll wieder mit dem Fächer beginnen, und darin mit einem Zufallsanfang, nicht immer gleich» (vorher Rapport mit Ruth Asawa)
+  for (const html of [seite, lies("world/en/index.html")]) {
+    assert.match(html, /<h1><a href="#faecher" id="heim"[^>]*>ornament\.world<\/a>/);
+    assert.match(html, /getElementById\('heim'\)\.addEventListener\('click'/);
+    assert.match(html, /<nav aria-label="[^"]+">\s*<button type="button" data-w="faecher">/, "der Fächer steht in der Wahl zuerst");
+    assert.ok(html.includes("const S = { weg: 'faecher'") && html.includes("const ersterWeg = location.hash.slice(1) || 'faecher';") && html.includes("if (!HINWEIS[w]) w = 'faecher';"), "ohne Adresse beginnt der Fächer");
+    assert.match(html, /function start\(\) \{[^}]*zufallsAnfang\(\);\s*weg\('faecher'\);/, "der Titel führt zum Fächer mit Zufallsanfang");
+    assert.ok(html.includes("Math.random()") && !html.includes("'Ruth Asawa'"), "zufällig, nicht immer dieselbe Person");
+  }
 });
 
 // Englische Fassung (world/en/, Christian 9.12.2026: «Nachher: englisch»). Dieselbe Vorlage, jeder sichtbare Text als ⟦deutsch¦english⟧;

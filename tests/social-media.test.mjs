@@ -96,9 +96,11 @@ test("Beispielzettel: gültig, alle Seiten im Rahmen des Neubaus (Kopf, Hauptnav
   assert.deepEqual([...seiten.keys()].sort(), ["social-media/autorinnen/index.html", "social-media/feed.xml", "social-media/index.html", "social-media/schlagworte/index.html", ...alle.map((e) => `social-media/${e.id}/index.html`)].sort());
   for (const [p, html] of seiten) {
     if (!p.endsWith(".html")) continue;
-    // seit 14. November 2026 im Neubau: Kopf und Fuss aus b/rahmen.js (tools/build-b.mjs), Stil b.css, Gruppe «Über → Zuletzt» in der Navigation
+    // seit 14. November 2026 im Neubau: Kopf und Fuss aus b/rahmen.js (tools/build-b.mjs), Stil b.css; bis 10. Dezember 2026 unter «Über → Zuletzt» in der Navigation,
+    // seither ohne «Zuletzt» im Menü (Christian: «Weg kann auch: zuletzt (unter: über)»), «Über» als einfacher Punkt
     assert.match(html, /<link rel="stylesheet" href="\/b\/b\.css\?v=\d+">/, p);
-    assert.match(html, /<header class="kopf">[\s\S]*<nav class="hauptnav"[\s\S]*<summary class="aktiv">Über<\/summary>[\s\S]*<a href="\/zuletzt\/">Zuletzt<\/a>/, p);   // Neubau seit 16. November 2026 an der Wurzel
+    assert.match(html, /<header class="kopf">[\s\S]*<nav class="hauptnav"[\s\S]*<a href="\/ueber\/">Über<\/a><\/nav>/, p);   // Neubau seit 16. November 2026 an der Wurzel
+    assert.ok(!/<details class="beta ueber">|href="\/zuletzt\/"/.test(html.match(/<nav class="hauptnav"[\s\S]*?<\/nav>/)[0]), `${p}: «Zuletzt» nicht mehr im Menü`);
     assert.match(html, /<main id="inhalt">\n<section class="stueck-kopf">/, p);
     assert.match(html, /<footer class="fuss">[\s\S]*<a href="mailto:hansnoed@gmail.com">hansnoed@gmail.com<\/a>/, p);
     assert.match(html, /<p class="sm-hinweis">Die Beiträge sind Zitate/, p);

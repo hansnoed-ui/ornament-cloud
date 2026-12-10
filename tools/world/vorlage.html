@@ -171,11 +171,11 @@ html,.blatt{scrollbar-width:thin;scrollbar-color:var(--linie) transparent}
 </head>
 <body>
 <header>
-  <h1><a href="#rapport" id="heim" aria-label="⟦ornament.world, zurück zum Start¦ornament.world, back to the start⟧">ornament.world</a><i>⟦Lexikon · Entwurf¦Lexicon · Draft⟧</i></h1>
+  <h1><a href="#faecher" id="heim" aria-label="⟦ornament.world, zurück zum Start¦ornament.world, back to the start⟧">ornament.world</a><i>⟦Lexikon · Entwurf¦Lexicon · Draft⟧</i></h1>
   <p class="sprache" id="sprache" aria-label="⟦Sprache¦Language⟧">⟦<span aria-current="true">DE</span><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a>¦<a href="../" lang="de" hreflang="de" aria-label="Deutsch">DE</a><span aria-current="true">EN</span>⟧</p>
   <nav aria-label="⟦Darstellung¦View⟧">
-    <button type="button" data-w="rapport">⟦Rapport¦Repeat⟧</button>
     <button type="button" data-w="faecher">⟦Fächer¦Fan⟧</button>
+    <button type="button" data-w="rapport">⟦Rapport¦Repeat⟧</button>
     <button type="button" data-w="flechtband">⟦Flechtband¦Braid⟧</button>
     <button type="button" id="thema" aria-label="⟦Hell oder dunkel¦Light or dark⟧">⟦hell¦light⟧</button>
   </nav>
@@ -228,11 +228,20 @@ const blatt = document.getElementById('blatt'), hinweis = document.getElementByI
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS = 'letterSpacing' in g;
 let W = 0, H = 0, DPR = 1, wahlZeit = 0;
-const S = { weg: 'rapport', sel: -1, ber: 0, t: 0 };
+const S = { weg: 'faecher', sel: -1, ber: 0, t: 0 };
 let gelesen = new Set(); try { gelesen = new Set(JSON.parse(localStorage.getItem('lexikon-gelesen') || '[]')); } catch (e) {}
 // Kennung einer Person: der deutsche Name (in der englischen Fassung trägt ihn d, wenn der Name dort anders geschrieben wird)
 const kennung = p => p.d || p.n;
-const merke = p => { gelesen.add(kennung(p)); try { localStorage.setItem('lexikon-gelesen', JSON.stringify([...gelesen])); } catch (e) {} };
+// Der Zufallsanfang (start, erster Aufruf) zählt nicht zur Lesespur: Die Leserin hat die Person nicht gewählt. Sie kommt dazu, sobald sie
+// den Eintrag aufklappt oder das Bild öffnet.
+let zufallsStart = null;
+const merke = p => { if (p === zufallsStart) return; zufallsStart = null; gelesen.add(kennung(p)); try { localStorage.setItem('lexikon-gelesen', JSON.stringify([...gelesen])); } catch (e) {} };
+// Zufallsanfang (Christian, 10.12.2026: «Ornament.world soll wieder mit dem Fächer beginnen, und darin mit einem Zufallsanfang, nicht immer gleich»):
+// eine Person, die noch nicht in der Lesespur ist (sonst irgendeine), nie die gerade gezeigte.
+function zufallsPerson(ausser) {
+  const frei = P.filter(p => p !== ausser && !gelesen.has(kennung(p))), aus = frei.length ? frei : P.filter(p => p !== ausser);
+  return aus[Math.floor(Math.random() * aus.length)];
+}
 
 P.forEach((p, i) => { p.i = i; });
 for (let b = 1; b <= 9; b++) for (const gg of 'fm') P.filter(p => p.b === b && p.g === gg).forEach((p, k) => { p.k = k; });
@@ -394,6 +403,7 @@ blatt.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   // Eintrag über der Bühne: «Bild» und der Knopf zum Verfahren lassen den Text sinken, das Bild steht noch da
   if (blatt.classList.contains('ueber') && (b.classList.contains('zu') || b.dataset.bild)) { zurueckZumBild(); return; }
+  if ((b.dataset.bild || b.classList.contains('weiter')) && blatt.dataset.p && zufallsStart === P[+blatt.dataset.p]) { zufallsStart = null; merke(P[+blatt.dataset.p]); }
   if (b.dataset.bild) { zeigeBild(b.dataset.bild); return; }
   if (b.classList.contains('weiter')) { const w = !blatt.classList.contains('weit'); blatt.classList.toggle('weit', w); b.setAttribute('aria-expanded', w); b.textContent = w ? '⟦Weniger¦Less⟧' : '⟦Eintrag lesen¦Read entry⟧'; blatt.scrollTop = 0;
     if (w && !still && blatt.animate) blatt.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' });
@@ -803,7 +813,7 @@ function rapportMitte(p) {
   rap.mitte = p; rap.ring = verwandt(p); rap.seit = S.t;
 }
 function rapport(dt) {
-  if (!rap.mitte) rapportMitte(P.find(p => p.n === 'Ruth Asawa') || P[0]);
+  if (!rap.mitte) rapportMitte(S.sel >= 0 ? P[S.sel] : zufallsPerson());
   // Platz für die Spur oben nur, wenn es eine gibt; sonst steht der Rapport mittig in der freien Fläche
   const n0 = rap.spur.length, rechts = innerWidth >= 900 ? 458 : 0, top = kopfH() + (n0 ? 58 : 10), bot = blattH(), bw = W - rechts, hv = H - top - bot;
   const Rc = Math.max(22, Math.min(bw * .15, hv * .16)), rk = Math.max(13, Rc * .42);
@@ -856,26 +866,30 @@ function rapport(dt) {
 const HINWEIS = { faecher: '⟦Wischen dreht · Blatt antippen öffnet den Bereich¦Swipe to turn · tap a leaf to open its area⟧', flechtband: '⟦Wischen führt von Paar zu Paar · Ziffern springen in einen Bereich¦Swipe from pair to pair · numerals jump to an area⟧', rapport: '⟦Antippen holt in die Mitte · oben wächst deine Spur¦Tap to bring to the centre · your trail grows at the top⟧' };
 function weg(w, ohneHash) {
   if (w === 'rosette') w = 'faecher';
-  if (!HINWEIS[w]) w = 'rapport';
+  if (!HINWEIS[w]) w = 'faecher';
   S.weg = w; document.body.classList.toggle('lauf', w === 'flechtband'); document.body.classList.toggle('rap', w === 'rapport');
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.w === w));
   hinweis.textContent = HINWEIS[w];
   const p = S.sel >= 0 ? P[S.sel] : null;
   wahlZeit = S.t;
   if (p) { if (w === 'rapport') rapportMitte(p); if (w === 'faecher') S.ber = p.b; zeigePerson(p); if (w === 'flechtband') flZu(p); }
-  else if (w === 'rapport') { if (!rap.mitte) rapportMitte(P.find(q => q.n === 'Ruth Asawa') || P[0]); S.sel = rap.mitte.i; zeigePerson(rap.mitte); }
+  else if (w === 'rapport') { if (!rap.mitte) rapportMitte(zufallsPerson()); S.sel = rap.mitte.i; zeigePerson(rap.mitte); }
   else { S.ber = 0; zeigeStart(); }
   if (!ohneHash && location.hash !== '#' + w) history.replaceState(null, '', '#' + w);
 }
 document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) weg(b.dataset.w); });
 addEventListener('hashchange', () => weg(location.hash.slice(1), true));
-// Der Titel führt zurück zum Start (Christian, 9.12.2026: «Zurück zum start bei ornament.world»): Rapport, Ruth Asawa in der Mitte,
-// Bild und Leseseite zu. Die Lesespur bleibt, sie gehört der Leserin.
+// Der Titel führt zurück zum Start (Christian, 9.12.2026: «Zurück zum start bei ornament.world»): seit 10.12.2026 der Fächer mit einem Zufallsanfang
+// (vorher Rapport mit Ruth Asawa), Bild und Leseseite zu. Die Lesespur bleibt, sie gehört der Leserin.
+function zufallsAnfang() {
+  const q = zufallsPerson(S.sel >= 0 ? P[S.sel] : null);
+  zufallsStart = gelesen.has(kennung(q)) ? null : q;
+  S.sel = q.i; S.ber = q.b; ros.rot = Math.random() * 2 * Math.PI; ros.v = 0;
+}
 function start() {
   schliesseBild(); blatt.classList.remove('weit'); blatt.scrollTop = 0;
-  S.sel = -1; S.ber = 0;
-  rapportMitte(P.find(q => q.n === 'Ruth Asawa') || P[0]);
-  weg('rapport');
+  zufallsAnfang();
+  weg('faecher');
 }
 document.getElementById('heim').addEventListener('click', e => { e.preventDefault(); start(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { S.sel = -1; S.ber = 0; zeigeStart(); } });
@@ -899,7 +913,10 @@ if (andere) andere.addEventListener('click', () => {
 });
 let stelle = null; try { stelle = JSON.parse(sessionStorage.getItem('ow-stelle') || 'null'); sessionStorage.removeItem('ow-stelle'); } catch (e) {}
 if (stelle && stelle.n) { const q = P.find(p => kennung(p) === stelle.n); if (q) { S.sel = q.i; if (stelle.weit) blatt.classList.add('weit'); } }
-groesse(); weg(location.hash.slice(1) || 'rapport', true);
+groesse();
+const ersterWeg = location.hash.slice(1) || 'faecher';
+if (!stelle && (['faecher', 'rosette'].includes(ersterWeg) || !HINWEIS[ersterWeg])) zufallsAnfang();
+weg(ersterWeg, true);
 if (stelle && stelle.ber && S.weg === 'faecher' && S.sel < 0) { S.ber = stelle.ber; zeigeBereich(stelle.ber); }
 requestAnimationFrame(bild);
 }
