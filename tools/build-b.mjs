@@ -28,7 +28,9 @@ const AUS_DE = new URL("b/", ROOT);
 // Wunsch: «Nimm Angebote, zuletzt und werke mal unter "über"».
 // Seit 13. November 2026 steht «Werke» wieder für sich, zwischen «Über» und «Atelier» (Christian: «die werke können mittlerweile schon wieder raus
 // aus dem untermenu bei "über". zb zwischen über und atelier»).
-const UNTER_UEBER = ["ueber/", "zuletzt/"];
+// Seit 10. Dezember 2026 ohne «Zuletzt» (Christian: «Weg kann auch: zuletzt (unter: über)»): «Über» ist wieder ein einfacher Menüpunkt, die Seite
+// /zuletzt/ wird weiter erzeugt und bleibt über ihre Adresse erreichbar. Wieder ins Menü: "zuletzt/" hier anhängen.
+const UNTER_UEBER = ["ueber/"];
 // Seit 13. November 2026 (Entscheid von Christian: «Künstler zuerst», Paket «Schaufenster»): das Hauptmenü zeigt die drei Türen und sonst nichts –
 // Hören, Zettel, Apps, Raster, Angebot, Über (mit Werke und Zuletzt), Atelier. Animations, Multiverse, Lab, Das 3. Rad und Gamma stehen nicht mehr
 // im Menü, sondern auf der Seite «Atelier» (b/atelier/, aus src/register.json); «Beta» gibt es im Menü nicht mehr, «Raster» und «Angebot» stehen
@@ -300,7 +302,7 @@ function bau(sprache) {
   <header class="kopf">
     <div class="spalte">
       <div class="marke"><a class="signet" href="${B}"${pfad === "" ? ' aria-current="page"' : ""}>${SIGNET}<span>ornament.cloud</span></a>${sprachwahl(pfad, nurDe)}${THEMA_KNOPF(T)}</div>
-      <nav class="hauptnav" aria-label="${attr(T.hauptnav)}">${HAUPT.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}<details class="beta ueber"><summary${UNTER_UEBER.includes(aktiv) ? ' class="aktiv"' : ""}>${T.nav["ueber/"]}</summary><span class="beta-liste">${UNTER_UEBER.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}</span></details></nav>
+      <nav class="hauptnav" aria-label="${attr(T.hauptnav)}">${HAUPT.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}${UNTER_UEBER.length > 1 ? `<details class="beta ueber"><summary${UNTER_UEBER.includes(aktiv) ? ' class="aktiv"' : ""}>${T.nav["ueber/"]}</summary><span class="beta-liste">${UNTER_UEBER.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}</span></details>` : `<a href="${B}ueber/"${aktiv === "ueber/" ? ' aria-current="page"' : ""}>${T.nav["ueber/"]}</a>`}</nav>
     </div>
   </header>
   <main id="inhalt">
@@ -547,7 +549,8 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
      alpha/theorie/, bis zur Durchsicht noindex) und der Zettelkasten, in einer Liste ohne Zwischentitel; der Hypertext steht nur noch im Atelier
      (Christian, 8. Dezember 2026: «den hypertext würde ich hier wieder raus. den zwischentitel scheints nicht zu brauchen»). Es heisst nie «eigene Theorie» (Christian: «es gibt keine ‹eigene Theorie›»).
      Seit 10. Dezember 2026 auch ornament.world, Reihenfolge Zettelkasten, Theorie der Kunst, ornament.world (Christian: «Bitte die Theorie weg von den Werkzeugen,
-     auf die Theorie seite. Dort: zuerst Zettelkasten, dann Theorie der Kunst, dann ornament.world»). ---------- */
+     auf die Theorie seite. Dort: zuerst Zettelkasten, dann Theorie der Kunst, dann ornament.world»); eine Stunde später ornament.world zuerst
+     (Christian: «Als erster eintrag beim menupunkt Theorie»). ---------- */
   if (T.theorie) {
     const body = `
 <section class="stueck-kopf"><div class="spalte">
@@ -556,7 +559,7 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
 <section class="abschnitt" aria-labelledby="kern-titel"><div class="spalte">
   <div class="abschnitt-kopf"><h2 id="kern-titel">${zeichen("zettel")}${esc(T.theorie.kern)}</h2></div>
   <figure class="start-these"><blockquote><p>${esc(T.start.these)}</p></blockquote><figcaption>${esc(T.start.theseQuelle)}</figcaption></figure>
-  <div class="schau">${[DENKEN.find((d) => d.slug === "zettelkasten"), THEORIE, WELT].map(mitZeichen).map(schauStueck).join("")}</div>
+  <div class="schau">${[WELT, DENKEN.find((d) => d.slug === "zettelkasten"), THEORIE].map(mitZeichen).map(schauStueck).join("")}</div>
 </div></section>
 <section class="spalte">${teilen({ pfad: "theorie/", titel: T.theorie.teilenTitel, text: T.theorie.teilenText })}</section>`;
     veroeffentliche({ pfad: "theorie/", aktiv: "theorie/", titel: T.theorie.seitenTitel, beschreibung: T.theorie.beschreibung, body, bildAlt: T.theorie.bildAlt, module: ["tafeln-leben.js"] });
@@ -918,7 +921,8 @@ ${form}</div>`;
 
     /* Rahmen für den Zettelkasten «Social Media» (seit 14. November 2026, Wunsch: die Seiten unter /social-media/ im neuen Design): Kopf und Fuss
        des Neubaus als Modul b/rahmen.js. social-media/js/darstellung.js setzt damit die Seiten zusammen, in Node und in der Redaktion im Browser,
-       darum hier aus derselben seite() geschnitten statt nachgebaut. In der Navigation gehören die Seiten zu «Über → Zuletzt». */
+       darum hier aus derselben seite() geschnitten statt nachgebaut. In der Navigation gehörten die Seiten zu «Über → Zuletzt»; seit 10. Dezember 2026
+       steht «Zuletzt» nicht mehr im Menü, kein Punkt ist hervorgehoben. */
     const muster = seite({ pfad: "@@PFAD@@", titel: "", beschreibung: "", body: "@@INHALT@@", aktiv: "zuletzt/", nurDe: true });
     const kopf = muster.slice(muster.indexOf("  <a class=\"sprung\""), muster.indexOf("  <main id=\"inhalt\">"))
       .replace(/<a href="\/b\/@@PFAD@@" lang="de"/, '<a href="/@@PFAD@@" lang="de"').replace(/ aria-current="page">Zuletzt</, ">Zuletzt<");

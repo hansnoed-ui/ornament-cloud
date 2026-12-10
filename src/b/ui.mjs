@@ -73,9 +73,9 @@ export const UI = {
     },
     theorie: {
       titel: "Theorie", small: "Eine Theorie der Kunst, die beim Ornament ansetzt. Dazu die Quellen, aus denen sie entsteht. Nichts davon ist abgeschlossen.",
-      seitenTitel: "Theorie – Zettelkasten, Theorie der Kunst, ornament.world", beschreibung: "Theorie der Kunst vom Ornament aus: ein Zettelkasten mit 49 Zetteln, ein Kerntext mit neun Bereichen und ornament.world, ein Lexikon mit 162 Namen.", bildAlt: "Theorie",
+      seitenTitel: "Theorie – ornament.world, Zettelkasten, Theorie der Kunst", beschreibung: "Theorie der Kunst vom Ornament aus: ornament.world, ein Lexikon mit 162 Namen, ein Zettelkasten mit 49 Zetteln und ein Kerntext mit neun Bereichen.", bildAlt: "Theorie",
       kern: "Theorie der Kunst",
-      teilenTitel: "Theorie – ornament.cloud", teilenText: "Zettelkasten, Theorie der Kunst und ornament.world.",
+      teilenTitel: "Theorie – ornament.cloud", teilenText: "ornament.world, Zettelkasten und Theorie der Kunst.",
     },
     atelier: {
       titel: "Atelier", small: "Wo gearbeitet wird: Werkzeuge im Bau, Proben und andere Fassungen dieser Website. Nicht alles ist fertig, manches verändert sich von Tag zu Tag.",
@@ -232,9 +232,9 @@ export const UI = {
     },
     theorie: {
       titel: "Theory", small: "A theory of art that starts with the ornament. Plus the sources it comes from. None of it is finished.",
-      seitenTitel: "Theory – Zettelkasten, Theory of Art, ornament.world", beschreibung: "A theory of art starting from the ornament: a Zettelkasten of 49 notes, a core text with nine areas and ornament.world, a lexicon of 162 names.", bildAlt: "Theory",
+      seitenTitel: "Theory – ornament.world, Zettelkasten, Theory of Art", beschreibung: "A theory of art starting from the ornament: ornament.world, a lexicon of 162 names, a Zettelkasten of 49 notes and a core text with nine areas.", bildAlt: "Theory",
       kern: "Theory of Art",
-      teilenTitel: "Theory – ornament.cloud", teilenText: "Zettelkasten, Theory of Art and ornament.world.",
+      teilenTitel: "Theory – ornament.cloud", teilenText: "ornament.world, Zettelkasten and Theory of Art.",
     },
     atelier: {
       titel: "Studio", small: "Where the work happens: tools under construction, trials and other versions of this website. Not everything is finished, some of it changes from day to day.",

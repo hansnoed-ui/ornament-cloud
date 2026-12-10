@@ -111,9 +111,10 @@ test("b/: die Startseite ohne Dialog und ohne Feld (seit 8. Dezember 2026 fünf 
   for (const [datei, B, alpha] of [["b/theorie/index.html", "/", "/alpha/theorie/"], ["b/en/theorie/index.html", "/en/", "/alpha/theorie/en/"]]) {
     const t = lies(datei);
     assert.ok(t.includes(`class="schau-stueck" href="${alpha}"`) && t.includes(`href="${B}zettel/"`), `${datei}: Theorie der Kunst und Zettelkasten`);
-    // seit 10. Dezember 2026 (Christian: «Dort: zuerst Zettelkasten, dann Theorie der Kunst, dann ornament.world»)
+    // seit 10. Dezember 2026 (Christian: «Dort: zuerst Zettelkasten, dann Theorie der Kunst, dann ornament.world», eine Stunde später: ornament.world
+    // «Als erster eintrag beim menupunkt Theorie»)
     const schau = t.match(/<div class="schau">[\s\S]*?<\/div>\n<\/div><\/section>/)?.[0] || "";
-    assert.deepEqual([...schau.matchAll(/<a class="schau-stueck" href="([^"]+)"/g)].map((m) => m[1]), [`${B}zettel/`, alpha, `/world/${B === "/" ? "" : "en/"}`], `${datei}: Zettelkasten, Theorie der Kunst, ornament.world`);
+    assert.deepEqual([...schau.matchAll(/<a class="schau-stueck" href="([^"]+)"/g)].map((m) => m[1]), [`/world/${B === "/" ? "" : "en/"}`, `${B}zettel/`, alpha], `${datei}: ornament.world, Zettelkasten, Theorie der Kunst`);
     assert.ok(!t.includes('href="/alpha/kunst/"') && !t.includes('id="material-titel"'), `${datei}: ohne Hypertext und ohne Zwischentitel (Christian, 8. Dezember 2026)`);
     assert.ok(!/eigene[nr]? Theorie|meine Theorie|my theory|own theory/i.test(t), `${datei}: nie «eigene Theorie» (Christian, 8. Dezember 2026)`);
   }
@@ -339,7 +340,8 @@ test("b/en/: jede Seite auch auf Englisch (ohne die Werkstatt), lang=en, hreflan
     // Seit dem Nachmittag des 13. November 2026: Sehen vor Hören; ohne «Grids» (die Prüfraster sind nicht mehr öffentlich)
     // Seit 8. Dezember 2026 fünf Punkte: Angebot, Theorie, Werkzeuge, Werke, Über (mit Zuletzt); Hören und Atelier stehen im Fuss
     // Seit 9. Dezember 2026 ohne «Werke» (Christian: «den link zu den werken vorerst unsichtbar auf der seite»; WERKE_SICHTBAR in tools/build-b.mjs)
-    assert.ok(/<nav class="hauptnav"[^>]*><a href="\/en\/angebot\/"[^>]*>Services<\/a><a href="\/en\/theorie\/"[^>]*>Theory<\/a><a href="\/en\/apps\/"[^>]*>Tools<\/a><details class="beta ueber"><summary[^>]*>About<\/summary><span class="beta-liste"><a href="\/en\/ueber\/"[^>]*>About<\/a><a href="\/en\/zuletzt\/"[^>]*>Latest<\/a><\/span><\/details><\/nav>/.test(html), `${p}: die Navigation auf Englisch unter /b/en/`);
+    // Seit 10. Dezember 2026 ohne «Zuletzt» (Christian: «Weg kann auch: zuletzt (unter: über)»): «Über» ist ein einfacher Menüpunkt, /zuletzt/ bleibt erreichbar
+    assert.ok(/<nav class="hauptnav"[^>]*><a href="\/en\/angebot\/"[^>]*>Services<\/a><a href="\/en\/theorie\/"[^>]*>Theory<\/a><a href="\/en\/apps\/"[^>]*>Tools<\/a><a href="\/en\/ueber\/"[^>]*>About<\/a><\/nav>/.test(html), `${p}: die Navigation auf Englisch unter /b/en/`);
     assert.ok(/<footer class="fuss">[\s\S]*href="\/en\/hoeren\/">Listen<\/a><a href="\/en\/atelier\/">Studio<\/a>/.test(html), `${p}: Hören und Atelier im Fuss`);
     assert.ok(!/<nav class="hauptnav"[\s\S]*?(animations|multiverse|gamma|beta\/)[\s\S]*?<\/nav>/.test(html.match(/<nav class="hauptnav"[\s\S]*?<\/nav>/)[0]), `${p}: nichts aus dem Atelier im Hauptmenü`);
   }
