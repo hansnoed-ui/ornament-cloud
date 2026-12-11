@@ -63,4 +63,4 @@ jobs:
           name: pruefstand-bericht
           path: pruefstand/bericht.md
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3   # Actions-Speicher sparen (11.12.2026)

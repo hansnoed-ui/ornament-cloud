@@ -60,7 +60,7 @@ Die Texte enthalten nur Angaben aus `ep.json` (Name, Titel, Art, Jahr, Tracktite
 1. GitHub → Repository → **Actions** → links **Social-Paket** → **Run workflow**.
 2. `slug` (Vorgabe `directer`) und `sekunden` (Vorgabe 24) stehen lassen oder ändern → **Run workflow**.
 3. Warten, bis der Lauf grün ist (bei drei Tracks und 24 s geschätzt fünf bis zehn Minuten).
-4. Den Lauf öffnen, unten bei **Artifacts** `social-directer` herunterladen (ZIP, 14 Tage verfügbar). Darin liegen Filme, Standbilder und `texte.md`.
+4. Den Lauf öffnen, unten bei **Artifacts** `social-directer` herunterladen (ZIP, 3 Tage verfügbar). Darin liegen Filme, Standbilder und `texte.md`.
 
 Der Workflow (`.github/workflows/social.yml`) holt die Audiodatei mit `curl` von `https://ornament.cloud/listen/<slug>/<audio>`, braucht keine Secrets und schreibt nichts ins Repository.
 
