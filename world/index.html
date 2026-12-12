@@ -56,9 +56,13 @@ nav{display:flex;gap:2px;margin-inline-start:auto;align-items:center}
 /* schmal: Sprachwahl rechts neben dem Titel, die Wege in der Zeile darunter; breit: alles in einer Zeile, Sprachwahl ganz rechts */
 @media(max-width:759px){nav{flex-basis:100%;justify-content:flex-end}}
 @media(min-width:760px){.sprache{order:1;margin:0 -8px 0 10px}#hinweis,#index{order:2}}
-#thema{font:400 16px "Hanken Grotesk",sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);background:none;border:1px solid var(--gold);border-radius:999px;padding:8px 16px 8px 14px;min-height:44px;margin-left:8px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-#thema::before{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
-@media(max-width:420px){nav button{padding:10px 6px;letter-spacing:.1em}#thema{padding:8px 12px 8px 10px}}
+/* Hell/dunkel: nur ein feines Zeichen, halb gefüllter Kreis in Tintenfarbe, Tippfläche 44 px (12.12.2026, Christian: «schöner und einfacher», «es braucht auch kein text») */
+#thema{width:44px;height:44px;min-height:44px;padding:0;margin:0 -10px 0 4px;background:none;border:0;border-radius:50%;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+#thema::before{content:"";width:15px;height:15px;box-sizing:border-box;border-radius:50%;border:1px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+:root:not(.hell) #thema::before{transform:rotate(180deg)}
+#thema:hover::before{opacity:.7}
+#thema:focus-visible{outline:1px solid var(--gold);outline-offset:-4px}
+@media(max-width:420px){nav button{padding:10px 6px;letter-spacing:.1em}#thema{padding:0}}
 nav button{font:500 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);background:none;border:0;padding:10px 8px;min-height:44px;cursor:pointer;position:relative}
 nav button[aria-current=true]{color:var(--ink)}
 nav button[aria-current=true]::after{content:'';position:absolute;left:8px;right:calc(8px + .14em);bottom:6px;height:1px;background:var(--rot)}
@@ -184,7 +188,7 @@ html,.blatt{scrollbar-width:thin;scrollbar-color:var(--linie) transparent}
     <button type="button" data-w="faecher">Fächer</button>
     <button type="button" data-w="rapport">Rapport</button>
     <button type="button" data-w="flechtband">Flechtband</button>
-    <button type="button" id="thema" aria-label="Hell oder dunkel">hell</button>
+    <button type="button" id="thema" aria-label="Dunkel darstellen" title="Hell oder dunkel"></button>
   </nav>
   <p id="hinweis"></p>
   <div id="index" aria-label="Bereiche"></div>
@@ -221,7 +225,7 @@ let FARBE, GOLD, ROT, ELF, MUT, GRUND, BLAU, T;
 function setzeThema(hell, frueh) {
   T = THEMA[hell ? 'hell' : 'dunkel']; ({ FARBE, GOLD, ROT, ELF, MUT, GRUND, BLAU } = T);
   document.documentElement.classList.toggle('hell', hell);
-  const k = document.getElementById('thema'); if (k) k.textContent = hell ? 'dunkel' : 'hell';
+  const k = document.getElementById('thema'); if (k) k.setAttribute('aria-label', hell ? 'Dunkel darstellen' : 'Hell darstellen');
   if (!frueh && W) licht();
 }
 let hellWahl = null; try { hellWahl = localStorage.getItem('ow-farbe'); } catch (e) {}
