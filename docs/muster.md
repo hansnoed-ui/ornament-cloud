@@ -282,9 +282,19 @@ zukünftigen verwendung bei überwachungen, aber auch bei der entwicklung einer 
 
 ### Recherche
 
-Am 13.12.2026 gestartet (Wortgeschichte, Stationen, Mustererkennung, Überwachung heute und künftig, globale Kunst). Der Bericht kommt als
-eigene Datei `docs/muster/recherche.md`, jede Aussage mit einer Marke: belegt (Quelle gelesen), Suche (nur Treffer gesehen), Gedächtnis
-(prüfen). Erst danach wird daraus Text für die Seite.
+Der Bericht liegt seit 13.12.2026 in `docs/muster/recherche.md` (rund 9600 Wörter; Wortgeschichte, Stationen, Mustererkennung,
+Überwachung heute und künftig, globale Kunst). Jede Aussage trägt eine Marke: belegt (Quelle gelesen), Suche (nur Treffer gesehen),
+Gedächtnis (prüfen). Im Volltext gelesen sind nur Grimm, Kluge, Skeat, Semper, Riegl, Owen Jones, Lovelace, Turing, Kracauer, Dresser;
+drei Zitate daraus (Grimm «dirne», Jones «as savages», Kracauer «Tiller Girls») hat Claude am heruntergeladenen Text nachgeprüft.
+Fast alles zu Überwachung, Recht und globaler Kunst stammt aus Suchtreffern und muss vor Gebrauch auf der Seite nachgelesen werden.
+Nicht erreichbar waren u. a. dwds.de, cnrtl.fr, bundesverfassungsgericht.de, eur-lex.europa.eu, fedlex.admin.ch, hls-dhs-dss.ch, e-flux.com.
+
+Drei Funde, die für die Seite tragen könnten (Befund aus dem Bericht, Deutung jeweils Vorschlag):
+- Der Grimm (1885) kennt «Muster» als Probestück und Vorbild, nicht als Regelmässigkeit. Statistik und KI meinen das zweite. In der
+  Überwachung fallen beide zusammen: Aus vielen wird ein Profil gezogen, an dem dann der Einzelne gemessen wird.
+- «Mustern» ist von Anfang an das prüfende Ansehen, im Grimm ein Kriegswort. Die Rasterfahndung ist eine Musterung im alten Sinn.
+- Owen Jones ordnet Ornament nach dem «progress in civilisation» und schreibt im selben Buch «we must even be as little children or as
+  savages». Die Frage, ob das Muster eine gemeinsame Sprache oder eine koloniale Geste ist, steckt schon in der Quelle.
 
 ### Spielen (Vorschlag von Claude, nichts davon gebaut)
 
