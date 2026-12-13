@@ -44,7 +44,7 @@
     "methode.titel": "What happens here", "methode.1": "<strong>Side by side:</strong> Every part stays findable (F1, F2 …), wherever it wanders.",
     "methode.2": "<strong>One after another:</strong> Traces and a proliferating field slow down and steer the later steps. At the end the picture reassembles itself; the traces decide in which order.",
     "methode.3": "No evaluation. No statement about how the picture came about or how it works.", "methode.4": "Integrations are determined on loading.",
-    "fuss.fragen": "Questions and comments about the website: <a href=\"mailto:hansnoed@gmail.com\">hansnoed@gmail.com</a>", "fuss.impressum": "Imprint",
+    "fuss.fragen": "Questions and comments about the website: <a href=\"mailto:info@ornament.cloud\">info@ornament.cloud</a>", "fuss.impressum": "Imprint",
     // app.js
     "Bild wird gelesen …": "Reading the picture …", "Eingangsbild": "Input picture", "Gleich erzeugen, oder unten Analyse und ORNA anpassen.": "Generate right away, or adjust the analysis and ORNA below.",
     "Das Bild liess sich nicht lesen": "The picture could not be read", "Die Analyse hat sich geändert. «Erzeugen» übernimmt sie.": "The analysis has changed. «Generate» takes it over.",
