@@ -206,3 +206,35 @@ Christian, 13.12.2026: Probe «beim nächsten reel». Geprüft auf huggingface.c
 - Christian, 13.12.2026: «und du musst mich dann führen im nächsten reel mit meinem foto». Also beim nächsten Reel von selbst ansprechen und
   Schritt für Schritt anleiten: welches Foto (ein Gegenstand, ruhiger Hintergrund, gutes Licht, keine Personen), hochladen, OK für den Pod,
   dann zeige ich das Gittermodell als Probebild, bevor es ins Reel geht.
+
+## 7. Fremder Text: «Das Ornament als Palimpsest» (von Christian aus X, 13.12.2026)
+
+Christian hat Fotos eines Textes geschickt, der auf X als Kommentar stand; Verfasser und Quelle unbekannt («ohne verweis»). Abschrift
+nach den Fotos, wörtlich (Schreibweise des Originals):
+
+> «Ornamente sind nicht. Sie werden gemacht. Was gemacht wird, hat eine Absicht, eine Adresse, einen Kontext. Ornament und Muster sind
+> keine neutralen Phänomene der Oberfläche, sondern Handlungen – Eingriffe in Materie, die eine Information tragen, auch wenn diese
+> Information mit der Zeit verblasst, überlagert oder vergessen wird. Dieser Text entwickelt die These, dass das Ornament als Palimpsest
+> vorhergehender Zeichensysteme zu verstehen ist, dass in seinem Ursprung zur ältesten Form visuell codierter Information gehört – einer
+> Information, die der Schrift um zehntausende Jahre vorausgeht.»
+
+> «Ornamente können abstrakte Formen enthalten, etwa traditionelle Clan-Muster oder Stammeszeichen, um die Zugehörigkeit des Trägers zu
+> verdeutlichen – eine Funktion, die zeigt, dass das scheinbar Dekorative ursprünglich Träger konkreter sozialer Information war. Was heute
+> als ästhetisches Motiv erscheint, war gestern ein Code. Das Ornament ist insofern immer auch ein Palimpsest […]»
+
+> «Der »Unku« mit seinen »Tokapu« ist damit ein komprimiertes Modell für die Kernthese dieses Textes: Das Ornament ist nicht. Es wird
+> gemacht – von Spezialisten, für bestimmte Träger, mit klaren Adressaten und präziser Funktion. Es codiert Information, die für diejenigen,
+> die den Code kennen, unmittelbar lesbar ist, und die für alle anderen als »bloße Verzierung« erscheint. Der Unterschied zwischen Lesen und
+> Nicht-Lesen-Können ist hier buchstäblich ein Unterschied in sozialem Wissen – und damit in sozialer Macht.»
+
+(Unku: Tunika der Inka; Tokapu: die kleinen geometrischen Quadratfelder darauf, deren Lesbarkeit als Zeichen umstritten ist – Fakten prüfen.)
+
+**Wo der Text steht** (Claude, Vorschlag):
+- **Nah an der Musterseite:** «Was heute als ästhetisches Motiv erscheint, war gestern ein Code» trifft Christians Linie Muster → Code →
+  Überwachung/KI genau, und der Satz über Lesen-Können als soziale Macht passt zu Biometrie und Profilen heute.
+- **Widerspruch zu Luhmann, nicht glätten:** Der Text macht das Ornament zum Zeichen (Code, Information, Adresse). Luhmann führt es als
+  Formenspiel, das die Einheit des Werks trägt und der Selbstbeschreibung des Kunstwerks dient (S. 196–198), nicht als verschlüsselte
+  Botschaft. Und Reel 23 endet: «Ein Muster hält fest, ohne etwas zu behaupten.» Der Text sagt: Es behauptete einmal etwas, man kann es
+  nur nicht mehr lesen.
+- **Mögliche Brücke:** Das Palimpsest als Bild für den Weg der Moderne – vom Code (Zugehörigkeit, Clan) über das ästhetische Motiv zurück
+  zum Code (Profil, Muster in Daten). Ob das Ornament dabei je «nur» Form war, bleibt die offene Frage der Seite.
