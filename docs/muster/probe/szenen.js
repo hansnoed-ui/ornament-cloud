@@ -203,3 +203,33 @@ SZENEN.push({ dec: .74,
     if (turing > 0 && LE.B.length) { const N = LE.N, Z = 7 * CELL * 1.55 / N, fi = sstep(.6, .96, q) * (LE.B.length - 1), i0 = Math.floor(fi), i1 = Math.min(LE.B.length - 1, i0 + 1), fr = fi - i0, A = LE.B[i0], C = LE.B[i1];
       for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const v = mix(A[y * N + x], C[y * N + x], fr) / 255; if (v < .16) continue; LK.glow((x + .5 - N / 2) * Z, (N / 2 - y - .5) * Z, 2, v > .55 ? GOLD : WEISS, w * turing * 7 * v, 3.2); }
       LK.glow(0, 0, 4, ROT, w * turing * (22 + 6 * Math.sin(t * 3.1)), 5); } } });
+// 10 Hand (Station 1): Striche, einer nach dem andern (ritzen) → Bänder über und unter einander, abwechselnd hell und golden (flechten) →
+// breite Bahnen und darunter Wurzeln, die sich verzweigen (die Körperstreifen aus Reel 23)
+const HA = (() => { const strich = (i, quer) => { const P = [], x0 = (i - 4) * 62 + (quer ? 120 : -120); for (let k = 0; k <= 24; k++) { const u = k / 24, wob = 7 * Math.sin(u * 5 + i * 1.7 + (quer ? 2 : 0)) + 5 * gauss(i * 31 + k * 3.1 + (quer ? 500 : 0));
+        P.push([x0 + (quer ? -1 : 1) * mix(-120, 120, u) + wob, mix(250, -250, u) + 6 * gauss(i * 17 + k + 900)]); } return P; };
+  const S = []; for (let i = 0; i < 9; i++) S.push(strich(i, false)); for (let i = 0; i < 9; i++) S.push(strich(i, true));
+  const B = []; for (let b = 0; b < 6; b++) { const L = []; for (let l = 0; l < 7; l++) { const P = []; for (let k = 0; k <= 60; k++) { const x = -1250 + k / 60 * 2500; P.push([x, 0, -560 + b * 210 + 80 * Math.sin(x * .0028 + b * 1.7) + (l - 3) * 14]); } L.push(P); } B.push(L); }
+  let saat = 2303; const zf = () => { saat |= 0; saat = saat + 0x6D2B79F5 | 0; let t = Math.imul(saat ^ saat >>> 15, 1 | saat); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const R = []; let grenze = 0; const wachs = (x, y, z, dx, dy, dz, geb, tiefe) => { for (let s = 0; s < 26 && R.length < grenze; s++) { dx += (zf() - .5) * .5; dz += (zf() - .5) * .5; dy = -.9 + (zf() - .5) * .3; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
+      const len = 24 + zf() * 10, nx = x + dx * len, ny = y + dy * len, nz = z + dz * len; R.push([x, y, z, nx, ny, nz, geb, tiefe]); x = nx; y = ny; z = nz; geb += .035; if (tiefe < 3 && zf() < .09) wachs(x, y, z, -dz + (zf() - .5), dy, dx + (zf() - .5), geb, tiefe + 1); } };
+  for (let k = 0; k < 14; k++) { grenze = R.length + 150; const p = B[k % 6][3][6 + Math.floor(zf() * 48)]; wachs(p[0], 0, p[2], zf() - .5, -1, zf() - .5, zf() * .25, 0); }
+  return { S, B, R }; })();
+SZENEN.push({ dec: .74,
+  kam: (LK, q, t) => camSeq(LK, q, [[0, LK.CK(90, 30, 1100, 0, 0, 0, 1050, .02)], [.34, LK.CK(-40, 10, 1150, 0, 0, 0, 1050)], [.6, LK.CK(40, 0, 1220, 0, 0, 0, 1050, -.01)], [.7, LK.CK(-260, 1250, 1250, 0, 0, -80, 1050, .03)],
+    [.84, LK.CK(480, 620, 1650, 0, -160, 0, 1050)], [1, LK.CK(1050 + 40 * Math.sin(t * .2), -500, 1100, 0, -360, 0, 1050, .05)]]),
+  mal: (LK, q, w, t) => { const ritz = 1 - sstep(.32, .4, q), flecht = sstep(.34, .42, q) * (1 - sstep(.62, .7, q)), bahn = sstep(.64, .72, q); let kopf = null;
+    if (ritz > 0) { const f = sstep(.02, .32, q) * 18; for (let i = 0; i < 18 && i < f; i++) { const P = HA.S[i], u = clamp(f - i), n = Math.floor(u * 24);
+        for (let k = 0; k < n; k++) LK.seg(P[k][0], P[k][1], 0, P[k + 1][0], P[k + 1][1], 0, i < 9 ? WEISS : GOLD, w * .62 * ritz); if (u < 1) kopf = [P[n][0], P[n][1], 4]; } }
+    if (flecht > 0) { const N = 8, A = 62, H = N * A / 2, sch = sstep(.36, .6, q) * N, al = w * .6 * flecht;
+      for (let j = 0; j < N; j++) { const x = (j + .5) * A - H; for (let i = 0; i <= N; i++) { const y0 = H - i * A + A * .5, y1 = y0 - A, oben = i < N && (i + j) % 2 === 1 && i < sch; // Kette liegt oben, wo kein Schuss darüber geht
+          for (const o of [-9, 0, 9]) { if (i === 0) LK.seg(x + o, H + 40, 0, x + o, H - A * .5 + 13, 0, WEISS, al); if (i < N) { const mitte = H - (i + .5) * A, drueber = i < sch && (i + j) % 2 === 0;
+              if (!drueber) LK.seg(x + o, mitte + 13, 0, x + o, mitte - 13, 0, WEISS, al); LK.seg(x + o, mitte - 13, 0, x + o, mitte - A + 13, 0, WEISS, al); } } } }
+      for (let i = 0; i < N && i < sch; i++) { const y = H - (i + .5) * A, u = clamp(sch - i), xe = mix(-H - 40, H + 40, u), c = i % 2 ? GOLD : WEISS;
+        for (let j = -1; j < N; j++) { const xa = j < 0 ? -H - 40 : (j + .5) * A - H + ((i + j) % 2 === 0 ? -13 : 13), xb = j === N - 1 ? H + 40 : (j + 1.5) * A - H + ((i + j + 1) % 2 === 0 ? -13 : 13), a0 = Math.min(xa, xe), b0 = Math.min(xb, xe); if (b0 <= a0) continue;
+          for (const o of [-9, 0, 9]) LK.seg(a0, y + o, 2, b0, y + o, 2, c, al * 1.1); }
+        for (let j = 0; j < N; j++) if ((i + j) % 2 === 0) { const xa = (j + .5) * A - H - 13, xb = xa + 26; if (xa < xe) for (const o of [-9, 0, 9]) LK.seg(xa, y + o, 2, Math.min(xb, xe), y + o, 2, c, al * 1.1); }
+        if (u < 1) kopf = [xe, y, 6]; } }
+    if (bahn > 0) { HA.B.forEach((L, b) => { const p = sstep(.66 + b * .012, .8 + b * .012, q); if (p <= 0) return; L.forEach(P => { const n = Math.floor(p * 60); for (let k = 0; k < n; k++) LK.seg(P[k][0], 0, P[k][2], P[k + 1][0], 0, P[k + 1][2], b % 2 ? GOLD : WEISS, w * .24 * bahn * (1 - .45 * sstep(.86, 1, q))); }); });
+      const g = sstep(.78, .99, q) * 2.2; if (g > 0) for (const [x0, y0, z0, x1, y1, z1, geb, tf] of HA.R) { const u = clamp((g - geb) * 4); if (u <= 0) continue; LK.seg(x0, y0, z0, mix(x0, x1, u), mix(y0, y1, u), mix(z0, z1, u), tf % 2 ? GOLD : WEISS, w * (.85 - tf * .12) * bahn); }
+      const P = HA.B[2][3], n = Math.min(60, Math.floor(sstep(.66, .84, q) * 60)); kopf = [P[n][0], 6, P[n][2]]; }
+    if (!kopf) kopf = [0, 0, 4]; LK.glow(kopf[0], kopf[1], kopf[2], ROT, w * (24 + 6 * Math.sin(t * 3.1)), 5); } });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Musterseite Probe</title>
-<meta name="claude:search" content="Probe einer Seite über das Muster für ornament.cloud. Man scrollt durch neun Stationen: das Wort und seine Herkunft, das Probestück auf dem Markt, die Musterung im Heer, Vorlage und Lochkarte am Webstuhl, die Grammatik des Ornaments, Motiv und Charakter im Roman, die Mustererkennung der Maschine, das Raster der Fahndung, die Wanderung der Muster durch die Welt. Oben läuft ein Bild aus Lichtlinien auf dunklem Grund, darunter Text mit Titeltafeln, roten Jahreszahlen und Zitaten. Am Schluss ein Werkzeug mit einem Regler, der ein Kachelmuster von der Tapete bis zum Rauschen verändert.">
+<meta name="claude:search" content="Probe einer Seite über das Muster für ornament.cloud. Man scrollt durch zehn Stationen: das Wort und seine Herkunft, die Geste der Hand, das Probestück auf dem Markt, die Musterung im Heer, Vorlage und Lochkarte am Webstuhl, die Grammatik des Ornaments, Motiv und Charakter im Roman, die Mustererkennung der Maschine, das Raster der Fahndung, die Wanderung der Muster durch die Welt. Oben läuft ein Bild aus Lichtlinien auf dunklem Grund, darunter Text mit Titeltafeln, roten Jahreszahlen und Zitaten. Am Schluss ein Werkzeug mit einem Regler, der ein Kachelmuster von der Tapete bis zum Rauschen verändert.">
 <style>
 @font-face { font-family: "Hanken Grotesk"; src: url("hanken-normal-latin.woff2") format("woff2"); font-weight: 300 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: "Hanken Grotesk"; src: url("hanken-normal-latin-ext.woff2") format("woff2"); font-weight: 300 600; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+0304, U+1E00-1E9F; }
@@ -187,6 +187,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
 </div>
 <nav class="schiene" aria-label="Stationen">
   <button type="button" data-ziel="auftakt" aria-label="Auftakt">0</button>
+  <button type="button" data-ziel="hand" aria-label="Station 1, Hand">1</button>
   <button type="button" data-ziel="markt" aria-label="Station 2, Markt">2</button>
   <button type="button" data-ziel="heer" aria-label="Station 3, Heer">3</button>
   <button type="button" data-ziel="webstuhl" aria-label="Station 4, Webstuhl">4</button>
@@ -218,6 +219,39 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
       </details>
     </div>
   </header>
+
+  <section class="st station" data-szene="10" id="hand">
+    <div class="text">
+      <div class="tafel">
+        <p class="marke"><b>Station 1</b> · Hand</p>
+        <h2>Geste</h2>
+        <p class="gloss">le geste</p>
+      </div>
+      <p>Bevor ein Muster gezeigt wird, wird es gemacht. Eine Hand wiederholt etwas: eine Kerbe, noch eine, einen Halm über den andern.</p>
+      <blockquote class="stimme"><p>«ja, und vielleicht geht es eben auch zurück auf die geste...»</p><cite>Christian Strickler · 13.12.2026</cite></blockquote>
+      <blockquote class="stimme"><p>«Muster als Geste: Spur des Körpers, Rhythmus.»</p><cite>Christian Strickler · 13.12.2026</cite></blockquote>
+      <p class="jahr"><b>1860</b><span>Gottfried Semper · Der Stil</span></p>
+      <p>Für Semper kommt das Muster aus dem Flechten. Den geflochtenen Zaun nennt er eine Technik, «die gleichsam die Natur dem Menschen in die Hand legt». Vom Flechten der Zweige führt er zum Weben mit Halmen.</p>
+      <blockquote><p>«Die Verschiedenheiten der natürlichen Farben der Halme veranlassten bald ihre Benützung nach abwechselnder Ordnung und so entstand das Muster.»</p><cite>Viertes Hauptstück</cite></blockquote>
+      <p class="jahr"><b>1893</b><span>Alois Riegl · Stilfragen</span></p>
+      <p>Riegl widerspricht: Die Technik erkläre das Muster nicht. Das Kunstwollen sei «von Anbeginn unablässig darauf gerichtet die technischen Schranken zu brechen». Ob am Anfang der Stoff steht oder der Wille, entscheiden auch die ältesten Funde nicht. Geflochtenes erhält sich nicht.</p>
+      <p>Luhmann nennt die Sprache ein Strukturmuster. Solche Muster sorgen dafür, dass man «Gesten, Worte oder Bestandteile eines Rollenrepertoires immer dann und nur dann wiederholen kann, wenn es paßt».</p>
+      <p class="jahr"><b>1988</b><span>Emily Kame Kngwarreye</span></p>
+      <p>Im Reel zu dieser Seite heisst es von der Malerin: «Sie zog die Streifen, die Frauen bei Zeremonien auf Brust und Schultern malen, in breiten Bahnen über das Bild.» Die Geste wandert vom Körper auf die Leinwand.</p>
+      <p>Die ältesten Ritzungen, die als Muster gelten, sind Zehntausende von Jahren alt. Die Berichte der Ausgräber sind für die Seite noch nicht gelesen.</p>
+      <p class="frage">Die Hand wiederholt, bevor jemand zusieht. Ist das schon ein Muster, oder wird es erst eines, wenn jemand es liest?</p>
+      <details>
+        <summary>Quellen</summary>
+        <ul>
+          <li>Gottfried Semper, <a href="https://archive.org/details/gri_stilindentee01semp">Der Stil in den technischen und tektonischen Künsten</a>, Bd. 1, Frankfurt am Main 1860, Viertes Hauptstück (Textile Kunst). Dort auch: der textilen Kunst gebühre «der unbedingte Vorrang, weil sie sich dadurch gleichsam als Urkunst zu erkennen gibt».</li>
+          <li>Alois Riegl, <a href="https://archive.org/details/stilfragengrundl00rieguoft">Stilfragen</a>, Berlin 1893, Kap. I «Der geometrische Stil».</li>
+          <li>Niklas Luhmann, «Die Autopoiesis des Bewußtseins», S. 404. Zeitschrift und Jahr sind noch nachzuprüfen.</li>
+          <li>Reel 23 «Was ein Muster festhält» (ornament.cloud/world). Die Angaben zu Emily Kame Kngwarreye stammen aus dem Reel und sind für diese Seite noch nicht neu nachgelesen.</li>
+          <li>Trinil, Blombos, Diepkloof: nur aus Suchtreffern bekannt, darum ohne Zahlen und Namen.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
 
   <section class="st station" data-szene="1" id="markt">
     <div class="text">

@@ -128,3 +128,19 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
 - Offen und so auf der Seite gekennzeichnet: die siebzehn Symmetriegruppen der Ebene (nur aus dem Gedächtnis). Das bewegte Feld rechnet
   nicht Turings eigene Gleichungen; auch das steht in den Quellen der Station.
 - Damit fehlt von den zehn Stationen des Konzepts nur noch Station 1 (Hand).
+
+## Elfte Fassung (13.12.2026): Station 1, alle zehn Stationen
+
+- Christian zum Licht im hellen Kleid: «llicht sieht sehr gut aus».
+- Station 1 «Hand» (Szene 10 in `szenen.js`), Tafel «Geste · le geste»: Striche, einer nach dem andern, erst in einer, dann in der
+  anderen Richtung (ritzen) → acht Kettbänder, durch die Schuss um Schuss läuft, abwechselnd hell und golden (flechten) → sechs breite
+  Bahnen auf dem Boden und darunter Wurzeln, die sich verzweigen (Christians Startbild «streifen und wurzeln» aus Reel 23).
+- Christians Sätze stehen wörtlich: «ja, und vielleicht geht es eben auch zurück auf die geste...» und «Muster als Geste: Spur des
+  Körpers, Rhythmus.»
+- Quellen, gelesen und gegengeprüft: Semper, Der Stil, Bd. 1 (1860), Viertes Hauptstück (Flechten, Halme, «Urkunst»); Riegl, Stilfragen,
+  Kap. I («Kunstwollen … die technischen Schranken zu brechen»); Luhmann, «Die Autopoiesis des Bewußtseins», S. 404 (aus Christians Scan).
+  Kngwarreye aus Reel 23, nicht neu nachgelesen.
+- Offen und so gekennzeichnet: die ältesten Ritzungen (Trinil, Blombos, Diepkloof) sind nur aus Suchtreffern bekannt; die Seite nennt
+  darum keine Zahlen und Namen. Leroi-Gourhan und Flusser zur Geste sind nicht gelesen und kommen nicht vor.
+- Stand: Auftakt, Stationen 1 bis 9 (ohne eigene Station 0 und 10 heisst das: Hand, Markt, Heer, Webstuhl, Lehre, Roman, Maschine, Raster,
+  Welt) und das Werkzeug «Abweichung». Drei Kleider. Nichts davon liegt auf ornament.cloud.
