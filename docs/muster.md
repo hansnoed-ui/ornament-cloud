@@ -130,7 +130,7 @@ Peter Fuchs alle anderen Aufsätze. Wörtlich:
 
 Gefunden in Niklas Luhmann, «Die Autopoiesis des Bewußtseins», S. 402–446 (Zeitschrift nach Gedächtnis *Soziale Welt* 36, 1985,
 prüfen; Vorabdruck eines Beitrags zur Tagung «Selbstthematisierung und Selbstzeugnis, Bekenntnis und Geständnis», Trier 1985).
-Christian hat einen Scan geschickt, Text per Texterkennung, Zitate gegen das Bild geprüft:
+Christian hat einen Scan geschickt; Text per Texterkennung, S. 404 und 434 gegen das Bild geprüft:
 
 > «Erst auf der Ebene der Strukturmuster (zum Beispiel der Sprache) muß dann auch noch für Replikationsfähigkeit der Strukturen
 > gesorgt werden, so daß man Gesten, Worte oder Bestandteile eines Rollenrepertoires immer dann und nur dann wiederholen kann,
