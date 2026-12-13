@@ -325,3 +325,10 @@ Drei Verben aus Christians Satz, je mit einem Werkzeug. Jedes gehört zu einer d
 
 Offen: Welches der Werkzeuge kommt zuerst? Empfehlung von Claude: «Abweichung», weil es mit einem einzigen Regler die These der Seite
 zeigt und aus der Fläche von Reel 23 gebaut werden kann.
+
+## 9. Konzept (13.12.2026)
+
+Christian: «konzept für die musterseite». Vorschlag von Claude als Claude Doc «Musterseite – Konzept (Vorschlag)»,
+https://claude.ai/artifact/1E6z2AW4AaBRYLHsajLoph . Kern: Bauweg C «Wanderung» (zehn Stationen: Auftakt, Hand, Markt, Heer, Webstuhl,
+Lehre, Roman, Maschine, Raster, Welt), die drei Lesarten als Schalter an jeder Station, sechs Werkzeuge, erste Etappe als private Probe
+(Auftakt, Markt und Heer, Werkzeug «Abweichung»). Sechs Entscheide sind offen; nichts ist abgenommen, nichts gebaut.
