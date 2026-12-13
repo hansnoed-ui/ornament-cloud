@@ -134,10 +134,10 @@
    "name": "Muster",
    "tuer": "spielen-denken",
    "art": "Theorie",
-   "status": "direktlink",
+   "status": "verlinkt",
    "adresse": "muster/",
    "kurz": "Das Wort Muster heisst: zeigen. Eine Wanderung in neun Stationen (Hand, Markt, Heer, Webstuhl, Lehre, Roman, Maschine, Raster, Welt) mit 31 Sammlungsstücken aus offenen Museen, sechs Werkzeugen und drei Lesarten (Geste, Code, Form).",
-   "wartet": "Seit 13.12.2026 vorbereitet, nur per Direktlink, noindex. Die Texte sind ein Vorschlag von Claude; Christian liest sie nach dem Live-Gang und entscheidet dann, ob die Seite verlinkt oder öffentlich wird."
+   "wartet": "Seit 13.12.2026 live und auf der Seite «Theorie» zuunterst verlinkt (auch auf der englischen), weiter noindex. Die Texte sind ein Vorschlag von Claude; Christian liest sie nach dem Live-Gang und entscheidet dann, ob die Seite öffentlich wird."
   },
   {
    "id": "kunst-hypertext",

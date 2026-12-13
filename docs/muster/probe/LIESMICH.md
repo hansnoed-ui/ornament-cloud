@@ -354,3 +354,10 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
   Maschine?» 145 px. Dort scrollt man ein Stück; das Bild bleibt stehen.
 - Geprüft: Bildschirmfotos von Anfang, allen sechs Werkzeugen und einem Sammlungsstück in 360 × 640, dunkel, dazu die Maschine hell;
   die übrigen Prüfungen (Sprünge, Webstuhl, Regler) laufen weiter.
+
+## Fünfundzwanzigste Fassung (13.12.2026): live und verlinkt
+
+- Christian: «live». PR 1038 ist gemergt, die Seite steht unter `ornament.cloud/muster/`.
+- Christian danach: «gerne dann noch auf der ornament.cloud seite bei der theorie zuunterst linken». Die Seite «Theorie» des Neubaus
+  führt die Musterseite jetzt als vierten und letzten Eintrag (`MUSTER` in `src/b/inhalt.mjs`, englisch in `inhalt.en.mjs`, chinesisch
+  vorbereitet in `inhalt.zh.mjs`; eine chinesische Theorie-Seite gibt es nicht). Zeichen: das Raster. Register: `verlinkt`. Weiter noindex.

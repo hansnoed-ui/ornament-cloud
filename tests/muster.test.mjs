@@ -18,18 +18,19 @@ test("Kopf: Sprache, Beschreibung, noindex ohne canonical, Vorschaukarte, Besuch
   const d = seite.match(/<meta name="description" content="([^"]+)">/);
   assert.ok(d && d[1].length <= 200, "Beschreibung fehlt oder ist länger als 200 Zeichen");
   assert.match(seite, /<meta name="robots" content="noindex">/);
-  assert.doesNotMatch(seite, /rel="canonical"/, "nur per Direktlink: kein canonical");
+  assert.doesNotMatch(seite, /rel="canonical"/, "noindex: kein canonical");
   assert.match(seite, /<meta property="og:image" content="https:\/\/ornament\.cloud\/muster\/og-muster\.jpg">/);
   assert.ok(existsSync(new URL("muster/og-muster.jpg", root)), "og-muster.jpg fehlt");
   assert.match(seite, /data-goatcounter="https:\/\/ornament-cloud\.goatcounter\.com\/count"/);
 });
 
-test("nicht in der Sitemap, im Register als Direktlink", () => {
+test("nicht in der Sitemap, im Register als verlinkt (seit 13. Dezember 2026 zuunterst auf der Seite «Theorie»)", () => {
   assert.doesNotMatch(lies("sitemap.xml"), /ornament\.cloud\/muster\//);
   const e = JSON.parse(lies("src/register.json")).arbeiten.find((a) => a.id === "muster");
   assert.ok(e, "Eintrag «muster» fehlt im Register");
   assert.equal(e.adresse, "muster/");
-  assert.equal(e.status, "direktlink");
+  assert.equal(e.status, "verlinkt");
+  for (const p of ["b/theorie/index.html", "b/en/theorie/index.html"]) assert.match(lies(p), /href="\/muster\/"/, p + " verlinkt die Musterseite nicht");
 });
 
 test("jedes Bild liegt im Ordner, hat Breite, Höhe und ein festes Seitenverhältnis; jede Schrift und jedes Skript ist da und trägt eine Versionsmarke", () => {
