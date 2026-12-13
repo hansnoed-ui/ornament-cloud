@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Musterseite Probe</title>
-<meta name="claude:search" content="Probe einer Seite über das Muster für ornament.cloud. Man scrollt durch vier Stationen: das Wort und seine Herkunft, das Probestück auf dem Markt, die Musterung im Heer, das Raster der Fahndung. Oben läuft ein Bild aus Lichtlinien auf dunklem Grund, darunter Text mit Titeltafeln, roten Jahreszahlen und Zitaten. Am Schluss ein Werkzeug mit einem Regler, der ein Kachelmuster von der Tapete bis zum Rauschen verändert.">
+<meta name="claude:search" content="Probe einer Seite über das Muster für ornament.cloud. Man scrollt durch fünf Stationen: das Wort und seine Herkunft, das Probestück auf dem Markt, die Musterung im Heer, Motiv und Charakter im Roman, das Raster der Fahndung. Oben läuft ein Bild aus Lichtlinien auf dunklem Grund, darunter Text mit Titeltafeln, roten Jahreszahlen und Zitaten. Am Schluss ein Werkzeug mit einem Regler, der ein Kachelmuster von der Tapete bis zum Rauschen verändert.">
 <style>
-@font-face { font-family: "Newsreader"; src: url("newsreader-normal-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "Newsreader"; src: url("newsreader-italic-latin.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("hanken-normal-latin.woff2") format("woff2"); font-weight: 300 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Hanken Grotesk"; src: url("hanken-normal-latin-ext.woff2") format("woff2"); font-weight: 300 600; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+0304, U+1E00-1E9F; }
+@font-face { font-family: "Hanken Grotesk"; src: url("hanken-italic-latin.woff2") format("woff2"); font-weight: 300 600; font-style: italic; font-display: swap; }
 @font-face { font-family: "Bodoni Moda"; src: url("bodoni-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Bodoni Moda"; src: url("bodoni-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Barlow Condensed"; src: url("barlow-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 :root {
   /* Eine Welt: Licht auf dunklem, warmem Grund. Die Schrift spricht wie die Tafeln der Reels: Wort in Bodoni-Versalien,
-     französische Glosse blau und kursiv, Jahreszahlen rot, Beschriftung in schmalen Versalien; gelesen wird in Newsreader.
+     französische Glosse blau und kursiv, Jahreszahlen rot, Beschriftung in schmalen Versalien. Gelesen wird in einer feinen
+     Grotesk (Hanken, die Schrift der Adresse in den Reels); Zitate aus Quellen stehen in Bodoni kursiv, damit man die Stimmen unterscheidet.
      Am Handy steht das Bild oben fest und der Text läuft darunter, am breiten Schirm Bild rechts, Text links. */
   color-scheme: dark;
   --grund: #15110d;
@@ -24,14 +26,14 @@
   --rot: #e0412f;
   --blau: #8ea8ff;
   --tafel: "Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif;
-  --lesen: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --lesen: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --schmal: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --rand: 22px;
 }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; }
 html { background: var(--grund); }
-body { background: var(--grund); color: var(--licht); font-family: var(--lesen); font-size: 1.16rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body { background: var(--grund); color: var(--licht); font-family: var(--lesen); font-weight: 350; font-size: 1.07rem; line-height: 1.58; letter-spacing: 0.004em; -webkit-font-smoothing: antialiased; }
 #licht { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
 .schleier { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(21, 17, 13, 0) 38%, rgba(21, 17, 13, 0.9) 50%); }
 #rolle { position: fixed; inset: 0; z-index: 2; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
@@ -54,7 +56,7 @@ h1 { font-size: min(17vw, 8.2rem); margin-top: 1.1rem; }
 h2 { font-size: min(10vw, 3.6rem); margin-top: 0.9rem; }
 .gloss { font-family: var(--tafel); font-style: italic; font-weight: 400; color: var(--blau); font-size: min(7.6vw, 2.3rem); line-height: 1.1; margin-top: 0.35rem; }
 h2 + .gloss { font-size: min(6vw, 1.75rem); margin-top: 0.4rem; }
-.leit { font-style: italic; font-size: 1.36rem; line-height: 1.3; margin-top: 1.5rem; text-wrap: balance; }
+.leit { font-weight: 300; font-size: 1.32rem; line-height: 1.3; margin-top: 1.5rem; text-wrap: balance; }
 .weiter { font-family: var(--schmal); font-size: 0.86rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--leise); margin-top: 1.6rem; }
 
 p + p { margin-top: 0.95em; }
@@ -69,10 +71,12 @@ em { font-style: italic; }
 .zahl span { display: block; margin-top: 0.5rem; font-family: var(--schmal); font-size: 0.92rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--leise); }
 /* Zitat aus einer Quelle */
 blockquote { margin: 1.5rem 0; padding-left: 1.1rem; border-left: 1px solid var(--gold); }
-blockquote p { font-style: italic; font-size: 1.36rem; line-height: 1.34; text-wrap: pretty; }
+blockquote p { font-family: var(--tafel); font-style: italic; font-weight: 400; font-size: 1.46rem; line-height: 1.3; text-wrap: pretty; }
+blockquote.stimme { border-left-color: var(--rot); }
+blockquote.stimme p { font-family: var(--lesen); font-style: normal; font-weight: 400; font-size: 1.18rem; line-height: 1.45; }
 blockquote cite { display: block; margin-top: 0.7rem; font-family: var(--schmal); font-style: normal; font-size: 0.86rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--leise); }
-.frage { margin-top: 2.4rem; padding-top: 1.3rem; border-top: 1px solid var(--linie); font-style: italic; font-size: 1.36rem; line-height: 1.32; }
-details { margin-top: 1.9rem; font-family: var(--lesen); font-size: 0.95rem; line-height: 1.45; color: var(--leise); }
+.frage { margin-top: 2.4rem; padding-top: 1.3rem; border-top: 1px solid var(--linie); font-weight: 450; font-size: 1.3rem; line-height: 1.34; text-wrap: pretty; }
+details { margin-top: 1.9rem; font-size: 0.92rem; line-height: 1.5; color: var(--leise); }
 summary { cursor: pointer; width: fit-content; font-family: var(--schmal); letter-spacing: 0.26em; text-transform: uppercase; font-size: 0.86rem; padding: 0.5rem 0; }
 summary:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 details ul { list-style: none; padding: 0.3rem 0 0; display: grid; gap: 0.7rem; }
@@ -92,7 +96,7 @@ a:hover { text-decoration-color: var(--gold); }
 .werkzeug .text { padding-top: 0.6rem; position: sticky; top: 50vh; top: 50svh; }
 .werkzeug .tafel { padding-bottom: 0.7rem; }
 .werkzeug h2 { font-size: min(8.4vw, 3rem); margin-top: 0.5rem; }
-.werkzeug p.was { font-size: 1.02rem; line-height: 1.4; color: var(--leise); }
+.werkzeug p.was { font-size: 0.98rem; line-height: 1.42; color: var(--leise); }
 .regler { margin-top: 0.7rem; display: grid; gap: 0.2rem; font-family: var(--schmal); }
 .regler .enden { display: flex; justify-content: space-between; font-size: 0.86rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--leise); }
 .regler output { font-family: var(--tafel); font-weight: 700; font-size: 1.15rem; line-height: 1; letter-spacing: 0.04em; color: var(--rot); font-variant-numeric: lining-nums tabular-nums; }
@@ -110,7 +114,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
 .stand { font-family: var(--schmal); font-size: 0.9rem; letter-spacing: 0.06em; color: var(--leise); min-height: 1.2em; }
 footer { padding-top: 6vh; }
 footer .text { padding-bottom: 5rem; }
-footer p { font-size: 0.98rem; color: var(--leise); }
+footer p { font-size: 0.94rem; color: var(--leise); }
 @media (min-width: 900px) and (min-aspect-ratio: 11/10) {
   :root { --rand: 6vw; }
   .schleier { background: linear-gradient(90deg, rgba(21, 17, 13, 0.92) 0, rgba(21, 17, 13, 0.92) calc(6vw + 27rem), rgba(21, 17, 13, 0) calc(6vw + 40rem)); }
@@ -141,6 +145,7 @@ footer p { font-size: 0.98rem; color: var(--leise); }
   <button type="button" data-ziel="auftakt" aria-label="Auftakt">0</button>
   <button type="button" data-ziel="markt" aria-label="Station 2, Markt">2</button>
   <button type="button" data-ziel="heer" aria-label="Station 3, Heer">3</button>
+  <button type="button" data-ziel="roman" aria-label="Station 6, Roman">6</button>
   <button type="button" data-ziel="raster" aria-label="Station 8, Raster">8</button>
   <button type="button" data-ziel="werkzeug" aria-label="Werkzeug Abweichung">W</button>
 </nav>
@@ -217,6 +222,40 @@ footer p { font-size: 0.98rem; color: var(--leise); }
     </div>
   </section>
 
+  <section class="st station" data-szene="5" id="roman">
+    <div class="text">
+      <div class="tafel">
+        <p class="marke"><b>Station 6</b> · Roman</p>
+        <h2>Motiv</h2>
+        <p class="gloss">le motif</p>
+      </div>
+      <p>Im Französischen ist es dasselbe Wort. <em>Le motif</em> heisst das Muster auf dem Stoff und der Grund, aus dem jemand handelt. Zuerst war es der Grund: um 1370 ist <em>motif</em> als «raison d'agir» belegt, abgeleitet von einem Wort für das, was bewegt.</p>
+      <p class="jahr"><b>1824</b><span>Delacroix · motif, der Bildgegenstand</span></p>
+      <p>Als Wort der Maler ist es jung, und es wandert im Kreis. Das französische Wörterbuch führt diesen Sinn auf das deutsche <em>Motiv</em> zurück. Das deutsche führt ihn auf das italienische und das französische zurück.</p>
+      <p class="jahr"><b>1995</b><span>Niklas Luhmann · Die Kunst der Gesellschaft</span></p>
+      <blockquote><p>«Indem das Ornament sich als Verzierung ins Äußerliche verliert, entsteht es im Inneren neu.»</p><cite>S. 196</cite></blockquote>
+      <p>Im Inneren heisst: in der Erzählung. Eine Handlung leistet dort zweierlei zugleich. Sie dient dazu, «den Handelnden zu charakterisieren und die Geschichte voranzutreiben».</p>
+      <p>Im Roman werden die Helden rund, «ihre Motive werden erkennbar». Fest ist dabei nichts. Die Motive halten durch, und die Geschichte kann den Charakter verändern.</p>
+      <blockquote><p>«Die moderne Gesellschaft aber benötigt für soziale Verhältnisse Motive, und der Bedarf für Orientierung an Motiven erzeugt Motivverdacht.»</p><cite>S. 142</cite></blockquote>
+      <p>Der Roman wird zur Schule dieses Verdachts. Der Leser, schreibt Luhmann an anderer Stelle, «sieht mehr als der Held selbst».</p>
+      <blockquote><p>«Wie kann man an seine eigenen Motive glauben?»</p><cite>Luhmann · Die Autopoiesis des Bewußtseins · S. 437</cite></blockquote>
+      <p class="jahr"><b>1869</b><span>Flaubert · L'Éducation sentimentale</span></p>
+      <p>Mit diesem Buch, so Luhmann, beginnen Romane, die «keinerlei Rückschlüsse auf den Charakter und die Motive des Helden zulassen».</p>
+      <blockquote class="stimme"><p>«Also gerade diese Biographische Erzählform, die in Zeiten von Profile, Portfolios und Kompentenzprofilen einerseits überholt scheint, andererseits sich immer noch sehr fest in unseren allen Köpfen und Kommunikationen eingenistet hat...»</p><cite>Christian Strickler · 13.12.2026</cite></blockquote>
+      <p class="frage">Der Roman hat gelehrt, hinter jeder Handlung ein Motiv zu suchen. Ein Profil fragt nicht nach dem Motiv, es zählt die Handlungen. Was wird aus dem Charakter, wenn nur noch das Muster gelesen wird?</p>
+      <details>
+        <summary>Quellen</summary>
+        <ul>
+          <li>Trésor de la langue française, <a href="https://www.cnrtl.fr/etymologie/motif">Etymologie von «motif»</a>: 1370–72 «raison d'agir» (Oresme); 1824 «sujet de peinture» (Delacroix), als Lehnbedeutung aus dem deutschen <em>Motiv</em>.</li>
+          <li>Pfeifer im <a href="https://www.dwds.de/wb/Motiv">DWDS, Artikel «Motiv»</a>: im Deutschen seit dem 16. Jh. als Beweggrund; der Sinn des künstlerischen Themas «im ausgehenden 18. Jh.» unter dem Einfluss von ital. <em>motivo</em> und frz. <em>motif</em>.</li>
+          <li>Niklas Luhmann, Die Kunst der Gesellschaft, Frankfurt am Main 1995: S. 142 (Motivverdacht), S. 196 f. (Ornament im Inneren; Charakter und Geschichte), S. 197 («Durchhaltestärke von Motiven»; die Geschichte als «Anlaß … zur Veränderung des Charakters»), S. 197 f. (Flaubert).</li>
+          <li>Niklas Luhmann, «Die Autopoiesis des Bewußtseins», S. 434 und 437. Zeitschrift und Jahr sind noch nachzuprüfen.</li>
+          <li>Christians Satz steht wörtlich, so wie er ihn am 13.12.2026 geschrieben hat.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
   <section class="st station" data-szene="4" id="raster">
     <div class="text">
       <div class="tafel">
@@ -278,7 +317,7 @@ footer p { font-size: 0.98rem; color: var(--leise); }
 
   <footer class="st" data-szene="3">
     <div class="text">
-      <p>Hier endet die Probe vom 13.12.2026. Es folgen Hand, Webstuhl, Lehre, Roman, Maschine und Welt.</p>
+      <p>Hier endet die Probe vom 13.12.2026. Es folgen Hand, Webstuhl, Lehre, Maschine und Welt.</p>
       <p>Die Texte sind ein Vorschlag von Claude und noch nicht abgenommen. Zitate stehen in der Schreibung der Quelle.</p>
     </div>
   </footer>

@@ -2,6 +2,7 @@
 // Musterseite, Probe: vier Szenen im Lichtkern, gebunden an das Scrollen.
 // 0 Fläche (p4m-Kacheln aus Reel 23) · 1 Markt: das Probestück · 2 Heer: die Musterung · 3 Werkzeug «Abweichung»
 const GOLD = [1.0, .72, .38], WEISS = [1, .93, .82], ROT = [1.0, .12, .05], ASCHE = [.55, .5, .45];
+const mixc = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const gauss = n => (hash(n) + hash(n + 17.3) + hash(n + 91.7) + hash(n + 203.1) - 2) * 1.73;
 function camSeq(LK, q, keys) { if (q <= keys[0][0]) return keys[0][1]; for (let k = 1; k < keys.length; k++) if (q <= keys[k][0]) { const [q0, a] = keys[k - 1], [q1, b] = keys[k]; return LK.lerpCK(a, b, easeS((q - q0) / (q1 - q0))); } return keys[keys.length - 1][1]; }
@@ -91,3 +92,22 @@ SZENEN.push({ dec: .74,
       if (ich) LK.glow(x, ho + 8, z, ROT, w * (24 + 6 * Math.sin(t * 3.1)), 6); }
     // Muster, die niemand angelegt hat: Linien zwischen Nachbarn, die kommen und gehen
     if (frei > 0) for (let i = 0; i < P.length; i++) for (let n = 0; n < 2; n++) { const j = P[i].nb[n], a = Math.pow(Math.max(0, Math.sin(t * .8 + P[i].ph + n * 2.1)), 4) * frei; if (a < .05) continue; LK.seg(X[i], 8, Z[i], X[j], 8, Z[j], KALT, w * .55 * a); } } });
+// 5 Roman (Station 6): das Motiv wird Beweggrund. Die Kachel zieht sich in einen Punkt zusammen, der läuft und eine Linie zieht (die Geschichte,
+// «wie in Schlangenlinien»); jede Runde färbt die Linie neu (der Charakter ändert sich); am Ende zerfällt sie in Punkte, die auf ein Raster fallen.
+const KN_P = 3, KN_Q = 7, KN_R = 400, KN_r = 150, KN_N = 1100, KN_B = -420;
+const knoten = ph => { const c = KN_R + KN_r * Math.cos(KN_Q * ph); return [c * Math.cos(KN_P * ph), KN_r * Math.sin(KN_Q * ph), c * Math.sin(KN_P * ph)]; };
+const KNOT = []; for (let k = 0; k <= KN_N; k++) KNOT.push(knoten(k / KN_N * TAU));
+const RUNDE = [GOLD, [1, .62, .62], [.62, .72, 1], WEISS], FAHL = [.8, .76, .7];
+SZENEN.push({ dec: .74,
+  kam: (LK, q, t) => { const a = Math.PI / 2 + q * 2.4 + .05 * Math.sin(t * .2), ab = sstep(.74, .95, q), R = mix(1550, 1300, q); return LK.CK(R * Math.sin(a), mix(mix(380, 720, sstep(.2, .6, q)), 1000, ab), R * Math.cos(a), 0, mix(0, KN_B + 80, ab), 0, 1050); },
+  mal: (LK, q, w, t) => { const zeig = 1 - sstep(.1, .22, q), ph = sstep(.18, .7, q) * 2.7 * TAU, zer = sstep(.72, .9, q);
+    if (zeig > .01) { const sc = 2.6 * zeig; kachel(LK, (x, z) => [KN_R + KN_r, -z * sc, -x * sc], w * .75 * zeig); }
+    const F = (p, f) => f <= 0 ? p : [mix(p[0], Math.round(p[0] / 70) * 70, f), mix(p[1], KN_B, f * f), mix(p[2], Math.round(p[2] / 70) * 70, f)];
+    if (zer > .2) { const al = w * .1 * sstep(.2, .7, zer); for (let g = -630; g <= 630; g += 70) { LK.seg(g, KN_B, -630, g, KN_B, 630, WEISS, al); LK.seg(-630, KN_B, g, 630, KN_B, g, WEISS, al); } }
+    for (let k = 0; k < KN_N; k++) { const p0 = k / KN_N * TAU; if (ph < p0) break; const rd = Math.floor((ph - p0) / TAU), f = sstep(0, 1, zer * 1.7 - hash(k * 1.7 + 9) * .7);
+      const c = mixc(RUNDE[rd % RUNDE.length], FAHL, zer), A = F(KNOT[k], f), u = 1 - zer;
+      if (u > .04) { const B = F([mix(KNOT[k][0], KNOT[k + 1][0], u), mix(KNOT[k][1], KNOT[k + 1][1], u), mix(KNOT[k][2], KNOT[k + 1][2], u)], f); LK.seg(A[0], A[1], A[2], B[0], B[1], B[2], c, w * .36); }
+      else if (k % 2 === 0) LK.pt(A[0], A[1], A[2], c, w * 2.4); }
+    const fk = sstep(.82, .97, q), Hd = F(knoten(ph), fk);
+    if (q > .18 && zer < 1) for (let k = 1; k < 60; k++) { const a = knoten(ph - k * .006), b = knoten(ph - (k + 1) * .006); LK.seg(a[0], a[1], a[2], b[0], b[1], b[2], ROT, w * 1.5 * (1 - k / 60) * (1 - zer)); }
+    LK.glow(Hd[0], Hd[1] + 6 * fk, Hd[2], ROT, w * (26 + 6 * Math.sin(t * 3.1)), 6); } });

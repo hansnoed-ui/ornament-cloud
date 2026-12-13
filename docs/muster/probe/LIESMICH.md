@@ -29,3 +29,15 @@ und `node test.js PORT` (Regler, Export, Drosselung, breiter Schirm).
   die kommen und gehen (Muster, die die Maschine selbst zieht).
 - Alle Zitate von Station 8 sind am heruntergeladenen Text gegengeprüft (BVerfG 2006 Rn. 8, 10, 28 bis 30; BVerfG 2023 Rn. 93, 100;
   Steyerl; DWDS «Raster»). Kracauer nur sinngemäss, weil nur die englische Übersetzung gelesen ist.
+
+## Dritte Fassung (13.12.2026)
+
+- Christian: «titelschriften ok, der text bitte in einem moderneren stil, aber nicht geist». Lesetext jetzt in Hanken Grotesk
+  (variabel 300 bis 600, normal und kursiv; die Schrift der Adresse in den Reels, SIL Open Font License, von Google Fonts geholt,
+  noch nicht im Repo). Newsreader ist aus der Probe entfernt. Zitate aus Quellen stehen in Bodoni kursiv, Christians eigener Satz
+  in Hanken mit rotem Strich: So sieht man die drei Stimmen auch an der Schrift.
+- Station 6 «Roman» (Szene 5 in `szenen.js`): Die Kachel zieht sich in den roten Punkt zusammen, der läuft und eine Linie zieht
+  (Torusknoten 3,7 aus Reel 23); jede Runde färbt die Linie neu; am Schluss zerfällt sie in Punkte, die auf ein Raster fallen.
+  Text nach Luhmann (Christians Entscheid: auf Luhmanns Linie), Stellen aus `docs/muster.md` Abschnitt 4; dazu TLFi und Pfeifer
+  zu «motif» und «Motiv», am heruntergeladenen Text gegengeprüft. Christians Satz zur biografischen Erzählform steht wörtlich,
+  samt Tippfehlern, bis er eine andere Fassung gibt.
