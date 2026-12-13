@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Musterseite Probe</title>
-<meta name="claude:search" content="Probe einer Seite über das Muster für ornament.cloud. Man scrollt durch sechs Stationen: das Wort und seine Herkunft, das Probestück auf dem Markt, die Musterung im Heer, Motiv und Charakter im Roman, die Mustererkennung der Maschine, das Raster der Fahndung. Oben läuft ein Bild aus Lichtlinien auf dunklem Grund, darunter Text mit Titeltafeln, roten Jahreszahlen und Zitaten. Am Schluss ein Werkzeug mit einem Regler, der ein Kachelmuster von der Tapete bis zum Rauschen verändert.">
+<meta name="claude:search" content="Probe einer Seite über das Muster für ornament.cloud. Man scrollt durch sieben Stationen: das Wort und seine Herkunft, das Probestück auf dem Markt, die Musterung im Heer, Motiv und Charakter im Roman, die Mustererkennung der Maschine, das Raster der Fahndung, die Wanderung der Muster durch die Welt. Oben läuft ein Bild aus Lichtlinien auf dunklem Grund, darunter Text mit Titeltafeln, roten Jahreszahlen und Zitaten. Am Schluss ein Werkzeug mit einem Regler, der ein Kachelmuster von der Tapete bis zum Rauschen verändert.">
 <style>
 @font-face { font-family: "Hanken Grotesk"; src: url("hanken-normal-latin.woff2") format("woff2"); font-weight: 300 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: "Hanken Grotesk"; src: url("hanken-normal-latin-ext.woff2") format("woff2"); font-weight: 300 600; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+0304, U+1E00-1E9F; }
@@ -92,8 +92,8 @@ a:hover { text-decoration-color: var(--gold); }
 .schiene button[aria-current="true"]::after { background: var(--rot); box-shadow: 0 0 8px var(--rot); }
 
 /* Werkzeug */
-.werkzeug { min-height: 150vh; padding-top: 53vh; justify-content: flex-start; }
-.werkzeug .text { padding-top: 0.6rem; position: sticky; top: 53vh; }
+.werkzeug { min-height: 100vh; padding-top: 53vh; justify-content: flex-start; }
+.werkzeug .text { padding-top: 0.6rem; padding-bottom: 1.6rem; }
 .werkzeug .tafel { padding-bottom: 0.7rem; }
 .werkzeug h2 { font-size: min(8.4vw, 3rem); margin-top: 0.5rem; }
 .werkzeug p.was { font-size: 0.98rem; line-height: 1.42; color: var(--leise); }
@@ -112,9 +112,6 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
 .knoepfe button { font-family: var(--schmal); font-size: 0.92rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--licht); background: transparent; border: 1px solid var(--linie); border-radius: 0; padding: 0.7rem 1.1rem 0.66rem; cursor: pointer; }
 .knoepfe button:hover { border-color: var(--gold); }
 .stand { font-family: var(--schmal); font-size: 0.9rem; letter-spacing: 0.06em; color: var(--leise); min-height: 1.2em; }
-footer { padding-top: 6vh; }
-footer .text { padding-bottom: 5rem; }
-footer p { font-size: 0.94rem; color: var(--leise); }
 @media (min-width: 900px) and (min-aspect-ratio: 11/10) {
   :root { --rand: 6vw; }
   #buehne { height: 100vh; z-index: 0; -webkit-mask-image: none; mask-image: none; }
@@ -132,7 +129,6 @@ footer p { font-size: 0.94rem; color: var(--leise); }
   h2 + .gloss { font-size: 1.6rem; }
   .zahl b { font-size: 4.6rem; }
   .werkzeug { min-height: 100vh; padding-top: 0; justify-content: center; }
-  .werkzeug .text { position: static; }
   .werkzeug h2 { font-size: 2.7rem; }
   .regler, .knoepfe { max-width: 26rem; }
   .schiene { top: 50%; right: 14px; transform: translateY(-50%); }
@@ -149,6 +145,7 @@ footer p { font-size: 0.94rem; color: var(--leise); }
   <button type="button" data-ziel="roman" aria-label="Station 6, Roman">6</button>
   <button type="button" data-ziel="maschine" aria-label="Station 7, Maschine">7</button>
   <button type="button" data-ziel="raster" aria-label="Station 8, Raster">8</button>
+  <button type="button" data-ziel="welt" aria-label="Station 9, Welt">9</button>
   <button type="button" data-ziel="werkzeug" aria-label="Werkzeug Abweichung">W</button>
 </nav>
 <main>
@@ -336,6 +333,43 @@ footer p { font-size: 0.94rem; color: var(--leise); }
     </div>
   </section>
 
+  <section class="st station" data-szene="7" id="welt">
+    <div class="text">
+      <div class="tafel">
+        <p class="marke"><b>Station 9</b> · Welt</p>
+        <h2>Wandern</h2>
+        <p class="gloss">le voyage</p>
+      </div>
+      <p>Stoffe tragen die Namen der Orte, aus denen sie kamen. Damast heisst nach Damaskus, Musselin nach Mossul. Kattun ist das arabische Wort für Baumwolle. Batik kommt aus Java und gelangt um 1900 über das Niederländische ins Deutsche.</p>
+      <p class="jahr"><b>1820</b><span>Paisley · Schottland</span></p>
+      <p>Aus Kaschmir kommen Schals nach Europa, zuerst als Geschenke von Offizieren. In der Weberstadt Paisley gelingt es um 1820, sie nachzuahmen. Ein Chronist der Stadt schreibt:</p>
+      <blockquote lang="en"><p>«This was an attempt to produce in the loom the effects which, in the Indian Cashmere Shawl, were produced by the needle.»</p><cite>Matthew Blair · The Paisley Shawl · 1904</cite></blockquote>
+      <p>Was in Kaschmir mit der Nadel entstand, kommt nun vom Webstuhl. Und das Muster heisst nach der Stadt, die es kopiert hat: Im deutschen Wörterbuch steht Paisley als Name eines Stoffmusters, ohne Ort.</p>
+      <p class="jahr"><b>1856</b><span>Owen Jones · The Grammar of Ornament</span></p>
+      <p>Jones legt Ornamente aus aller Welt auf 112 Tafeln nebeneinander. Er sucht Gesetze, die über allen Stilen stehen. Das erste Kapitel gilt den «Savage Tribes», und dort stehen zwei Sätze, die sich nicht vertragen.</p>
+      <blockquote lang="en"><p>«it grows and increases with all in the ratio of their progress in civilisation»</p><cite>Kapitel I, über das Verlangen nach Ornament</cite></blockquote>
+      <blockquote lang="en"><p>«we must even be as little children or as savages»</p><cite>Kapitel I</cite></blockquote>
+      <p>Eine Stufenleiter der Zivilisation und die Aufforderung, von ihr herabzusteigen, im selben Kapitel.</p>
+      <p class="jahr"><b>1893</b><span>Alois Riegl · Stilfragen</span></p>
+      <p>Riegl folgt einem einzigen Motiv, der Ranke, vom alten Orient über die Griechen bis zur Arabeske. Die Griechen hätten Motive «aus altorientalischem Kunstbesitz» entlehnt. Zwischen der antiken Ranke und der Arabeske müsse ein «genetischer Zusammenhang» bestehen. Ein Muster hat bei ihm keine Heimat. Es hat eine Herkunft.</p>
+      <p class="jahr"><b>1991</b><span>Esther Mahlangu</span></p>
+      <p>Die Malerin trägt die Wandmalerei der Ndebele auf ein Auto. «Die Wand fuhr mit», heisst es im Reel zu dieser Seite.</p>
+      <p>Wem ein Muster gehört, wird heute vor Gerichten und in Gesetzen verhandelt. Diese Fälle sind für die Seite noch nicht an der Quelle gelesen. Sie fehlen darum hier.</p>
+      <p class="frage">Jones suchte eine Grammatik für alle. Riegl fand eine Verwandtschaft über Jahrtausende. Die Weber von Paisley fanden eine Ware. Ist das Muster die gemeinsame Sprache einer Kunst der Welt, oder zeigt es nur, wer von wem genommen hat?</p>
+      <details>
+        <summary>Quellen</summary>
+        <ul>
+          <li>Pfeifer im DWDS: <a href="https://www.dwds.de/wb/Damast">Damast</a> (nach Damaskus, im Deutschen seit Ende 14. Jh.), <a href="https://www.dwds.de/wb/Musselin">Musselin</a> (nach Mosul, 18. Jh.), <a href="https://www.dwds.de/wb/Kattun">Kattun</a> (arab. <em>quṭun</em> «Baumwolle»), <a href="https://www.dwds.de/wb/Batik">Batik</a> («auf Djawa (Java) heimische Technik», über das Niederländische «um 1900 ins Dt.»).</li>
+          <li>Matthew Blair, <a href="https://archive.org/details/paisleyshawlmenw00blairich">The Paisley Shawl and the Men Who Produced It</a>, Paisley 1904, Kap. I und II: Nachahmung des «Indian Cashmere Shawl» um 1820; die Geschenke der Offiziere nach einem dort zitierten Bericht. Trésor de la langue française, <a href="https://www.cnrtl.fr/etymologie/cachemire">«cachemire»</a>: 1803 für den Schal.</li>
+          <li><a href="https://www.dwds.de/wb/Paisley">DWDS, Artikel «Paisley»</a>: «Stoffmuster mit Streublumen bzw. mit ornamentalen, blattähnlichen Gebilden».</li>
+          <li>Owen Jones, <a href="https://archive.org/details/grammarofornamen00joneuoft">The Grammar of Ornament</a>, gelesen in der Ausgabe London 1868 («One hundred and twelve plates»), Vorwort und Kap. I «Ornament of Savage Tribes». Das Jahr 1856 der ersten Ausgabe steht nicht in der gelesenen Ausgabe.</li>
+          <li>Alois Riegl, <a href="https://archive.org/details/stilfragengrundl00rieguoft">Stilfragen. Grundlegungen zu einer Geschichte der Ornamentik</a>, Berlin 1893, Einleitung und Kap. IV «Die Arabeske».</li>
+          <li>Reel 23 «Was ein Muster festhält» (ornament.cloud/world). Die Angaben zu Esther Mahlangu stammen aus dem Reel und sind für diese Seite noch nicht neu nachgelesen.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
   <section class="st werkzeug" data-szene="3" id="werkzeug" aria-labelledby="wz">
     <div class="text">
       <div class="tafel">
@@ -356,12 +390,6 @@ footer p { font-size: 0.94rem; color: var(--leise); }
     </div>
   </section>
 
-  <footer class="st" data-szene="3">
-    <div class="text">
-      <p>Hier endet die Probe vom 13.12.2026. Es folgen Hand, Webstuhl, Lehre und Welt.</p>
-      <p>Die Texte sind ein Vorschlag von Claude und noch nicht abgenommen. Zitate stehen in der Schreibung der Quelle.</p>
-    </div>
-  </footer>
 </main>
 <script src="licht.js"></script>
 <script src="szenen.js"></script>

@@ -129,3 +129,23 @@ SZENEN.push({ dec: .74,
     const rau = sstep(.6, .7, q); if (rau > 0) { for (const [x, y, p] of MA.R) LK.glow(x, Y + y, 0, WEISS, w * rau * (2.2 + 1.8 * Math.sin(t * 2.3 + p)), 3);
       const fig = sstep(.74, .88, q); if (fig > 0) MA.F.forEach((l, li) => { for (let i = 0; i < l.length; i++) { if (i / l.length > fig * 1.05) break; const A = MA.R[l[i]], B = MA.R[l[(i + 1) % l.length]]; LK.seg(A[0], Y + A[1], 0, B[0], Y + B[1], 0, KALT, w * .8); } });
       const I = MA.R[MA.F[1][0]]; LK.glow(I[0], Y + I[1], 0, ROT, w * (24 + 6 * Math.sin(t * 3.1)), 6); } } });
+// 7 Welt (Station 9): ein Motiv wandert von Ort zu Ort und bleibt an jedem Halt als Abdruck liegen, jedes Mal etwas anders →
+// die Abdrücke werden auf eine Tafel gelegt (Jones' Grammatik) → ein roter Faden zieht durch die Tafel (Riegls Zusammenhang)
+const WE = (() => { const N = 9, n = MOTIV.n * 2, off = [], lauf = new Float32Array(n); for (let k = 0; k < N; k++) { const o = new Float32Array(n); for (let i = 0; i < n; i++) { if (k) lauf[i] += 2.6 * gauss(k * 71 + i * 2.3 + 300); o[i] = lauf[i]; } off.push(o); }
+  const weg = u => [mix(-1000, 760, u) + 330 * Math.sin(u * TAU * 1.05), 0, mix(-2200, 460, u)];
+  const farbe = [GOLD, [1, .8, .5], [1, .64, .5], [1, .52, .55], [.92, .56, .82], [.72, .62, 1], [.55, .72, 1], [.62, .9, .9], WEISS];
+  const tafel = k => [(k % 3 - 1) * 300, 630 - Math.floor(k / 3) * 300]; return { N, off, weg, farbe, tafel }; })();
+SZENEN.push({ dec: .74,
+  kam: (LK, q, t) => { const u = sstep(.03, .42, q), h = WE.weg(u), m = easeS(sstep(.42, .6, q)), kipp = sstep(.8, 1, q);
+    return LK.lerpCK(LK.CK(h[0] + 240, 1050, h[2] + 700, h[0] - 40, 0, h[2] - 260, 1050), LK.CK(260 * kipp + 30 * Math.sin(t * .2), 330, 1560, 0, 330, 0, 1050), m); },
+  mal: (LK, q, w, t) => { const u = sstep(.03, .42, q), h = WE.weg(u), N = WE.N;
+    const spur = 1 - sstep(.44, .56, q); if (spur > 0) { let p = WE.weg(0); for (let i = 1; i <= 60; i++) { const v = i / 60 * u; const b = WE.weg(v); LK.seg(p[0], 0, p[2], b[0], 0, b[2], ASCHE, w * .5 * spur); p = b; } }
+    for (let k = 0; k < N; k++) { const da = sstep(k / (N - 1) - .04, k / (N - 1) + .02, u + (k === 0 ? .05 : 0)); if (da <= 0) continue;
+      const m = easeS(sstep(.45 + k * .018, .62 + k * .018, q)), o = WE.weg(k / (N - 1)), [tx, ty] = WE.tafel(k), dr = k * .11, c = Math.cos(dr), s = Math.sin(dr), hub = Math.sin(m * Math.PI) * 220;
+      kachel(LK, (x, z) => { const fx = o[0] + (x * c - z * s) * 2.6, fz = o[2] + (x * s + z * c) * 2.6; return [mix(fx, tx + x * 2.1, m), mix(0, ty - z * 2.1, m) + hub, mix(fz, 0, m)]; }, w * .6 * da, WE.off[k], WE.farbe[k], WE.farbe[k]); }
+    const rahmen = sstep(.6, .7, q); if (rahmen > 0) { const a = w * .3 * rahmen; LK.seg(-470, -140, 0, 470, -140, 0, WEISS, a); LK.seg(470, -140, 0, 470, 800, 0, WEISS, a); LK.seg(470, 800, 0, -470, 800, 0, WEISS, a); LK.seg(-470, 800, 0, -470, -140, 0, WEISS, a); }
+    const faden = sstep(.76, .93, q) * (N - 1); let kopf = null;
+    if (faden > 0) { for (let k = 0; k < N - 1; k++) { const f = clamp(faden - k); if (f <= 0) break; const A = WE.tafel(k), B = WE.tafel(k + 1); LK.seg(A[0], A[1], 6, mix(A[0], B[0], f), mix(A[1], B[1], f), 6, ROT, w * 1.2); kopf = [mix(A[0], B[0], f), mix(A[1], B[1], f), 6]; } }
+    else if (q < .45) kopf = h; else { const L = WE.tafel(0); kopf = [L[0], L[1], 6]; }
+    if (q >= .45 && q < .62 && faden <= 0) { const o = WE.weg(1), m = easeS(sstep(.45, .62, q)), L = WE.tafel(0); kopf = [mix(o[0], L[0], m), mix(0, L[1], m), mix(o[2], 6, m)]; }
+    LK.glow(kopf[0], kopf[1], kopf[2], ROT, w * (24 + 6 * Math.sin(t * 3.1)), 6); } });

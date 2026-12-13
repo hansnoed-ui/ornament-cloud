@@ -63,3 +63,17 @@ der Fehler liess sich nicht nachstellen. Vermutung: Der maskierte Rollbereich wi
 bleibt hängen, solange das Lichtbild den Hauptfaden belegt. Lehre für die echte Seite: nie einen eigenen Rollbereich für die ganze
 Seite bauen, die Seite scrollt als Dokument. Die Bühne ist jetzt ein festes Element über der oberen Hälfte (`pointer-events: none`),
 der Text läuft darunter durch. Nebenbei rechnet das Lichtbild am Handy nur noch die halbe Fläche.
+
+## Sechste Fassung (13.12.2026)
+
+- Christian: «handy scrolling geht». Die Lehre steht in `CLAUDE.md` (nie die ganze Seite in einen eigenen festen Rollbereich legen).
+- Christian zum Schlusstext («Hier endet die Probe … Die Texte sind ein Vorschlag von Claude …»): «das brauchts nicht explizit».
+  Der Fuss ist entfernt; die Seite endet mit dem Werkzeug. Dass die Texte Vorschläge von Claude sind, steht weiter hier und in `docs/muster.md`.
+- Station 9 «Welt» (Szene 7 in `szenen.js`), Tafel «Wandern · le voyage»: Ein Motiv wandert einen Weg entlang und bleibt an neun Halten
+  als Abdruck liegen, jedes Mal etwas anders und in anderer Farbe → die Abdrücke legen sich auf eine Tafel (Jones) → ein roter Faden
+  zieht in der Reihenfolge der Reise durch die Tafel (Riegl).
+- Quellen, am 13.12.2026 im Volltext gelesen und die Zitate gegengeprüft: Pfeifer im DWDS zu Damast, Musselin, Kattun, Batik; DWDS «Paisley»;
+  Matthew Blair, The Paisley Shawl (1904, archive.org `paisleyshawlmenw00blairich`); TLFi «cachemire»; Owen Jones (Ausgabe 1868, Vorwort
+  und Kap. I); Riegl, Stilfragen (Einleitung, Kap. IV). Mahlangu aus Reel 23, hier nicht neu nachgelesen.
+- Bewusst leer: «Wem gehört ein Muster?» (Bulun Bulun, Mexiko 2022, Maasai u. a.) ist nur aus Suchtreffern bekannt und steht auf der Seite
+  als offene Lücke. Ebenso fehlen Wax Print, Pattern and Decoration und die Theorie der «global art»: nichts davon ist gelesen.
