@@ -192,3 +192,14 @@ Kompetenzprofile nur noch Muster zeigen?
 1. Luhmann-Stellen (oben) im Wiki `hansnoed-ui/wissen` nachführen; Forster, Flaubert, Hogarth («the art of varying») als Fäden.
 2. Konzept der Musterseite als Claude Doc: Stationen von den Anfängen bis KI, je ein Bild aus dem Lichtkern.
 3. Eine Probeszene für Web: Kachelfläche an den Scroll gebunden, 390 px und dunkel geprüft.
+
+## 6. Werkzeug für später: Direct3D-V3 (Bild → 3D-Körper)
+
+Christian, 13.12.2026: Probe «beim nächsten reel». Geprüft auf huggingface.co (Comfy-Org/Direct3D-v3, Original wushuang98/Direct3D-V3):
+- DreamTech, Nanjing University u. a., SIGGRAPH Asia 2026; Code und Gewichte seit 19.11.2026. Aus einem Foto ein Gittermodell (GLB), noch ohne Textur.
+- Lizenz MIT. Aber: der Bildkodierer DINOv3 hat eine eigene Meta-Lizenz (vor Gebrauch lesen), und die Vorstufe mit Qwen-Image-2.1-Turbo
+  (Standard in Demo und CLI) ist nur für nicht-kommerzielle Forschung erlaubt: mit `--no-enhance` oder Lotus-2 arbeiten. Die Empfehlung im
+  README, Normalkarten mit ChatGPT zu machen, fällt weg (Fotos nicht an fremde Dienste ohne Christians OK).
+- Linux, CUDA 13, Gewichte je Stufe 1,4–3 GB (512, 1024, 1536); Speicher über `--max-tokens` regelbar. Läuft auch als ComfyUI-Knoten.
+- Einsatz (Vorschlag): Körper in Punkte und Kanten zerlegen und im Lichtkern zeichnen, Kamera fährt um einen echten Gegenstand. Runpod nur mit OK,
+  ein Foto, rund eine halbe Stunde, Pod danach löschen.
