@@ -1,5 +1,6 @@
-const fs = require('fs'), vm = require('vm'); globalThis.__SCHARF = +process.argv[2] || .5; globalThis.__VIER = +process.argv[3] || 0; globalThis.__RAND = +process.argv[4] || 0; globalThis.__SW = +process.argv[5] || .42;
-const code = fs.readFileSync('probe/licht.js', 'utf8') + '\n' + fs.readFileSync('probe/szenen.js', 'utf8') + '\n' + fs.readFileSync('ms_teil.js', 'utf8') + '\n;globalThis.MS = MS; globalThis.hash = hash;';
+// ms_test.js – die kleine Maschine nachrechnen (Node, im Ordner der Probe: node ms_test.js): Trefferquote, Rauschen, Störung, Schwelle
+const fs = require('fs'), vm = require('vm');
+const code = fs.readFileSync(__dirname + '/licht.js', 'utf8') + '\n' + fs.readFileSync(__dirname + '/szenen.js', 'utf8') + '\n;globalThis.MS = MS; globalThis.hash = hash;';
 vm.runInThisContext(code);
 const N = MS.NAMEN; let s = 99991; const z = () => hash(s++) * 2 - 1;
 // Kreuztabelle der Durchschnitte
