@@ -203,3 +203,6 @@ Christian, 13.12.2026: Probe «beim nächsten reel». Geprüft auf huggingface.c
 - Linux, CUDA 13, Gewichte je Stufe 1,4–3 GB (512, 1024, 1536); Speicher über `--max-tokens` regelbar. Läuft auch als ComfyUI-Knoten.
 - Einsatz (Vorschlag): Körper in Punkte und Kanten zerlegen und im Lichtkern zeichnen, Kamera fährt um einen echten Gegenstand. Runpod nur mit OK,
   ein Foto, rund eine halbe Stunde, Pod danach löschen.
+- Christian, 13.12.2026: «und du musst mich dann führen im nächsten reel mit meinem foto». Also beim nächsten Reel von selbst ansprechen und
+  Schritt für Schritt anleiten: welches Foto (ein Gegenstand, ruhiger Hintergrund, gutes Licht, keine Personen), hochladen, OK für den Pod,
+  dann zeige ich das Gittermodell als Probebild, bevor es ins Reel geht.
