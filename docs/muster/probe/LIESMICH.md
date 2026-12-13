@@ -384,3 +384,10 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
 - Auf die Nachfrage zu den übrigen Museen: «Ja bitte die direktlinks zu den museen weg». Auch die zwanzig Bilder aus dem Metropolitan
   Museum und aus Cleveland sind kein Link mehr. Die Verweise in den 31 Bildzeilen und in den Quellen stehen noch; Christian ist gefragt,
   ob er auch sie meint.
+- Christian liest Station 5 und fragt: «Welche Ebene kennt welche 17 Arten?». Der Satz war unklar. Neu (Vorschlag von Claude): «Ein Muster,
+  das sich auf einer Fläche in zwei Richtungen wiederholt, hat eine von genau siebzehn Bauarten. Mehr Möglichkeiten, Verschieben, Drehen
+  und Spiegeln zu verbinden, gibt es nicht. Das ist ein Satz der Mathematik. Das Werkzeug Spur zeigt vier der siebzehn.» Die vier sind
+  die Regeln des Werkzeugs: nur verschieben (p1), spiegeln an zwei Achsen (pmm), Vierteldrehungen (p4), alles (p4m). Weiter aus dem
+  Gedächtnis, ohne gelesene Quelle; das steht auf der Seite.
+- Auf seinem Bildschirmfoto (Browser von Facebook) lagen die letzten Einträge der Schiene über dem Text: Die Höhe je Eintrag ist jetzt
+  `min(27px, 2.7vh)` statt 2.95vh.

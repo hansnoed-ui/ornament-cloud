@@ -114,8 +114,9 @@ a:hover { text-decoration-color: var(--gold); }
 
 /* Schiene: wo man steht */
 .schiene { position: fixed; z-index: 3; right: 6px; top: 4%; display: flex; flex-direction: column; gap: 0; }
-/* Höhe je Eintrag an der Schirmhöhe gemessen: sechzehn Einträge müssen über dem Bild Platz haben (52vh), auch auf 360 × 640 (CLAUDE.md, 9.12.2026) */
-.schiene button { border: 0; border-radius: 0; background: none; height: min(27px, 2.95vh); line-height: min(27px, 2.95vh); padding: 0 8px; min-width: 34px; font-family: var(--schmal); font-size: 0.9rem; letter-spacing: 0.08em; color: var(--leise); text-align: right; cursor: pointer; }
+/* Höhe je Eintrag an der Schirmhöhe gemessen: sechzehn Einträge müssen über dem Bild Platz haben (52vh), auch auf 360 × 640 (CLAUDE.md, 9.12.2026),
+   und zwar über dem Teil, der nicht ausblendet: im Browser von Facebook lagen die letzten zwei Einträge sonst über dem Text (13.12.2026) */
+.schiene button { border: 0; border-radius: 0; background: none; height: min(27px, 2.7vh); line-height: min(27px, 2.7vh); padding: 0 8px; min-width: 34px; font-family: var(--schmal); font-size: 0.9rem; letter-spacing: 0.08em; color: var(--leise); text-align: right; cursor: pointer; }
 .schiene button::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 7px; border-radius: 50%; background: var(--linie); vertical-align: 0.14em; }
 .schiene button[aria-current="true"] { color: var(--licht); }
 .schiene button[aria-current="true"]::after { background: var(--rot); box-shadow: 0 0 8px var(--rot); }
@@ -566,7 +567,7 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
       <p>Zwei Stoffe, die aufeinander wirken und sich ausbreiten: Mehr braucht es nicht, damit aus dem Gleichmässigen Flecken und Streifen werden. Hier zeichnet niemand, und niemand will. Die Regel steckt im Stoff.</p>
       <p class="jahr"><b>1995</b><span>Niklas Luhmann · Die Kunst der Gesellschaft</span></p>
       <p>Luhmann nennt Redundanz «ein schönes, geradezu ornamentales Wort»: «die Wiederkehr einer Welle (unda)». Ein Muster braucht die Wiederkehr und die Abweichung. Der Regler am Schluss dieser Seite stellt nur das Verhältnis der beiden ein.</p>
-      <p>Dass die Ebene genau siebzehn Arten kennt, ein Muster zu wiederholen, ist ein Satz der Mathematik. Die Quellen dazu sind für die Seite noch nicht gelesen.</p>
+      <p>Ein Muster, das sich auf einer Fläche in zwei Richtungen wiederholt, hat eine von genau siebzehn Bauarten. Mehr Möglichkeiten, Verschieben, Drehen und Spiegeln zu verbinden, gibt es nicht. Das ist ein Satz der Mathematik. Das Werkzeug Spur zeigt vier der siebzehn. Die Quellen dazu sind für die Seite noch nicht gelesen.</p>
       <div class="lesart">
         <p class="marke"><b>Lesart</b></p>
         <div class="dreier" role="group" aria-label="Lesart"><button type="button" data-lesart="geste" aria-pressed="false">Geste</button><button type="button" data-lesart="code" aria-pressed="false">Code</button><button type="button" data-lesart="form" aria-pressed="true">Form</button></div>
