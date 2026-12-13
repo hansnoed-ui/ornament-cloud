@@ -99,6 +99,19 @@ Einheit des Kunstwerks garantiert, kann das Charakteristische der Personen durch
 Wiedererkennbarkeit verloren ginge.» (S. 358) Dazu S. 195, Fn. 41: «Redundanz» sei «ein schönes, geradezu ornamentales Wort
 […] – die Wiederkehr einer Welle (unda).»
 
+**d) Sprache und Motive (Christian, 13.12.2026: «wir haben bei luhmann auch die sache mit der sprache, die motive benötigt...»).**
+In der *Kunst der Gesellschaft* steht nur die Nachbarschaft dazu, wörtlich:
+> «Auch Kunst entzieht sich, aber auf andere Weise als indirekte Kommunikation, der strikten Anwendung des Ja/Nein-Code der
+> verbalen Kommunikation.» (S. 36) – Die Dichtung legt Unterscheidungen in die Worte, die nicht ausformuliert werden, «weil
+> solche Verbalisierung des Wortsinns eine Ablehnungsfähigkeit erzeugen würde, die die Kunst gerade vermeiden möchte.» (S. 200)
+
+Die These selbst (Sprache macht jede Mitteilung annehmbar oder ablehnbar; darum braucht es Motive für die Annahme, und
+dafür entstehen die symbolisch generalisierten Kommunikationsmedien wie Liebe, Geld, Wahrheit, Macht) steht sinngemäss in
+*Die Gesellschaft der Gesellschaft* (1997), Kap. 2 (Sprache, Ja/Nein-Codierung; Erfolgsmedien), und in *Soziale Systeme*
+(1984), Kap. 4. Stellen noch nicht nachgeschlagen: erst zitieren, wenn sie da sind.
+Faden für die Seite (Vorschlag): Sprache erzeugt das Nein, Motive überbrücken es; das Muster (wie das Kunstwerk) hält den Blick,
+ohne ein Ja oder Nein zu verlangen. Das schliesst an den Schluss von Reel 23 an («Ein Muster hält fest, ohne etwas zu behaupten»).
+
 **Was Luhmann sagt und was Christian daraus macht** (Claude, Vorschlag):
 
 - Bei Luhmann ist die Unterscheidung **Charakter / Geschichte**, verbunden durch Handlungen, die beide zugleich informieren.
