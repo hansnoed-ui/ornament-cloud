@@ -245,3 +245,27 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
   Meldungen, Neu säen, Bild mitnehmen; ein Fingerzug am Regler verschiebt die Seite nicht; Rechenzeit Handy 4–5 ms, vierfach
   gedrosselt 24 ms, breit 8 ms. Bildschirmfotos in allen drei Kleidern. Nicht geprüft: ein echtes Telefon.
 - Der Text des Werkzeugs ist ein Vorschlag von Claude.
+
+## Achtzehnte Fassung (13.12.2026): Werkzeug «Was sieht die Maschine?»
+
+- Christian: «weiter mit dem Werkzeug Was sieht die Maschine?». Neuer Abschnitt `#sehen` nach Station 7, in der Schiene «M», Szene 14.
+- Die Maschine ist bewusst klein und durchschaubar (Entscheid von Claude, kein fremdes Modell, nichts wird geladen): Von fünf Formen
+  (Kreis, Kreuz, Dreieck, Streifen, Zickzack) erzeugt die Seite je 150 verwackelte Beispiele und merkt sich je den Durchschnitt.
+  Eine Zeichnung wird zurechtgerückt (Rahmen um die Striche), auf 16 × 16 Felder gerastert und mit den fünf Durchschnitten
+  verglichen (Korrelation); über der Schwelle 0.42 gilt die vorderste Form als erkannt, sonst «nichts».
+- Im Bild: das Raster der Maschine. Golden, was für ihre Antwort spricht; blass, was sie erwartet hätte; die Störpunkte in der
+  Farbe des Fadens. Im Text: das Urteil in einem Satz und fünf Balken mit Schwelle.
+- Stören: «Gezielt» setzt je Tipp zwei Punkte dorthin, wo sie den Vorsprung der erkannten Form am meisten verkleinern; «Zufällig»
+  setzt vier irgendwohin. Die Störung liegt im Raster der Maschine; das Zeichenfeld zeigt sie an der Stelle, die dazu gehört, und
+  gestrichelt den Ausschnitt, den die Maschine sieht.
+- Nachgerechnet (`ms_test.js`, Node): je 400 neue Beispiele, davon richtig 385, 381, 398, 368, 400. Ein Quadrat und ein liegendes
+  Kreuz erkennt sie nicht (nie gezeigt); eine Raute hält sie für einen Kreis. In 6 bis 48 zufälligen Punkten sah sie bei dieser
+  Schwelle in 1600 Versuchen nie etwas: Apophänie zeigt dieses Werkzeug also nicht. Gezielt genügen im Mittel 7 bis 14 Störpunkte,
+  zufällig braucht es 21 bis 53.
+- Zuerst war ein Quadrat statt der Streifen dabei: 143 von 400 Quadraten galten als Kreis. Darum Streifen.
+- Geprüft im unsichtbaren Browser (`sicht.js PORT`): mit dem Finger gezeichnet Dreieck, Quadrat (nichts), Kreuz, liegendes Kreuz
+  (nichts), Streifen, Zickzack; Dreieck gezielt gestört kippt nach 16 Punkten zu «Streifen», zufällig nach 48 zu «nichts»; die Seite
+  bleibt beim Zeichnen stehen; Leeren, Störung weg, Bild mitnehmen gehen; Rechenzeit Handy 4 ms, vierfach gedrosselt 16 ms, breit
+  10 ms. Bildschirmfotos in allen drei Kleidern. Nicht geprüft: ein echtes Telefon, echte Handzeichnungen.
+- Die Texte des Werkzeugs sind ein Vorschlag von Claude. Möglich als nächster Schritt: ein Regler für die Schwelle (je tiefer,
+  desto eher sieht sie etwas im Rauschen).

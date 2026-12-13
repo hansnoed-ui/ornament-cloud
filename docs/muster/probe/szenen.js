@@ -291,3 +291,49 @@ SZENEN.push({ dec: .74,
   mal: (LK, q, w, t, S) => { if (!(S && S.still)) WA.schritt(t); const N = WA.N, Z = 15.5, v = WA.feld(), h = N / 2;
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const b = Math.min(1, v[y * N + x] * 2.5); if (b < .16) continue; const X = (x + .5 - h) * Z, Y = (y + .5 - h) * Z, c = b > .55 ? GOLD : WEISS, al = w * b; LK.pt(X, 0, Y, c, al * 1.5); LK.pt(X - 2.4, 0, Y, c, al * .55); LK.pt(X + 2.4, 0, Y, c, al * .55); LK.pt(X, 0, Y - 2.4, c, al * .55); LK.pt(X, 0, Y + 2.4, c, al * .55); }
     LK.glow((WA.ort[0] + .5 - h) * Z, 0, (WA.ort[1] + .5 - h) * Z, ROT, w * (22 + 6 * Math.sin(t * 3.1)), 5); } });
+// 14 Werkzeug «Was sieht die Maschine?»: eine kleine, durchschaubare Mustererkennung. Von fünf Formen hat sie je 150 verwackelte Beispiele gesehen,
+// die die Seite selbst erzeugt, und sich je den Durchschnitt gemerkt. Eine Zeichnung wird zurechtgerückt (Rahmen um die Striche, auf 16 × 16 Felder
+// gerastert) und mit den fünf Durchschnitten verglichen (Korrelation nach Pearson). Erkannt ist, was über der Schwelle liegt und vorn ist.
+// Störung: zusätzliche Punkte im Raster der Maschine, gezielt (dort, wo sie den Vorsprung der erkannten Form am meisten verkleinern) oder zufällig.
+// Nachgerechnet am 13.12.2026 (je 400 neue Beispiele): 385, 381, 398, 368, 400 richtig; ein Quadrat und ein liegendes Kreuz erkennt sie nicht (nie gezeigt);
+// in zufälligen Punkten sah sie bei dieser Schwelle nie etwas; gezielt genügen im Mittel 7 bis 14 Störpunkte, zufällig braucht es 21 bis 53.
+const MS = (() => { const G = 16, M = G * G, NAMEN = ['Kreis', 'Kreuz', 'Dreieck', 'Streifen', 'Zickzack'], MIT = ['einen Kreis', 'ein Kreuz', 'ein Dreieck', 'Streifen', 'ein Zickzack'], SCHWELLE = .42;
+  // Striche (Listen von [x, y], beliebige Einheit) → Raster: Rahmen auf die Mitte, Seitenverhältnis bleibt, weicher Pinsel
+  function raster(striche) { const x = new Float32Array(M); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, n = 0; for (const P of striche) for (const p of P) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); n++; }
+    if (n < 2) return { x, rahmen: null }; const d = Math.max(x1 - x0, y1 - y0, 1e-6), s = 11.5 / d, ox = 8 - (x0 + x1) / 2 * s, oy = 8 - (y0 + y1) / 2 * s;
+    for (const P of striche) for (let k = 1; k < P.length; k++) { const ax = P[k - 1][0] * s + ox, ay = P[k - 1][1] * s + oy, bx = P[k][0] * s + ox, by = P[k][1] * s + oy, L = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) * 3));
+      for (let i = 0; i <= L; i++) { const px = mix(ax, bx, i / L), py = mix(ay, by, i / L), cx = Math.floor(px), cy = Math.floor(py); for (let j = -1; j <= 1; j++) for (let h = -1; h <= 1; h++) { const gx = cx + h, gy = cy + j; if (gx < 0 || gy < 0 || gx >= G || gy >= G) continue; const r2 = (gx + .5 - px) ** 2 + (gy + .5 - py) ** 2, v = Math.exp(-r2 / .5); if (v > x[gy * G + gx]) x[gy * G + gx] = v; } } }
+    return { x, rahmen: { s, ox, oy } }; }
+  // die fünf Formen als Linienzüge, mit Zufall z() in −1…1: gedreht, gestaucht, verwackelt
+  function form(c, z) { const P = [], dr = z() * .22, sx = 1 + z() * .22, sy = 1 + z() * .22, wk = .035 + .03 * Math.abs(z()), T = (x, y) => { const X = x * sx + z() * wk, Y = y * sy + z() * wk, co = Math.cos(dr), si = Math.sin(dr); return [X * co - Y * si, X * si + Y * co]; };
+    const zug = (E, zu) => { const Q = [], n = zu ? E.length : E.length - 1; for (let k = 0; k < n; k++) { const a = E[k], b = E[(k + 1) % E.length]; for (let i = 0; i < 8; i++) Q.push(T(mix(a[0], b[0], i / 8), mix(a[1], b[1], i / 8))); } const e = zu ? E[0] : E[E.length - 1]; Q.push(T(e[0], e[1])); return Q; };
+    if (c === 0) { const Q = [], a0 = z() * 3; for (let k = 0; k <= 34; k++) { const a = a0 + k / 32 * TAU; Q.push(T(Math.cos(a), Math.sin(a))); } P.push(Q); }
+    else if (c === 1) { const v = z() * .25, h = z() * .25; /* nur das stehende Kreuz */ P.push(zug([[-1, h], [1, h]])); P.push(zug([[v, -1], [v, 1]])); }
+    else if (c === 2) P.push(zug([[0, -1], [1, .8], [-1, .8]], true));
+    else if (c === 3) { for (const y of [-.8, 0, .8]) P.push(zug([[-1, y + z() * .08], [1, y + z() * .08]])); }
+    else { const n = 3 + (z() > .2 ? 1 : 0), E = []; for (let k = 0; k <= n * 2; k++) E.push([-1 + k / n, k % 2 ? -.55 : .55]); P.push(zug(E)); }
+    return P; }
+  const MU = [], MU0 = []; for (let c = 0; c < 5; c++) { const m = new Float32Array(M); let s = c * 1000 + 7; const z = () => hash(s++) * 2 - 1; for (let k = 0; k < 150; k++) { const r = raster(form(c, z)).x; for (let i = 0; i < M; i++) m[i] += r[i] / 150; } MU.push(m); let a = 0; for (let i = 0; i < M; i++) a += m[i]; a /= M; const m0 = new Float32Array(M); let q = 0; for (let i = 0; i < M; i++) { m0[i] = m[i] - a; q += m0[i] * m0[i]; } q = Math.sqrt(q); for (let i = 0; i < M; i++) m0[i] /= q; MU0.push(m0); }
+  // Vergleich: Korrelation des Bildes mit jedem Durchschnitt
+  function werte(x) { let a = 0, q = 0; for (let i = 0; i < M; i++) a += x[i]; a /= M; for (let i = 0; i < M; i++) q += (x[i] - a) ** 2; q = Math.sqrt(q); const W = []; for (let c = 0; c < 5; c++) { let s = 0; if (q > 1e-6) { const m = MU0[c]; for (let i = 0; i < M; i++) s += (x[i] - a) * m[i]; s /= q; } W.push(s); } return W; }
+  const o = { G, M, NAMEN, MIT, SCHWELLE, MU, MU0, raster, form, werte, striche: [], stoer: new Uint8Array(M), nStoer: 0, x: new Float32Array(M), bild: new Float32Array(M), W: [0, 0, 0, 0, 0], sieht: -1, ohne: -1, rahmen: null, saat: 0,
+    // Bild der Maschine: Raster der Zeichnung, dazu die Störpunkte
+    schau() { const r = raster(o.striche); o.rahmen = r.rahmen; o.x = r.x; const b = o.bild = Float32Array.from(r.x); for (let i = 0; i < M; i++) if (o.stoer[i]) b[i] = 1; const W0 = werte(r.x), W = o.W = werte(b);
+      const vorn = W => { let k = 0; for (let c = 1; c < 5; c++) if (W[c] > W[k]) k = c; return W[k] >= SCHWELLE ? k : -1; }; o.ohne = vorn(W0); o.sieht = vorn(W); return o; },
+    // gezielt: n Punkte dorthin, wo sie den Vorsprung der Form am meisten verkleinern, die die Maschine ohne Störung sieht (sonst der vordersten)
+    gezielt(n) { let ziel = o.ohne; if (ziel < 0) { ziel = 0; for (let c = 1; c < 5; c++) if (o.W[c] > o.W[ziel]) ziel = c; } for (let r = 0; r < n; r++) { let best = -1, bw = 9; const b = Float32Array.from(o.bild);
+        for (let i = 0; i < M; i++) { if (b[i] > .35) continue; const alt = b[i]; b[i] = 1; const W = werte(b); b[i] = alt; let fr = -9; for (let c = 0; c < 5; c++) if (c !== ziel && W[c] > fr) fr = W[c]; const w = W[ziel] - fr; if (w < bw) { bw = w; best = i; } } if (best < 0) break; o.stoer[best] = 1; o.nStoer++; o.schau(); } },
+    zufall(n) { for (let r = 0; r < n; r++) { for (let v = 0; v < 40; v++) { const i = Math.floor(hash(++o.saat * 7.13 + 500) * M); if (!o.stoer[i] && o.bild[i] <= .35) { o.stoer[i] = 1; o.nStoer++; break; } } } o.schau(); },
+    ruhe() { o.stoer.fill(0); o.nStoer = 0; o.schau(); } };
+  // Anfang: ein Kreis, wie von Hand, in den Einheiten des Zeichenfelds (−1…1)
+  { let s = 4242; const z = () => hash(s++) * 2 - 1; o.striche = form(0, z).map(P => P.map(p => [p[0] * .62, p[1] * .62])); o.schau(); }
+  return o; })();
+SZENEN.push({ dec: .74,
+  kam: (LK, q, t, S) => { const A = 1130, s = Math.min(LK.W * .92 / A, LK.H * S.buehne * .92 / A), z = 1100 * LK.u / s, ty = (S.cy - S.buehne / 2 - .015) * LK.H / s; return LK.CK(0, z, ty + 90, 0, 0, ty, 1100); },
+  // das Raster der Maschine: golden, was für ihre Antwort spricht · hell, was sonst gezeichnet ist · blass, was sie an der Stelle erwartet hätte · rot die Störung
+  mal: (LK, q, w0, t, S) => { const w = w0 * (S && S.still ? 2.4 : 1), G = MS.G, Z = 60, h = G / 2, b = MS.bild, k = MS.sieht, mu = k >= 0 ? MS.MU[k] : null, m0 = k >= 0 ? MS.MU0[k] : null; let top = -1, tv = 0;
+    for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { const i = y * G + x, X = (x + .5 - h) * Z, Y = (y + .5 - h) * Z, v = b[i];
+      if (MS.stoer[i]) { LK.glow(X, 0, Y, ROT, w * 10, 9); continue; }
+      if (v > .12) { const fuer = !!m0 && m0[i] > 0, c = fuer ? GOLD : WEISS, a = w * v * (fuer ? 2.3 : .8); for (let j = -1; j <= 1; j++) for (let e = -1; e <= 1; e++) LK.pt(X + e * 15, 0, Y + j * 15, c, a); if (fuer && v * m0[i] > tv) { tv = v * m0[i]; top = i; } }
+      else if (mu && mu[i] > .3) LK.pt(X, 0, Y, ASCHE, w * 2.2 * mu[i]); else LK.pt(X, 0, Y, ASCHE, w * .4); }
+    if (!MS.nStoer && top >= 0) LK.glow((top % G + .5 - h) * Z, 0, (Math.floor(top / G) + .5 - h) * Z, ROT, w * (22 + 6 * Math.sin(t * 3.1)), 5); } });

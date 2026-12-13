@@ -137,12 +137,24 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
 .werkzeug.spur p.was { font-size: 0.92rem; line-height: 1.35; }
 .spur .stand { margin-top: 0.4rem; }
 .spur .werk { display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr); gap: 0.9rem; align-items: start; margin-top: 0.7rem; }
-#feld { width: 100%; aspect-ratio: 1; display: block; border: 1px solid var(--linie); touch-action: none; cursor: crosshair; }
+#feld, #blick { width: 100%; aspect-ratio: 1; display: block; border: 1px solid var(--linie); touch-action: none; cursor: crosshair; }
 #karte { width: 100%; aspect-ratio: 390 / 364; display: block; border: 1px solid var(--linie); touch-action: none; cursor: pointer; }
 .spur.wachs .regler { margin-top: 0.35rem; }
 .spur.wachs .regler input[type=range] { height: 36px; }
 .spur.wachs .regeln, .spur.wachs .knoepfe { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
 .spur.wachs .regeln button, .spur.wachs .knoepfe button { width: auto; flex: 1 1 auto; text-align: center; }
+.werkzeug.spur.sicht h2 { font-size: min(5.6vw, 2.1rem); }
+.urteil { margin-top: 0.45rem; font-size: 1.02rem; line-height: 1.35; min-height: 2.7em; }
+.sicht .werte { margin-top: 0.8rem; }
+.spur p.nach + p.nach { margin-top: 0.5rem; }
+.werte { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.22rem; max-width: 26rem; font-family: var(--schmal); font-size: 0.86rem; letter-spacing: 0.06em; color: var(--leise); }
+.werte li { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr) 2.6rem; gap: 0.6rem; align-items: center; }
+.werte i { display: block; height: 1px; background: var(--linie); position: relative; }
+.werte i::before { content: ""; position: absolute; left: 0; top: -1px; height: 3px; width: var(--w, 0%); background: var(--leise); }
+.werte i::after { content: ""; position: absolute; left: var(--schwelle, 42%); top: -5px; height: 11px; width: 1px; background: var(--leise); opacity: 0.6; }
+.werte b { font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
+.werte li[aria-current="true"] { color: var(--licht); }
+.werte li[aria-current="true"] i::before { background: var(--gold); }
 .spur p.nach { margin-top: 0.7rem; font-size: 0.86rem; line-height: 1.4; color: var(--leise); max-width: 26rem; }
 .spur .regeln { display: grid; gap: 0.4rem; }
 .spur .regeln button, .spur .knoepfe button { width: 100%; text-align: left; padding: 0.5rem 0.7rem 0.46rem; font-size: 0.86rem; }
@@ -197,6 +209,7 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
   .zahl b { font-size: 4.6rem; }
   .werkzeug { min-height: 100vh; padding-top: 0; justify-content: center; }
   .werkzeug h2 { font-size: 2.7rem; }
+  .werkzeug.sicht .text { padding-top: 3.6rem; }
   .regler, .knoepfe, .spur .werk { max-width: 26rem; }
   .schiene { top: 50%; right: 14px; transform: translateY(-50%); }
 }
@@ -222,6 +235,7 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
   <button type="button" data-ziel="wachsen" aria-label="Werkzeug Wachstum">Wa</button>
   <button type="button" data-ziel="roman" aria-label="Station 6, Roman">6</button>
   <button type="button" data-ziel="maschine" aria-label="Station 7, Maschine">7</button>
+  <button type="button" data-ziel="sehen" aria-label="Werkzeug Was sieht die Maschine?">M</button>
   <button type="button" data-ziel="raster" aria-label="Station 8, Raster">8</button>
   <button type="button" data-ziel="welt" aria-label="Station 9, Welt">9</button>
   <button type="button" data-ziel="werkzeug" aria-label="Werkzeug Abweichung">A</button>
@@ -596,6 +610,36 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
     </div>
   </section>
 
+  <section class="st werkzeug spur sicht" data-szene="14" id="sehen" aria-labelledby="ms">
+    <div class="text">
+      <div class="tafel">
+        <p class="marke"><b>Werkzeug</b></p>
+        <h2 id="ms">Was sieht die Maschine?</h2>
+        <p class="gloss">le regard</p>
+      </div>
+      <p class="was">Zeichne eine Form ins Feld. Dann stör sie.</p>
+      <p class="urteil" id="urteil" role="status"></p>
+      <div class="werk">
+        <canvas id="blick" width="368" height="368" aria-label="Zeichenfeld für die Maschine"></canvas>
+        <div>
+          <div class="regeln knoepfe" role="group" aria-label="Stören">
+            <button type="button" id="gez">Gezielt stören</button>
+            <button type="button" id="zfs">Zufällig stören</button>
+            <button type="button" id="ruh">Störung weg</button>
+          </div>
+          <div class="knoepfe">
+            <button type="button" id="leer5">Leeren</button>
+            <button type="button" id="mit5">Bild mitnehmen</button>
+          </div>
+        </div>
+      </div>
+      <ul class="werte" id="werte" aria-label="Ähnlichkeit mit den fünf Formen, die Schwelle ist markiert"></ul>
+      <p class="stand" id="stand5" role="status"></p>
+      <p class="nach">Oben steht, was bei der Maschine ankommt: deine Zeichnung, zurechtgerückt und auf 16 mal 16 Felder gerastert. Golden ist, was für ihre Antwort spricht; blass, was sie an der Stelle erwartet hätte. Die Störpunkte leuchten in der Farbe des Fadens. Die Balken zeigen, wie ähnlich die Zeichnung jeder der fünf Formen ist; der Strich ist die Schwelle.</p>
+      <p class="nach">Die Maschine ist klein und durchschaubar. Von fünf Formen (Kreis, Kreuz, Dreieck, Streifen, Zickzack) hat sie je 150 verwackelte Beispiele gesehen, die die Seite selbst erzeugt, und sich von jeder den Durchschnitt gemerkt. Deine Zeichnung vergleicht sie mit diesen fünf Durchschnitten. Liegt keiner über der Schwelle, sieht sie nichts. Ein Quadrat hat ihr niemand gezeigt. Mit den grossen Netzen von heute hat sie nur das Prinzip gemein: Jemand zeigt Beispiele, und sie zieht heraus, was ihnen gemeinsam ist (Station 7).</p>
+    </div>
+  </section>
+
   <section class="st station" data-szene="4" id="raster">
     <div class="text">
       <div class="tafel">
@@ -888,7 +932,30 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
   document.querySelectorAll('[data-vorlage]').forEach(b => b.addEventListener('click', () => { WS.vorlage(b.dataset.vorlage); stand3.textContent = ''; karteMalen(); rest = 12; }));
   document.getElementById('leer3').addEventListener('click', () => { WS.vorlage('leer'); karteMalen(); rest = 12; stand3.textContent = 'Kein Loch: Die Karten heben alle Fäden.'; });
   document.getElementById('mit3').addEventListener('click', () => mitnehmen(12, 'muster-webstuhl', stand3));
-  window.__feldMalen = () => { feldMalen(); karteMalen(); }; feldMalen(); karteMalen();
+
+  // Werkzeug «Was sieht die Maschine?»: zeichnen, die Maschine vergleicht; dann stören (gezielt oder zufällig)
+  const blick = document.getElementById('blick'), bx = blick.getContext('2d'), urteil = document.getElementById('urteil'), werte = document.getElementById('werte'), stand5 = document.getElementById('stand5');
+  werte.innerHTML = MS.NAMEN.map(n => `<li><span>${n}</span><i></i><b></b></li>`).join(''); const zeilen = [...werte.children]; werte.style.setProperty('--schwelle', MS.SCHWELLE * 100 + '%');
+  function blickMalen() { const W = blick.width, m = W / 2, R = MS.rahmen; bx.clearRect(0, 0, W, W); bx.lineCap = 'round'; bx.lineJoin = 'round';
+    if (R) { bx.strokeStyle = farbe('--linie'); bx.lineWidth = 1; bx.setLineDash([4, 5]); bx.strokeRect(m + (0 - R.ox) / R.s * m, m + (0 - R.oy) / R.s * m, MS.G / R.s * m, MS.G / R.s * m); bx.setLineDash([]); }
+    bx.strokeStyle = farbe('--licht'); bx.lineWidth = 3; for (const P of MS.striche) { bx.beginPath(); P.forEach((p, k) => { const x = m + p[0] * m, y = m + p[1] * m; k ? bx.lineTo(x, y) : bx.moveTo(x, y); }); bx.stroke(); }
+    if (R) { bx.fillStyle = farbe('--rot'); for (let i = 0; i < MS.M; i++) if (MS.stoer[i]) { bx.beginPath(); bx.arc(m + ((i % MS.G) + .5 - R.ox) / R.s * m, m + (Math.floor(i / MS.G) + .5 - R.oy) / R.s * m, 4, 0, 7); bx.fill(); } } }
+  function sagen() { const n = MS.nStoer, k = MS.sieht, k0 = MS.ohne, leer = !MS.rahmen, st = n === 1 ? '1 Störpunkt' : n + ' Störpunkte'; let s;
+    if (leer && !n) s = 'Das Feld ist leer.'; else if (!n) s = k >= 0 ? 'Die Maschine sieht: ' + MS.MIT[k] + '.' : 'Die Maschine sieht nichts, was sie kennt.';
+    else if (k0 < 0) s = st + ': ' + (k >= 0 ? 'Jetzt sieht sie ' + MS.MIT[k] + '.' : 'Sie sieht weiterhin nichts.');
+    else if (k === k0) s = st + ': Sie sieht noch immer ' + MS.MIT[k] + '.'; else s = st + ': ' + (k >= 0 ? 'Jetzt sieht sie ' + MS.MIT[k] + '.' : 'Die Maschine sieht nichts mehr.') + ' Ohne Störung sah sie ' + MS.MIT[k0] + '.';
+    urteil.textContent = s; zeilen.forEach((li, c) => { const v = MS.W[c]; li.children[1].style.setProperty('--w', clamp(v) * 100 + '%'); li.children[2].textContent = (leer && !n ? 0 : v).toFixed(2); li.setAttribute('aria-current', c === k ? 'true' : 'false'); }); blickMalen(); rest = 12; stand5.textContent = ''; }
+  const bstelle = e => { const r = blick.getBoundingClientRect(); return [clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1)]; };
+  let bzieht = null; const bpunkte = () => MS.striche.reduce((n, P) => n + P.length, 0);
+  blick.addEventListener('pointerdown', e => { e.preventDefault(); try { blick.setPointerCapture(e.pointerId); } catch (f) {} bzieht = [bstelle(e)]; MS.striche.push(bzieht); MS.ruhe(); sagen(); });
+  blick.addEventListener('pointermove', e => { if (!bzieht) return; const p = bstelle(e), l = bzieht[bzieht.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) < .03) return; bzieht.push(p); while (bpunkte() > 700 && MS.striche.length > 1) MS.striche.shift(); MS.schau(); sagen(); });
+  const bende = () => { if (bzieht && bzieht.length < 2) MS.striche.pop(); bzieht = null; MS.schau(); sagen(); }; blick.addEventListener('pointerup', bende); blick.addEventListener('pointercancel', bende);
+  document.getElementById('gez').addEventListener('click', () => { MS.gezielt(2); sagen(); });
+  document.getElementById('zfs').addEventListener('click', () => { MS.zufall(4); sagen(); });
+  document.getElementById('ruh').addEventListener('click', () => { MS.ruhe(); sagen(); });
+  document.getElementById('leer5').addEventListener('click', () => { MS.striche = []; MS.ruhe(); sagen(); });
+  document.getElementById('mit5').addEventListener('click', () => mitnehmen(14, 'muster-maschine', stand5));
+  window.__feldMalen = () => { feldMalen(); karteMalen(); blickMalen(); }; feldMalen(); karteMalen(); sagen();
   // Werkzeug Wachstum: zwei Regler (Zufuhr, Abbau); das Feld bleibt stehen und wächst unter den neuen Zahlen weiter
   const zuf = document.getElementById('zuf'), abb = document.getElementById('abb'), zufz = document.getElementById('zufz'), abbz = document.getElementById('abbz'), stand4 = document.getElementById('stand4');
   const LAGE = { muster: '', erloschen: 'Erloschen: Bei diesen Zahlen hält sich nichts.', gleich: 'Gleichmässig: Der Stoff füllt alles, kein Muster.' };
