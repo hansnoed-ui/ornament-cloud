@@ -34,3 +34,26 @@ England (Morris-Tapete), Schweiz (zwei bestickte Taschentücher), Südafrika (Ha
 - Smithsonian (`api.si.edu`): mit `DEMO_KEY` nach wenigen Anfragen gesperrt; für eine ernsthafte Suche braucht es einen eigenen
   Schlüssel von api.data.gov. Dort gäbe es Chilkat-Musterbretter (NMNH, NMAI, Daten CC0; Bildrechte nicht geprüft).
 - Weiterhin nichts Gemeinfreies aus lebenden Werkstätten (Ndebele, Mahlangu, Kngwarreye).
+
+## Dritte Runde: Smithsonian (13.12.2026)
+
+Christian hat einen Schlüssel von api.data.gov angelegt und im sicheren Formular hinterlegt («schlüssel da»). Er liegt als
+Netz-Geheimnis der Umgebung für `api.si.edu` und steht in keiner Datei; `si.py` schickt darum keinen `api_key`.
+
+- `si.py ANFRAGEN.json AUSGABE.json`: Suche über `api.si.edu/openaccess/api/v1.0/search`, behält nur Stücke, deren erstes Bild
+  als CC0 freigegeben ist. `s1.json` bis `s3.json`: die gestellten Anfragen. Einzelstück: `/content/<id>`.
+- Bilder: `ids.si.edu/ids/deliveryService?id=…&max=900`. Mit `curl` holen; Pythons `urllib` wird dort abgewiesen («Request Rejected»).
+- Befund: Zu Chilkat-Decken, Geweben der Diné und Stoffen der Kuba sind die Daten frei, die Bilder nicht (je höchstens 60 Treffer,
+  kein Bild CC0; Häuser NMNH Anthropologie und NMAI). Freie Bilder fast nur aus dem Cooper Hewitt, einzelne aus dem National
+  Museum of African Art und dem NMAAHC. Die Lücke bei lebenden Werkstätten schliesst sich hier also nicht.
+- 24 Stücke, Nummern 45 bis 68 in `auswahl.json` (zusätzliche Felder `fuer`, `rechte`, `bildquelle`, `si_id`), diesmal auch für
+  andere Stationen: Markt (Musterbuch eines Handelsreisenden, Manchester 1784; Musterkarte; Rezeptbuch eines Färbers), Webstuhl
+  (Patrone aus Lyon 1710–30; gewebtes Bildnis von Jacquard; Schablone, die Kasuri nachahmt), Hand (Stopf- und Stickmustertücher,
+  Musterbuch für Spitzen), Welt (Mexiko, Entwurf für Schal Frankreich/Schottland, Jaipur, Kente von Nana Tiko, zwei Quilts,
+  drei Stücke aus China, vier aus der Schweiz, Kongo, Peru).
+- Empfehlung von Claude: 45, 47, 48, 49, 51, 53, 55, 57, 58, 60, 63. Noch nicht gewählt, noch nicht in der Musterseite.
+- Bei 58 und 59 lautet das Rechtefeld des Stücks nicht CC0, sondern «No Known Copyright Restrictions» und «Public domain»;
+  das Bild ist bei beiden CC0. Ein Boubou aus Wachsdruck (Abidjan, 1980er bis 1990er Jahre) blieb draussen: Bild CC0, der
+  Stoffentwurf selbst ist aber jung.
+- `gen3.py` baut die Auswahlseite (braucht `kandidaten3.json` und `si_voll.json` aus dem Arbeitsordner der Sitzung).
+  In Station 9 stehen inzwischen zwanzig Stücke (`reihe.json`); die Seite markiert sie.
