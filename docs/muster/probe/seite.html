@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH" data-kleid="dunkel">
+<html lang="de-CH" data-kleid="dunkel" data-lesart="form">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -158,6 +158,26 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
 .werte li[aria-current="true"] i::before { background: var(--gold); }
 .knoepfe button:disabled { opacity: 0.38; cursor: default; }
 .spur.wachs .stand { margin-top: 0.6rem; min-height: 2.6em; line-height: 1.4; }
+/* Drei Lesarten (Geste, Code, Form): ein Schalter am Rand, einer am Anfang, einer an jeder Station; alle schalten dasselbe */
+.randwahl { position: fixed; z-index: 3; left: 8px; top: 54px; display: grid; gap: 0; }
+.randwahl button { border: 0; background: none; padding: 6px 8px 6px 12px; text-align: left; font-family: var(--schmal); font-size: 0.74rem; letter-spacing: 0.12em; color: var(--leise); cursor: pointer; position: relative; }
+.randwahl button::before { content: ""; position: absolute; left: 3px; top: 50%; width: 5px; height: 5px; margin-top: -3px; border-radius: 50%; background: var(--linie); }
+.randwahl button[aria-pressed="true"] { color: var(--licht); }
+.randwahl button[aria-pressed="true"]::before { background: var(--rot); }
+.lesart, .lesarten { margin-top: 2.4rem; padding-top: 1.1rem; border-top: 1px solid var(--linie); }
+.dreier { display: flex; gap: 0; margin-top: 0.7rem; }
+.dreier button { flex: 1 1 0; font-family: var(--schmal); font-size: 0.86rem; letter-spacing: 0.06em; color: var(--leise); background: transparent; border: 1px solid var(--linie); border-left-width: 0; border-radius: 0; padding: 0.6rem 0.4rem 0.56rem; cursor: pointer; }
+.dreier button:first-child { border-left-width: 1px; }
+.dreier button[aria-pressed="true"], .dreiwahl button[aria-pressed="true"] { color: var(--licht); box-shadow: inset 0 -2px 0 var(--rot); }
+.lesart .texte { display: grid; margin-top: 0.9rem; }
+.lesart .texte p { grid-area: 1 / 1; margin: 0; visibility: hidden; }
+:root[data-lesart="geste"] .lesart .texte p[data-l="geste"], :root[data-lesart="code"] .lesart .texte p[data-l="code"], :root[data-lesart="form"] .lesart .texte p[data-l="form"] { visibility: visible; }
+.lesart + .frage { margin-top: 1.8rem; }
+.dreiwahl { display: grid; gap: 0; margin: 1rem 0 1.1rem; }
+.dreiwahl button { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0.8rem; align-items: baseline; text-align: left; font: inherit; color: var(--leise); background: transparent; border: 0; border-top: 1px solid var(--linie); border-radius: 0; padding: 0.75rem 0.2rem 0.7rem; cursor: pointer; }
+.dreiwahl button:last-child { border-bottom: 1px solid var(--linie); }
+.dreiwahl b { font-weight: 600; color: var(--licht); }
+.dreiwahl span { font-size: 0.95rem; line-height: 1.35; }
 .spur p.nach { margin-top: 0.7rem; font-size: 0.86rem; line-height: 1.4; color: var(--leise); max-width: 26rem; }
 .spur .regeln { display: grid; gap: 0.4rem; }
 .spur .regeln button, .spur .knoepfe button { width: 100%; text-align: left; padding: 0.5rem 0.7rem 0.46rem; font-size: 0.86rem; }
@@ -225,6 +245,7 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
 <div id="buehne"><canvas id="licht" aria-hidden="true"></canvas></div>
 <div class="schleier"></div>
 <button class="thema" type="button" aria-pressed="false" aria-label="Hell oder dunkel" title="Hell oder dunkel"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.3"/><path d="M8 1.7a6.3 6.3 0 0 1 0 12.6z"/></svg></button>
+<div class="randwahl" role="group" aria-label="Lesart"><button type="button" data-lesart="geste" aria-pressed="false">Geste</button><button type="button" data-lesart="code" aria-pressed="false">Code</button><button type="button" data-lesart="form" aria-pressed="true">Form</button></div>
 <nav class="schiene" aria-label="Stationen">
   <button type="button" data-ziel="auftakt" aria-label="Auftakt">0</button>
   <button type="button" data-ziel="hand" aria-label="Station 1, Hand">1</button>
@@ -255,6 +276,16 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
     <div class="text">
       <p>Ein Muster ist zuerst kein Schmuck. Es ist ein Stück, das jemand vorzeigt. Das Wort kommt im 15. Jahrhundert aus der Sprache der Kaufleute ins Deutsche, vom italienischen <em>mostra</em>. Dahinter steht das lateinische <em>monstrare</em>: zeigen.</p>
       <p>Wer etwas zeigt, lässt es prüfen. Diese Seite folgt dem Muster durch die Bereiche, in die es gewandert ist, und fragt an jeder Station: Wer zeigt hier, und wer wird daran gemessen?</p>
+      <div class="lesarten">
+        <p class="marke"><b>Drei Lesarten</b></p>
+        <blockquote class="stimme"><p>«Drei Lesarten, die sich nicht decken»</p><cite>Christian Strickler · 13.12.2026</cite></blockquote>
+        <div class="dreiwahl" role="group" aria-label="Lesart">
+          <button type="button" data-lesart="geste" aria-pressed="false"><b>Geste</b><span>Spur des Körpers, Rhythmus</span></button>
+          <button type="button" data-lesart="code" aria-pressed="false"><b>Code</b><span>lesbar nur für Eingeweihte</span></button>
+          <button type="button" data-lesart="form" aria-pressed="true"><b>Form</b><span>ein Spiel von Wiederholung und Abweichung</span></button>
+        </div>
+        <p>Wähle eine. Das Bild folgt ihr, und an jeder Station steht ein Absatz dazu. Der Schalter oben links bleibt zur Hand.</p>
+      </div>
       <details>
         <summary>Quellen</summary>
         <ul>
@@ -292,6 +323,11 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
       <p class="jahr"><b>1988</b><span>Emily Kame Kngwarreye</span></p>
       <p>Im Reel zu dieser Seite heisst es von der Malerin: «Sie zog die Streifen, die Frauen bei Zeremonien auf Brust und Schultern malen, in breiten Bahnen über das Bild.» Die Geste wandert vom Körper auf die Leinwand.</p>
       <p>Die ältesten Ritzungen, die als Muster gelten, sind Zehntausende von Jahren alt. Die Berichte der Ausgräber sind für die Seite noch nicht gelesen.</p>
+      <div class="lesart">
+        <p class="marke"><b>Lesart</b></p>
+        <div class="dreier" role="group" aria-label="Lesart"><button type="button" data-lesart="geste" aria-pressed="false">Geste</button><button type="button" data-lesart="code" aria-pressed="false">Code</button><button type="button" data-lesart="form" aria-pressed="true">Form</button></div>
+        <div class="texte"><p data-l="geste">Hier ist die Geste zu Hause. Die Kerbe braucht niemanden, der sie liest. Sie braucht eine Hand, die es noch einmal tut.</p><p data-l="code">Sobald jemand die Kerben zählt, sind sie ein Zeichen. Das Mustertuch zeigt den Übergang: Was die Hand geübt hat, dient der nächsten als Vorlage.</p><p data-l="form">Semper und Riegl fragen nach der Form: Kommt sie aus dem Stoff oder aus dem Wollen? Nach der Hand, die wiederholt, fragt keiner der Sätze, die hier stehen.</p></div>
+      </div>
       <p class="frage">Die Hand wiederholt, bevor jemand zusieht. Ist das schon ein Muster, oder wird es erst eines, wenn jemand es liest?</p>
       <details>
         <summary>Quellen</summary>
@@ -359,6 +395,11 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
         <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/81531"><img src="si-1945-55-36.jpg" width="544" height="900" style="aspect-ratio: 544 / 900; width: min(100%, calc(40vh * 544 / 900))" alt="Rezeptbuch eines Färbers mit Stoffproben: fünf Proben mit denselben Zweigen, in Rot, Blau, Braun und zwei dunklen Tönen; daneben Notizen von Hand" loading="lazy"></a>
         <figcaption><p class="marke"><b>Rezeptbuch</b> · USA · 1885–86</p><p class="was">Rezeptbuch eines Färbers mit Stoffproben. Fünf Proben mit denselben Zweigen, in Rot, Blau, Braun und zwei dunklen Tönen; daneben Notizen von Hand.</p><p class="haus"><a href="https://collection.cooperhewitt.org/view/objects/asitem/id/81531">Cooper Hewitt, Smithsonian Design Museum, 1945-55-36</a><br><span lang="en">Gift of Frederick J. Whitehead from the collection compiled by his father Cornelius Whitehead at the Pacific Print Works of Lawrence, Massachusetts</span></p></figcaption>
       </figure>
+      <div class="lesart">
+        <p class="marke"><b>Lesart</b></p>
+        <div class="dreier" role="group" aria-label="Lesart"><button type="button" data-lesart="geste" aria-pressed="false">Geste</button><button type="button" data-lesart="code" aria-pressed="false">Code</button><button type="button" data-lesart="form" aria-pressed="true">Form</button></div>
+        <div class="texte"><p data-l="geste">Die Geste ist das Abschneiden und Vorzeigen: ein Stück vom Ballen, über den Tisch gereicht.</p><p data-l="code">Im Musterbuch trägt jede Probe die Nummer des Herstellers. Das Stück steht nicht mehr nur für sich. Es ist ein Zeichen für eine Ware, die anderswo liegt.</p><p data-l="form">Die Zeichnung auf dem Stoff heisst erst später Muster. Im Rezeptbuch des Färbers ist sie schon da: dieselbe Form, fünfmal anders gefärbt.</p></div>
+      </div>
       <p class="frage">Ein Stück steht für alle. Was geschieht mit den vielen, wenn eines für sie spricht?</p>
       <details>
         <summary>Quellen</summary>
@@ -386,6 +427,11 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
       <p>Wer besteht, kommt in die Musterrolle. Die übrigen Bedeutungen folgen: prüfend beschauen, rügen, aussondern.</p>
       <p class="jahr"><b>1376</b><span>montre · die Heerschau</span></p>
       <p>Ein Widerspruch bleibt stehen. Der Grimm lässt das Kriegswort auf deutschem Boden entstehen. Das französische Wörterbuch belegt es schon in diesem Jahr.</p>
+      <div class="lesart">
+        <p class="marke"><b>Lesart</b></p>
+        <div class="dreier" role="group" aria-label="Lesart"><button type="button" data-lesart="geste" aria-pressed="false">Geste</button><button type="button" data-lesart="code" aria-pressed="false">Code</button><button type="button" data-lesart="form" aria-pressed="true">Form</button></div>
+        <div class="texte"><p data-l="geste">Antreten, sich aufstellen, sich besehen lassen: Die Musterung ist eine Geste, die befohlen wird.</p><p data-l="code">Geprüft werden Vollzähligkeit und Ausrüstung. Wer besteht, wird ein Eintrag in der Musterrolle.</p><p data-l="form">Die Reihe ist die Form. Abweichung ist hier keine Spielart, sie ist ein Mangel: Wer abweicht, wird gerügt oder ausgesondert.</p></div>
+      </div>
       <p class="frage">Auf dem Markt wird ein Stück gezeigt, damit man das Ganze beurteilt. Auf dem Musterplatz wird jeder Einzelne besehen. Was geschieht, wenn beides zusammenfällt?</p>
       <details>
         <summary>Quellen</summary>
@@ -431,6 +477,11 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
       <p>Das Problem: wie eine Rechenmaschine von selbst, ohne Hand, von einer Stellung in die nächste kommt. Die Lösung ist die Karte des Webers. Ein Muster lässt sich aufschreiben, bevor es da ist.</p>
       <p class="jahr"><b>2002</b><span>Schweiz · Designgesetz</span></p>
       <p>Im Schweizer Recht hiess, was man schützen lassen konnte, «Muster und Modelle». Seit diesem Jahr heisst es «Design». Das Wort Muster steht im Gesetz noch für das, was vorher eingetragen wurde.</p>
+      <div class="lesart">
+        <p class="marke"><b>Lesart</b></p>
+        <div class="dreier" role="group" aria-label="Lesart"><button type="button" data-lesart="geste" aria-pressed="false">Geste</button><button type="button" data-lesart="code" aria-pressed="false">Code</button><button type="button" data-lesart="form" aria-pressed="true">Form</button></div>
+        <div class="texte"><p data-l="geste">Der Zugjunge hebt die Fäden mit der Hand, Schuss um Schuss. Mit der Karte verschwindet seine Geste aus dem Muster.</p><p data-l="code">Hier wird das Muster buchstäblich zum Code: ein Kästchen, eine Farbe; ein Loch, ein Faden. Lesen muss ihn kein Mensch mehr. Die Maschine liest.</p><p data-l="form">Der Rapport ist reine Form: die regelmässige Wiederkehr, gleichgültig gegen das, was wiederkehrt.</p></div>
+      </div>
       <p class="frage">Die Vorlage macht das Muster wiederholbar. Die Karte macht es lesbar für eine Maschine. Der Zugjunge verschwindet. Wer webt, wenn das Muster schon geschrieben ist?</p>
       <details>
         <summary>Quellen</summary>
@@ -495,6 +546,11 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
       <p class="jahr"><b>1995</b><span>Niklas Luhmann · Die Kunst der Gesellschaft</span></p>
       <p>Luhmann nennt Redundanz «ein schönes, geradezu ornamentales Wort»: «die Wiederkehr einer Welle (unda)». Ein Muster braucht die Wiederkehr und die Abweichung. Der Regler am Schluss dieser Seite stellt nur das Verhältnis der beiden ein.</p>
       <p>Dass die Ebene genau siebzehn Arten kennt, ein Muster zu wiederholen, ist ein Satz der Mathematik. Die Quellen dazu sind für die Seite noch nicht gelesen.</p>
+      <div class="lesart">
+        <p class="marke"><b>Lesart</b></p>
+        <div class="dreier" role="group" aria-label="Lesart"><button type="button" data-lesart="geste" aria-pressed="false">Geste</button><button type="button" data-lesart="code" aria-pressed="false">Code</button><button type="button" data-lesart="form" aria-pressed="true">Form</button></div>
+        <div class="texte"><p data-l="geste">Die Lehre will ohne Geste auskommen: Wer die Regel kennt, braucht kein Vorbild und keine geübte Hand. Bei Turing zeichnet niemand mehr.</p><p data-l="code">Jones nennt sein Buch eine Grammatik, als wäre das Ornament eine Sprache. Die beiden Sätze, die hier stehen, regeln den Bau, nicht die Bedeutung.</p><p data-l="form">Hier herrscht die Form. Luhmanns Wort dafür ist Redundanz, die Wiederkehr einer Welle. Dazu gehört die Abweichung, sonst bleibt es Tapete.</p></div>
+      </div>
       <p class="frage">Jones sucht die Regel in den Werken. Riegl sucht sie im Wollen. Turing findet sie im Stoff. Wer hat ein Muster gemacht, das aus einer Regel folgt?</p>
       <details>
         <summary>Quellen</summary>
@@ -559,6 +615,11 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
       <p class="jahr"><b>1869</b><span>Flaubert · L'Éducation sentimentale</span></p>
       <p>Mit diesem Buch, so Luhmann, beginnen Romane, die «keinerlei Rückschlüsse auf den Charakter und die Motive des Helden zulassen».</p>
       <blockquote class="stimme"><p>«Also gerade diese Biographische Erzählform, die in Zeiten von Profile, Portfolios und Kompentenzprofilen einerseits überholt scheint, andererseits sich immer noch sehr fest in unseren allen Köpfen und Kommunikationen eingenistet hat...»</p><cite>Christian Strickler · 13.12.2026</cite></blockquote>
+      <div class="lesart">
+        <p class="marke"><b>Lesart</b></p>
+        <div class="dreier" role="group" aria-label="Lesart"><button type="button" data-lesart="geste" aria-pressed="false">Geste</button><button type="button" data-lesart="code" aria-pressed="false">Code</button><button type="button" data-lesart="form" aria-pressed="true">Form</button></div>
+        <div class="texte"><p data-l="geste">Der Roman erzählt Handlungen und lehrt, sie nicht für sich zu nehmen: Hinter jeder soll ein Motiv stehen.</p><p data-l="code">Das Motiv wird zum Schlüssel, mit dem man Menschen liest. Luhmann nennt die Folge beim Namen: Motivverdacht.</p><p data-l="form">Bei Luhmann entsteht das Ornament im Inneren der Erzählung neu: Dieselbe Handlung charakterisiert den Handelnden und treibt die Geschichte voran. Gefragt ist, wie eines ans andere anschliesst.</p></div>
+      </div>
       <p class="frage">Der Roman hat gelehrt, hinter jeder Handlung ein Motiv zu suchen. Ein Profil fragt nicht nach dem Motiv, es zählt die Handlungen. Was wird aus dem Charakter, wenn nur noch das Muster gelesen wird?</p>
       <details>
         <summary>Quellen</summary>
@@ -598,6 +659,11 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
       <p class="jahr"><b>2021</b><span>Bender, Gebru, McMillan-Major, Mitchell</span></p>
       <blockquote lang="en"><p>«a system for haphazardly stitching together sequences of linguistic forms […] without any reference to meaning: a stochastic parrot»</p><cite>On the Dangers of Stochastic Parrots</cite></blockquote>
       <p>Ein Sprachmodell als Papagei, der Formen nach Wahrscheinlichkeit aneinanderfügt, ohne Bezug zur Bedeutung. Das ist eine Stimme in einem offenen Streit.</p>
+      <div class="lesart">
+        <p class="marke"><b>Lesart</b></p>
+        <div class="dreier" role="group" aria-label="Lesart"><button type="button" data-lesart="geste" aria-pressed="false">Geste</button><button type="button" data-lesart="code" aria-pressed="false">Code</button><button type="button" data-lesart="form" aria-pressed="true">Form</button></div>
+        <div class="texte"><p data-l="geste">Die Maschine hat keine Hand. Die Geste liegt bei denen, die ihr die Beispiele zeigen und sagen, was richtig war.</p><p data-l="code">Erkennen heisst hier: in Daten eine Regel finden, die niemand hineingeschrieben hat. Dass man sie auch im Zufall findet, nennt Steyerl Apophänie.</p><p data-l="form">Der Papagei von Bender und ihren Mitautorinnen fügt Formen aneinander, ohne Bezug zur Bedeutung: Form ohne Geste und ohne Code. Das ist eine Stimme in einem offenen Streit.</p></div>
+      </div>
       <p class="frage">Der Händler zeigte ein Stück und meinte das Ganze. Die Maschine sieht das Ganze und zeigt ein Muster, das ihr niemand gezeigt hat. Erkennt sie es, oder legt sie es hinein?</p>
       <details>
         <summary>Quellen</summary>
@@ -668,6 +734,11 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
       <p>Nun geht es um Software, die Polizeidaten selbst auswertet. Das Gericht braucht das Wort Muster und trennt zwei Arten. Die einen legt ein Mensch an die Daten an: «polizeiliche Suchmuster». Die andern entstehen in der Maschine, wenn</p>
       <blockquote><p>«solche Muster automatisiert weiterentwickelt oder überhaupt erst generiert und dann in weiteren Analysestufen weiter verknüpft werden»</p><cite>Urteil vom 16. Februar 2023 · Rn. 100</cite></blockquote>
       <p>Lernende Systeme könnten sich von ihrer Programmierung lösen, schreibt das Gericht. «Dann droht zugleich die staatliche Kontrolle über diese Anwendung verloren zu gehen.»</p>
+      <div class="lesart">
+        <p class="marke"><b>Lesart</b></p>
+        <div class="dreier" role="group" aria-label="Lesart"><button type="button" data-lesart="geste" aria-pressed="false">Geste</button><button type="button" data-lesart="code" aria-pressed="false">Code</button><button type="button" data-lesart="form" aria-pressed="true">Form</button></div>
+        <div class="texte"><p data-l="geste">Bei Kracauer bilden Beine und Hände das Ornament. Die Gesten sind da, aber die sie ausführen, sehen die Figur nicht.</p><p data-l="code">Fünf Merkmale, über fünf Millionen Datensätze: Das Raster ist ein Code, den eine Behörde an Menschen anlegt. Gelesen wird er von denen, die ihn anlegen, nicht von denen, die er trifft.</p><p data-l="form">Das Gericht trennt 2023 die Muster, die ein Mensch anlegt, von denen, die in der Maschine entstehen. Die zweiten sind Form ohne Verfasser.</p></div>
+      </div>
       <p class="frage">Auf dem Markt stand ein Stück für alle. Hier wird aus allen ein Muster gezogen, und an ihm wird jede und jeder gemessen. Wer hat es entworfen, wenn die Maschine es erzeugt?</p>
       <details>
         <summary>Quellen</summary>
@@ -810,6 +881,11 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
       <p class="jahr"><b>1991</b><span>Esther Mahlangu</span></p>
       <p>Die Malerin trägt die Wandmalerei der Ndebele auf ein Auto. «Die Wand fuhr mit», heisst es im Reel zu dieser Seite. Ein Bild davon fehlt hier: Arbeiten der Ndebele und jüngerer Malerinnen sind in den offenen Sammlungen nicht frei. Was lebt, fehlt in dieser Reihe.</p>
       <p>Wem ein Muster gehört, wird heute vor Gerichten und in Gesetzen verhandelt. Diese Fälle sind für die Seite noch nicht an der Quelle gelesen. Sie fehlen darum hier.</p>
+      <div class="lesart">
+        <p class="marke"><b>Lesart</b></p>
+        <div class="dreier" role="group" aria-label="Lesart"><button type="button" data-lesart="geste" aria-pressed="false">Geste</button><button type="button" data-lesart="code" aria-pressed="false">Code</button><button type="button" data-lesart="form" aria-pressed="true">Form</button></div>
+        <div class="texte"><p data-l="geste">In Indien mit der Nadel, in Paisley am Webstuhl: Das Motiv bleibt, die Geste wechselt.</p><p data-l="code">Unter jedem Stück steht, was das Museum weiss. Was das Muster denen sagte, die es gemacht haben, steht dort nicht.</p><p data-l="form">Jones legt Ornamente aus aller Welt nebeneinander und sucht Gesetze über allen Stilen. Als Form lässt sich vergleichen, was sonst nichts voneinander weiss.</p></div>
+      </div>
       <p class="frage">Jones suchte eine Grammatik für alle. Riegl fand eine Verwandtschaft über Jahrtausende. Die Weber von Paisley fanden eine Ware. Ist das Muster die gemeinsame Sprache einer Kunst der Welt, oder zeigt es nur, wer von wem genommen hat?</p>
       <details>
         <summary>Quellen</summary>
@@ -879,7 +955,7 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
   const cv = document.getElementById('licht'), o = cv.getContext('2d'), teile = [...document.querySelectorAll('[data-szene]')];
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const buehne = document.getElementById('buehne');
-  const S = { alter: ruhig ? 9 : 0, cy: .46, buehne: .86, still: ruhig }; let breit = false;
+  const S = { alter: ruhig ? 9 : 0, cy: .46, buehne: .86, still: ruhig }; let lesart = 'form'; let breit = false;
   // Farben des Neubaus (origin/main, b/b.css): Papier, Tinte, Licht für Punkt und Faden, Farbe und Anteil der «goldenen» Linien, Stärke des Hofs
   const hx = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
   const KLEIDER = { reel: null, hell: { papier: hx('#e9e2f7'), tinte: hx('#121b30'), licht: hx('#3a3fc8'), gold: [.96, .66, .3], kg: .9, hof: .8, addiert: true },
@@ -902,6 +978,7 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
     // Station 9: Das Motiv im Bild hält an dem Stück, das gerade gelesen wird; nach dem letzten Stück folgt die Tafel
     const gw = G[weltNr]; if (gw && gw.w > .004) { let pass = 0; for (const f of halte) { const r = f.getBoundingClientRect(); pass += clamp((mid - r.top) / Math.max(1, r.height)); }
       const lr = halte[halte.length - 1].getBoundingClientRect(), wr = teile[weltNr].getBoundingClientRect(); S.welt = { U: clamp(pass - .5, 0, halte.length - 1), P: clamp((mid - lr.bottom) / Math.max(1, wr.bottom - lr.bottom - vh * .35)) }; }
+    LK.lesart(lesart, t);
     let dec = 0, sum = 0; G.forEach(g => { dec += g.w * SZENEN[g.n].dec; sum += g.w; }); LK.decay(sum ? dec / sum : .74);
     for (const g of G) { if (g.w <= .004) continue; const sz = SZENEN[g.n]; LK.useCam(sz.kam(LK, g.q, t, S)); sz.mal(LK, g.q, g.w, t, S); }
     LK.finish(o); window.__ms = window.__ms * .9 + (performance.now() - a) * .1; window.__pt = LK.punkte();
@@ -915,6 +992,10 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
   const halte = [...document.querySelectorAll('figure.stueck[data-halt]')], weltNr = teile.findIndex(el => el.id === 'welt'), webenNr = teile.findIndex(el => el.id === 'weben'), wachsNr = teile.findIndex(el => el.id === 'wachsen'); let kz = -1, wz = 0;
   marken.forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.ziel).scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' })));
 
+  // Drei Lesarten: Geste, Code, Form. Jeder Knopf mit data-lesart schaltet alle; das Bild folgt (LK.lesart), die Absätze über das Stylesheet
+  const leser = [...document.querySelectorAll('button[data-lesart]')];
+  function lesen(l) { lesart = l; document.documentElement.dataset.lesart = l; leser.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lesart === l))); gross(true); }
+  leser.forEach(b => b.addEventListener('click', () => lesen(b.dataset.lesart)));
   // Werkzeug
   const abw = document.getElementById('abw'), abwz = document.getElementById('abwz'), stand = document.getElementById('stand');
   const setzen = () => { AB.d = abw.value / 100; abwz.textContent = abw.value; abweichen(); rest = 12; };
@@ -923,8 +1004,8 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
   let DL = null; (async () => { try { DL = window.claude ? await window.claude.use('downloads') : null; } catch (e) { DL = null; } })();
   async function mitnehmen(sz, name, stand) { stand.textContent = 'Bild wird gerechnet …';
     try { await new Promise(r => setTimeout(r, 30)); const E = makeLK(1080, 1350, .5, .5, KLEIDER[kleid]), c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'), SS = { alter: 9, cy: .5, buehne: .9, still: true };
-      for (let k = 0; k < 14; k++) { E.decay(.74); E.useCam(SZENEN[sz].kam(E, 0, 0, SS)); SZENEN[sz].mal(E, 0, 1, 0, SS); } E.finish(x);
-      const blob = await new Promise(r => c.toBlob(r, 'image/png')); name += (kleid === 'reel' ? '' : '-' + kleid) + '.png';
+      E.lesart(lesart, 0); for (let k = 0; k < 14; k++) { E.decay(.74); E.useCam(SZENEN[sz].kam(E, 0, 0, SS)); SZENEN[sz].mal(E, 0, 1, 0, SS); } E.finish(x);
+      const blob = await new Promise(r => c.toBlob(r, 'image/png')); name += '-' + kleid + (lesart === 'form' ? '' : '-' + lesart) + '.png';
       if (DL) { await DL.save({ filename: name, data: blob }); stand.textContent = 'Gespeichert: ' + name; }
       else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); stand.textContent = 'Bild: ' + name; }
     } catch (e) { stand.textContent = 'Das Bild liess sich hier nicht speichern.'; } }

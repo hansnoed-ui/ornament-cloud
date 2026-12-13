@@ -19,7 +19,12 @@ function makeLK(W, H, cx = .5, cy = .45, kleid = null) {
   let C = null, PX = 0, PY = 0, PS = 0, PZ = 0, N = 0;
   const X0 = W * cx, Y0 = H * cy;
   const clear = () => LB.fill(0);
-  function decay(f) { for (let i = 0; i < LB.length; i++) LB[i] *= f; N = 0; }
+  // Lesart des Bildes (Schalter der Seite): form = wie gezeichnet · geste = jede Linie schwankt wie von Hand gezogen und leuchtet länger nach (Spur) ·
+  // code = jeder Punkt fällt auf den nächsten Knoten eines Rasters (lesbare Felder). T ist die Zeit; die Tabellen werden je Bild einmal gefüllt.
+  let MODE = 'form', TX = null, TY = null, TD = null; const GA = 6.4 * u, GK = TAU / (240 * u), GR = Math.max(4, Math.round(11 * u));
+  function lesart(m, T = 0) { MODE = m; if (m !== 'geste') return; if (!TX) { TX = new Float32Array(W); TY = new Float32Array(H); TD = new Float32Array(W + H + 2); }
+    for (let x = 0; x < W; x++) TX[x] = Math.sin(x * GK * 1.3 + T * .8); for (let y = 0; y < H; y++) TY[y] = Math.sin(y * GK + T * .6); for (let i = 0; i < W + H + 2; i++) TD[i] = Math.sin(i * GK * .7 - T * .5); }
+  function decay(f) { if (MODE === 'geste') f = 1 - (1 - f) * .55; for (let i = 0; i < LB.length; i++) LB[i] *= f; N = 0; }
   function splat(x, y, r, g, b) { if (!(x >= 0 && y >= 0 && x < W - 1 && y < H - 1)) return; const ix = x | 0, iy = y | 0, fx = x - ix, fy = y - iy; let k = (iy * W + ix) * 3; N++;
     let w = (1 - fx) * (1 - fy); LB[k] += r * w; LB[k + 1] += g * w; LB[k + 2] += b * w; w = fx * (1 - fy); LB[k + 3] += r * w; LB[k + 4] += g * w; LB[k + 5] += b * w;
     k += W * 3; w = (1 - fx) * fy; LB[k] += r * w; LB[k + 1] += g * w; LB[k + 2] += b * w; w = fx * fy; LB[k + 3] += r * w; LB[k + 4] += g * w; LB[k + 5] += b * w; }
@@ -32,7 +37,10 @@ function makeLK(W, H, cx = .5, cy = .45, kleid = null) {
     C = { px: k.px, py: k.py, pz: k.pz, fx, fy, fz, rx, ry, rz, ux, uy, uz, f: k.f * u }; }
   function proj(X, Y, Z) { const dx = X - C.px, dy = Y - C.py, dz = Z - C.pz, z = dx * C.fx + dy * C.fy + dz * C.fz; if (z < 30) return false;
     const s = C.f / z; PX = X0 + (dx * C.rx + dy * C.ry + dz * C.rz) * s; PY = Y0 - (dx * C.ux + dy * C.uy + dz * C.uz) * s; PS = s / u; PZ = z; return true; }
-  function pt(X, Y, Z, c, a) { if (!proj(X, Y, Z)) return; const k = a * Math.min(2.4, .35 + PS * .9) * (1 - sstep(3600, 6000, PZ)); if (k < .002) return; splat(PX, PY, c[0] * k, c[1] * k, c[2] * k); }
+  function pt(X, Y, Z, c, a) { if (!proj(X, Y, Z)) return; let k = a * Math.min(2.4, .35 + PS * .9) * (1 - sstep(3600, 6000, PZ)); if (k < .002) return;
+    if (MODE === 'geste') { const ix = PX < 0 ? 0 : PX >= W ? W - 1 : PX | 0, iy = PY < 0 ? 0 : PY >= H ? H - 1 : PY | 0; PX += GA * (TY[iy] + .6 * TD[ix + iy]); PY += GA * (TX[ix] + .6 * TD[W - ix + iy]); k *= .55; }
+    else if (MODE === 'code') { PX = Math.floor(PX / GR) * GR + (GR >> 1) - 1; PY = Math.floor(PY / GR) * GR + (GR >> 1) - 1; k *= .5; const r = c[0] * k, g = c[1] * k, b = c[2] * k; splat(PX, PY, r, g, b); splat(PX + 1, PY, r, g, b); splat(PX, PY + 1, r, g, b); splat(PX + 1, PY + 1, r, g, b); return; }
+    splat(PX, PY, c[0] * k, c[1] * k, c[2] * k); }
   function seg(x0, y0, z0, x1, y1, z1, c, a, st = 2.2) {
     const d0 = (x0 - C.px) * C.fx + (y0 - C.py) * C.fy + (z0 - C.pz) * C.fz, d1 = (x1 - C.px) * C.fx + (y1 - C.py) * C.fy + (z1 - C.pz) * C.fz;
     if (d0 < 31 && d1 < 31) return;
@@ -72,5 +80,5 @@ function makeLK(W, H, cx = .5, cy = .45, kleid = null) {
     B2X.globalCompositeOperation = 'copy'; if (FILTER) B2X.filter = 'blur(1.6px)'; B2X.drawImage(B1, 0, 0, B2.width, B2.height);
     o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1; o.drawImage(BG, 0, 0);
     o.globalCompositeOperation = 'lighter'; o.drawImage(LC, 0, 0); o.imageSmoothingEnabled = true; o.globalAlpha = .7; o.drawImage(B1, 0, 0, W, H); o.globalAlpha = .65; o.drawImage(B2, 0, 0, W, H); o.restore(); }
-  return { W, H, u, clear, decay, CK, lerpCK, useCam, pt, seg, glow, finish, punkte: () => N };
+  return { W, H, u, clear, decay, CK, lerpCK, useCam, pt, seg, glow, finish, lesart, punkte: () => N };
 }

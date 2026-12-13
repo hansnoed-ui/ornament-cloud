@@ -302,3 +302,23 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
 - Geprüft (`thema.js PORT`): Start dunkel, Tipp macht hell, nach dem Neuladen bleibt hell, Tipp zurück; Bildschirmfotos von Anfang,
   Markt, Webstuhl und Welt in beiden; die übrigen Tests laufen weiter (ihr Kleidwechsel geht jetzt über den Schalter).
 - Offen bleiben: Abnahme der Texte, Schalter für die drei Lesarten, Regler für die Schwelle der Maschine.
+
+## Einundzwanzigste Fassung (13.12.2026): Schalter für die drei Lesarten
+
+- Christian: «weiter mit dem Schalter für die drei Lesarten». Grundlage: sein Entscheid vom 13.12.2026 («ja, unbedingt, auch mit allen
+  implikationen: Drei Lesarten, die sich nicht decken», `docs/muster.md` Abschnitt 7) und der Satz im Konzept: Die Lesarten sind die
+  Frage an jeder Station; ein Schalter am Rand wechselt sie.
+- Drei Orte, ein Schalter: am Rand oben links (immer da), am Anfang der Seite (mit je einer Zeile zu Geste, Code, Form) und an jeder
+  der neun Stationen vor der Schlussfrage. Jeder Knopf schaltet alle. Die Wahl wird nicht gespeichert; die Seite beginnt mit «Form».
+- **Das Bild folgt** (`licht.js`, `LK.lesart`): Form = wie gezeichnet. Geste = jede Linie schwankt langsam wie von Hand gezogen und
+  leuchtet länger nach. Code = jeder Punkt fällt auf den Knoten eines Rasters. Das gilt für alle Szenen und Werkzeuge, auch für
+  «Bild mitnehmen» (der Dateiname trägt die Lesart).
+- **Der Text folgt:** an jeder Station ein Absatz je Lesart, 27 kurze Absätze, alle von Claude (Quelle der Texte:
+  `lesarten.json`). Sie deuten nur, was an der Station schon steht, und führen keine neuen Tatsachen ein. Die drei Absätze liegen
+  übereinander und nehmen den Platz des längsten ein, damit die Seite beim Umschalten nicht springt (gemessen: Lage unverändert).
+- Die drei Zeilen am Anfang («Spur des Körpers, Rhythmus», «lesbar nur für Eingeweihte», «ein Spiel von Wiederholung und Abweichung»)
+  stehen so in Christians Nachricht vom 13.12.2026; er hat dort Claudes Vorschlag aus den Notizen übernommen und bestätigt.
+- Geprüft (`lesart.js PORT`, `le2.js PORT`): alle elf Schalter gehen gemeinsam, je Station ist genau ein Absatz sichtbar, kein
+  Sprung beim Wechsel; Rechenzeit Handy 5–9 ms in allen drei Lesarten, vierfach gedrosselt 26–41 ms auf Stufe 3; Bildschirmfotos
+  dunkel, hell und breit. Nicht geprüft: ein echtes Telefon.
+- Offen: Abnahme aller Texte (jetzt auch der 27 Absätze), Regler für die Schwelle der Maschine.
