@@ -395,3 +395,9 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
   ohne Link. Verweise auf die Museen stehen nur noch in den aufklappbaren Quellen (je Stück für die elf aus dem Smithsonian; für die
   zwanzig aus dem Metropolitan Museum und aus Cleveland nur die Sammelzeile bei Station 9, die Adressen stehen in
   `docs/muster/stuecke/auswahl.json`).
+- Christian zu seinem Zitat in Station 6: «Bitte grammatikalisch korrigieren und verdoppelung von profilen weg». Vorher (wörtlich, so in
+  `docs/muster.md` Abschnitt 1): «Also gerade diese Biographische Erzählform, die in Zeiten von Profile, Portfolios und Kompentenzprofilen
+  einerseits überholt scheint, andererseits sich immer noch sehr fest in unseren allen Köpfen und Kommunikationen eingenistet hat...».
+  Jetzt: «Also gerade diese biographische Erzählform, die in Zeiten von Profilen und Portfolios einerseits überholt scheint, sich
+  andererseits immer noch sehr fest in unser aller Köpfen und Kommunikationen eingenistet hat …». Geblieben ist «Profilen», weil die
+  Schlussfrage der Station vom Profil spricht; weggefallen ist «Kompetenzprofilen». Die Quellenzeile sagt, dass der Satz bereinigt ist.
