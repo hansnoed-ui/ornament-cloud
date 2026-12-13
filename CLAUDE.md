@@ -115,6 +115,9 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - WebGL kann am Handy jederzeit verloren gehen (Speicher, Tab im Hintergrund): Chrome zeigt dann eine weisse Fläche mit
   traurigem Symbol. Liegt Schrift mit `mix-blend-mode: difference` darüber, wird sie unlesbar (Theorie-Probeseite, 26.11.2026).
   Auf `webglcontextlost` reagieren: `preventDefault()` und auf eine 2D-Fassung wechseln oder die Leinwand ausblenden.
+- Nie die ganze Seite in einen eigenen festen Rollbereich legen (`position: fixed; overflow-y: auto` mit gesperrtem `html`/`body`):
+  In der Claude-App am Handy liess sich die Musterseite-Probe so nicht scrollen, im Testbrowser mit Berührung aber schon (13.12.2026).
+  Die Seite scrollt als Dokument; was fest stehen soll (Bühne, Bild), liegt als `position: fixed` mit `pointer-events: none` darüber.
 - Keine deckenden festen Elemente über WebGL-Leinwand oder Bühne legen
   (Edge unter Windows schnitt sonst unten einen Streifen in Kopfhöhe ab; Kopf
   darum `rgba(0,0,0,.99)` statt `#000`).
