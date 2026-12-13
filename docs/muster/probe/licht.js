@@ -6,7 +6,9 @@ const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * 
 const mix = (a, b, t) => a + (b - a) * t;
 const easeS = u => u * u * (3 - 2 * u);
 const TAU = Math.PI * 2;
-function makeLK(W, H, cx = .5, cy = .45) {
+// kleid: null = Licht auf dunklem Grund (Reel). Sonst Tinte auf Papier: { papier, tinte, faden: [r, g, b] in 0..1, bloom }.
+// Im Tintenkleid wird jede Linie Tinte; was die Szenen rot zeichnen (der Faden), bekommt die Fadenfarbe.
+function makeLK(W, H, cx = .5, cy = .45, kleid = null) {
   const u = Math.min(W / 1080, H / 1350 * 1.25);
   const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(2, w | 0); c.height = Math.max(2, h | 0); return c; };
   const LB = new Float32Array(W * H * 3), LC = mk(W, H), LX = LC.getContext('2d'), IMG = LX.createImageData(W, H);
@@ -43,7 +45,15 @@ function makeLK(W, H, cx = .5, cy = .45) {
   function glow(X, Y, Z, c, a, r = 5) { for (let k = 0; k < 10; k++) { const g = k / 10 * TAU; pt(X + Math.cos(g) * r, Y + Math.sin(g) * r, Z, c, a / 12); } pt(X, Y, Z, c, a / 4); }
   // Bei kleiner Leinwand liegen die Linien dichter: die Belichtung gleicht das aus
   const BEL = Math.pow(clamp(u / .36, .4, 1.7), .8);
-  function finish(o, E = 1.5) { const d = IMG.data; E *= BEL;
+  function tinte(o) { const d = IMG.data, P = kleid.papier, T = kleid.tinte, F = kleid.faden, E = 1.5 * BEL * (kleid.bloom ? 1.25 : 2.1);
+    for (let i = 0, j = 0; i < d.length; i += 4, j += 3) { const r = LB[j], g = LB[j + 1], b = LB[j + 2], I = Math.max(r, g, b) * E;
+      if (I < .004) { d[i] = P[0] * 255; d[i + 1] = P[1] * 255; d[i + 2] = P[2] * 255; d[i + 3] = 255; continue; }
+      const a = I / (1 + I), k = r > 1.8 * g ? (r - 1.8 * g) / r : 0;
+      d[i] = 255 * (P[0] + (T[0] + (F[0] - T[0]) * k - P[0]) * a); d[i + 1] = 255 * (P[1] + (T[1] + (F[1] - T[1]) * k - P[1]) * a); d[i + 2] = 255 * (P[2] + (T[2] + (F[2] - T[2]) * k - P[2]) * a); d[i + 3] = 255; }
+    LX.putImageData(IMG, 0, 0); o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1; o.drawImage(LC, 0, 0);
+    if (kleid.bloom) { B1X.globalCompositeOperation = 'copy'; if (FILTER) B1X.filter = 'blur(1.2px)'; B1X.drawImage(LC, 0, 0, B1.width, B1.height); o.globalCompositeOperation = 'lighter'; o.imageSmoothingEnabled = true; o.globalAlpha = .5; o.drawImage(B1, 0, 0, W, H); }
+    o.restore(); }
+  function finish(o, E = 1.5) { if (kleid) return tinte(o); const d = IMG.data; E *= BEL;
     for (let i = 0, j = 0; i < d.length; i += 4, j += 3) { const r = LB[j] * E, g = LB[j + 1] * E, b = LB[j + 2] * E; d[i] = 255 * r / (1 + r); d[i + 1] = 255 * g / (1 + g); d[i + 2] = 255 * b / (1 + b); d[i + 3] = 255; }
     LX.putImageData(IMG, 0, 0);
     B1X.globalCompositeOperation = 'copy'; if (FILTER) B1X.filter = 'blur(1.2px)'; B1X.drawImage(LC, 0, 0, B1.width, B1.height);

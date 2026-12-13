@@ -87,3 +87,17 @@ der Text läuft darunter durch. Nebenbei rechnet das Lichtbild am Handy nur noch
   1850»); Menabrea, übersetzt von Lovelace 1843; Designgesetz vom 5. Oktober 2001, in Kraft seit 1. Juli 2002 (Art. 1, Art. 52, Anhang).
 - Bewusst leer: St. Gallen, Indiennes, Zürcher Seide (das Historische Lexikon der Schweiz war nicht lesbar).
 - Christian, während des Baus: «man könnte die seite auch mit ornament.cloud schriften und farben machen (hell und dunkel)».
+
+## Achte Fassung (13.12.2026): zweites Kleid
+
+Auf Christians Satz «man könnte die seite auch mit ornament.cloud schriften und farben machen (hell und dunkel)» hat die Probe oben links
+einen Umschalter mit drei Kleidern (gemerkt im Gerät unter `muster-kleid`):
+
+- **Reel** (wie bisher): Licht auf warmem, dunklem Grund; Bodoni, Barlow Condensed, Hanken Grotesk; roter Faden.
+- **Hell** und **Dunkel**: Schriften und Farben des Neubaus (`b/b.css`): Papier und Tinte in echter Umkehr, Instrument Sans für Titel und
+  Text, Newsreader für Zitate und Glossen, ein einziger Akzent, der Faden (`#1d3fd6` hell, `#8fb0ff` dunkel). Linksbündig, Titel ohne Versalien.
+- Das Bild wird in diesen Kleidern zur Zeichnung in Tinte: `makeLK(…, kleid)` in `licht.js` rechnet denselben Lichtpuffer, setzt aber
+  Tinte auf Papier; was die Szenen rot zeichnen, bekommt die Fadenfarbe. Die übrigen Farben der Szenen fallen in Tinte zusammen.
+- `kleid.js PORT kleid breite hoehe y…` macht Bildschirmfotos in einem Kleid.
+
+Welches Kleid die Seite bekommt, hat Christian noch nicht entschieden.

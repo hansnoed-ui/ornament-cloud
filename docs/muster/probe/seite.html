@@ -11,6 +11,10 @@
 @font-face { font-family: "Hanken Grotesk"; src: url("hanken-italic-latin.woff2") format("woff2"); font-weight: 300 600; font-style: italic; font-display: swap; }
 @font-face { font-family: "Bodoni Moda"; src: url("bodoni-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Bodoni Moda"; src: url("bodoni-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("instrument-sans-normal-latin.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Instrument Sans"; src: url("instrument-sans-normal-latin-ext.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+0304, U+1E00-1E9F; }
+@font-face { font-family: "Newsreader"; src: url("newsreader-normal-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("newsreader-italic-latin.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
 @font-face { font-family: "Barlow Condensed"; src: url("barlow-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 :root {
   /* Eine Welt: Licht auf dunklem, warmem Grund. Die Schrift spricht wie die Tafeln der Reels: Wort in Bodoni-Versalien,
@@ -28,8 +32,14 @@
   --tafel: "Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif;
   --lesen: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --schmal: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --zitat: var(--tafel);
   --rand: 22px;
 }
+/* Zweites Kleid: Schriften und Farben von ornament.cloud (Neubau): Papier und Tinte in echter Umkehr, ein einziger Akzent, der Faden.
+   Instrument Sans für Titel und Text, Newsreader für Zitate und Glossen. Das Bild wird zur Zeichnung in Tinte, der rote Faden blau. */
+:root[data-kleid="hell"] { color-scheme: light; --grund: #ffffff; --licht: #000000; --leise: #6f6f6f; --linie: #dadada; --gold: #1d3fd6; --rot: #1d3fd6; --blau: #1d3fd6; }
+:root[data-kleid="dunkel"] { color-scheme: dark; --grund: #000000; --licht: #ffffff; --leise: #9a9a9a; --linie: #4a4a4a; --gold: #8fb0ff; --rot: #8fb0ff; --blau: #8fb0ff; }
+:root[data-kleid="hell"], :root[data-kleid="dunkel"] { --tafel: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --lesen: var(--tafel); --schmal: var(--tafel); --zitat: "Newsreader", "Iowan Old Style", Georgia, serif; }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--grund); }
 body { background: var(--grund); color: var(--licht); font-family: var(--lesen); font-weight: 350; font-size: 1.07rem; line-height: 1.58; letter-spacing: 0.004em; -webkit-font-smoothing: antialiased; }
@@ -71,7 +81,7 @@ em { font-style: italic; }
 .zahl span { display: block; margin-top: 0.5rem; font-family: var(--schmal); font-size: 0.92rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--leise); }
 /* Zitat aus einer Quelle */
 blockquote { margin: 1.5rem 0; padding-left: 1.1rem; border-left: 1px solid var(--gold); }
-blockquote p { font-family: var(--tafel); font-style: italic; font-weight: 400; font-size: 1.46rem; line-height: 1.3; text-wrap: pretty; }
+blockquote p { font-family: var(--zitat); font-style: italic; font-weight: 400; font-size: 1.46rem; line-height: 1.3; text-wrap: pretty; }
 blockquote.stimme { border-left-color: var(--rot); }
 blockquote.stimme p { font-family: var(--lesen); font-style: normal; font-weight: 400; font-size: 1.18rem; line-height: 1.45; }
 blockquote cite { display: block; margin-top: 0.7rem; font-family: var(--schmal); font-style: normal; font-size: 0.86rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--leise); }
@@ -112,11 +122,42 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
 .knoepfe button { font-family: var(--schmal); font-size: 0.92rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--licht); background: transparent; border: 1px solid var(--linie); border-radius: 0; padding: 0.7rem 1.1rem 0.66rem; cursor: pointer; }
 .knoepfe button:hover { border-color: var(--gold); }
 .stand { font-family: var(--schmal); font-size: 0.9rem; letter-spacing: 0.06em; color: var(--leise); min-height: 1.2em; }
+/* Umschalter für das Kleid */
+.kleid { position: fixed; z-index: 3; left: 10px; top: 10px; display: flex; gap: 0; font-family: var(--schmal); }
+.kleid button { border: 1px solid var(--linie); border-left-width: 0; border-radius: 0; background: color-mix(in srgb, var(--grund) 70%, transparent); color: var(--leise); padding: 7px 10px 6px; font-family: inherit; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+.kleid button:first-child { border-left-width: 1px; }
+.kleid button[aria-pressed="true"] { color: var(--licht); border-bottom-color: var(--rot); box-shadow: inset 0 -1px 0 var(--rot); }
+/* Kleid ornament.cloud: linksbündig, Titel in Instrument Sans ohne Versalien, Zahlen und Faden in Blau */
+:root[data-kleid="hell"] body, :root[data-kleid="dunkel"] body { font-weight: 400; font-size: 1.0625rem; line-height: 1.5; letter-spacing: 0; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) .tafel { text-align: left; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) .tafel > * { margin-inline: 0; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) :is(h1, h2) { text-transform: none; font-weight: 500; letter-spacing: -0.03em; margin-right: 0; line-height: 0.98; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) h1 { font-size: min(25vw, 10rem); margin-left: -0.04em; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) h2 { font-size: min(14.5vw, 4.6rem); margin-left: -0.03em; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) .werkzeug h2 { font-size: min(12vw, 3.6rem); }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) .gloss { font-family: var(--zitat); font-size: min(8vw, 2.4rem); margin-top: 0.2rem; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) h2 + .gloss { font-size: min(6.4vw, 1.8rem); margin-top: 0.3rem; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) :is(.marke, .weiter, summary, .jahr span, .zahl span, blockquote cite, .regler .enden) { letter-spacing: 0.12em; font-size: 0.74rem; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) .marke b { font-weight: 600; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) .leit { font-family: var(--zitat); font-style: italic; font-weight: 400; font-size: 1.5rem; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) .jahr b { font-weight: 500; letter-spacing: -0.04em; font-size: 3.2rem; font-variant-numeric: tabular-nums; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) .zahl b { font-weight: 500; letter-spacing: -0.04em; font-size: min(15.5vw, 5.4rem); }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) blockquote { border-left-color: var(--licht); }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) blockquote p { font-size: 1.4rem; line-height: 1.3; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) blockquote.stimme p { font-size: 1.12rem; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) .frage { font-family: var(--zitat); font-style: italic; font-weight: 400; font-size: 1.44rem; line-height: 1.28; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) .regler output { font-weight: 600; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) .knoepfe button { text-transform: none; letter-spacing: 0.01em; font-size: 0.95rem; }
+:root:is([data-kleid="hell"], [data-kleid="dunkel"]) .schiene button { font-size: 0.82rem; }
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  :root:is([data-kleid="hell"], [data-kleid="dunkel"]) h1 { font-size: min(11vw, 9.5rem); }
+  :root:is([data-kleid="hell"], [data-kleid="dunkel"]) h2 { font-size: 4rem; }
+}
 @media (min-width: 900px) and (min-aspect-ratio: 11/10) {
   :root { --rand: 6vw; }
   #buehne { height: 100vh; z-index: 0; -webkit-mask-image: none; mask-image: none; }
   main { z-index: 2; }
-  .schleier { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(21, 17, 13, 0.92) 0, rgba(21, 17, 13, 0.92) calc(6vw + 27rem), rgba(21, 17, 13, 0) calc(6vw + 40rem)); }
+  .schleier { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--grund) 92%, transparent) 0, color-mix(in srgb, var(--grund) 92%, transparent) calc(6vw + 27rem), color-mix(in srgb, var(--grund) 0%, transparent) calc(6vw + 40rem)); }
   .text > * { max-width: 31rem; }
   .jahr { flex-direction: row; align-items: baseline; gap: 0.9rem; }
   .tafel { text-align: left; }
@@ -138,6 +179,11 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
 <body>
 <div id="buehne"><canvas id="licht" aria-hidden="true"></canvas></div>
 <div class="schleier"></div>
+<div class="kleid" role="group" aria-label="Kleid der Seite">
+  <button type="button" data-kleid="reel" aria-pressed="true">Reel</button>
+  <button type="button" data-kleid="hell" aria-pressed="false">Hell</button>
+  <button type="button" data-kleid="dunkel" aria-pressed="false">Dunkel</button>
+</div>
 <nav class="schiene" aria-label="Stationen">
   <button type="button" data-ziel="auftakt" aria-label="Auftakt">0</button>
   <button type="button" data-ziel="markt" aria-label="Station 2, Markt">2</button>
@@ -437,11 +483,16 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
   const cv = document.getElementById('licht'), o = cv.getContext('2d'), teile = [...document.querySelectorAll('[data-szene]')];
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const buehne = document.getElementById('buehne');
-  const S = { alter: ruhig ? 9 : 0, cy: .46, buehne: .86 }; let breit = false; let LK = null, BW = 0, BH = 0, rest = 12, stufe = 0, zaehl = 0; const BUDGET = [330000, 215000, 140000, 95000];
+  const S = { alter: ruhig ? 9 : 0, cy: .46, buehne: .86 }; let breit = false;
+  const KLEIDER = { reel: null, hell: { papier: [1, 1, 1], tinte: [0, 0, 0], faden: [.114, .247, .839], bloom: false }, dunkel: { papier: [0, 0, 0], tinte: [1, 1, 1], faden: [.56, .69, 1], bloom: true } };
+  let kleid = 'reel'; try { const k = localStorage.getItem('muster-kleid'); if (k in KLEIDER) kleid = k; } catch (e) {} let LK = null, BW = 0, BH = 0, rest = 12, stufe = 0, zaehl = 0; const BUDGET = [330000, 215000, 140000, 95000];
   function gross(neu) { const cw = buehne.clientWidth, ch = buehne.clientHeight; if (LK && neu !== true && cw === BW && Math.abs(ch - BH) < 60) return; BW = cw; BH = ch;
     const s = Math.min(1, Math.sqrt(BUDGET[stufe] / (cw * ch))), W = Math.round(cw * s), H = Math.round(ch * s); breit = innerWidth >= 900 && innerWidth > innerHeight * 1.1;
-    S.cy = breit ? .5 : .46; S.buehne = .86; cv.width = W; cv.height = H; LK = makeLK(W, H, breit ? .71 : .5, S.cy); rest = 12; }
-  gross(); addEventListener('resize', gross);
+    S.cy = breit ? .5 : .46; S.buehne = .86; cv.width = W; cv.height = H; LK = makeLK(W, H, breit ? .71 : .5, S.cy, KLEIDER[kleid]); rest = 12; }
+  const kleider = [...document.querySelectorAll('.kleid button')];
+  function kleiden(k) { kleid = k; document.documentElement.dataset.kleid = k; kleider.forEach(b => b.setAttribute('aria-pressed', b.dataset.kleid === k ? 'true' : 'false')); try { localStorage.setItem('muster-kleid', k); } catch (e) {} gross(true); }
+  kleider.forEach(b => b.addEventListener('click', () => kleiden(b.dataset.kleid))); kleiden(kleid);
+  addEventListener('resize', gross);
   const t0 = performance.now(); let zuletzt = 0, ys = -1, ort = ''; window.__ms = 0;
   function bild(jetzt) { requestAnimationFrame(bild); if (document.hidden || jetzt - zuletzt < 31) return;
     if (ruhig) { if (scrollY !== ys) { ys = scrollY; rest = 10; } if (rest <= 0) return; rest--; }
@@ -465,9 +516,9 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
   document.getElementById('neu').addEventListener('click', () => { AB.saat++; abweichen(); rest = 12; stand.textContent = ''; });
   let DL = null; (async () => { try { DL = window.claude ? await window.claude.use('downloads') : null; } catch (e) { DL = null; } })();
   document.getElementById('mit').addEventListener('click', async () => { stand.textContent = 'Bild wird gerechnet …';
-    try { await new Promise(r => setTimeout(r, 30)); const E = makeLK(1080, 1350, .5, .5), c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'), SS = { alter: 9, cy: .5, buehne: .9 };
+    try { await new Promise(r => setTimeout(r, 30)); const E = makeLK(1080, 1350, .5, .5, KLEIDER[kleid]), c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'), SS = { alter: 9, cy: .5, buehne: .9 };
       for (let k = 0; k < 14; k++) { E.decay(.74); E.useCam(SZENEN[3].kam(E, 0, 0, SS)); SZENEN[3].mal(E, 0, 1, 0, SS); } E.finish(x);
-      const blob = await new Promise(r => c.toBlob(r, 'image/png')), name = 'muster-abweichung-' + abw.value + '.png';
+      const blob = await new Promise(r => c.toBlob(r, 'image/png')), name = 'muster-abweichung-' + abw.value + (kleid === 'reel' ? '' : '-' + kleid) + '.png';
       if (DL) { await DL.save({ filename: name, data: blob }); stand.textContent = 'Gespeichert: ' + name; }
       else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); stand.textContent = 'Bild: ' + name; }
     } catch (e) { stand.textContent = 'Das Bild liess sich hier nicht speichern.'; } });
