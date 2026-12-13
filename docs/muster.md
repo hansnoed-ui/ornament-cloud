@@ -238,3 +238,16 @@ nach den Fotos, wörtlich (Schreibweise des Originals):
   nur nicht mehr lesen.
 - **Mögliche Brücke:** Das Palimpsest als Bild für den Weg der Moderne – vom Code (Zugehörigkeit, Clan) über das ästhetische Motiv zurück
   zum Code (Profil, Muster in Daten). Ob das Ornament dabei je «nur» Form war, bleibt die offene Frage der Seite.
+
+**Christian dazu, 13.12.2026:** «ja, und vielleicht geht es eben auch zurück auf die geste...»
+
+Fäden zur Geste (Claude, Vorschlag; Quellen prüfen):
+- Schon in den Notizen: Luhmann nennt Sprache ein Strukturmuster, mit dem man «Gesten, Worte oder Bestandteile eines Rollenrepertoires»
+  wiederholen kann, «wenn es paßt» (Autopoiesis des Bewußtseins, S. 404). Der X-Text spricht von «Handlungen – Eingriffe in Materie».
+- Reel 23 zeigt Gesten, nicht Zeichen: Mahlangus Pinsel aus Hühnerfedern, die Streifen, die Frauen sich bei Zeremonien auf Brust und
+  Schultern malen, Kngwarreyes breite Bahnen. Das Muster als Spur einer wiederholten Bewegung des Körpers.
+- Damit gäbe es drei Lesarten, die sich nicht decken: Muster als **Geste** (Spur des Körpers, Rhythmus), als **Code** (X-Text: lesbar für
+  Eingeweihte), als **Form** (Luhmann: Formenspiel, Redundanz und Varietät). Die Musterseite könnte sie nebeneinander führen, statt eine
+  zu wählen.
+- Mögliche Quellen: André Leroi-Gourhan, *Le geste et la parole* (1964/65; dt. *Hand und Wort*), Rhythmus und frühe Zeichen;
+  Vilém Flusser, *Gesten* (1991). Beide noch nicht nachgeschlagen.
