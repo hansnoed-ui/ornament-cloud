@@ -375,3 +375,29 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
 - Die Prüfskripte, die mit `button.thema` nach hell wechseln (`thema.js`, die Hell-Läufe in `web.js`, `wachs.js`, `sicht.js`, `wand.js`,
   `kl2.js`, `le2.js`), passen nicht mehr, solange es den Schalter nicht gibt. Neu: `nurdunkel.js PORT` (Server an der Wurzel des Repos).
 - Geprüft in 360 × 640: Kleid dunkel auch mit gespeicherter Wahl «hell», kein Schalter, ein Zitat von Christian (Station 6), keine Fehler.
+
+## Siebenundzwanzigste Fassung (13.12.2026): Bilder aus dem Smithsonian ohne Link
+
+- Christian: «Die Links zum Smithsonian beim tippen auf die Bilder bitte rausnehmen». Die elf Bilder aus der Smithsonian Institution
+  (Cooper Hewitt, National Museum of African Art, NMAAHC) sind kein Link mehr. Der Verweis auf das Museum in der Bildzeile darunter
+  bleibt, ebenso die Einträge in den Quellen.
+- Auf die Nachfrage zu den übrigen Museen: «Ja bitte die direktlinks zu den museen weg». Auch die zwanzig Bilder aus dem Metropolitan
+  Museum und aus Cleveland sind kein Link mehr. Die Verweise in den 31 Bildzeilen und in den Quellen stehen noch; Christian ist gefragt,
+  ob er auch sie meint.
+- Christian liest Station 5 und fragt: «Welche Ebene kennt welche 17 Arten?». Der Satz war unklar. Neu (Vorschlag von Claude): «Ein Muster,
+  das sich auf einer Fläche in zwei Richtungen wiederholt, hat eine von genau siebzehn Bauarten. Mehr Möglichkeiten, Verschieben, Drehen
+  und Spiegeln zu verbinden, gibt es nicht. Das ist ein Satz der Mathematik. Das Werkzeug Spur zeigt vier der siebzehn.» Die vier sind
+  die Regeln des Werkzeugs: nur verschieben (p1), spiegeln an zwei Achsen (pmm), Vierteldrehungen (p4), alles (p4m). Weiter aus dem
+  Gedächtnis, ohne gelesene Quelle; das steht auf der Seite.
+- Auf seinem Bildschirmfoto (Browser von Facebook) lagen die letzten Einträge der Schiene über dem Text: Die Höhe je Eintrag ist jetzt
+  `min(27px, 2.7vh)` statt 2.95vh.
+- Christian auf die Nachfrage: «ja, auch die Links unter den Bildern weg». Die 31 Bildzeilen nennen Museum und Inventarnummer jetzt
+  ohne Link. Verweise auf die Museen stehen nur noch in den aufklappbaren Quellen (je Stück für die elf aus dem Smithsonian; für die
+  zwanzig aus dem Metropolitan Museum und aus Cleveland nur die Sammelzeile bei Station 9, die Adressen stehen in
+  `docs/muster/stuecke/auswahl.json`).
+- Christian zu seinem Zitat in Station 6: «Bitte grammatikalisch korrigieren und verdoppelung von profilen weg». Vorher (wörtlich, so in
+  `docs/muster.md` Abschnitt 1): «Also gerade diese Biographische Erzählform, die in Zeiten von Profile, Portfolios und Kompentenzprofilen
+  einerseits überholt scheint, andererseits sich immer noch sehr fest in unseren allen Köpfen und Kommunikationen eingenistet hat...».
+  Jetzt: «Also gerade diese biographische Erzählform, die in Zeiten von Profilen und Portfolios einerseits überholt scheint, sich
+  andererseits immer noch sehr fest in unser aller Köpfen und Kommunikationen eingenistet hat …». Geblieben ist «Profilen», weil die
+  Schlussfrage der Station vom Profil spricht; weggefallen ist «Kompetenzprofilen». Die Quellenzeile sagt, dass der Satz bereinigt ist.
