@@ -172,3 +172,14 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
 - Der Text sagt ausdrücklich: Die Reihe behauptet nicht, dass ein Stück vom andern weiss; alle liegen in New York oder Cleveland, die
   Angaben sind die des Museums. Die Paisley-Stelle steht jetzt zwischen dem Schal aus Indien (Halt 6) und dem aus Schottland (Halt 12).
 - `welt.js PORT` macht Bildschirmfotos an den Halten und an der Tafel.
+
+## Vierzehnte Fassung (13.12.2026): zwanzig Halte
+
+- Christian zur zweiten Runde der Auswahl: «Empfehlung nehmen». Dazu kommen 27 (Krug, China), 30 (Schild, Queensland), 32 (Stempel,
+  Mexiko), 34 (Wandfeld, Kairo), 40 (Taschentuch, Schweiz), 41 (Perlen, Südafrika), 42 (Chilkat-Decke). Station 9 hat jetzt zwanzig Halte,
+  nach Alter geordnet (`docs/muster/stuecke/reihe.json`): 16 aus dem Metropolitan Museum, 4 aus Cleveland.
+- `docs/muster/stuecke/welt_bauen.py` schreibt die Reihe in die Seite (Bilder, Bildzeilen, Paisley zwischen dem Schal aus Indien, Halt 9,
+  und dem aus Schottland, Halt 16) und führt Zahlwörter und Quellenzeile nach.
+- Szene 7: zwanzig Abdrücke, Tafel fünf mal vier.
+- Smithsonian: Christian fragt, wo er sich anmelden soll. Antwort: api.data.gov/signup; den Schlüssel nie in den Chat, sondern über
+  das sichere Formular der Sitzung (Kopfzeile `X-Api-Key` für `api.si.edu`).

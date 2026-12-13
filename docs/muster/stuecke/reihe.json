@@ -1,6 +1,14 @@
 [
  {
   "halt": 1,
+  "n": 27,
+  "id": "met-44722",
+  "land": "China",
+  "zeit": "um 2350–2050 v. Chr.",
+  "sieht": "breite Zickzackbänder um den Bauch des Gefässes"
+ },
+ {
+  "halt": 2,
   "n": 1,
   "id": "met-548305",
   "land": "Ägypten",
@@ -8,7 +16,7 @@
   "sieht": "Fächer in Ranken, darunter ein Band laufender Spiralen"
  },
  {
-  "halt": 2,
+  "halt": 3,
   "n": 5,
   "id": "met-248904",
   "land": "Griechenland",
@@ -16,7 +24,15 @@
   "sieht": "Bänder aus Mäander, dazwischen Figuren"
  },
  {
-  "halt": 3,
+  "halt": 4,
+  "n": 32,
+  "id": "met-307741",
+  "land": "Mexiko",
+  "zeit": "10.–15. Jh.",
+  "sieht": "ein Mäander, in Ton geschnitten, zum Abdrucken"
+ },
+ {
+  "halt": 5,
   "n": 9,
   "id": "met-445275",
   "land": "Iran",
@@ -24,7 +40,15 @@
   "sieht": "ein achtstrahliger Stern"
  },
  {
-  "halt": 4,
+  "halt": 6,
+  "n": 34,
+  "id": "met-452203",
+  "land": "Ägypten",
+  "zeit": "15. Jh.",
+  "sieht": "Sterne aus verflochtenen Bändern, in farbigem Marmor"
+ },
+ {
+  "halt": 7,
   "n": 23,
   "id": "met-751900",
   "land": "Anden",
@@ -32,7 +56,7 @@
   "sieht": "ein Schachbrett in Schwarz und Weiss, am Hals eine rote Stufe"
  },
  {
-  "halt": 5,
+  "halt": 8,
   "n": 10,
   "id": "met-447013",
   "land": "Türkei",
@@ -40,7 +64,7 @@
   "sieht": "Blüten und Blätter in Blau, im Rapport über viele Fliesen"
  },
  {
-  "halt": 6,
+  "halt": 9,
   "n": 12,
   "id": "met-84275",
   "land": "Indien",
@@ -48,7 +72,7 @@
   "sieht": "ein helles Feld, an der Borte eine Reihe von Tropfenformen"
  },
  {
-  "halt": 7,
+  "halt": 10,
   "n": 14,
   "id": "cma-97613",
   "land": "Java",
@@ -56,7 +80,7 @@
   "sieht": "Blütenzweige, Blau auf Weiss und Weiss auf Blau"
  },
  {
-  "halt": 8,
+  "halt": 11,
   "n": 15,
   "id": "met-69935",
   "land": "Japan",
@@ -64,7 +88,7 @@
   "sieht": "Blätter und Blüten, aus Papier geschnitten"
  },
  {
-  "halt": 9,
+  "halt": 12,
   "n": 4,
   "id": "met-85576",
   "land": "Ghana",
@@ -72,7 +96,7 @@
   "sieht": "schmale Bahnen in Gelb, Grün und Rot, zu einem Tuch gefügt"
  },
  {
-  "halt": 10,
+  "halt": 13,
   "n": 19,
   "id": "met-316402",
   "land": "Fidschi",
@@ -80,7 +104,15 @@
   "sieht": "Felder aus Rechtecken, Schwarz und Braun auf Bast"
  },
  {
-  "halt": 11,
+  "halt": 14,
+  "n": 30,
+  "id": "met-314016",
+  "land": "Australien",
+  "zeit": "Mitte bis Ende 19. Jh.",
+  "sieht": "kantige Felder in dunklen Umrissen, in der Mitte ein Buckel"
+ },
+ {
+  "halt": 15,
   "n": 25,
   "id": "met-823661",
   "land": "Nordamerika",
@@ -88,7 +120,7 @@
   "sieht": "breite Streifen, darin Kreuze"
  },
  {
-  "halt": 12,
+  "halt": 16,
   "n": 8,
   "id": "met-157900",
   "land": "Schottland",
@@ -96,7 +128,31 @@
   "sieht": "lang gezogene Tropfenformen auf Rot"
  },
  {
-  "halt": 13,
+  "halt": 17,
+  "n": 41,
+  "id": "cma-168428",
+  "land": "Südafrika",
+  "zeit": "19. bis 20. Jh.",
+  "sieht": "ein Feld aus Winkeln in Rot, Blau, Schwarz und Weiss, aus Glasperlen"
+ },
+ {
+  "halt": 18,
+  "n": 40,
+  "id": "cma-116063",
+  "land": "Schweiz",
+  "zeit": "Ende 19. Jh.",
+  "sieht": "weisse Stickerei auf Leinen, Blattwerk als breiter Rand"
+ },
+ {
+  "halt": 19,
+  "n": 42,
+  "id": "cma-150514",
+  "land": "Nordwestküste Amerikas",
+  "zeit": "Ende 19. Jh.",
+  "sieht": "Formen mit Augen, spiegelgleich um die Mitte, in Schwarz, Gelb und Weiss"
+ },
+ {
+  "halt": 20,
   "n": 2,
   "id": "met-318397",
   "land": "Kongo",
