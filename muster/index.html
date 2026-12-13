@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!-- Musterseite (13. Dezember 2026). Diese Datei ist die Quelle und wird von Hand gepflegt; Notizen, Recherche, Konzept und Protokoll in docs/muster.md
      und docs/muster/ (Protokoll der 22 Fassungen der Probe: docs/muster/probe/LIESMICH.md). Die Blöcke der Sammlungsstücke stammen aus
-     docs/muster/stuecke/auswahl.json. Die Texte sind ein Vorschlag von Claude, von Christian noch nicht abgenommen; seine eigenen Sätze stehen
-     als Zitat mit Namen. Verlinkt zuunterst auf der Seite «Theorie» (13. Dezember 2026), weiter noindex. -->
+     docs/muster/stuecke/auswahl.json. Die Texte sind ein Vorschlag von Claude, von Christian noch nicht abgenommen; sein eigener Satz in Station 6 steht
+     als Zitat mit Namen (die drei Zitate am Anfang und in Station 1 sind seit 13.12.2026 auf seinen Wunsch entfernt). Verlinkt zuunterst auf der Seite «Theorie» (13. Dezember 2026), weiter noindex. -->
 <html lang="de-CH" data-kleid="dunkel" data-lesart="form">
 <head>
 <meta charset="utf-8">
@@ -178,7 +178,7 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
 .knoepfe button:disabled { opacity: 0.38; cursor: default; }
 .spur.wachs .stand { margin-top: 0.6rem; min-height: 2.6em; line-height: 1.4; }
 /* Drei Lesarten (Geste, Code, Form): ein Schalter am Rand, einer am Anfang, einer an jeder Station; alle schalten dasselbe */
-.randwahl { position: fixed; z-index: 3; left: 8px; top: 54px; display: grid; gap: 0; }
+.randwahl { position: fixed; z-index: 3; left: 8px; top: 12px; display: grid; gap: 0; }
 .randwahl button { border: 0; background: none; padding: 6px 8px 6px 12px; text-align: left; font-family: var(--schmal); font-size: 0.74rem; letter-spacing: 0.12em; color: var(--leise); cursor: pointer; position: relative; }
 .randwahl button::before { content: ""; position: absolute; left: 3px; top: 50%; width: 5px; height: 5px; margin-top: -3px; border-radius: 50%; background: var(--linie); }
 .randwahl button[aria-pressed="true"] { color: var(--licht); }
@@ -203,12 +203,6 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
 .spur .regeln button[aria-pressed="true"] { border-color: var(--rot); color: var(--licht); box-shadow: inset 2px 0 0 var(--rot); }
 .spur .knoepfe { margin-top: 0.5rem; display: grid; gap: 0.4rem; }
 /* Umschalter für das Kleid */
-/* Schalter hell/dunkel wie im Neubau (origin/main, b/b.css und b/thema.js): Dunkel ist der Standard, die Wahl bleibt im Browser */
-.thema { position: fixed; z-index: 3; left: 8px; top: 8px; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 50%; color: var(--leise); cursor: pointer; transition: color 0.2s; }
-.thema svg { width: 18px; height: 18px; }
-.thema circle { fill: none; stroke: currentColor; stroke-width: 1.4; }
-.thema path { fill: currentColor; }
-.thema:hover, .thema:focus-visible { color: var(--licht); }
 /* Kleid ornament.cloud: linksbündig, Titel in Instrument Sans ohne Versalien, Zahlen und Faden in Blau */
 :root[data-kleid="hell"] body, :root[data-kleid="dunkel"] body { font-weight: 400; font-size: 1.0625rem; line-height: 1.5; letter-spacing: 0; }
 :root:is([data-kleid="hell"], [data-kleid="dunkel"]) .tafel { text-align: left; }
@@ -269,14 +263,12 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
   :root:is([data-kleid="hell"], [data-kleid="dunkel"]) .spur .knoepfe button { font-size: 0.86rem; }
 }
 </style>
-<script>try { if (localStorage.getItem('ornament-thema') === 'hell') document.documentElement.dataset.kleid = 'hell'; } catch (e) {}</script>
 <!-- Besuchsstatistik ohne Cookies: https://ornament-cloud.goatcounter.com (zählt nur Seitenaufrufe, kein Material) -->
 <script data-goatcounter="https://ornament-cloud.goatcounter.com/count" async src="/vendor/goatcounter/count.js"></script>
 </head>
 <body>
 <div id="buehne"><canvas id="licht" aria-hidden="true"></canvas></div>
 <div class="schleier"></div>
-<button class="thema" type="button" aria-pressed="false" aria-label="Hell oder dunkel" title="Hell oder dunkel"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.3"/><path d="M8 1.7a6.3 6.3 0 0 1 0 12.6z"/></svg></button>
 <div class="randwahl" role="group" aria-label="Lesart"><button type="button" data-lesart="geste" aria-pressed="false">Geste</button><button type="button" data-lesart="code" aria-pressed="false">Code</button><button type="button" data-lesart="form" aria-pressed="true">Form</button></div>
 <nav class="schiene" aria-label="Stationen">
   <button type="button" data-ziel="auftakt" aria-label="Auftakt">0</button>
@@ -310,7 +302,6 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
       <p>Wer etwas zeigt, lässt es prüfen. Diese Seite folgt dem Muster durch die Bereiche, in die es gewandert ist, und fragt an jeder Station: Wer zeigt hier, und wer wird daran gemessen?</p>
       <div class="lesarten">
         <p class="marke"><b>Drei Lesarten</b></p>
-        <blockquote class="stimme"><p>«Drei Lesarten, die sich nicht decken»</p><cite>Christian Strickler · 13.12.2026</cite></blockquote>
         <div class="dreiwahl" role="group" aria-label="Lesart">
           <button type="button" data-lesart="geste" aria-pressed="false"><b>Geste</b><span>Spur des Körpers, Rhythmus</span></button>
           <button type="button" data-lesart="code" aria-pressed="false"><b>Code</b><span>lesbar nur für Eingeweihte</span></button>
@@ -336,8 +327,6 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
         <p class="gloss">le geste</p>
       </div>
       <p>Bevor ein Muster gezeigt wird, wird es gemacht. Eine Hand wiederholt etwas: eine Kerbe, noch eine, einen Halm über den andern.</p>
-      <blockquote class="stimme"><p>«ja, und vielleicht geht es eben auch zurück auf die geste...»</p><cite>Christian Strickler · 13.12.2026</cite></blockquote>
-      <blockquote class="stimme"><p>«Muster als Geste: Spur des Körpers, Rhythmus.»</p><cite>Christian Strickler · 13.12.2026</cite></blockquote>
       <p class="jahr"><b>1811</b><span>Niederlande · ein Mustertuch</span></p>
       <p>Eine Hand übt. Auf diesem Tuch sitzen sechs gestopfte Kreuze, dazu die Buchstaben IHS und die Jahrzahl. Wer es gemacht hat, weiss das Museum nicht. Das Wörterbuch nennt ein Mustertuch ein</p>
       <blockquote><p>«Tuch mit verschiedenen Stick- oder Wirkmustern, das zur Übung angefertigt wird und als Vorlage zum Sticken oder Wirken dient»</p><cite>DWDS · Artikel Mustertuch</cite></blockquote>
@@ -998,14 +987,14 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
   const hx = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
   const KLEIDER = { reel: null, hell: { papier: hx('#e9e2f7'), tinte: hx('#121b30'), licht: hx('#3a3fc8'), gold: [.96, .66, .3], kg: .9, hof: .8, addiert: true },
     dunkel: { papier: hx('#121b30'), tinte: hx('#eeeae2'), licht: hx('#9fb8ff'), gold: [1, .8, .5], kg: .85, hof: .95 } };
-  let kleid = 'dunkel'; try { if (localStorage.getItem('ornament-thema') === 'hell') kleid = 'hell'; } catch (e) {} let LK = null, BW = 0, BH = 0, rest = 12, stufe = 0, zaehl = 0; const BUDGET = [330000, 215000, 140000, 95000];
+  let kleid = 'dunkel'; let LK = null, BW = 0, BH = 0, rest = 12, stufe = 0, zaehl = 0; const BUDGET = [330000, 215000, 140000, 95000];
   function gross(neu) { const cw = buehne.clientWidth, ch = buehne.clientHeight; if (LK && neu !== true && cw === BW && Math.abs(ch - BH) < 60) return; BW = cw; BH = ch;
     const s = Math.min(1, Math.sqrt(BUDGET[stufe] / (cw * ch))), W = Math.round(cw * s), H = Math.round(ch * s); breit = innerWidth >= 900 && innerWidth > innerHeight * 1.1;
     S.cy = breit ? .5 : .46; S.buehne = .86; cv.width = W; cv.height = H; LK = makeLK(W, H, breit ? .71 : .5, S.cy, KLEIDER[kleid]); rest = 12; }
-  // Christian, 13.12.2026: «dunkel/hell». Das Kleid «Reel» ist nicht mehr wählbar; die Seite trägt Nachtblau oder Flieder wie ornament.cloud.
-  const schalter = document.querySelector('button.thema'), farbeKopf = document.querySelector('meta[name="theme-color"]');
-  function kleiden(k, merken) { kleid = k; document.documentElement.dataset.kleid = k; schalter.setAttribute('aria-pressed', String(k === 'hell')); if (farbeKopf) farbeKopf.setAttribute('content', k === 'hell' ? '#e9e2f7' : '#121b30'); if (merken) { try { localStorage.setItem('ornament-thema', k); } catch (e) {} } gross(true); }
-  schalter.addEventListener('click', () => { kleiden(kleid === 'hell' ? 'dunkel' : 'hell', true); if (window.__feldMalen) window.__feldMalen(); }); kleiden(kleid);
+  // Christian, 13.12.2026, nach dem Live-Gang: «Bitte zurzeit nur die dunkle Version». Der Schalter ist weg, eine im Browser gespeicherte Wahl
+  // (ornament-thema) wird nicht gelesen. Das helle Kleid (Flieder) bleibt in KLEIDER und im Stylesheet stehen: kleiden('hell') holt es zurück.
+  function kleiden(k) { kleid = k; document.documentElement.dataset.kleid = k; gross(true); }
+  kleiden(kleid);
   addEventListener('resize', gross);
   const t0 = performance.now(); let zuletzt = 0, ys = -1, ort = ''; window.__ms = 0;
   function bild(jetzt) { requestAnimationFrame(bild); if (document.hidden || jetzt - zuletzt < 31) return;

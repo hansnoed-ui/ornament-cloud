@@ -361,3 +361,17 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
 - Christian danach: «gerne dann noch auf der ornament.cloud seite bei der theorie zuunterst linken». Die Seite «Theorie» des Neubaus
   führt die Musterseite jetzt als vierten und letzten Eintrag (`MUSTER` in `src/b/inhalt.mjs`, englisch in `inhalt.en.mjs`, chinesisch
   vorbereitet in `inhalt.zh.mjs`; eine chinesische Theorie-Seite gibt es nicht). Zeichen: das Raster. Register: `verlinkt`. Weiter noindex.
+
+## Sechsundzwanzigste Fassung (13.12.2026): nur dunkel, Zitate oben weg
+
+- Christian nach dem Live-Gang: «Bitte zurzeit nur die dunkle Version. Zitate von Christian Strickler oben weg».
+- Nur dunkel: Der Schalter oben links ist entfernt, eine im Browser gespeicherte Wahl (`ornament-thema`) wird nicht mehr gelesen. Das helle
+  Kleid bleibt in `KLEIDER` und im Stylesheet; `kleiden('hell')` im Skript der Seite holt es zurück. Der Schalter der Lesarten sitzt jetzt
+  ganz oben links.
+- Zitate: entfernt sind die drei oben, «Drei Lesarten, die sich nicht decken» am Anfang und die zwei in Station 1 («ja, und vielleicht
+  geht es eben auch zurück auf die geste...», «Muster als Geste: Spur des Körpers, Rhythmus.»). **Geblieben** ist sein Satz in Station 6
+  (biographische Erzählform), weil er nicht «oben» steht; Christian ist gefragt, ob auch er weg soll.
+- Die drei Zeilen zu Geste, Code und Form am Anfang stehen weiter da, jetzt ohne Namen.
+- Die Prüfskripte, die mit `button.thema` nach hell wechseln (`thema.js`, die Hell-Läufe in `web.js`, `wachs.js`, `sicht.js`, `wand.js`,
+  `kl2.js`, `le2.js`), passen nicht mehr, solange es den Schalter nicht gibt. Neu: `nurdunkel.js PORT` (Server an der Wurzel des Repos).
+- Geprüft in 360 × 640: Kleid dunkel auch mit gespeicherter Wahl «hell», kein Schalter, ein Zitat von Christian (Station 6), keine Fehler.
