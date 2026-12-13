@@ -21,7 +21,7 @@ export const SEITE = {
   lead: "Christian Strickler gestaltet Websites, vermittelt Kunst und kuratiert Ausstellungen. Daneben entstehen Werkzeuge, Werke und eine Theorie der Kunst.",
   claimAlt: "Theorie, die man anfassen kann.",
   beschreibung: "Christian Strickler: Webdesign, Kunstvermittlung und Kuration zwischen Zürich, Basel und Aarau. Dazu eine Theorie der Kunst, Werkzeuge im Browser und Werke.",
-  person: { name: "Christian Strickler", ort: "zwischen Zürich, Basel und Aarau", strasse: "Rheingasse 8b", plz: "CH-5466 Kaiserstuhl", mail: "hansnoed@gmail.com", telefon: "+41 79 666 42 15", instagram: "stricklerchristian" },   // Telefon und Instagram seit 8.12.2026 (Christian: «Bei kontakt füge ich dann auch noch Telefon und insta dazu»); leer = keine Zeile
+  person: { name: "Christian Strickler", ort: "zwischen Zürich, Basel und Aarau", strasse: "Rheingasse 8b", plz: "CH-5466 Kaiserstuhl", mail: "info@ornament.cloud", telefon: "+41 79 666 42 15", instagram: "stricklerchristian" },   // Telefon und Instagram seit 8.12.2026 (Christian: «Bei kontakt füge ich dann auch noch Telefon und insta dazu»); leer = keine Zeile
   sprache: "de-CH",
 };
 
@@ -328,7 +328,7 @@ export const UEBER = {
       "Kuratorisch zuletzt: ein Jahr lang Werke von Klient:innen im Behmen in Aarau, für das BKS Aargau und die Stiftung FARO (2024), und «Supervisionen» im Oberen Turm Kaiserstuhl, sechs Monate, neun Künstler:innen, für Pro Kaiserstuhl und die Gemeinde Zurzach (2026).",
     ],
   },
-  liste: { titel: "Wenn etwas fertig ist, schreibe ich", text: "Kein Rhythmus und keine Ankündigungen. Eine kurze Mail, wenn eine App, ein Werk oder ein Text so weit ist, dass man damit arbeiten kann.", mailto: "mailto:hansnoed@gmail.com?subject=Liste&body=Bitte%20nimm%20mich%20in%20die%20Liste%20auf." },
+  liste: { titel: "Wenn etwas fertig ist, schreibe ich", text: "Kein Rhythmus und keine Ankündigungen. Eine kurze Mail, wenn eine App, ein Werk oder ein Text so weit ist, dass man damit arbeiten kann.", mailto: "mailto:info@ornament.cloud?subject=Liste&body=Bitte%20nimm%20mich%20in%20die%20Liste%20auf." },
 };
 
 /** Stichworte für Suchmaschinen je Seite (Deutschschweiz zuerst). */

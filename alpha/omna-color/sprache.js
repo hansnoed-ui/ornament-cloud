@@ -29,7 +29,7 @@
     "nutzen.2": "The times are rough guides. Drying times are added with wet paint. For exercises with a work of your own you can use a finished drawing, a picture or another suitable piece.",
     "nutzen.3": "The closing questions help you look. Even if you find no clear difference or no new observation, the exercise is complete.",
     "install.knopf": "Install OMNA COLOR as an app",
-    "fuss.fragen": "Questions and comments about the website: <a href=\"mailto:hansnoed@gmail.com\">hansnoed@gmail.com</a>", "fuss.impressum": "Imprint",
+    "fuss.fragen": "Questions and comments about the website: <a href=\"mailto:info@ornament.cloud\">info@ornament.cloud</a>", "fuss.impressum": "Imprint",
     min: "min", material: "Material: ", schluss: "At the end", uebung: (id, thema) => `Exercise ${id} · theme ${thema}`,
     "thema.Farbe": "Colour", "thema.Linie": "Line", "thema.Form": "Form", "thema.Raum & Material": "Space & Material", "thema.Zeit & Körper": "Time & Body", "thema.Zufall": "Chance", "thema.Symbol & Würdigung": "Symbol & Appreciation",
     "install.inAppAndroid": "OMNA COLOR cannot be installed from this app's browser. The page opens in Chrome for that; tap «Install OMNA COLOR as an app» there once more.",

@@ -398,7 +398,7 @@ test("Startseite nach Entwurf A (8. Dezember 2026, Christians Wahl): Titel und e
     const held = html.slice(html.indexOf('class="a-held"'), html.indexOf('id="beauftragen"'));
     assert.ok(held.includes('<p class="a-kontakt"><a href="#kontakt">') && !held.includes("knopf voll"), `${datei}: kein gefüllter Knopf im Einstieg, «Kontakt» führt zum Schluss`);
     const kanaele = html.match(/<ul class="a-kanaele">[\s\S]*?<\/ul>/)?.[0] || "";
-    assert.deepEqual([...kanaele.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]), ["mailto:hansnoed@gmail.com", "tel:+41796664215", "https://www.instagram.com/stricklerchristian/"], `${datei}: Mail, Telefon, Instagram («Bei kontakt füge ich dann auch noch Telefon und insta dazu»)`);
+    assert.deepEqual([...kanaele.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]), ["mailto:info@ornament.cloud", "tel:+41796664215", "https://www.instagram.com/stricklerchristian/"], `${datei}: Mail, Telefon, Instagram («Bei kontakt füge ich dann auch noch Telefon und insta dazu»)`);
   }
   assert.ok(lies("b/index.html").includes("<h1 class=\"a-titel\" id=\"einstieg-titel\">Design, Vermittlung, Kuration."), "der Titel");
 });

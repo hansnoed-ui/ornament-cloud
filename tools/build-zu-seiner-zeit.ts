@@ -282,7 +282,7 @@ ${o.body}
   </main>
   <footer class="zsz-fuss">
     <p>${esc(m.meta.title)} · ${esc(m.meta.version)} · ${esc(DATUM(m.meta.date, m.lang))}</p>
-    <p>${u.kontakt}: <a href="mailto:hansnoed@gmail.com">hansnoed@gmail.com</a></p>
+    <p>${u.kontakt}: <a href="mailto:info@ornament.cloud">info@ornament.cloud</a></p>
     <p><a href="${site}impressum/" hreflang="de">${u.impressum}</a></p>
   </footer>
   <script src="${site}icons.js?v=15" defer></script>

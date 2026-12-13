@@ -159,7 +159,7 @@ test("Startseite: kein sichtbarer Titel und kein Lead; sie führt zu einem zufä
   assert.match(html, /<footer class="site-footer">[\s\S]*<p>Präsentiert von <a href="\.\/">ornament\.cloud<\/a> · © 2026<\/p>[\s\S]*<\/footer>/, "Fusslink zur Startseite");
   assert.ok(!html.includes("bisherige-projekte"), "kein Link mehr auf «bisherige-projekte»");
   // Wunsch vom 5. Oktober 2026: im Fuss die Adresse für Fragen und Anmerkungen zur Website
-  assert.match(html, /<footer class="site-footer">[\s\S]*<p>Fragen und Anmerkungen zur Website: <a href="mailto:hansnoed@gmail\.com">hansnoed@gmail\.com<\/a><\/p>[\s\S]*<\/footer>/, "Kontakt im Fuss");
+  assert.match(html, /<footer class="site-footer">[\s\S]*<p>Fragen und Anmerkungen zur Website: <a href="mailto:info@ornament\.cloud">info@ornament\.cloud<\/a><\/p>[\s\S]*<\/footer>/, "Kontakt im Fuss");
   assert.deepEqual([...html.matchAll(/<iframe [^>]*src="([^"]+)"/g)], [], "kein Rahmen mehr (OMNA COLOR stand vom 10. bis 18. Oktober 2026 hier)");
   assert.ok(!html.includes("stellenfeld"), "das Stellenfeld ist nicht auf der Startseite");
   assert.ok(existsSync(new URL("alpha/omna-color/index.html", root)) && /<h[23]>OMNA COLOR<\/h[23]>/.test(lies("apps/index.html")), "OMNA COLOR bleibt unter seiner Adresse, seit 19. Oktober 2026 als App auf «Apps»");
@@ -475,7 +475,7 @@ test("Rückkanal: auf Startseite, Apps, Masterprompts, Web und News, zwischen In
     assert.equal([...html.matchAll(/<section class="rueckkanal/g)].length, 1, `${seite}: der Rückkanal steht genau einmal`);
     assert.ok(html.indexOf("</main>") < html.indexOf('<section class="rueckkanal'), `${seite}: der Rückkanal steht nach dem Inhalt`);
     assert.ok(html.indexOf('<section class="rueckkanal') < html.indexOf('<footer class="site-footer">'), `${seite}: und vor dem Fuss`);
-    assert.match(block[0], /href="mailto:hansnoed@gmail\.com\?subject=Liste&amp;body=[^"]+"/, `${seite}: mailto mit Betreff und fertigem Text`);
+    assert.match(block[0], /href="mailto:info@ornament\.cloud\?subject=Liste&amp;body=[^"]+"/, `${seite}: mailto mit Betreff und fertigem Text`);
     assert.ok(!/<form|<input|<button/.test(block[0]), `${seite}: kein Formular — der Entscheid war der mailto-Link`);
     assert.match(block[0], /<h2 id="rueckkanal-titel">Wenn etwas fertig ist, schreibe ich<\/h2>/, `${seite}: Überschrift`);
     assert.match(block[0], /aria-labelledby="rueckkanal-titel"/, `${seite}: der Abschnitt trägt seinen Namen für Vorlesegeräte`);
@@ -502,7 +502,7 @@ test("News, Termine und Portfolio: bleiben unter ihren Adressen (mit Menü, in d
 });
 
 test("Kontakt: «Fragen und Anmerkungen zur Website» unten auf allen Seiten mit Text (Wunsch vom 5. Oktober 2026), im Zettelkasten in allen drei Sprachen", () => {
-  const MAIL = '<a href="mailto:hansnoed@gmail.com">hansnoed@gmail.com</a>';
+  const MAIL = '<a href="mailto:info@ornament.cloud">info@ornament.cloud</a>';
   const seiten = ["index.html", "web/index.html", "web/orna-erklaervideo/index.html", "web/poststrukturalismus/index.html", "web/mensch-niklas/index.html", "apps/index.html", "masterprompts/index.html", "news/index.html", "termine/index.html", "portfolio/index.html",
     "portfolio/nebeneinander-nacheinander/index.html", "portfolio/nebeneinander-nacheinander/feld/index.html",
     "portfolio/nebeneinander-nacheinander/app/index.html", "portfolio/nebeneinander-nacheinander/app/feld/index.html",
@@ -531,14 +531,14 @@ test("OMNA COLOR: Rad im Entwurf A (6. Oktober 2026) – ohne Papierring und Kö
 
 test("Impressum (19. Oktober 2026, Pflicht für den Verkauf auf «Art»): eigene Seite mit Name, Postadresse und Mail, verlinkt im Fuss aller Seiten mit dem Kontakt (ausser der Analyse «Metastabilität», die für sich steht)", () => {
   const html = lies("impressum/index.html");
-  assert.match(html, /<address class="impressum">\s*Christian Strickler<br>\s*Rheingasse 8b<br>\s*CH-5466 Kaiserstuhl<br>\s*<a href="mailto:hansnoed@gmail\.com">hansnoed@gmail\.com<\/a>\s*<\/address>/);
+  assert.match(html, /<address class="impressum">\s*Christian Strickler<br>\s*Rheingasse 8b<br>\s*CH-5466 Kaiserstuhl<br>\s*<a href="mailto:info@ornament\.cloud">info@ornament\.cloud<\/a>\s*<\/address>/);
   assert.ok(lies("sitemap.xml").includes("<loc>https://ornament.cloud/impressum/</loc>"));
   // seit demselben Tag auch AGB und Datenschutz auf dieser Seite (Wunsch: «AGB und Datenschutz beim Impressum»); die Werkseiten auf «Art» verweisen auf die AGB
   assert.match(html, /<section class="recht" id="agb"[\s\S]*<h2 id="agb-titel">Allgemeine Geschäftsbedingungen<\/h2>[\s\S]*<\/ol>\s*<\/section>/);
   assert.equal([...html.matchAll(/<li><strong>[^<]+\.<\/strong>/g)].length, 9, "neun Punkte");
   assert.match(html, /<section class="recht" id="datenschutz"[\s\S]*Verantwortlich:[\s\S]*Hostpoint AG in Rapperswil-Jona \(Schweiz\)[\s\S]*GoatCounter[\s\S]*EDÖB/);
   assert.match(lies("art/harbouring/index.html"), /Es gelten die <a href="\.\.\/\.\.\/impressum\/#agb">AGB<\/a>\./);
-  const kontakt = /(Fragen und Anmerkungen zur Website|Questions and comments about the website|Preguntas y comentarios sobre el sitio web): <a href="mailto:hansnoed@gmail\.com">/;
+  const kontakt = /(Fragen und Anmerkungen zur Website|Questions and comments about the website|Preguntas y comentarios sobre el sitio web): <a href="mailto:info@ornament\.cloud">/;
   for (const p of htmlSeiten()) {
     if (p === "impressum/index.html" || p === "alpha/metastabilitaet/index.html") continue;
     const s = lies(p);

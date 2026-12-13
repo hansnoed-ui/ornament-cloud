@@ -404,7 +404,7 @@ test("Alpha, Metastabilität: Seite mit PDF und Vorschaubild, ohne Navigation, v
   assert.match(html, /<meta name="robots" content="noindex">/);
   assert.ok(!html.includes('class="seitenweg"'), "keine Navigation oben links");
   const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(links, ["../allgemeines-konkretes-metastabilitaet.pdf", "mailto:hansnoed@gmail.com"], "führt nur zum PDF (und zur Kontaktadresse)");
+  assert.deepEqual(links, ["../allgemeines-konkretes-metastabilitaet.pdf", "mailto:info@ornament.cloud"], "führt nur zum PDF (und zur Kontaktadresse)");
   assert.ok(html.includes('<meta property="og:image" content="https://ornament.cloud/alpha/metastabilitaet/og-metastabilitaet.png">'));
   const png = readFileSync(new URL("alpha/metastabilitaet/og-metastabilitaet.png", root));
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);

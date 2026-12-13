@@ -102,7 +102,7 @@ test("Beispielzettel: gültig, alle Seiten im Rahmen des Neubaus (Kopf, Hauptnav
     assert.match(html, /<header class="kopf">[\s\S]*<nav class="hauptnav"[\s\S]*<a href="\/ueber\/">Über<\/a><\/nav>/, p);   // Neubau seit 16. November 2026 an der Wurzel
     assert.ok(!/<details class="beta ueber">|href="\/zuletzt\/"/.test(html.match(/<nav class="hauptnav"[\s\S]*?<\/nav>/)[0]), `${p}: «Zuletzt» nicht mehr im Menü`);
     assert.match(html, /<main id="inhalt">\n<section class="stueck-kopf">/, p);
-    assert.match(html, /<footer class="fuss">[\s\S]*<a href="mailto:hansnoed@gmail.com">hansnoed@gmail.com<\/a>/, p);
+    assert.match(html, /<footer class="fuss">[\s\S]*<a href="mailto:info@ornament.cloud">info@ornament.cloud<\/a>/, p);
     assert.match(html, /<p class="sm-hinweis">Die Beiträge sind Zitate/, p);
     assert.ok(!/styles\.css|kopfleiste|icons\.js|class="seitenweg"/.test(html), `${p}: nichts mehr vom alten Rahmen`);
     assert.match(html, /<link rel="canonical" href="https:\/\/ornament\.cloud\/social-media\//, p);

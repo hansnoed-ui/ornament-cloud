@@ -15,7 +15,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const EMPFAENGER = 'hansnoed@gmail.com';
+const EMPFAENGER = 'info@ornament.cloud';
 const ABSENDER = 'werke@ornament.cloud';
 const STUNDEN = 48;
 

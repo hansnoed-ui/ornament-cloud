@@ -155,7 +155,7 @@ export const UEBER = {
       "最近的策展工作：在阿劳 Behmen 为期一年的服务对象作品展，为阿尔高 BKS 与 FARO 基金会（2024）；以及在凯泽斯图尔上塔的《Supervisionen》，六个月，九位艺术家，为 Pro Kaiserstuhl 与楚尔察赫市镇（2026）。",
     ],
   },
-  liste: { titel: "有新作品完成时，我会写信", text: "没有固定节奏，也没有预告。当一个应用、一件作品或一篇文字可以使用时，发一封简短的邮件。邮件为英语或德语。", mailto: "mailto:hansnoed@gmail.com?subject=List&body=Please%20add%20me%20to%20the%20list." },
+  liste: { titel: "有新作品完成时，我会写信", text: "没有固定节奏，也没有预告。当一个应用、一件作品或一篇文字可以使用时，发一封简短的邮件。邮件为英语或德语。", mailto: "mailto:info@ornament.cloud?subject=List&body=Please%20add%20me%20to%20the%20list." },
 };
 
 export const SEO = {
