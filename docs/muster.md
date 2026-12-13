@@ -251,3 +251,24 @@ Fäden zur Geste (Claude, Vorschlag; Quellen prüfen):
   zu wählen.
 - Mögliche Quellen: André Leroi-Gourhan, *Le geste et la parole* (1964/65; dt. *Hand und Wort*), Rhythmus und frühe Zeichen;
   Vilém Flusser, *Gesten* (1991). Beide noch nicht nachgeschlagen.
+
+**Entscheid Christian, 13.12.2026:** «ja, unbedingt, auch mit allen implikationen: Drei Lesarten, die sich nicht decken» (Geste, Code, Form).
+Die drei Lesarten tragen die Musterseite.
+
+Implikationen, erste Fassung (Claude, Vorschlag):
+
+| | Geste | Code | Form |
+|---|---|---|---|
+| Wer macht das Muster | ein Körper, der eine Bewegung wiederholt | Spezialisten, für Träger und Adressaten | das Werk selbst (Luhmann: Formen, die aneinander anschliessen) |
+| Wer liest es | niemand muss lesen; man folgt mit | die Eingeweihten; alle anderen sehen «bloße Verzierung» | ein Beobachter, der Wiederholung und Abweichung unterscheidet |
+| Zeit | Rhythmus, Takt, Atem | Überlieferung; der Code verblasst (Palimpsest) | Redundanz und Varietät im selben Moment |
+| Macht | gering: jede Hand kann es | hoch: Lesen-Können ist soziales Wissen | verschoben: Geschmack, Kunstsystem, Urteil schön/hässlich |
+| Heute | Handschrift, Wischen, Gang als biometrische Spur | Profile, Biometrie, Überwachung, Sicherheitsmuster | Generative Gestaltung, KI, die Muster rechnet ohne zu «meinen» |
+| Was fehlt ihr | Bedeutung | Freiheit (alles wird Botschaft) | Körper und Geschichte |
+| Reel 23 | Pinsel, Körperstreifen, Bahnen | Ndebele-Wand als Zugehörigkeit | p4m-Fläche, Torusknoten, «hält fest, ohne etwas zu behaupten» |
+
+Spannungen, die stehen bleiben sollen: (1) Die Geste wird zum Code, sobald jemand sie liest (Biometrie liest den Gang). (2) Der Code wird
+zur Form, sobald niemand ihn mehr lesen kann (Palimpsest). (3) Die Form wird zur Geste, wenn sie gemacht werden muss (Mahlangu malt, KI
+rechnet: ist das noch eine Geste?). Die Seite könnte diesen Kreis zeigen, ohne ihn zu schliessen.
+Bild (Vorschlag): drei Lichtfelder aus dem Lichtkern, die ineinander übergehen – Spur (Pinsel, Linie mit Tempo), Raster (lesbare
+Quadratfelder wie Tokapu, die sich verschliessen), Fläche (p4m, Wiederholung mit Abweichung).
