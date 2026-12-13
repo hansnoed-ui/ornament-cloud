@@ -158,3 +158,17 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
   Malerinnen aus Reel 23 auf der Seite. Vorschlag von Claude: Station 9 aus Sammlungsstücken bauen, über die offenen Schnittstellen der
   Museen, die in der Umgebung schon freigegeben sind (Met, Art Institute of Chicago, Cleveland, Smithsonian, Rijksmuseum, Wellcome,
   Europeana): je Stück Titel, Kultur, Zeit, Material und ein gemeinfreies Bild, alles am Datensatz belegbar.
+
+## Dreizehnte Fassung (13.12.2026): Station 9 mit Sammlungsstücken
+
+- Christian zur Auswahlseite (`docs/muster/stuecke/`): «Empfehlung nehmen». Dreizehn Stücke stehen jetzt in Station 9, nach Alter geordnet
+  (`docs/muster/stuecke/reihe.json`): Ägypten, Griechenland, Iran, Anden, Türkei, Indien, Java, Japan, Ghana, Fidschi, Nordamerika,
+  Schottland, Kongo. Zwölf aus dem Metropolitan Museum, der Sarong aus Cleveland. Die Bilder (`met-….jpg`, `cma-….jpg`) liegen nur in der
+  Vorschau, nicht im Repo.
+- Unter jedem Bild: Halt, Land, Zeit (aus dem Englischen übertragen), Kurztitel, was man sieht (Beschreibung von Claude), Haus mit
+  Inventarnummer und Erwerb (unverändert aus dem Datensatz).
+- Das Bild geht mit: `S.welt.U` (in `seite.html` aus der Lage der dreizehn `figure.stueck` berechnet) sagt Szene 7, an welchem Halt gelesen
+  wird; das Motiv legt dort seinen Abdruck. Nach dem letzten Stück (`S.welt.P`) kommen die dreizehn Abdrücke auf die Tafel, der Faden zieht durch.
+- Der Text sagt ausdrücklich: Die Reihe behauptet nicht, dass ein Stück vom andern weiss; alle liegen in New York oder Cleveland, die
+  Angaben sind die des Museums. Die Paisley-Stelle steht jetzt zwischen dem Schal aus Indien (Halt 6) und dem aus Schottland (Halt 12).
+- `welt.js PORT` macht Bildschirmfotos an den Halten und an der Tafel.

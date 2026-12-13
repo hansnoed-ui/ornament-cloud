@@ -1,0 +1,10 @@
+// welt.js PORT – Station 9 am Handy: Bildschirmfotos an den Halten 1, 4, 8, 12, 13 und an Tafel und Faden; dazu, wo das Motiv im Bild steht
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch({ args: ['--disable-gpu'] }), p = await b.newPage({ viewport: { width: 390, height: 844 } }); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (m.type() === 'error') console.log('con', m.text()); });
+  await p.goto(`http://127.0.0.1:${process.argv[2]}/index.html`); await p.waitForTimeout(2500);
+  const geh = async (name, fn) => { await p.evaluate(fn); await p.waitForTimeout(1500); await p.screenshot({ path: `bilder/welt_${name}.png` }); };
+  for (const k of [0, 3, 7, 11, 12]) { await p.evaluate(k => { const f = document.querySelectorAll('figure.stueck')[k], r = f.getBoundingClientRect(); scrollTo(0, scrollY + r.top - innerHeight * .56); }, k); await p.waitForTimeout(1500); await p.screenshot({ path: `bilder/welt_h${String(k + 1).padStart(2, '0')}.png` }); }
+  const ende = await p.evaluate(() => { const r = document.getElementById('welt').getBoundingClientRect(); return scrollY + r.bottom - innerHeight; });
+  const lr = await p.evaluate(() => { const f = [...document.querySelectorAll('figure.stueck')].pop().getBoundingClientRect(); return scrollY + f.bottom; });
+  let i = 0; for (const u of [.3, .6, .95]) { await p.evaluate(v => scrollTo(0, v), Math.round(lr + (ende - lr) * u - 300)); await p.waitForTimeout(1500); await p.screenshot({ path: `bilder/welt_t${++i}.png` }); }
+  console.log('ms', await p.evaluate(() => window.__ms.toFixed(1))); await b.close(); })();

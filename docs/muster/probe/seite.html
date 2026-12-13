@@ -123,6 +123,12 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
 .knoepfe button { font-family: var(--schmal); font-size: 0.92rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--licht); background: transparent; border: 1px solid var(--linie); border-radius: 0; padding: 0.7rem 1.1rem 0.66rem; cursor: pointer; }
 .knoepfe button:hover { border-color: var(--gold); }
 .stand { font-family: var(--schmal); font-size: 0.9rem; letter-spacing: 0.06em; color: var(--leise); min-height: 1.2em; }
+/* Sammlungsstücke in Station 9 */
+figure.stueck { margin: 2.4rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--linie); }
+figure.stueck img { display: block; max-width: 100%; max-height: 40vh; width: auto; height: auto; }
+figure.stueck figcaption { margin-top: 0.8rem; }
+figure.stueck .was { margin-top: 0.3rem; }
+figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; color: var(--leise); }
 /* Werkzeug Spur: Zeichenfeld links, Regeln rechts */
 .spur .tafel { padding-bottom: 0.3rem; }
 .spur .tafel .marke { font-size: 0.8rem; }
@@ -138,7 +144,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
 .spur .knoepfe { margin-top: 0.5rem; display: grid; gap: 0.4rem; }
 /* Umschalter für das Kleid */
 .kleid { position: fixed; z-index: 3; left: 10px; top: 10px; display: flex; gap: 0; font-family: var(--schmal); }
-.kleid button { border: 1px solid var(--linie); border-left-width: 0; border-radius: 0; background: color-mix(in srgb, var(--grund) 70%, transparent); color: var(--leise); padding: 7px 10px 6px; font-family: inherit; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+.kleid button { border: 1px solid var(--linie); border-left-width: 0; border-radius: 0; background: color-mix(in srgb, var(--grund) 94%, transparent); color: var(--leise); padding: 7px 10px 6px; font-family: inherit; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
 .kleid button:first-child { border-left-width: 1px; }
 .kleid button[aria-pressed="true"] { color: var(--licht); border-bottom-color: var(--rot); box-shadow: inset 0 -1px 0 var(--rot); }
 /* Kleid ornament.cloud: linksbündig, Titel in Instrument Sans ohne Versalien, Zahlen und Faden in Blau */
@@ -537,10 +543,64 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
         <p class="gloss">le voyage</p>
       </div>
       <p>Stoffe tragen die Namen der Orte, aus denen sie kamen. Damast heisst nach Damaskus, Musselin nach Mossul. Kattun ist das arabische Wort für Baumwolle. Batik kommt aus Java und gelangt um 1900 über das Niederländische ins Deutsche.</p>
+      <p>Dreizehn Stücke aus zwei Museen, geordnet nach ihrem Alter. Zwischen dem ersten und dem letzten liegen mehr als dreitausend Jahre. Die Reihe behauptet nicht, dass eines vom andern weiss. Sie zeigt, wie viele Antworten es auf dieselbe Aufgabe gibt: eine Fläche zu ordnen.</p>
+      <figure class="stueck" data-halt="0">
+        <a href="https://www.metmuseum.org/art/collection/search/548305"><img src="met-548305.jpg" alt="Deckenmuster aus dem Grab des Qenamun, Theben (Nachzeichnung in Tempera auf Papier): Fächer in Ranken, darunter ein Band laufender Spiralen" loading="lazy"></a>
+        <figcaption><p class="marke"><b>Halt 1</b> · Ägypten · um 1479–1396 v. Chr.</p><p class="was">Deckenmuster aus dem Grab des Qenamun, Theben (Nachzeichnung in Tempera auf Papier). Fächer in Ranken, darunter ein Band laufender Spiralen.</p><p class="haus"><a href="https://www.metmuseum.org/art/collection/search/548305">The Metropolitan Museum of Art, New York, 30.4.98</a><br><span lang="en">Rogers Fund, 1930</span></p></figcaption>
+      </figure>
+      <figure class="stueck" data-halt="1">
+        <a href="https://www.metmuseum.org/art/collection/search/248904"><img src="met-248904.jpg" alt="Krater, spätgeometrisch, attisch: Bänder aus Mäander, dazwischen Figuren" loading="lazy"></a>
+        <figcaption><p class="marke"><b>Halt 2</b> · Griechenland · um 750–735 v. Chr.</p><p class="was">Krater, spätgeometrisch, attisch. Bänder aus Mäander, dazwischen Figuren.</p><p class="haus"><a href="https://www.metmuseum.org/art/collection/search/248904">The Metropolitan Museum of Art, New York, 14.130.14</a><br><span lang="en">Rogers Fund, 1914</span></p></figcaption>
+      </figure>
+      <figure class="stueck" data-halt="2">
+        <a href="https://www.metmuseum.org/art/collection/search/445275"><img src="met-445275.jpg" alt="Sternfliese aus Kaschan: ein achtstrahliger Stern" loading="lazy"></a>
+        <figcaption><p class="marke"><b>Halt 3</b> · Iran · um 1300</p><p class="was">Sternfliese aus Kaschan. Ein achtstrahliger Stern.</p><p class="haus"><a href="https://www.metmuseum.org/art/collection/search/445275">The Metropolitan Museum of Art, New York, 08.110.18</a><br><span lang="en">Rogers Fund, 1908</span></p></figcaption>
+      </figure>
+      <figure class="stueck" data-halt="3">
+        <a href="https://www.metmuseum.org/art/collection/search/751900"><img src="met-751900.jpg" alt="Schachbrett-Tunika, Inka: ein Schachbrett in Schwarz und Weiss, am Hals eine rote Stufe" loading="lazy"></a>
+        <figcaption><p class="marke"><b>Halt 4</b> · Anden · 1460–1626</p><p class="was">Schachbrett-Tunika, Inka. Ein Schachbrett in Schwarz und Weiss, am Hals eine rote Stufe.</p><p class="haus"><a href="https://www.metmuseum.org/art/collection/search/751900">The Metropolitan Museum of Art, New York, 2018.5</a><br><span lang="en">Purchase, Fletcher Fund, Claudia Quentin Gift, and Harris Brisbane Dick Fund, 2018</span></p></figcaption>
+      </figure>
+      <figure class="stueck" data-halt="4">
+        <a href="https://www.metmuseum.org/art/collection/search/447013"><img src="met-447013.jpg" alt="Fliesenfeld aus Iznik: Blüten und Blätter in Blau, im Rapport über viele Fliesen" loading="lazy"></a>
+        <figcaption><p class="marke"><b>Halt 5</b> · Türkei · zweite Hälfte 16. Jh.</p><p class="was">Fliesenfeld aus Iznik. Blüten und Blätter in Blau, im Rapport über viele Fliesen.</p><p class="haus"><a href="https://www.metmuseum.org/art/collection/search/447013">The Metropolitan Museum of Art, New York, 17.190.2083</a><br><span lang="en">Gift of J. Pierpont Morgan, 1917</span></p></figcaption>
+      </figure>
+      <figure class="stueck" data-halt="5">
+        <a href="https://www.metmuseum.org/art/collection/search/84275"><img src="met-84275.jpg" alt="Schal, Indien: ein helles Feld, an der Borte eine Reihe von Tropfenformen" loading="lazy"></a>
+        <figcaption><p class="marke"><b>Halt 6</b> · Indien · 1800–1810</p><p class="was">Schal, Indien. Ein helles Feld, an der Borte eine Reihe von Tropfenformen.</p><p class="haus"><a href="https://www.metmuseum.org/art/collection/search/84275">The Metropolitan Museum of Art, New York, 1975.348.3</a><br><span lang="en">Gift of Lois Dwight Cole Taylor, 1975</span></p></figcaption>
+      </figure>
+      <figure class="stueck" data-halt="6">
+        <a href="https://clevelandart.org/art/1917.26"><img src="cma-97613.jpg" alt="Sarong, Batik: Blütenzweige, Blau auf Weiss und Weiss auf Blau" loading="lazy"></a>
+        <figcaption><p class="marke"><b>Halt 7</b> · Java · Mitte 19. Jh.</p><p class="was">Sarong, Batik. Blütenzweige, Blau auf Weiss und Weiss auf Blau.</p><p class="haus"><a href="https://clevelandart.org/art/1917.26">The Cleveland Museum of Art, 1917.26</a><br><span lang="en">Gift of Mrs. James J. Tracy</span></p></figcaption>
+      </figure>
+      <figure class="stueck" data-halt="7">
+        <a href="https://www.metmuseum.org/art/collection/search/69935"><img src="met-69935.jpg" alt="Schablone aus Papier: Blätter und Blüten, aus Papier geschnitten" loading="lazy"></a>
+        <figcaption><p class="marke"><b>Halt 8</b> · Japan · 19. Jh.</p><p class="was">Schablone aus Papier. Blätter und Blüten, aus Papier geschnitten.</p><p class="haus"><a href="https://www.metmuseum.org/art/collection/search/69935">The Metropolitan Museum of Art, New York, 50.13.12</a><br><span lang="en">Gift of Mrs. Horace Havemeyer, 1950</span></p></figcaption>
+      </figure>
+      <figure class="stueck" data-halt="8">
+        <a href="https://www.metmuseum.org/art/collection/search/85576"><img src="met-85576.jpg" alt="Kente eines Mannes, Asante: schmale Bahnen in Gelb, Grün und Rot, zu einem Tuch gefügt" loading="lazy"></a>
+        <figcaption><p class="marke"><b>Halt 9</b> · Ghana · 19. Jh.</p><p class="was">Kente eines Mannes, Asante. Schmale Bahnen in Gelb, Grün und Rot, zu einem Tuch gefügt.</p><p class="haus"><a href="https://www.metmuseum.org/art/collection/search/85576">The Metropolitan Museum of Art, New York, 1972.56.1</a><br><span lang="en">Purchase, Irene Lewisohn Bequest, 1972</span></p></figcaption>
+      </figure>
+      <figure class="stueck" data-halt="9">
+        <a href="https://www.metmuseum.org/art/collection/search/316402"><img src="met-316402.jpg" alt="Rindenbaststoff (Masi kesa): Felder aus Rechtecken, Schwarz und Braun auf Bast" loading="lazy"></a>
+        <figcaption><p class="marke"><b>Halt 10</b> · Fidschi · Mitte bis Ende 19. Jh.</p><p class="was">Rindenbaststoff (Masi kesa). Felder aus Rechtecken, Schwarz und Braun auf Bast.</p><p class="haus"><a href="https://www.metmuseum.org/art/collection/search/316402">The Metropolitan Museum of Art, New York, 1990.333.9</a><br><span lang="en">Gift of Adelaide and Edmund Carpenter, 1990</span></p></figcaption>
+      </figure>
+      <figure class="stueck" data-halt="10">
+        <a href="https://www.metmuseum.org/art/collection/search/823661"><img src="met-823661.jpg" alt="«Chief’s blanket», Diné: breite Streifen, darin Kreuze" loading="lazy"></a>
+        <figcaption><p class="marke"><b>Halt 11</b> · Nordamerika · um 1865</p><p class="was">«Chief’s blanket», Diné. Breite Streifen, darin Kreuze.</p><p class="haus"><a href="https://www.metmuseum.org/art/collection/search/823661">The Metropolitan Museum of Art, New York, 2019.373.5</a><br><span lang="en">Gift of John and Margot Ernst, in celebration of the Museum&#x27;s 150th Anniversary, 2019</span></p></figcaption>
+      </figure>
       <p class="jahr"><b>1820</b><span>Paisley · Schottland</span></p>
-      <p>Aus Kaschmir kommen Schals nach Europa, zuerst als Geschenke von Offizieren. In der Weberstadt Paisley gelingt es um 1820, sie nachzuahmen. Ein Chronist der Stadt schreibt:</p>
+      <p>Halt 6 war ein Schal aus Indien. Solche Schals kommen nach Europa, zuerst als Geschenke von Offizieren. In der Weberstadt Paisley gelingt es um 1820, sie nachzuahmen. Ein Chronist der Stadt schreibt:</p>
       <blockquote lang="en"><p>«This was an attempt to produce in the loom the effects which, in the Indian Cashmere Shawl, were produced by the needle.»</p><cite>Matthew Blair · The Paisley Shawl · 1904</cite></blockquote>
-      <p>Was in Kaschmir mit der Nadel entstand, kommt nun vom Webstuhl. Und das Muster heisst nach der Stadt, die es kopiert hat: Im deutschen Wörterbuch steht Paisley als Name eines Stoffmusters, ohne Ort.</p>
+      <p>Was mit der Nadel entstand, kommt nun vom Webstuhl. Und das Muster heisst nach der Stadt, die es kopiert hat: Im deutschen Wörterbuch steht Paisley als Name eines Stoffmusters, ohne Ort.</p>
+      <figure class="stueck" data-halt="11">
+        <a href="https://www.metmuseum.org/art/collection/search/157900"><img src="met-157900.jpg" alt="Schal, Schottland: lang gezogene Tropfenformen auf Rot" loading="lazy"></a>
+        <figcaption><p class="marke"><b>Halt 12</b> · Schottland · 1865–1875</p><p class="was">Schal, Schottland. Lang gezogene Tropfenformen auf Rot.</p><p class="haus"><a href="https://www.metmuseum.org/art/collection/search/157900">The Metropolitan Museum of Art, New York, 2009.300.3010</a><br><span lang="en">Brooklyn Museum Costume Collection at The Metropolitan Museum of Art, Gift of the Brooklyn Museum, 2009; Gift of Catherine Courtney, 1933</span></p></figcaption>
+      </figure>
+      <figure class="stueck" data-halt="12">
+        <a href="https://www.metmuseum.org/art/collection/search/318397"><img src="met-318397.jpg" alt="Zeremonialrock einer Frau, Kuba: Rauten und Winkel, in Raffia gestickt" loading="lazy"></a>
+        <figcaption><p class="marke"><b>Halt 13</b> · Kongo · um 1900</p><p class="was">Zeremonialrock einer Frau, Kuba. Rauten und Winkel, in Raffia gestickt.</p><p class="haus"><a href="https://www.metmuseum.org/art/collection/search/318397">The Metropolitan Museum of Art, New York, 1999.522.14</a><br><span lang="en">Gift of William B. Goldstein, 1999</span></p></figcaption>
+      </figure>
+      <p>Alle dreizehn Stücke liegen in New York oder Cleveland. Die Angaben unter den Bildern sind die des Museums, nicht die der Menschen, die das Stück gemacht haben. In der letzten Zeile steht, wie es ins Haus kam.</p>
       <p class="jahr"><b>1856</b><span>Owen Jones · The Grammar of Ornament</span></p>
       <p>Jones legt Ornamente aus aller Welt auf 112 Tafeln nebeneinander. Er sucht Gesetze, die über allen Stilen stehen. Das erste Kapitel gilt den «Savage Tribes», und dort stehen zwei Sätze, die sich nicht vertragen.</p>
       <blockquote lang="en"><p>«it grows and increases with all in the ratio of their progress in civilisation»</p><cite>Kapitel I, über das Verlangen nach Ornament</cite></blockquote>
@@ -549,7 +609,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
       <p class="jahr"><b>1893</b><span>Alois Riegl · Stilfragen</span></p>
       <p>Riegl folgt einem einzigen Motiv, der Ranke, vom alten Orient über die Griechen bis zur Arabeske. Die Griechen hätten Motive «aus altorientalischem Kunstbesitz» entlehnt. Zwischen der antiken Ranke und der Arabeske müsse ein «genetischer Zusammenhang» bestehen. Ein Muster hat bei ihm keine Heimat. Es hat eine Herkunft.</p>
       <p class="jahr"><b>1991</b><span>Esther Mahlangu</span></p>
-      <p>Die Malerin trägt die Wandmalerei der Ndebele auf ein Auto. «Die Wand fuhr mit», heisst es im Reel zu dieser Seite.</p>
+      <p>Die Malerin trägt die Wandmalerei der Ndebele auf ein Auto. «Die Wand fuhr mit», heisst es im Reel zu dieser Seite. Ein Bild davon fehlt hier: Arbeiten der Ndebele und jüngerer Malerinnen sind in den offenen Sammlungen nicht frei. Was lebt, fehlt in dieser Reihe.</p>
       <p>Wem ein Muster gehört, wird heute vor Gerichten und in Gesetzen verhandelt. Diese Fälle sind für die Seite noch nicht an der Quelle gelesen. Sie fehlen darum hier.</p>
       <p class="frage">Jones suchte eine Grammatik für alle. Riegl fand eine Verwandtschaft über Jahrtausende. Die Weber von Paisley fanden eine Ware. Ist das Muster die gemeinsame Sprache einer Kunst der Welt, oder zeigt es nur, wer von wem genommen hat?</p>
       <details>
@@ -560,6 +620,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
           <li><a href="https://www.dwds.de/wb/Paisley">DWDS, Artikel «Paisley»</a>: «Stoffmuster mit Streublumen bzw. mit ornamentalen, blattähnlichen Gebilden».</li>
           <li>Owen Jones, <a href="https://archive.org/details/grammarofornamen00joneuoft">The Grammar of Ornament</a>, gelesen in der Ausgabe London 1868 («One hundred and twelve plates»), Vorwort und Kap. I «Ornament of Savage Tribes». Das Jahr 1856 der ersten Ausgabe steht nicht in der gelesenen Ausgabe.</li>
           <li>Alois Riegl, <a href="https://archive.org/details/stilfragengrundl00rieguoft">Stilfragen. Grundlegungen zu einer Geschichte der Ornamentik</a>, Berlin 1893, Einleitung und Kap. IV «Die Arabeske».</li>
+          <li>Die dreizehn Stücke: The Metropolitan Museum of Art, New York (zwölf Stücke, Open Access) und The Cleveland Museum of Art (der Sarong, CC0); Datensätze abgerufen am 13.12.2026. Zeitangaben aus dem Englischen übertragen; die Beschreibung, was man sieht, ist von Claude. «Kaschmir» steht im Datensatz des indischen Schals nicht in den geprüften Feldern.</li>
           <li>Reel 23 «Was ein Muster festhält» (ornament.cloud/world). Die Angaben zu Esther Mahlangu stammen aus dem Reel und sind für diese Seite noch nicht neu nachgelesen.</li>
         </ul>
       </details>
@@ -614,6 +675,9 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
     zuletzt = jetzt; const a = performance.now(), t = ruhig ? 0 : (jetzt - t0) / 1000, vh = innerHeight, mid = vh * (breit ? .5 : .66), band = vh * (breit ? .28 : .2); if (!ruhig) S.alter = t;
     const G = teile.map((el, i) => { const r = el.getBoundingClientRect(), ein = i === 0 ? 1 : sstep(r.top - band, r.top + band, mid), aus = i === teile.length - 1 ? 0 : sstep(r.bottom - band, r.bottom + band, mid);
       return { n: +el.dataset.szene, w: ein * (1 - aus), q: clamp((mid - r.top) / Math.max(1, r.height)) }; });
+    // Station 9: Das Motiv im Bild hält an dem Stück, das gerade gelesen wird; nach dem letzten Stück folgt die Tafel
+    const gw = G[weltNr]; if (gw && gw.w > .004) { let pass = 0; for (const f of halte) { const r = f.getBoundingClientRect(); pass += clamp((mid - r.top) / Math.max(1, r.height)); }
+      const lr = halte[halte.length - 1].getBoundingClientRect(), wr = teile[weltNr].getBoundingClientRect(); S.welt = { U: clamp(pass - .5, 0, halte.length - 1), P: clamp((mid - lr.bottom) / Math.max(1, wr.bottom - lr.bottom - vh * .35)) }; }
     let dec = 0, sum = 0; G.forEach(g => { dec += g.w * SZENEN[g.n].dec; sum += g.w; }); LK.decay(sum ? dec / sum : .74);
     for (const g of G) { if (g.w <= .004) continue; const sz = SZENEN[g.n]; LK.useCam(sz.kam(LK, g.q, t, S)); sz.mal(LK, g.q, g.w, t, S); }
     LK.finish(o); window.__ms = window.__ms * .9 + (performance.now() - a) * .1; window.__pt = LK.punkte();
@@ -622,6 +686,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
     let best = G[0]; for (const g of G) if (g.w > best.w) best = g; const hier = teile[G.indexOf(best)].id; if (hier !== ort) { ort = hier; marken.forEach(b => b.setAttribute('aria-current', b.dataset.ziel === ort ? 'true' : 'false')); } }
   requestAnimationFrame(bild);
   const marken = [...document.querySelectorAll('.schiene button')];
+  const halte = [...document.querySelectorAll('figure.stueck')], weltNr = teile.findIndex(el => el.id === 'welt');
   marken.forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.ziel).scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' })));
 
   // Werkzeug
