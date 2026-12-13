@@ -109,6 +109,28 @@ Die These selbst (Sprache macht jede Mitteilung annehmbar oder ablehnbar; darum 
 dafür entstehen die symbolisch generalisierten Kommunikationsmedien wie Liebe, Geld, Wahrheit, Macht) steht sinngemäss in
 *Die Gesellschaft der Gesellschaft* (1997), Kap. 2 (Sprache, Ja/Nein-Codierung; Erfolgsmedien), und in *Soziale Systeme*
 (1984), Kap. 4. Stellen noch nicht nachgeschlagen: erst zitieren, wenn sie da sind.
+Gefunden in Niklas Luhmann / Peter Fuchs, *Reden und Schweigen*, Frankfurt am Main: Suhrkamp 1989 (stw 848). Laut Vorwort
+schrieb Luhmann «Reden und Schweigen», «Geheimnis, Zeit und Ewigkeit» und «Kommunikationssperren in der Unternehmensberatung»,
+Peter Fuchs alle anderen Aufsätze. Wörtlich:
+
+> Luhmann, «Reden und Schweigen»: «jede Kommunikation [wagt] einen Einsatz (enjeu) […], etwas aufs Spiel setzt, etwas riskiert,
+> nämlich: abgelehnt zu werden.» (S. 17) – «Jede Kommunikation erzeugt also, indem sie sich selbst bestimmt, eine Bifurkation,
+> verzweigt also die möglichen Anschlüsse in: Annahme oder Ablehnung. […] Es wird keine Kommunikation zugelassen, die weder
+> angenommen noch abgelehnt werden möchte.» Beispiel: «So kann man die Frage, »Liebst Du mich?« oft nicht beantworten, sie aber
+> auch nicht durch Schweigen beantworten, weshalb es sich dann empfiehlt, sie gar nicht erst zu stellen.» (S. 18)
+
+> Luhmann, «Geheimnis, Zeit und Ewigkeit»: «Nur im moralischen Diskurs der Welt kann man den Motiven (auch den eigenen) nicht
+> trauen […]. Das Weltgeheimnis zieht sich in die Unerkennbarkeit und die Unkommunizierbarkeit der Motivation zurück.» (S. 123)
+> – «Wer seine Aufrichtigkeit kommunizieren will, handelt kontraproduktiv.» (S. 128)
+
+> Fuchs, «Vom schweigenden Aufflug ins Abstrakte» (Lyrik): Kunstwerke, die die geläufige Realität kontingent setzen, stimmen
+> «die Motivation zur Übernahme ihrer Selektivität außerordentlich» herab; darauf antwortet ein Code (schön/hässlich), der
+> «über Annahme/Ablehnung von Selektionsleistungen mitentscheiden» hilft. (S. 152 f.) – Das ist die Medientheorie
+> (Sprache → Ablehnbarkeit → Motive zur Annahme), auf die Kunst angewandt, aber von Fuchs, nicht von Luhmann.
+
+Damit bleibt die allgemeine Fassung der These (Sprache verdoppelt jede Aussage in Ja und Nein, darum braucht es Motive und
+Erfolgsmedien) noch ohne wörtliche Luhmann-Stelle. Christian bringt einen dritten Text.
+
 Faden für die Seite (Vorschlag): Sprache erzeugt das Nein, Motive überbrücken es; das Muster (wie das Kunstwerk) hält den Blick,
 ohne ein Ja oder Nein zu verlangen. Das schliesst an den Schluss von Reel 23 an («Ein Muster hält fest, ohne etwas zu behaupten»).
 
