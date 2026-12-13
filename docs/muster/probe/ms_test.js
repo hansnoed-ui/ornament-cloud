@@ -1,6 +1,6 @@
-// ms_test.js – die kleine Maschine nachrechnen (Node, im Ordner der Probe: node ms_test.js): Trefferquote, Rauschen, Störung, Schwelle
+// ms_test.js – die kleine Maschine nachrechnen (Node: node docs/muster/probe/ms_test.js): Trefferquote, Rauschen, Störung, Schwelle
 const fs = require('fs'), vm = require('vm');
-const code = fs.readFileSync(__dirname + '/licht.js', 'utf8') + '\n' + fs.readFileSync(__dirname + '/szenen.js', 'utf8') + '\n;globalThis.MS = MS; globalThis.hash = hash;';
+const code = fs.readFileSync(__dirname + '/../../../muster/licht.js', 'utf8') + '\n' + fs.readFileSync(__dirname + '/../../../muster/szenen.js', 'utf8') + '\n;globalThis.MS = MS; globalThis.hash = hash;';
 vm.runInThisContext(code);
 const N = MS.NAMEN; let s = 99991; const z = () => hash(s++) * 2 - 1;
 // Kreuztabelle der Durchschnitte

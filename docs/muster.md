@@ -27,7 +27,7 @@ Getrennt nach Stimmen (Skill `begriffsarbeit`): **Christian** wörtlich, **Quell
 
 ## 2. Bild: drei Startpunkte aus Reel 23
 
-Code der Spektakel-Fassung in `docs/muster/reel23/` (Lichtkern nach Christians `lichtkern.js` / `lg-x.js`; ohne Ton, Schriften, Zeiten).
+Code der Spektakel-Fassung in `docs/muster/reel23/` (die Seite heisst dort `seite.html`, nicht `index.html`, damit der Sitemap-Test sie nicht für eine Seite der Website hält; Lichtkern nach Christians `lichtkern.js` / `lg-x.js`; ohne Ton, Schriften, Zeiten).
 Die Szenen stehen in `reel.js` als `[gewicht(t), kamera(t), zeichnen(t, w)]`.
 
 | Christian nennt | Szene in `reel.js` | Was sie macht |
@@ -336,3 +336,7 @@ Lehre, Roman, Maschine, Raster, Welt), die drei Lesarten als Schalter an jeder S
 Christian am 13.12.2026: «Probe bauen». Gebaut ist die erste Etappe als private Vorschau (https://claude.ai/artifact/ADATwsbciD6ApRkDCtu48m),
 Quelle in `docs/muster/probe/`. Die sechs Entscheide aus dem Konzept hat Christian nicht einzeln beantwortet; die Probe folgt den
 Empfehlungen (Weg C, Quellen aufklappbar, Werkzeug «Abweichung»). Die Texte der Probe sind ein Vorschlag von Claude.
+
+Christian am 13.12.2026: «ja, als Pull Request vorbereiten». Die Probe ist als Seite `muster/` eingebaut (nur per Direktlink, noindex);
+Stand und Einzelheiten in `docs/muster/probe/LIESMICH.md` (dreiundzwanzigste Fassung). Zu den Texten: «Die Texte lese ich intensiver
+nach live, so bin ich halt...». Bis dahin bleiben sie ein Vorschlag von Claude.

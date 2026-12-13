@@ -322,3 +322,23 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
   Sprung beim Wechsel; Rechenzeit Handy 5–9 ms in allen drei Lesarten, vierfach gedrosselt 26–41 ms auf Stufe 3; Bildschirmfotos
   dunkel, hell und breit. Nicht geprüft: ein echtes Telefon.
 - Offen: Abnahme aller Texte (jetzt auch der 27 Absätze), Regler für die Schwelle der Maschine.
+
+## Dreiundzwanzigste Fassung (13.12.2026): die Probe wird die Seite `/muster/`
+
+- Christian: «ja, als Pull Request vorbereiten». Die Probe liegt jetzt als eigenständige Seite im Ordner `muster/` der Website:
+  `muster/index.html` (Quelle, von Hand gepflegt), `licht.js`, `szenen.js`, `schrift/` (Instrument Sans, Newsreader), `bilder/`
+  (31 Sammlungsstücke als WebP, lange Kante höchstens 1000, zusammen 2.8 MB), `og-muster.jpg` (Vorschaukarte 1200 × 630).
+  `seite.html`, `licht.js` und `szenen.js` sind aus diesem Ordner dorthin gezogen; hier bleiben das Protokoll und die Prüfskripte.
+- Sichtbarkeit: `direktlink` (Vorgabe des Skills `neue-seite` im Zweifel; die Texte sind nicht abgenommen): `noindex`, kein canonical,
+  nicht in der Sitemap, nirgends verlinkt. Register `src/register.json` (Eintrag `muster`, mit «wartet»), Cockpit neu gebaut.
+- Kopf: Titel, Beschreibung, Vorschaukarte, Besuchszählung, Symbol wie im Neubau. Oben führt «ornament.cloud» zur Startseite.
+- Entfernt: die Schriftregeln der Reels (Bodoni, Barlow, Hanken; im Browser nachgesehen: geladen wurden nur Instrument Sans und
+  Newsreader kursiv) und die Schnittstelle der Vorschau für «Bild mitnehmen» (jetzt ein gewöhnlicher Download).
+- Tests: `tests/muster.test.mjs` (Kopf, Bilder mit Massen, Schiene und Szenen, 25 Halte, drei Lesarten, die Maschine);
+  Ausnahme in `tests/navigation.test.mjs` (eigene Oberfläche). `docs/muster/reel23/index.html` heisst jetzt `seite.html`, weil der
+  Sitemap-Test sie für eine Seite hielt. `npm test`: 668 von 668.
+- Die Prüfskripte hier laufen gegen einen Server im Ordner `muster/` (`python3 -m http.server PORT`), aus einem Arbeitsordner mit
+  Unterordner `bilder/`; die Meldung «404» kommt dann nur von der Besuchszählung, die an der Wurzel der Website liegt.
+- Die Erzeuger in `docs/muster/stuecke/` (`welt_bauen.py`, `stationen_bauen.py`, `bildmasse.py`) schrieben in die Vorschau; für die
+  Seite im Repo müssten ihre Pfade angepasst werden. Sie bleiben als Beleg, wie die Blöcke der Stücke entstanden sind.
+- Nicht gemacht: englische oder chinesische Fassung (die Seite steht für sich, nicht im Neubau); kein Eintrag im Menü.
