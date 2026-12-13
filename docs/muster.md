@@ -128,8 +128,30 @@ Peter Fuchs alle anderen Aufsätze. Wörtlich:
 > «über Annahme/Ablehnung von Selektionsleistungen mitentscheiden» hilft. (S. 152 f.) – Das ist die Medientheorie
 > (Sprache → Ablehnbarkeit → Motive zur Annahme), auf die Kunst angewandt, aber von Fuchs, nicht von Luhmann.
 
+Gefunden in Niklas Luhmann, «Die Autopoiesis des Bewußtseins», S. 402–446 (Zeitschrift nach Gedächtnis *Soziale Welt* 36, 1985,
+prüfen; Vorabdruck eines Beitrags zur Tagung «Selbstthematisierung und Selbstzeugnis, Bekenntnis und Geständnis», Trier 1985).
+Christian hat einen Scan geschickt, Text per Texterkennung, Zitate gegen das Bild geprüft:
+
+> «Erst auf der Ebene der Strukturmuster (zum Beispiel der Sprache) muß dann auch noch für Replikationsfähigkeit der Strukturen
+> gesorgt werden, so daß man Gesten, Worte oder Bestandteile eines Rollenrepertoires immer dann und nur dann wiederholen kann,
+> wenn es paßt.» (S. 404) – Sprache als *Strukturmuster*: ein Wort für die Musterseite.
+
+> «Wenn das Bewußtsein Sprache annimmt, erfüllt sie die Funktion eines symbolischen Mediums, das, seinerseits rekursiv, die
+> Transformation von Gedanken in Gedanken erleichtert.» (S. 421)
+
+> Vom Helden zum Motiv: «Der Held scheitert am Motivverdacht.» (S. 433) – «Die Helden des bürgerlichen Romans werden nicht
+> copiert, sie copieren selbst.» Dem Leser «wird es nahegelegt, hinter die Kulissen der Motive zu schauen und den Roman
+> psychologisch zu lesen. Der Leser wird als Beobachter des Helden eingesetzt, er sieht mehr als der Held selbst […]. Was er
+> copieren könnte, wäre höchstens die Ambivalenz der Motivlage.» (S. 434) – Danach «das Modell des zweiteiligen Selbst»
+> (bewusst/unbewusst), das Psychiatrie und Psychoanalyse dem Roman «abgekauft» haben (S. 434).
+
+> «Wie kann man an seine eigenen Motive glauben?» (S. 437)
+
+Auch hier steht die These «Sprache braucht Motive» nicht wörtlich. Was dieser Text liefert: Sprache als Strukturmuster, das
+Wiederholung erlaubt; der Roman als Schule der Motivbeobachtung; Motive, denen man selbst nicht trauen kann.
+
 Damit bleibt die allgemeine Fassung der These (Sprache verdoppelt jede Aussage in Ja und Nein, darum braucht es Motive und
-Erfolgsmedien) noch ohne wörtliche Luhmann-Stelle. Christian bringt einen dritten Text.
+Erfolgsmedien) noch ohne wörtliche Luhmann-Stelle; in den drei vorliegenden Texten steht sie nicht. Kandidaten: *Die Gesellschaft der Gesellschaft* (1997), Kap. 2; *Soziale Systeme* (1984), Kap. 4.
 
 Faden für die Seite (Vorschlag): Sprache erzeugt das Nein, Motive überbrücken es; das Muster (wie das Kunstwerk) hält den Blick,
 ohne ein Ja oder Nein zu verlangen. Das schliesst an den Schluss von Reel 23 an («Ein Muster hält fest, ohne etwas zu behaupten»).
