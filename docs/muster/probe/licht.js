@@ -63,7 +63,8 @@ function makeLK(W, H, cx = .5, cy = .45, kleid = null) {
     B1X.globalCompositeOperation = 'copy'; if (FILTER) B1X.filter = 'blur(2px)'; B1X.drawImage(LC2, 0, 0, B1.width, B1.height);
     B2X.globalCompositeOperation = 'copy'; if (FILTER) B2X.filter = 'blur(2.4px)'; B2X.drawImage(B1, 0, 0, B2.width, B2.height);
     o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1; o.drawImage(LC, 0, 0);
-    o.imageSmoothingEnabled = true; o.globalAlpha = kleid.hof; o.drawImage(B2, 0, 0, W, H); o.globalAlpha = kleid.hof * .95; o.drawImage(B1, 0, 0, W, H); o.restore(); }
+    // auf hellem Papier hellt der Hof das Papier auf (Licht addiert sich), auf dunklem liegt er als Schein darüber
+    o.imageSmoothingEnabled = true; if (kleid.addiert) o.globalCompositeOperation = 'lighter'; o.globalAlpha = kleid.hof; o.drawImage(B2, 0, 0, W, H); o.globalAlpha = kleid.hof * .95; o.drawImage(B1, 0, 0, W, H); o.restore(); }
   function finish(o, E = 1.5) { if (kleid) return tinte(o); const d = IMG.data; E *= BEL;
     for (let i = 0, j = 0; i < d.length; i += 4, j += 3) { const r = LB[j] * E, g = LB[j + 1] * E, b = LB[j + 2] * E; d[i] = 255 * r / (1 + r); d[i + 1] = 255 * g / (1 + g); d[i + 2] = 255 * b / (1 + b); d[i + 3] = 255; }
     LX.putImageData(IMG, 0, 0);

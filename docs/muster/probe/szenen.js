@@ -174,3 +174,32 @@ SZENEN.push({ dec: .74,
         for (let k = 0; k < 3; k++) for (let c = 0; c < G; c++) { if (!row[c] || (neu && (k * G + c) / (G * 3) > f)) continue; const x = x0 + (k * G + c) * S; LK.seg(x + 1.5, y, 0, x + S - 1.5, y, 0, k === 1 ? GOLD : WEISS, al * (neu ? 1.2 : .62)); } }
       if (stoff > 0 && stoff < G * 2) kopf = [x0 + (stoff - voll) * G * 3 * S, y0 - (voll + .5) * S, 0]; }
     if (q > .32) LK.glow(kopf[0], kopf[1], kopf[2], ROT, w * (24 + 6 * Math.sin(t * 3.1)), 5); else LK.glow(0, 0, 4, ROT, w * 22 * vek, 5); } });
+// 9 Lehre (Station 5): aus einem einzigen Strich wird durch Regeln das Muster: spiegeln, drehen, verschieben (Grammatik) →
+// dann ein Muster ohne Zeichner: zwei Stoffe, die aufeinander wirken und sich ausbreiten (Turing 1952), als Feld von Lichtpunkten
+const LE = (() => { const T = []; for (const l of MOTIV) { const n = l.p.length, e = l.zu ? n : n - 1; for (let k = 0; k < e; k++) { const a = l.p[k], b = l.p[(k + 1) % n];
+      for (let i = 0; i < 6; i++) { const u0 = i / 6, u1 = (i + 1) / 6, x0 = mix(a[0], b[0], u0), z0 = mix(a[1], b[1], u0), x1 = mix(a[0], b[0], u1), z1 = mix(a[1], b[1], u1);
+        let w = Math.atan2(-(z0 + z1) / 2, (x0 + x1) / 2); if (w < 0) w += TAU; T.push([x0, z0, x1, z1, Math.min(7, Math.floor(w / (Math.PI / 4))), l.c]); } } }
+  // Reaktion und Diffusion (Gray-Scott), in kleinen Portionen vorgerechnet, damit die Seite dabei nicht stockt
+  const N = 48, U = new Float32Array(N * N).fill(1), V = new Float32Array(N * N), U2 = new Float32Array(N * N), V2 = new Float32Array(N * N), B = [];
+  for (let s = 0; s < 9; s++) { const cx = 6 + Math.floor(hash(s * 3.3 + 80) * (N - 12)), cy = 6 + Math.floor(hash(s * 5.9 + 81) * (N - 12)); for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) { V[(cy + y) * N + cx + x] = 1; U[(cy + y) * N + cx + x] = .5; } }
+  let u = U, v = V, un = U2, vn = V2, schritt = 0; const ENDE = 4200, JE = 210;
+  const bild = () => { const b = new Uint8Array(N * N); for (let i = 0; i < b.length; i++) b[i] = Math.min(255, v[i] * 640); B.push(b); }; bild();
+  function rechne() { for (let r = 0; r < 42 && schritt < ENDE; r++, schritt++) { for (let y = 0; y < N; y++) { const ym = (y + N - 1) % N * N, yp = (y + 1) % N * N, y0 = y * N; for (let x = 0; x < N; x++) { const xm = (x + N - 1) % N, xp = (x + 1) % N, i = y0 + x, a = u[i], b = v[i];
+          const lu = u[y0 + xm] + u[y0 + xp] + u[ym + x] + u[yp + x] - 4 * a, lv = v[y0 + xm] + v[y0 + xp] + v[ym + x] + v[yp + x] - 4 * b, abb = a * b * b;
+          un[i] = a + (.16 * lu - abb + .029 * (1 - a)); vn[i] = b + (.08 * lv + abb - .086 * b); } } let t = u; u = un; un = t; t = v; v = vn; vn = t; if ((schritt + 1) % JE === 0) bild(); }
+    if (schritt < ENDE) (window.requestIdleCallback || (f => setTimeout(f, 30)))(rechne, { timeout: 400 }); }
+  if (typeof window !== 'undefined') setTimeout(rechne, 1500);
+  return { T, N, B }; })();
+SZENEN.push({ dec: .74,
+  kam: (LK, q, t) => camSeq(LK, q, [[0, LK.CK(120, 40, 1180, 0, 0, 0, 1050, .02)], [.3, LK.CK(-80, 20, 1220, 0, 0, 0, 1050)], [.5, LK.CK(0, 0, 1480, 0, 0, 0, 1050)], [1, LK.CK(160 + 40 * Math.sin(t * .2), -220, 1420, 0, 0, 0, 1050, -.02)]]),
+  mal: (LK, q, w, t) => { const sc = mix(4.2, 1.55, easeS(sstep(.32, .48, q))), sek = q < .14 ? 1 : q < .22 ? 2 : 2 + Math.min(6, Math.floor(sstep(.22, .34, q) * 3 + .001) * 2), ring = sstep(.36, .5, q) * 3, turing = sstep(.5, .62, q), al = w * mix(.6, .1, turing);
+    const neu = q < .14 ? sstep(.02, .13, q) : q < .22 ? sstep(.14, .21, q) : 1;
+    for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const rg = Math.max(Math.abs(i), Math.abs(j)), da = rg === 0 ? 1 : clamp(ring - rg + 1); if (da <= 0) continue; const ox = i * CELL * sc, oy = j * CELL * sc;
+      for (const [x0, z0, x1, z1, s, c] of LE.T) { if (rg === 0 && s >= sek) continue; const f = rg === 0 && s === sek - 1 && q < .22 ? neu : 1; if (f <= 0) continue;
+        LK.seg(ox + x0 * sc, oy - z0 * sc, 0, ox + mix(x0, x1, f) * sc, oy - mix(z0, z1, f) * sc, 0, c ? WEISS : GOLD, al * da * (rg === 0 && q < .34 && s === 0 ? 1.5 : 1)); } }
+    // Achsen: die Regeln
+    const ax = sstep(.1, .16, q) * (1 - sstep(.36, .46, q)) * w * .3, L = 86 * sc; if (ax > 0) for (let k = 0; k < (q < .22 ? 2 : 4); k++) { const a = k * Math.PI / 4; LK.seg(-L * Math.cos(a), -L * Math.sin(a), 0, L * Math.cos(a), L * Math.sin(a), 0, ASCHE, ax); }
+    if (q < .5) { const P = LE.T[0], sp = [mix(P[0], P[2], neu) * sc, -mix(P[1], P[3], neu) * sc]; LK.glow(q < .14 ? sp[0] : 0, q < .14 ? sp[1] : 0, 4, ROT, w * (24 + 6 * Math.sin(t * 3.1)), 5); }
+    if (turing > 0 && LE.B.length) { const N = LE.N, Z = 7 * CELL * 1.55 / N, fi = sstep(.6, .96, q) * (LE.B.length - 1), i0 = Math.floor(fi), i1 = Math.min(LE.B.length - 1, i0 + 1), fr = fi - i0, A = LE.B[i0], C = LE.B[i1];
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const v = mix(A[y * N + x], C[y * N + x], fr) / 255; if (v < .16) continue; LK.glow((x + .5 - N / 2) * Z, (N / 2 - y - .5) * Z, 2, v > .55 ? GOLD : WEISS, w * turing * 7 * v, 3.2); }
+      LK.glow(0, 0, 4, ROT, w * turing * (22 + 6 * Math.sin(t * 3.1)), 5); } } });

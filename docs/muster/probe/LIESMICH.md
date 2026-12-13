@@ -115,3 +115,16 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
   zeichnen (jede zweite Linie), wird hell zu Linien in Fadenblau (zweifarbige Zeichnung) und dunkel zu warmen Lichtern wie im Reel.
 - Verworfen, nicht veröffentlicht: eine Zwischenfassung mit einem Farbfeld je Station (Tannengrün, Papier, Rot, Senf, Rosa, Himmel, Tinte,
   Sand, Flieder wie die Kapitel der Startseite). Sie entstand, bevor klar war, dass Christian Flieder und Nachtblau meinte.
+
+## Zehnte Fassung (13.12.2026): Station 5, mehr Licht auf Flieder
+
+- Christian: «ja bei flieder dürfens noch etwas mehr lichter sien». Im hellen Kleid ist jede zweite Linie jetzt ein warmes Licht
+  (`gold: [.96, .66, .3]`, `kg: .9`), und der Hof hellt das Papier auf (`addiert: true`, Verbund `lighter`) statt nur darüberzuliegen.
+- Station 5 «Lehre» (Szene 9 in `szenen.js`), Tafel «Grammatik · la grammaire»: Aus einem Achtel der Kachel wird durch Spiegeln, Drehen
+  und Verschieben die Fläche; die Achsen stehen als dünne Linien da. Dann ein Feld von Lichtpunkten, das sich selbst ordnet
+  (Reaktion und Diffusion nach Gray und Scott, 48 × 48, in kleinen Portionen vorgerechnet, damit die Seite nicht stockt).
+- Quellen, gelesen und gegengeprüft: Owen Jones (Ausgabe 1868), Vorwort und Proposition 8 und 10; Riegl, Stilfragen, Einleitung;
+  Turing 1952, Zusammenfassung; Luhmann, Kunst der Gesellschaft, S. 195, Anm. 41 (aus Christians PDF).
+- Offen und so auf der Seite gekennzeichnet: die siebzehn Symmetriegruppen der Ebene (nur aus dem Gedächtnis). Das bewegte Feld rechnet
+  nicht Turings eigene Gleichungen; auch das steht in den Quellen der Station.
+- Damit fehlt von den zehn Stationen des Konzepts nur noch Station 1 (Hand).

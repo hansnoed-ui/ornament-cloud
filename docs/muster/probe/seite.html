@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Musterseite Probe</title>
-<meta name="claude:search" content="Probe einer Seite über das Muster für ornament.cloud. Man scrollt durch acht Stationen: das Wort und seine Herkunft, das Probestück auf dem Markt, die Musterung im Heer, Vorlage und Lochkarte am Webstuhl, Motiv und Charakter im Roman, die Mustererkennung der Maschine, das Raster der Fahndung, die Wanderung der Muster durch die Welt. Oben läuft ein Bild aus Lichtlinien auf dunklem Grund, darunter Text mit Titeltafeln, roten Jahreszahlen und Zitaten. Am Schluss ein Werkzeug mit einem Regler, der ein Kachelmuster von der Tapete bis zum Rauschen verändert.">
+<meta name="claude:search" content="Probe einer Seite über das Muster für ornament.cloud. Man scrollt durch neun Stationen: das Wort und seine Herkunft, das Probestück auf dem Markt, die Musterung im Heer, Vorlage und Lochkarte am Webstuhl, die Grammatik des Ornaments, Motiv und Charakter im Roman, die Mustererkennung der Maschine, das Raster der Fahndung, die Wanderung der Muster durch die Welt. Oben läuft ein Bild aus Lichtlinien auf dunklem Grund, darunter Text mit Titeltafeln, roten Jahreszahlen und Zitaten. Am Schluss ein Werkzeug mit einem Regler, der ein Kachelmuster von der Tapete bis zum Rauschen verändert.">
 <style>
 @font-face { font-family: "Hanken Grotesk"; src: url("hanken-normal-latin.woff2") format("woff2"); font-weight: 300 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: "Hanken Grotesk"; src: url("hanken-normal-latin-ext.woff2") format("woff2"); font-weight: 300 600; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+0304, U+1E00-1E9F; }
@@ -37,7 +37,7 @@
 }
 /* Zweites Kleid: Schriften und Farben von ornament.cloud, Stand main vom 13.12.2026 (b/b.css): hell Flieder mit nachtblauer Schrift,
    dunkel Nachtblau; ein einziger Akzent, der Faden. Instrument Sans für Titel und Text, Newsreader für Zitate und Glossen.
-   Das Bild ist eine Zeichnung in Tinte; Punkt und Faden leuchten in der Fadenfarbe, auf Nachtblau kommen warme Lichter dazu wie im Reel. */
+   Das Bild ist eine Zeichnung in Tinte; Punkt und Faden leuchten in der Fadenfarbe; jede zweite Linie ist ein warmes Licht wie im Reel, auf Flieder mit hellem Hof. */
 :root[data-kleid="hell"] { color-scheme: light; --grund: #e9e2f7; --licht: #121b30; --leise: #575571; --linie: #cdc2e4; --gold: #3a3fc8; --rot: #3a3fc8; --blau: #3a3fc8; }
 :root[data-kleid="dunkel"] { color-scheme: dark; --grund: #121b30; --licht: #eeeae2; --leise: #a7abb5; --linie: #323d58; --gold: #9fb8ff; --rot: #9fb8ff; --blau: #9fb8ff; }
 :root[data-kleid="hell"], :root[data-kleid="dunkel"] { --tafel: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --lesen: var(--tafel); --schmal: var(--tafel); --zitat: "Newsreader", "Iowan Old Style", Georgia, serif; }
@@ -190,6 +190,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
   <button type="button" data-ziel="markt" aria-label="Station 2, Markt">2</button>
   <button type="button" data-ziel="heer" aria-label="Station 3, Heer">3</button>
   <button type="button" data-ziel="webstuhl" aria-label="Station 4, Webstuhl">4</button>
+  <button type="button" data-ziel="lehre" aria-label="Station 5, Lehre">5</button>
   <button type="button" data-ziel="roman" aria-label="Station 6, Roman">6</button>
   <button type="button" data-ziel="maschine" aria-label="Station 7, Maschine">7</button>
   <button type="button" data-ziel="raster" aria-label="Station 8, Raster">8</button>
@@ -300,6 +301,41 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
           <li>L. F. Menabrea, «Sketch of the Analytical Engine», übersetzt und mit Anmerkungen von Ada Lovelace, in: <a href="https://archive.org/details/india.history.resource.53369">Taylor's Scientific Memoirs, Bd. 3</a> (London 1843).</li>
           <li><a href="https://www.fedlex.admin.ch/eli/cc/2002/226/de">Bundesgesetz über den Schutz von Design</a> vom 5. Oktober 2001, in Kraft seit 1. Juli 2002: Art. 1, Art. 52 («Eingetragene Muster und Modelle unterstehen … dem neuen Recht»); aufgehoben wird das Bundesgesetz vom 30. März 1900 «betreffend die gewerblichen Muster und Modelle».</li>
           <li>Für St. Gallen, die Indiennes und die Zürcher Seide fehlen noch gelesene Quellen. Sie kommen darum hier nicht vor.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="st station" data-szene="9" id="lehre">
+    <div class="text">
+      <div class="tafel">
+        <p class="marke"><b>Station 5</b> · Lehre</p>
+        <h2>Grammatik</h2>
+        <p class="gloss">la grammaire</p>
+      </div>
+      <p>Im 19. Jahrhundert wird das Muster zum Lehrstoff. Was die Werkstatt als Vorlage weitergab, soll nun als Regel gelten: Wer sie kennt, braucht kein Vorbild mehr.</p>
+      <p class="jahr"><b>1856</b><span>Owen Jones · The Grammar of Ornament</span></p>
+      <p>Jones schreibt gegen eine Zeit, die sich damit begnüge, die Formen vergangener Epochen zu kopieren. Er stellt seinem Buch allgemeine Sätze voran.</p>
+      <blockquote lang="en"><p>«All ornament should be based upon a geometrical construction.»</p><cite>Proposition 8</cite></blockquote>
+      <blockquote lang="en"><p>«Harmony of form consists in the proper balancing, and contrast of, the straight, the inclined, and the curved.»</p><cite>Proposition 10</cite></blockquote>
+      <p>Eine Regel erzeugt, was vorher abgezeichnet wurde. Aus einem Strich wird durch Spiegeln, Drehen und Verschieben eine Fläche.</p>
+      <p class="jahr"><b>1893</b><span>Alois Riegl · Stilfragen</span></p>
+      <p>Riegl wehrt sich gegen die Lehre, das Ornament folge aus Stoff und Technik. Er nennt sie die Parallele von «Darwinismus und Kunstmaterialismus» und setzt ein Wort dagegen, das bleibt: das Kunstwollen. Gottfried Semper selbst, schreibt er, hätte nie «an Stelle des frei schöpferischen Kunstwollens» einen mechanischen Trieb gesetzt.</p>
+      <p class="jahr"><b>1952</b><span>Alan Turing · The Chemical Basis of Morphogenesis</span></p>
+      <blockquote lang="en"><p>«Such a system, although it may originally be quite homogeneous, may later develop a pattern or structure due to an instability of the homogeneous equilibrium, which is triggered off by random disturbances.»</p><cite>Philosophical Transactions B 237</cite></blockquote>
+      <p>Zwei Stoffe, die aufeinander wirken und sich ausbreiten: Mehr braucht es nicht, damit aus dem Gleichmässigen Flecken und Streifen werden. Hier zeichnet niemand, und niemand will. Die Regel steckt im Stoff.</p>
+      <p class="jahr"><b>1995</b><span>Niklas Luhmann · Die Kunst der Gesellschaft</span></p>
+      <p>Luhmann nennt Redundanz «ein schönes, geradezu ornamentales Wort»: «die Wiederkehr einer Welle (unda)». Ein Muster braucht die Wiederkehr und die Abweichung. Der Regler am Schluss dieser Seite stellt nur das Verhältnis der beiden ein.</p>
+      <p>Dass die Ebene genau siebzehn Arten kennt, ein Muster zu wiederholen, ist ein Satz der Mathematik. Die Quellen dazu sind für die Seite noch nicht gelesen.</p>
+      <p class="frage">Jones sucht die Regel in den Werken. Riegl sucht sie im Wollen. Turing findet sie im Stoff. Wer hat ein Muster gemacht, das aus einer Regel folgt?</p>
+      <details>
+        <summary>Quellen</summary>
+        <ul>
+          <li>Owen Jones, <a href="https://archive.org/details/grammarofornamen00joneuoft">The Grammar of Ornament</a>, gelesen in der Ausgabe London 1868: Vorwort («content with copying … the forms peculiar to any bygone age») und «General principles», Proposition 8 und 10.</li>
+          <li>Alois Riegl, <a href="https://archive.org/details/stilfragengrundl00rieguoft">Stilfragen</a>, Berlin 1893, Einleitung S. VI f.</li>
+          <li>A. M. Turing, «The Chemical Basis of Morphogenesis», Philosophical Transactions of the Royal Society B 237 (1952), Zusammenfassung. Das bewegte Feld auf dieser Seite rechnet ein verwandtes, späteres Modell (Gray und Scott), nicht Turings eigene Gleichungen.</li>
+          <li>Niklas Luhmann, Die Kunst der Gesellschaft, Frankfurt am Main 1995, S. 195, Anm. 41.</li>
+          <li>Die siebzehn Symmetriegruppen der Ebene (Fedorow 1891, Pólya 1924) stehen hier aus dem Gedächtnis; gelesen ist dazu noch nichts.</li>
         </ul>
       </details>
     </div>
@@ -487,7 +523,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
   const S = { alter: ruhig ? 9 : 0, cy: .46, buehne: .86 }; let breit = false;
   // Farben des Neubaus (origin/main, b/b.css): Papier, Tinte, Licht für Punkt und Faden, Farbe und Anteil der «goldenen» Linien, Stärke des Hofs
   const hx = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
-  const KLEIDER = { reel: null, hell: { papier: hx('#e9e2f7'), tinte: hx('#121b30'), licht: hx('#3a3fc8'), gold: hx('#3a3fc8'), kg: .7, hof: .55 },
+  const KLEIDER = { reel: null, hell: { papier: hx('#e9e2f7'), tinte: hx('#121b30'), licht: hx('#3a3fc8'), gold: [.96, .66, .3], kg: .9, hof: .8, addiert: true },
     dunkel: { papier: hx('#121b30'), tinte: hx('#eeeae2'), licht: hx('#9fb8ff'), gold: [1, .8, .5], kg: .85, hof: .95 } };
   let kleid = 'reel'; try { const k = localStorage.getItem('muster-kleid'); if (['reel', 'hell', 'dunkel'].includes(k)) kleid = k; } catch (e) {} let LK = null, BW = 0, BH = 0, rest = 12, stufe = 0, zaehl = 0; const BUDGET = [330000, 215000, 140000, 95000];
   function gross(neu) { const cw = buehne.clientWidth, ch = buehne.clientHeight; if (LK && neu !== true && cw === BW && Math.abs(ch - BH) < 60) return; BW = cw; BH = ch;
