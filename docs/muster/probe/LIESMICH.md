@@ -375,3 +375,10 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
 - Die Prüfskripte, die mit `button.thema` nach hell wechseln (`thema.js`, die Hell-Läufe in `web.js`, `wachs.js`, `sicht.js`, `wand.js`,
   `kl2.js`, `le2.js`), passen nicht mehr, solange es den Schalter nicht gibt. Neu: `nurdunkel.js PORT` (Server an der Wurzel des Repos).
 - Geprüft in 360 × 640: Kleid dunkel auch mit gespeicherter Wahl «hell», kein Schalter, ein Zitat von Christian (Station 6), keine Fehler.
+
+## Siebenundzwanzigste Fassung (13.12.2026): Bilder aus dem Smithsonian ohne Link
+
+- Christian: «Die Links zum Smithsonian beim tippen auf die Bilder bitte rausnehmen». Die elf Bilder aus der Smithsonian Institution
+  (Cooper Hewitt, National Museum of African Art, NMAAHC) sind kein Link mehr. Der Verweis auf das Museum in der Bildzeile darunter
+  bleibt, ebenso die Einträge in den Quellen. Die zwanzig Bilder aus dem Metropolitan Museum und aus Cleveland bleiben Links;
+  ob auch sie keine sein sollen, ist offen.

@@ -42,6 +42,8 @@ test("jedes Bild liegt im Ordner, hat Breite, Höhe und ein festes Seitenverhäl
     assert.match(b, /width="\d+" height="\d+" style="aspect-ratio: \d+ \/ \d+;/, src + " ohne Masse");
     assert.match(b, /alt="[^"]{10,}"/, src + " ohne Bildtext");
   }
+  // Die Bilder aus der Smithsonian Institution sind kein Link mehr (Christian, 13. Dezember 2026); der Verweis in der Bildzeile bleibt
+  assert.equal(alle(/<a href="[^"]*"><img src="bilder\/si-/g).length, 0, "ein Smithsonian-Bild ist wieder verlinkt");
   for (const m of alle(/url\("(schrift\/[^"]+)"\)/g)) assert.ok(existsSync(new URL("muster/" + m[1], root)), m[1] + " fehlt");
   const skripte = alle(/<script src="([^"]+)"/g).map((m) => m[1]).filter((s) => !s.startsWith("/vendor/"));
   assert.deepEqual(skripte.map((s) => s.replace(/\?v=\d+$/, "")), ["licht.js", "szenen.js"]);
