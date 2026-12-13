@@ -1,0 +1,10 @@
+// thema.js PORT – Schalter hell/dunkel: Dunkel ist der Standard, ein Tipp macht hell, die Wahl bleibt nach dem Neuladen; Bildschirmfotos vom Anfang und von drei Stellen
+const { chromium, devices } = require('playwright');
+(async () => { const port = process.argv[2], b = await chromium.launch({ args: ['--disable-gpu'] }), cx = await b.newContext({ ...devices['Pixel 7'], locale: 'de-CH' }), p = await cx.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (m.type() === 'error') console.log('con', m.text()); });
+  const lage = async () => p.evaluate(() => [document.documentElement.dataset.kleid, document.querySelector('button.thema').getAttribute('aria-pressed'), getComputedStyle(document.body).backgroundColor, document.querySelector('meta[name="theme-color"]').content, localStorage.getItem('ornament-thema')].join(' | '));
+  await p.goto(`http://127.0.0.1:${port}/index.html`); await p.waitForTimeout(1800); console.log('Start:', await lage()); await p.screenshot({ path: 'bilder/th_dunkel_0.png' });
+  for (const z of ['markt', 'weben', 'welt']) { await p.click(`.schiene button[data-ziel="${z}"]`); await p.waitForTimeout(1700); await p.screenshot({ path: `bilder/th_dunkel_${z}.png` }); }
+  await p.click('.schiene button[data-ziel="auftakt"]'); await p.waitForTimeout(900); await p.tap('button.thema'); await p.waitForTimeout(1200); console.log('nach Tipp:', await lage()); await p.screenshot({ path: 'bilder/th_hell_0.png' });
+  for (const z of ['markt', 'weben', 'welt']) { await p.click(`.schiene button[data-ziel="${z}"]`); await p.waitForTimeout(1700); await p.screenshot({ path: `bilder/th_hell_${z}.png` }); }
+  await p.reload(); await p.waitForTimeout(1500); console.log('neu geladen:', await lage()); await p.tap('button.thema'); await p.waitForTimeout(600); console.log('zurück:', await lage());
+  console.log('Reel-Knopf vorhanden:', await p.locator('[data-kleid="reel"]').count(), '| ms', await p.evaluate(() => window.__ms.toFixed(1))); await b.close(); })();
