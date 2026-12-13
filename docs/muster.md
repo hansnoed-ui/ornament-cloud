@@ -272,3 +272,32 @@ zur Form, sobald niemand ihn mehr lesen kann (Palimpsest). (3) Die Form wird zur
 rechnet: ist das noch eine Geste?). Die Seite könnte diesen Kreis zeigen, ohne ihn zu schliessen.
 Bild (Vorschlag): drei Lichtfelder aus dem Lichtkern, die ineinander übergehen – Spur (Pinsel, Linie mit Tempo), Raster (lesbare
 Quadratfelder wie Tokapu, die sich verschliessen), Fläche (p4m, Wiederholung mit Abweichung).
+
+## 8. Zwei weitere Wünsche (Christian, wörtlich, 13.12.2026)
+
+«für die muster seite fehlt mir eine tiefgehende recherche zur herkunft, bedeutunggeschichte und vor allem zu ihrer aktuellen und
+zukünftigen verwendung bei überwachungen, aber auch bei der entwicklung einer globalen kunst...»
+
+«zusätzlich möchte ich natürlich auch spielerische und visuelle element, muster erzeugen, muster verändern, mit muster spielen»
+
+### Recherche
+
+Am 13.12.2026 gestartet (Wortgeschichte, Stationen, Mustererkennung, Überwachung heute und künftig, globale Kunst). Der Bericht kommt als
+eigene Datei `docs/muster/recherche.md`, jede Aussage mit einer Marke: belegt (Quelle gelesen), Suche (nur Treffer gesehen), Gedächtnis
+(prüfen). Erst danach wird daraus Text für die Seite.
+
+### Spielen (Vorschlag von Claude, nichts davon gebaut)
+
+Drei Verben aus Christians Satz, je mit einem Werkzeug. Jedes gehört zu einer der drei Lesarten aus Abschnitt 7.
+
+| Verb | Werkzeug | Was man tut | Lesart |
+|---|---|---|---|
+| erzeugen | Spur | Mit dem Finger eine Linie ziehen; die Seite wiederholt sie nach einer der 17 Symmetriegruppen der Ebene (p4m aus Reel 23 als Start). | Geste |
+| erzeugen | Webstuhl | Ein Lochkartenfeld antippen (Jacquard); darunter wächst der Stoff Reihe um Reihe. | Code |
+| verändern | Abweichung | Ein Regler von 0 bis 1: wie stark jede Wiederholung von der vorigen abweicht. Bei 0 Tapete, bei 1 Rauschen. Dazwischen liegt das Ornament. | Form |
+| verändern | Wachstum | Zwei Zahlen (Turing, Reaktion und Diffusion): Flecken werden Streifen werden Labyrinth. | Form |
+| spielen | Was sieht die Maschine? | Ein eigenes Muster zeichnen und zusehen, worauf eine Mustererkennung anspringt; dann so lange stören, bis sie nichts mehr erkennt (Tarnmuster). | Code, Überwachung |
+| spielen | Wandern | Ein Motiv von Ort zu Ort schicken (Paisley, Wax Print); bei jedem Halt verändert es sich ein wenig. | alle drei |
+
+Offen: Welches der Werkzeuge kommt zuerst? Empfehlung von Claude: «Abweichung», weil es mit einem einzigen Regler die These der Seite
+zeigt und aus der Fläche von Reel 23 gebaut werden kann.
