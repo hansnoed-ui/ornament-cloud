@@ -43,9 +43,11 @@ test("jedes Bild liegt im Ordner, hat Breite, Höhe und ein festes Seitenverhäl
     assert.match(b, /alt="[^"]{10,}"/, src + " ohne Bildtext");
   }
   // Kein Bild ist ein Link zum Museum (Christian, 13. Dezember 2026: «Die Links zum Smithsonian beim tippen auf die Bilder bitte rausnehmen»,
-  // dann «Ja bitte die direktlinks zu den museen weg»); der Verweis in der Bildzeile bleibt
+  // dann «Ja bitte die direktlinks zu den museen weg»)
   assert.equal(alle(/<a href="[^"]*"><img /g).length, 0, "ein Bild ist wieder verlinkt");
-  assert.equal(alle(/<p class="haus"><a href="http/g).length, 31, "jede Bildzeile nennt das Museum mit Verweis");
+  // «ja, auch die Links unter den Bildern weg» (Christian, 13. Dezember 2026): Die Bildzeile nennt Museum und Inventarnummer, ohne Link
+  assert.equal(alle(/<p class="haus">[^<]{12,}<br>/g).length, 31, "jede Bildzeile nennt Museum und Inventarnummer");
+  assert.equal(alle(/<p class="haus">[^\n]*?<a /g).length, 0, "eine Bildzeile ist wieder verlinkt");
   for (const m of alle(/url\("(schrift\/[^"]+)"\)/g)) assert.ok(existsSync(new URL("muster/" + m[1], root)), m[1] + " fehlt");
   const skripte = alle(/<script src="([^"]+)"/g).map((m) => m[1]).filter((s) => !s.startsWith("/vendor/"));
   assert.deepEqual(skripte.map((s) => s.replace(/\?v=\d+$/, "")), ["licht.js", "szenen.js"]);

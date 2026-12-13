@@ -391,3 +391,7 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
   Gedächtnis, ohne gelesene Quelle; das steht auf der Seite.
 - Auf seinem Bildschirmfoto (Browser von Facebook) lagen die letzten Einträge der Schiene über dem Text: Die Höhe je Eintrag ist jetzt
   `min(27px, 2.7vh)` statt 2.95vh.
+- Christian auf die Nachfrage: «ja, auch die Links unter den Bildern weg». Die 31 Bildzeilen nennen Museum und Inventarnummer jetzt
+  ohne Link. Verweise auf die Museen stehen nur noch in den aufklappbaren Quellen (je Stück für die elf aus dem Smithsonian; für die
+  zwanzig aus dem Metropolitan Museum und aus Cleveland nur die Sammelzeile bei Station 9, die Adressen stehen in
+  `docs/muster/stuecke/auswahl.json`).
