@@ -401,3 +401,9 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
   Jetzt: «Also gerade diese biographische Erzählform, die in Zeiten von Profilen und Portfolios einerseits überholt scheint, sich
   andererseits immer noch sehr fest in unser aller Köpfen und Kommunikationen eingenistet hat …». Geblieben ist «Profilen», weil die
   Schlussfrage der Station vom Profil spricht; weggefallen ist «Kompetenzprofilen». Die Quellenzeile sagt, dass der Satz bereinigt ist.
+
+## Achtundzwanzigste Fassung (13.12.2026): Christian liest, Sätze werden klarer
+
+- Station 9, Christian: «Die reihe behauptet nicht, dass eins vom anderen weiss... (komischer satz)». Neu (Vorschlag von Claude): «Eine
+  Verwandtschaft ist damit nicht behauptet. Die Stücke stehen nebeneinander, weil sie alle dieselbe Aufgabe lösen: eine Fläche zu ordnen.»
+  «Verwandtschaft» ist das Wort, das die Station weiter unten für Riegl braucht.

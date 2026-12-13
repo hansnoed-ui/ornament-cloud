@@ -47,7 +47,7 @@ beleg = f'''      <figure class="stueck beleg">
         <a href="{e(B['url'])}"><img src="{B['id']}.jpg" alt="{e(B['kurz'])}: Streifen mit Blütenranken auf ockerfarbenem Grund" loading="lazy"></a>
         <figcaption><p class="marke"><b>Entwurf</b> · Frankreich; Schottland · Mitte 19. Jh.</p><p class="was">{e(B['kurz'])}. Streifen mit Blütenranken, mit dem Pinsel auf Pauspapier gemalt. Das Museum nennt als Ort beide Länder.</p><p class="haus"><a href="{e(B['url'])}">{e(B['haus'])}, {e(B['nummer'])}</a><br><span lang="en">{e(B['herkunft'])}</span></p></figcaption>
       </figure>'''
-block = f'''      <p>{ZAHL} Stücke aus fünf Museen, geordnet nach ihrem Alter. Zwischen dem ersten und dem letzten liegen mehr als viertausend Jahre. Die Reihe behauptet nicht, dass eines vom andern weiss. Sie zeigt, wie viele Antworten es auf dieselbe Aufgabe gibt: eine Fläche zu ordnen.</p>
+block = f'''      <p>{ZAHL} Stücke aus fünf Museen, geordnet nach ihrem Alter. Zwischen dem ersten und dem letzten liegen mehr als viertausend Jahre. Eine Verwandtschaft ist damit nicht behauptet. Die Stücke stehen nebeneinander, weil sie alle dieselbe Aufgabe lösen: eine Fläche zu ordnen.</p>
 ''' + '\n'.join(F[:SCHOTT]) + f'''
       <p class="jahr"><b>1820</b><span>Paisley · Schottland</span></p>
       <p>Halt {INDIEN + 1} war ein Schal aus Indien. Solche Schals kommen nach Europa, zuerst als Geschenke von Offizieren. In der Weberstadt Paisley gelingt es um 1820, sie nachzuahmen. Ein Chronist der Stadt schreibt:</p>
