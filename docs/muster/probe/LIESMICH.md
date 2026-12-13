@@ -204,3 +204,23 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
 - Geprüft im unsichtbaren Browser: keine Fehler, alle Bilder laden, Wischen scrollt, Rechenzeit unverändert (Handy 4 ms, gedrosselt
   12–26 ms auf Stufe 3, breit 8 ms); Bildschirmfotos der sechs Belege, von fünf Halten, Tafel und Faden, auch in Flieder und Nachtblau
   (`welt.js PORT`, `kl2.js PORT`). Nicht geprüft: ein echtes Telefon.
+
+## Sechzehnte Fassung (13.12.2026): Werkzeug Webstuhl
+
+- Christian: «weiter mit dem Werkzeug Webstuhl». Neuer Abschnitt `#weben` nach Station 4, in der Schiene «W», Szene 12.
+- Ein Kartenfeld (zwölf Karten zu zwölf Stellen): Löcher tippen oder mit dem Finger ziehen. Vorlagen Raute, Köper, Leinwand; Leeren;
+  Bild mitnehmen. Im Bild steht das Tuch (36 Reihen, drei Rapporte nebeneinander); ein roter Punkt schreibt Reihe um Reihe, eine Karte je
+  Schuss, und beginnt unten angekommen wieder oben. Wer die Karten ändert, sieht es ab der Reihe, die gerade entsteht. Ein roter Punkt
+  am Rand des Feldes zeigt, welche Karte gelesen wird.
+- Welche Fäden die Karte hebt, folgt der gelesenen Quelle (Menabrea 1843, in Taylor's Scientific Memoirs, Bd. 3): Die geschlossene
+  Karte nimmt den Stab mit und hebt den Faden; durch ein Loch geht der Stab, der Faden bleibt liegen. Das steht als Satz unter dem
+  Werkzeug. Im Bild: gehobene Kette golden und senkrecht, sonst der Schuss quer. «métier à tisser» nach dem TLFi (Artikel jacquard).
+- Erste Fassung liess das Tuch laufen; mit dem Nachleuchten verschmierten die Reihen. Darum steht das Tuch jetzt still.
+- Ruhige Fassung (`prefers-reduced-motion`) und «Bild mitnehmen»: das fertige Tuch aus den Karten, ohne Lauf (`S.still`).
+- **Fehler behoben:** Die Bilder der Sammlungsstücke laden erst beim Näherkommen und hatten keine Masse. Die Seite wuchs beim Laden,
+  ein Sprung über die Schiene landete an der falschen Stelle (im Test lag das Kartenfeld 400 px unter dem Bildschirm). Jedes Bild hat
+  jetzt Breite, Höhe und eine feste Anzeigegrösse (`docs/muster/stuecke/bildmasse.py`, nach jedem Bau der Stücke laufen lassen).
+- Geprüft im unsichtbaren Browser (`web.js PORT`, `sprung.js PORT`): Tipp setzt ein Loch, ein schräger Zug setzt zwölf, die Seite
+  bleibt dabei stehen; Vorlagen, Leeren und Bild mitnehmen gehen; Rechenzeit Handy 5 ms, vierfach gedrosselt 17 ms, breit 9 ms;
+  Sprünge zu vier Zielen landen bei 0 und bleiben dort. Bildschirmfotos in allen drei Kleidern. Nicht geprüft: ein echtes Telefon.
+- Der Text des Werkzeugs ist ein Vorschlag von Claude.

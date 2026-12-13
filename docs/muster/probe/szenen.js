@@ -248,3 +248,26 @@ SZENEN.push({ dec: .74,
       O.forEach((o, oi) => { const col = oi % 2 ? GOLD : WEISS; for (const P of SP.striche) for (let k = 1; k < P.length; k++) { const x0 = P[k - 1][0], y0 = P[k - 1][1], x1 = P[k][0], y1 = P[k][1];
           LK.seg(cx + (o[0] * x0 + o[1] * y0) * h, 0, cz + (o[2] * x0 + o[3] * y0) * h, cx + (o[0] * x1 + o[1] * y1) * h, 0, cz + (o[2] * x1 + o[3] * y1) * h, col, a); } }); }
     const L = SP.striche[SP.striche.length - 1]; if (L && L.length) { const e = L[L.length - 1], c0 = (1 - (n - 1) / 2) * 2 * h; LK.glow(c0 + e[0] * h, 0, c0 + e[1] * h, ROT, w * (22 + 6 * Math.sin(t * 3.1)), 5); } } });
+// 12 Werkzeug «Webstuhl»: Das Kartenfeld (zwölf Karten zu zwölf Stellen, 1 = Loch) wird Karte um Karte gelesen, je Schuss eine.
+// Nach Menabrea 1843 nimmt die geschlossene Karte den Stab mit und hebt den Kettfaden; durch ein Loch geht der Stab, der Faden bleibt liegen.
+// Im Bild: gehobene Kette golden und senkrecht, sonst liegt der Schuss quer. Das Tuch steht still (36 Reihen, drei Rapporte), der rote Punkt
+// schreibt Reihe um Reihe und beginnt unten angekommen wieder oben: Wer die Karten ändert, sieht es ab der Reihe, die gerade entsteht.
+// S.still (Bild mitnehmen, ruhige Fassung): das fertige Tuch aus den Karten, ohne Lauf.
+const WS = (() => { const G = 12, REP = 3, R = 36, K = []; for (let r = 0; r < G; r++) K.push(new Uint8Array(G));
+  const V = { raute: (r, c) => (Math.abs(c - 5.5) + Math.abs(r - 5.5)) % 4 < 2, koeper: (r, c) => (((c - r) % 4) + 4) % 4 < 2, leinwand: (r, c) => (r + c) % 2 === 0, leer: () => false };
+  const o = { G, REP, R, K, stoff: new Array(R).fill(null), wann: new Array(R).fill(0), pos: 0, karte: 0, f: 0, n: 0, tl: 0,
+    vorlage(name) { for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) K[r][c] = V[name](r, c) ? 1 : 0; },
+    schritt(t) { const dt = clamp(t - o.tl, 0, .1); o.tl = t; o.f += dt * 3; while (o.f >= 1) { o.f -= 1; o.stoff[o.pos] = K[o.karte].slice(); o.wann[o.pos] = o.n; o.pos = (o.pos + 1) % R; o.karte = o.pos % G; o.n++; } } };
+  o.vorlage('raute'); return o; })();
+SZENEN.push({ dec: .74,
+  kam: (LK, q, t, S) => { const A = 1090, s = Math.min(LK.W * .92 / A, LK.H * S.buehne * .92 / A), z = 1100 * LK.u / s, ty = (S.cy - S.buehne / 2 - .015) * LK.H / s; return LK.CK(0, z, ty + 90, 0, 0, ty, 1100); },
+  mal: (LK, q, w, t, S) => { const G = WS.G, C = G * WS.REP, R = WS.R, s = 25, x0 = -C * s / 2, zt = -R * s / 2 + 2 * s, still = !!(S && S.still); if (!still) WS.schritt(t);
+    const f = still ? 1 : WS.f, akt = WS.K[WS.karte], rueck = WS.n % 2 === 1;
+    // eine Reihe: teil = 0 ganz · 1 nur was der Schuss schon gelegt hat · 2 nur was noch vor ihm liegt
+    const zeile = (row, z, a, teil) => { for (let c = 0; c < C; c++) { if (teil) { const neu = (rueck ? C - c - .5 : c + .5) / C <= f; if (neu !== (teil === 1)) continue; } const x = x0 + (c + .5) * s;
+        if (row[c % G]) LK.seg(x - .42 * s, 0, z, x + .42 * s, 0, z, WEISS, a * .55); else LK.seg(x, 0, z - .42 * s, x, 0, z + .42 * s, GOLD, a); } };
+    // Kette: über dem Tuch laufen die Fäden ein; die gehobenen (Karte geschlossen) leuchten
+    for (let c = 0; c < C; c++) { const x = x0 + (c + .5) * s, auf = !still && !akt[c % G]; LK.seg(x, 0, zt - 4 * s, x, 0, zt - 1.5 * s, auf ? GOLD : ASCHE, w * (auf ? .5 : .16)); }
+    if (still) { for (let i = 0; i < R; i++) zeile(WS.K[i % G], zt + i * s, w * .62, 0); LK.glow(x0 + C * s + 14, 0, zt + (R - 1) * s, ROT, w * 22, 5); return; }
+    for (let i = 0; i < R; i++) { const row = WS.stoff[i], z = zt + i * s, a = w * mix(.74, .34, clamp((WS.n - WS.wann[i]) / R)); if (i === WS.pos) { if (row) zeile(row, z, w * .3, 2); zeile(akt, z, w * .9, 1); } else if (row) zeile(row, z, a, 0); }
+    LK.glow(x0 + (rueck ? 1 - f : f) * C * s, 0, zt + WS.pos * s, ROT, w * (22 + 6 * Math.sin(t * 3.1)), 5); } });
