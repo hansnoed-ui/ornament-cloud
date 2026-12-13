@@ -380,5 +380,7 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
 
 - Christian: «Die Links zum Smithsonian beim tippen auf die Bilder bitte rausnehmen». Die elf Bilder aus der Smithsonian Institution
   (Cooper Hewitt, National Museum of African Art, NMAAHC) sind kein Link mehr. Der Verweis auf das Museum in der Bildzeile darunter
-  bleibt, ebenso die Einträge in den Quellen. Die zwanzig Bilder aus dem Metropolitan Museum und aus Cleveland bleiben Links;
-  ob auch sie keine sein sollen, ist offen.
+  bleibt, ebenso die Einträge in den Quellen.
+- Auf die Nachfrage zu den übrigen Museen: «Ja bitte die direktlinks zu den museen weg». Auch die zwanzig Bilder aus dem Metropolitan
+  Museum und aus Cleveland sind kein Link mehr. Die Verweise in den 31 Bildzeilen und in den Quellen stehen noch; Christian ist gefragt,
+  ob er auch sie meint.
