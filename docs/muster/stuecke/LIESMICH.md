@@ -57,3 +57,5 @@ Netz-Geheimnis der Umgebung für `api.si.edu` und steht in keiner Datei; `si.py`
   Stoffentwurf selbst ist aber jung.
 - `gen3.py` baut die Auswahlseite (braucht `kandidaten3.json` und `si_voll.json` aus dem Arbeitsordner der Sitzung).
   In Station 9 stehen inzwischen zwanzig Stücke (`reihe.json`); die Seite markiert sie.
+- Christian am 13.12.2026: «Empfehlung nehmen, in die passenden Stationen». Die elf empfohlenen Stücke stehen in der Probe
+  (siehe `docs/muster/probe/LIESMICH.md`, fünfzehnte Fassung); die Auswahlseite markiert sie.

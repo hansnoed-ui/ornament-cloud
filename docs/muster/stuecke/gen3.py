@@ -3,7 +3,8 @@
 import json, html, re
 A = [d for d in json.load(open('auswahl.json')) if d['n'] <= 44]
 K = {t['k']: t for t in json.load(open('kandidaten3.json'))}; V = json.load(open('si_voll.json'))
-IN9 = {27, 1, 5, 32, 9, 34, 23, 10, 12, 14, 15, 4, 19, 30, 25, 8, 41, 40, 42, 2}      # stehen in Station 9 (reihe.json)
+IN9 = {27, 1, 5, 32, 9, 34, 23, 10, 12, 14, 15, 4, 19, 30, 25, 8, 41, 40, 42, 2, 53, 57, 58, 60, 63}      # stehen in Station 9 (reihe.json)
+SONST = {45, 47, 48, 49, 51, 55}      # stehen als Beleg in Markt, Webstuhl, Hand und in der Paisley-Stelle von Station 9 («Empfehlung nehmen, in die passenden Stationen»)
 # (Kürzel, Kurztitel, Land, Empfehlung, wofür)
 NEU = [('S05', 'Musterbuch eines Handelsreisenden, 461 Stoffproben', 'England', 1, 'Markt'), ('S04', 'Musterkarte eines Handelsreisenden, bedruckte Stoffe', 'Frankreich', 0, 'Markt'),
        ('S02', 'Rezeptbuch eines Färbers mit Stoffproben', 'USA', 1, 'Markt'), ('S82', 'Patrone (mise-en-carte) für ein Seidengewebe', 'Frankreich', 1, 'Webstuhl'),
@@ -30,8 +31,8 @@ for i, (k, kurz, land, empf, fuer) in enumerate(NEU):
 json.dump(A, open('auswahl.json', 'w'), ensure_ascii=False, indent=1)
 e = lambda t: html.escape(str(t or ''))
 def karte(d):
-    n = d['n']; drin = n in IN9; neu = n > 44; an = drin or (neu and d['empf'])
-    marke = ' · <b>in Station 9</b>' if drin else (' · <b>Empfehlung</b>' if neu and d['empf'] else '')
+    n = d['n']; drin = n in IN9 or n in SONST; neu = n > 44; an = drin
+    marke = ' · <b>in Station 9</b>' if n in IN9 else (' · <b>in der Seite</b>' if n in SONST else '')
     fuer = f' · für «{e(d["fuer"])}»' if neu else ''
     rechte = f'\n    <dt>Rechte</dt><dd lang="en">Object: {e(d["rechte"])}. Image: CC0</dd>' if neu else ''
     return f'''<article class="stueck">
@@ -54,7 +55,7 @@ kopf = re.sub(r'Auswahlseite mit \d+ gemeinfreien Sammlungsstücken', 'Auswahlse
 r3 = [d for d in A if d['n'] > 44]; r2 = [d for d in A if 26 < d['n'] <= 44]; r1 = [d for d in A if d['n'] <= 26]
 rumpf = '''<main>
   <h1>Muster der Welt</h1>
-  <p class="lead">68 Stücke aus offenen Museumssammlungen für die Musterseite. Zwanzig stehen schon in der Station «Welt». Oben kommen 24 neue aus der Smithsonian Institution dazu, diesmal auch für «Markt», «Webstuhl» und «Hand»: Hake an, was du willst, und kopiere unten die Nummern.</p>
+  <p class="lead">68 Stücke aus offenen Museumssammlungen für die Musterseite. 31 stehen in der Probe: 25 als Halte in der Station «Welt», sechs als Belege in «Hand», «Markt», «Webstuhl» und bei Paisley. Die übrigen bleiben hier zur Wahl: Hake an oder ab, was du ändern willst, und kopiere unten die Nummern.</p>
   <p class="hinweis">Alle Angaben in Englisch stammen unverändert aus dem Datensatz des Museums, abgerufen am 13.12.2026. Die deutschen Kurztitel, die Zuordnung zu einer Station und die Empfehlung sind von Claude. Die Bilder der dritten Runde hat das Museum als CC0 freigegeben. Ein Tipp auf das Bild öffnet das Stück beim Museum.</p>
   <section><h2>Dritte Runde: 24 Stücke aus der Smithsonian Institution</h2><div class="raster">''' + '\n'.join(karte(d) for d in r3) + '''</div></section>
   <section><h2>Zweite Runde</h2><div class="raster">''' + '\n'.join(karte(d) for d in r2) + '''</div></section>

@@ -183,3 +183,24 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
 - Szene 7: zwanzig Abdrücke, Tafel fünf mal vier.
 - Smithsonian: Christian fragt, wo er sich anmelden soll. Antwort: api.data.gov/signup; den Schlüssel nie in den Chat, sondern über
   das sichere Formular der Sitzung (Kopfzeile `X-Api-Key` für `api.si.edu`).
+
+## Fünfzehnte Fassung (13.12.2026): Stücke aus dem Smithsonian in vier Stationen
+
+- Christian zur dritten Runde der Auswahl: «Empfehlung nehmen, in die passenden Stationen». Elf Stücke (45, 47, 48, 49, 51, 53, 55, 57,
+  58, 60, 63 in `docs/muster/stuecke/auswahl.json`), alle Bilder vom Museum als CC0 freigegeben.
+- **Hand:** Stopfmustertuch von 1811 (Niederlande), mit der Bedeutungsangabe «Mustertuch» aus dem DWDS (gelesen am 13.12.2026).
+- **Markt:** Musterbuch eines Handelsreisenden (Manchester 1784) vor dem Grimm, mit der Bedeutung 2 von «Musterbuch» aus dem DWDS;
+  Rezeptbuch eines Färbers (USA, 1885–86) nach dem Grimm.
+- **Webstuhl:** Patrone aus Lyon (1710–30) nach dem Modelbuch; gewebtes Bildnis von Jacquard (Carquillat, Mitte 19. Jh.) nach 1801.
+- **Welt:** fünf neue Halte, jetzt 25, nach Alter geordnet: Quilt aus Alabama (Halt 10), Gaze aus China, Stickmustertuch aus Mexiko,
+  Kente von Nana Tiko, Klöppelspitze aus Appenzell. Der Schal-Entwurf «Frankreich; Schottland» steht ohne Halt in der Paisley-Stelle.
+  16 Stücke aus dem Metropolitan Museum, 4 aus Cleveland, 5 und der Entwurf aus drei Häusern der Smithsonian Institution.
+- Stücke ausserhalb der Reihe sind `figure.stueck.beleg` (ohne `data-halt`); die Seite zählt als Halte nur `figure.stueck[data-halt]`.
+  Szene 7: 25 Abdrücke, Tafel fünf mal fünf (Abstand 190 statt 212), der Weg ist länger, damit die Abdrücke nicht übereinander liegen.
+- Bauen: `docs/muster/stuecke/stationen_bauen.py` (Hand, Markt, Webstuhl; läuft nur einmal) und `welt_bauen.py` (Station 9).
+- Die Sätze zu den Stücken sind ein Vorschlag von Claude. Was im Datensatz steht (Zahl der Proben, Masse, Namen, Technik), ist von
+  dort übernommen; was man sieht, hat Claude am Bild beschrieben. Bei der Patrone nennt das Museum Claude Seraucourt als «Print
+  Maker»; dass die Radierung das Raster ist, steht dort nicht und steht darum auch nicht auf der Seite.
+- Geprüft im unsichtbaren Browser: keine Fehler, alle Bilder laden, Wischen scrollt, Rechenzeit unverändert (Handy 4 ms, gedrosselt
+  12–26 ms auf Stufe 3, breit 8 ms); Bildschirmfotos der sechs Belege, von fünf Halten, Tafel und Faden, auch in Flieder und Nachtblau
+  (`welt.js PORT`, `kl2.js PORT`). Nicht geprüft: ein echtes Telefon.
