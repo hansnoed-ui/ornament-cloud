@@ -9,7 +9,7 @@ Werkzeug «Abweichung». Zweite Fassung am selben Tag: Station 8 (Raster) und ne
   `barlow-400.woff2`; alle unter der SIL Open Font License, noch nicht im Repo).
 - `licht.js`: der Lichtkern der Reels für jede Leinwandgrösse (Canvas 2D, kein WebGL). `u` ist die Einheit (1 bei 1080 px Breite).
 - `szenen.js`: vier Szenen `{dec, kam(LK, q, t, S), mal(LK, q, w, t, S)}`; `q` ist der Weg durch den Abschnitt (0 bis 1), `w` das Gewicht.
-- Bild oben fest, Text läuft darunter und wird nach oben ausgeblendet (Maske auf `#rolle`); am breiten Schirm Bild rechts, Text links.
+- Bild oben fest (`#buehne`, obere 52 % am Handy), der Text läuft im gewöhnlichen Seitenlauf darunter durch; am breiten Schirm Bild rechts, Text links.
 - Texte: Vorschlag von Claude, nicht abgenommen. Zitate aus `docs/muster/recherche.md`, nur aus gelesenen Quellen.
 
 Gemessen im unsichtbaren Chromium (390 × 844): rund 10 ms je Bild. Mit vierfach gedrosseltem Prozessor 35 bis 55 ms;
@@ -54,3 +54,12 @@ und `node test.js PORT` (Regler, Export, Drosselung, breiter Schirm).
   (archive.org `stochastic-parrots-3442188.3445922`, Abschnitt 6.1).
 - Nicht lesbar: Selfridge, «Pandemonium» (Mechanisation of Thought Processes, bei archive.org nur zur Ausleihe); darum fehlt er.
   Die Gegenposition zu den «stochastic parrots» ist noch aus keiner gelesenen Quelle belegt und steht so in den Quellen der Station.
+
+## Fünfte Fassung (13.12.2026): Scrollen
+
+Christian: «Auf dem Handy klappte das scrollen nicht». Bis dahin lief die Seite in einem eigenen, festen Rollbereich (`#rolle`, mit
+Maske), und `html`/`body` waren gesperrt. Im unsichtbaren Chromium mit Berührung (Pixel 7, `wisch.js`) scrollten beide Fassungen;
+der Fehler liess sich nicht nachstellen. Vermutung: Der maskierte Rollbereich wird in der App nicht im schnellen Weg gescrollt und
+bleibt hängen, solange das Lichtbild den Hauptfaden belegt. Lehre für die echte Seite: nie einen eigenen Rollbereich für die ganze
+Seite bauen, die Seite scrollt als Dokument. Die Bühne ist jetzt ein festes Element über der oberen Hälfte (`pointer-events: none`),
+der Text läuft darunter durch. Nebenbei rechnet das Lichtbild am Handy nur noch die halbe Fläche.

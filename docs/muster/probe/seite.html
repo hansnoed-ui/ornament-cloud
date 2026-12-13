@@ -31,15 +31,15 @@
   --rand: 22px;
 }
 * { box-sizing: border-box; margin: 0; }
-html, body { height: 100%; overflow: hidden; }
 html { background: var(--grund); }
 body { background: var(--grund); color: var(--licht); font-family: var(--lesen); font-weight: 350; font-size: 1.07rem; line-height: 1.58; letter-spacing: 0.004em; -webkit-font-smoothing: antialiased; }
-#licht { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
-.schleier { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(21, 17, 13, 0) 38%, rgba(21, 17, 13, 0.9) 50%); }
-#rolle { position: fixed; inset: 0; z-index: 2; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 39%, #000 50%); mask-image: linear-gradient(180deg, transparent 0, transparent 39%, #000 50%); }
-#rolle:focus-visible { outline: none; }
-main { position: relative; }
+/* Die Seite scrollt ganz gewöhnlich. Am Handy liegt die Bühne fest über der oberen Hälfte; der Text läuft darunter durch
+   und verschwindet hinter ihr (unten läuft sie weich aus). So braucht es keinen eigenen Rollbereich. */
+#buehne { position: fixed; top: 0; left: 0; right: 0; height: 52vh; z-index: 2; pointer-events: none; background: var(--grund);
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 80%, transparent 100%); }
+#licht { width: 100%; height: 100%; display: block; }
+.schleier { display: none; }
+main { position: relative; z-index: 1; overflow-x: hidden; }
 .st { display: flex; flex-direction: column; justify-content: flex-end; }
 .erste { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
 .station { padding-top: 52vh; }
@@ -92,8 +92,8 @@ a:hover { text-decoration-color: var(--gold); }
 .schiene button[aria-current="true"]::after { background: var(--rot); box-shadow: 0 0 8px var(--rot); }
 
 /* Werkzeug */
-.werkzeug { min-height: 150vh; min-height: 150svh; padding-top: 50vh; padding-top: 50svh; justify-content: flex-start; }
-.werkzeug .text { padding-top: 0.6rem; position: sticky; top: 50vh; top: 50svh; }
+.werkzeug { min-height: 150vh; padding-top: 53vh; justify-content: flex-start; }
+.werkzeug .text { padding-top: 0.6rem; position: sticky; top: 53vh; }
 .werkzeug .tafel { padding-bottom: 0.7rem; }
 .werkzeug h2 { font-size: min(8.4vw, 3rem); margin-top: 0.5rem; }
 .werkzeug p.was { font-size: 0.98rem; line-height: 1.42; color: var(--leise); }
@@ -117,8 +117,9 @@ footer .text { padding-bottom: 5rem; }
 footer p { font-size: 0.94rem; color: var(--leise); }
 @media (min-width: 900px) and (min-aspect-ratio: 11/10) {
   :root { --rand: 6vw; }
-  .schleier { background: linear-gradient(90deg, rgba(21, 17, 13, 0.92) 0, rgba(21, 17, 13, 0.92) calc(6vw + 27rem), rgba(21, 17, 13, 0) calc(6vw + 40rem)); }
-  #rolle { -webkit-mask-image: none; mask-image: none; }
+  #buehne { height: 100vh; z-index: 0; -webkit-mask-image: none; mask-image: none; }
+  main { z-index: 2; }
+  .schleier { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(21, 17, 13, 0.92) 0, rgba(21, 17, 13, 0.92) calc(6vw + 27rem), rgba(21, 17, 13, 0) calc(6vw + 40rem)); }
   .text > * { max-width: 31rem; }
   .jahr { flex-direction: row; align-items: baseline; gap: 0.9rem; }
   .tafel { text-align: left; }
@@ -139,7 +140,7 @@ footer p { font-size: 0.94rem; color: var(--leise); }
 </style>
 </head>
 <body>
-<canvas id="licht" aria-hidden="true"></canvas>
+<div id="buehne"><canvas id="licht" aria-hidden="true"></canvas></div>
 <div class="schleier"></div>
 <nav class="schiene" aria-label="Stationen">
   <button type="button" data-ziel="auftakt" aria-label="Auftakt">0</button>
@@ -150,7 +151,6 @@ footer p { font-size: 0.94rem; color: var(--leise); }
   <button type="button" data-ziel="raster" aria-label="Station 8, Raster">8</button>
   <button type="button" data-ziel="werkzeug" aria-label="Werkzeug Abweichung">W</button>
 </nav>
-<div id="rolle" tabindex="0">
 <main>
   <header class="st" data-szene="0" id="auftakt">
     <div class="text erste tafel">
@@ -363,7 +363,6 @@ footer p { font-size: 0.94rem; color: var(--leise); }
     </div>
   </footer>
 </main>
-</div>
 <script src="licht.js"></script>
 <script src="szenen.js"></script>
 <script>
@@ -371,23 +370,23 @@ footer p { font-size: 0.94rem; color: var(--leise); }
 (() => {
   const cv = document.getElementById('licht'), o = cv.getContext('2d'), teile = [...document.querySelectorAll('[data-szene]')];
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const rolle = document.getElementById('rolle');
-  const S = { alter: ruhig ? 9 : 0, cy: .23, buehne: .42 }; let LK = null, BW = 0, BH = 0, rest = 12, stufe = 0, zaehl = 0; const BUDGET = [330000, 215000, 140000, 95000];
-  function gross(neu) { const cw = innerWidth, ch = innerHeight; if (LK && neu !== true && cw === BW && Math.abs(ch - BH) < 90) return; BW = cw; BH = ch;
-    const s = Math.min(1, Math.sqrt(BUDGET[stufe] / (cw * ch))), W = Math.round(cw * s), H = Math.round(ch * s), breit = cw >= 900 && cw > ch * 1.1;
-    S.cy = breit ? .5 : .23; S.buehne = breit ? .86 : .42; cv.width = W; cv.height = H; LK = makeLK(W, H, breit ? .71 : .5, S.cy); rest = 12; }
+  const buehne = document.getElementById('buehne');
+  const S = { alter: ruhig ? 9 : 0, cy: .46, buehne: .86 }; let breit = false; let LK = null, BW = 0, BH = 0, rest = 12, stufe = 0, zaehl = 0; const BUDGET = [330000, 215000, 140000, 95000];
+  function gross(neu) { const cw = buehne.clientWidth, ch = buehne.clientHeight; if (LK && neu !== true && cw === BW && Math.abs(ch - BH) < 60) return; BW = cw; BH = ch;
+    const s = Math.min(1, Math.sqrt(BUDGET[stufe] / (cw * ch))), W = Math.round(cw * s), H = Math.round(ch * s); breit = innerWidth >= 900 && innerWidth > innerHeight * 1.1;
+    S.cy = breit ? .5 : .46; S.buehne = .86; cv.width = W; cv.height = H; LK = makeLK(W, H, breit ? .71 : .5, S.cy); rest = 12; }
   gross(); addEventListener('resize', gross);
   const t0 = performance.now(); let zuletzt = 0, ys = -1, ort = ''; window.__ms = 0;
   function bild(jetzt) { requestAnimationFrame(bild); if (document.hidden || jetzt - zuletzt < 31) return;
-    if (ruhig) { if (rolle.scrollTop !== ys) { ys = rolle.scrollTop; rest = 10; } if (rest <= 0) return; rest--; }
-    zuletzt = jetzt; const a = performance.now(), t = ruhig ? 0 : (jetzt - t0) / 1000, vh = innerHeight, mid = vh * .5, band = vh * .28; if (!ruhig) S.alter = t;
+    if (ruhig) { if (scrollY !== ys) { ys = scrollY; rest = 10; } if (rest <= 0) return; rest--; }
+    zuletzt = jetzt; const a = performance.now(), t = ruhig ? 0 : (jetzt - t0) / 1000, vh = innerHeight, mid = vh * (breit ? .5 : .66), band = vh * (breit ? .28 : .2); if (!ruhig) S.alter = t;
     const G = teile.map((el, i) => { const r = el.getBoundingClientRect(), ein = i === 0 ? 1 : sstep(r.top - band, r.top + band, mid), aus = i === teile.length - 1 ? 0 : sstep(r.bottom - band, r.bottom + band, mid);
       return { n: +el.dataset.szene, w: ein * (1 - aus), q: clamp((mid - r.top) / Math.max(1, r.height)) }; });
     let dec = 0, sum = 0; G.forEach(g => { dec += g.w * SZENEN[g.n].dec; sum += g.w; }); LK.decay(sum ? dec / sum : .74);
     for (const g of G) { if (g.w <= .004) continue; const sz = SZENEN[g.n]; LK.useCam(sz.kam(LK, g.q, t, S)); sz.mal(LK, g.q, g.w, t, S); }
     LK.finish(o); window.__ms = window.__ms * .9 + (performance.now() - a) * .1; window.__pt = LK.punkte();
     // Rechnet das Gerät zu langsam, sinkt die Auflösung des Lichtbilds eine Stufe (nie wieder hinauf, damit es nicht pendelt)
-    if (++zaehl > 45 && window.__ms > 27 && stufe < BUDGET.length - 1) { stufe++; zaehl = 0; window.__ms = 12; gross(true); } window.__stufe = stufe;
+    if (++zaehl > 24 && window.__ms > 27 && stufe < BUDGET.length - 1) { stufe++; zaehl = 0; window.__ms = 12; gross(true); } window.__stufe = stufe;
     let best = G[0]; for (const g of G) if (g.w > best.w) best = g; const hier = teile[G.indexOf(best)].id || 'werkzeug'; if (hier !== ort) { ort = hier; marken.forEach(b => b.setAttribute('aria-current', b.dataset.ziel === ort ? 'true' : 'false')); } }
   requestAnimationFrame(bild);
   const marken = [...document.querySelectorAll('.schiene button')];
