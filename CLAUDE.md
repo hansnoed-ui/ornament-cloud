@@ -25,6 +25,9 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
   Neue Werkzeug- oder Doku-Dateien ausserhalb dieser Ordner dort eintragen.
 - ornament.cloud ist aus der Cloud-Sitzung nicht erreichbar; live prüfen heisst
   den Workflow-Lauf ansehen.
+- Farben, Schriften oder Texte der Website nie aus dem Arbeitszweig abschreiben, sondern aus `origin/main` (`git fetch origin main`, dann
+  `git show origin/main:b/b.css`): Am 13.12.2026 baute eine Probe den Neubau mit Weiss und Schwarz nach, obwohl live seit 8.12. Flieder und
+  Nachtblau gelten; der Zweig war fünf Tage alt.
 - Vor jeder Meldung «bereit» den Merge-Status des PRs prüfen (`mergeable_state`).
   Mehrere Threads arbeiten parallel; Christian mergt teils selbst sofort, also
   vor neuen Commits nachsehen, ob der PR schon gemergt ist.
