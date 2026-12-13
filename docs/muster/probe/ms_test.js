@@ -17,3 +17,8 @@ for (let c = 0; c < 5; c++) { const g = [], zf = []; for (let k = 0; k < 12; k++
 MS.striche = []; MS.ruhe(); console.log('leer:', MS.sieht, MS.W.map(w => w.toFixed(2)).join(' '));
 
 { let s2 = 5; const z2 = () => hash(s2++) * 2 - 1; const X = [[[-1,-1],[1,1]],[[1,-1],[-1,1]]]; const W = MS.werte(MS.raster(X).x); console.log('liegendes Kreuz:', W.map(w => w.toFixed(2)).join(' ')); const Q = [[[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]]]; console.log('Quadrat sauber:', MS.werte(MS.raster(Q).x).map(w => w.toFixed(2)).join(' ')); const R = [[[0,-1],[1,0],[0,1],[-1,0],[0,-1]]]; console.log('Raute:', MS.werte(MS.raster(R).x).map(w => w.toFixed(2)).join(' ')); }
+
+// Schwelle: wie oft sieht sie in zufälligen Punkten etwas, wie oft verpasst sie eine echte Form?
+{ let s3 = 777; const z3 = () => hash(s3++) * 2 - 1; const R = []; for (let k = 0; k < 600; k++) { const x = new Float32Array(256), n = 8 + (k % 5) * 8; for (let i = 0; i < n; i++) x[Math.floor(hash(s3++) * 256)] = 1; R.push(Math.max(...MS.werte(x))); }
+  const E = []; for (let c = 0; c < 5; c++) for (let k = 0; k < 200; k++) { const W = MS.werte(MS.raster(MS.form(c, z3)).x); let b = 0; for (let i = 1; i < 5; i++) if (W[i] > W[b]) b = i; E.push(b === c ? W[c] : -1); }
+  for (const sw of [.05, .1, .15, .2, .25, .3, .42, .6, .7, .8]) console.log('Schwelle', sw.toFixed(2), '| Rauschen als Form gesehen:', R.filter(v => v >= sw).length, 'von 600 | echte Form erkannt:', E.filter(v => v >= sw).length, 'von 1000'); }

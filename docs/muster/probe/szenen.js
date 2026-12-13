@@ -294,6 +294,7 @@ SZENEN.push({ dec: .74,
 // 14 Werkzeug «Was sieht die Maschine?»: eine kleine, durchschaubare Mustererkennung. Von fünf Formen hat sie je 150 verwackelte Beispiele gesehen,
 // die die Seite selbst erzeugt, und sich je den Durchschnitt gemerkt. Eine Zeichnung wird zurechtgerückt (Rahmen um die Striche, auf 16 × 16 Felder
 // gerastert) und mit den fünf Durchschnitten verglichen (Korrelation nach Pearson). Erkannt ist, was über der Schwelle liegt und vorn ist.
+// Die Schwelle ist verstellbar (o.schwelle, Regler der Seite; Anfang 0.42): je tiefer, desto eher sieht die Maschine auch in zufälligen Punkten eine Form.
 // Störung: zusätzliche Punkte im Raster der Maschine, gezielt (dort, wo sie den Vorsprung der erkannten Form am meisten verkleinern) oder zufällig.
 // Nachgerechnet am 13.12.2026 (je 400 neue Beispiele): 385, 381, 398, 368, 400 richtig; ein Quadrat und ein liegendes Kreuz erkennt sie nicht (nie gezeigt);
 // in zufälligen Punkten sah sie bei dieser Schwelle nie etwas; gezielt genügen im Mittel 7 bis 14 Störpunkte, zufällig braucht es 21 bis 53.
@@ -316,10 +317,10 @@ const MS = (() => { const G = 16, M = G * G, NAMEN = ['Kreis', 'Kreuz', 'Dreieck
   const MU = [], MU0 = []; for (let c = 0; c < 5; c++) { const m = new Float32Array(M); let s = c * 1000 + 7; const z = () => hash(s++) * 2 - 1; for (let k = 0; k < 150; k++) { const r = raster(form(c, z)).x; for (let i = 0; i < M; i++) m[i] += r[i] / 150; } MU.push(m); let a = 0; for (let i = 0; i < M; i++) a += m[i]; a /= M; const m0 = new Float32Array(M); let q = 0; for (let i = 0; i < M; i++) { m0[i] = m[i] - a; q += m0[i] * m0[i]; } q = Math.sqrt(q); for (let i = 0; i < M; i++) m0[i] /= q; MU0.push(m0); }
   // Vergleich: Korrelation des Bildes mit jedem Durchschnitt
   function werte(x) { let a = 0, q = 0; for (let i = 0; i < M; i++) a += x[i]; a /= M; for (let i = 0; i < M; i++) q += (x[i] - a) ** 2; q = Math.sqrt(q); const W = []; for (let c = 0; c < 5; c++) { let s = 0; if (q > 1e-6) { const m = MU0[c]; for (let i = 0; i < M; i++) s += (x[i] - a) * m[i]; s /= q; } W.push(s); } return W; }
-  const o = { G, M, NAMEN, MIT, SCHWELLE, MU, MU0, raster, form, werte, striche: [], stoer: new Uint8Array(M), nStoer: 0, x: new Float32Array(M), bild: new Float32Array(M), W: [0, 0, 0, 0, 0], sieht: -1, ohne: -1, rahmen: null, saat: 0,
+  const o = { G, M, NAMEN, MIT, SCHWELLE, schwelle: SCHWELLE, MU, MU0, raster, form, werte, striche: [], stoer: new Uint8Array(M), nStoer: 0, x: new Float32Array(M), bild: new Float32Array(M), W: [0, 0, 0, 0, 0], sieht: -1, ohne: -1, rahmen: null, saat: 0,
     // Bild der Maschine: Raster der Zeichnung, dazu die Störpunkte
     schau() { const r = raster(o.striche); o.rahmen = r.rahmen; o.x = r.x; const b = o.bild = Float32Array.from(r.x); for (let i = 0; i < M; i++) if (o.stoer[i]) b[i] = 1; const W0 = werte(r.x), W = o.W = werte(b);
-      const vorn = W => { let k = 0; for (let c = 1; c < 5; c++) if (W[c] > W[k]) k = c; return W[k] >= SCHWELLE ? k : -1; }; o.ohne = vorn(W0); o.sieht = vorn(W); return o; },
+      const vorn = W => { let k = 0; for (let c = 1; c < 5; c++) if (W[c] > W[k]) k = c; return W[k] >= o.schwelle ? k : -1; }; o.ohne = vorn(W0); o.sieht = vorn(W); return o; },
     // gezielt: n Punkte dorthin, wo sie den Vorsprung der Form am meisten verkleinern, die die Maschine ohne Störung sieht (sonst der vordersten)
     gezielt(n) { let ziel = o.ohne; if (ziel < 0) { ziel = 0; for (let c = 1; c < 5; c++) if (o.W[c] > o.W[ziel]) ziel = c; } for (let r = 0; r < n; r++) { let best = -1, bw = 9; const b = Float32Array.from(o.bild);
         for (let i = 0; i < M; i++) { if (b[i] > .35) continue; const alt = b[i]; b[i] = 1; const W = werte(b); b[i] = alt; let fr = -9; for (let c = 0; c < 5; c++) if (c !== ziel && W[c] > fr) fr = W[c]; const w = W[ziel] - fr; if (w < bw) { bw = w; best = i; } } if (best < 0) break; o.stoer[best] = 1; o.nStoer++; o.schau(); } },
