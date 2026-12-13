@@ -122,9 +122,13 @@ Christians Frage «(Streifen und Wurzeln?)» – drei Lesarten, Vorschlag:
   aus Mustern (Klicks, Bewegungen, Kompetenzen), das keinen Kern behauptet. Die biografische Erzählung bleibt trotzdem im Kopf.
   Luhmanns Fussnote (S. 144 f.) und Flaubert (S. 197 f.) zeigen, dass der Roman das Ablösen schon kennt.
 
-Empfehlung: C als Leitfrage der Seite, A oder B als Bild dafür, wie die Moderne gelernt hat zu beobachten. Grund: C trägt
-Christians Satz über Profile und Portfolios, und Luhmann liefert die Vorgeschichte im Roman. Der Widerspruch fest/wechselnd
-bleibt sichtbar stehen.
+**Entscheid Christian, 13.12.2026:** «wir bleiben in dieser frage auf der linie von luuhmann»
+Also: Charakter und Geschichte, durch Handlungen verbunden; Motive mit «Durchhaltestärke»; der Charakter kann sich in der
+Geschichte verändern (S. 197). Christians frühere Formel «Charakter (fest), Motive (wechseln)» gilt nicht mehr für die Seite.
+
+Folge für die Bilder (Claude, Vorschlag): A fällt weg, weil es «Charakter = fest» ins Bild setzt. B passt zu Luhmann
+(Redundanz und Varietät, S. 358). C bleibt als Leitfrage: Was wird aus Charakter und Geschichte, wenn Profile, Portfolios und
+Kompetenzprofile nur noch Muster zeigen?
 
 ## 5. Nächste Schritte (wenn Christian sagt)
 
