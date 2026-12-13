@@ -144,3 +144,17 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
   darum keine Zahlen und Namen. Leroi-Gourhan und Flusser zur Geste sind nicht gelesen und kommen nicht vor.
 - Stand: Auftakt, Stationen 1 bis 9 (ohne eigene Station 0 und 10 heisst das: Hand, Markt, Heer, Webstuhl, Lehre, Roman, Maschine, Raster,
   Welt) und das Werkzeug «Abweichung». Drei Kleider. Nichts davon liegt auf ornament.cloud.
+
+## Zwölfte Fassung (13.12.2026): Werkzeug «Spur»
+
+- Christian: «weiter mit dem Werkzeug Spur (haben wir genug zur kulturgeschichte des musters weltweit?)».
+- Werkzeug «Spur» (Szene 11 in `szenen.js`, Abschnitt nach Station 1): ein Zeichenfeld (`#feld`, eine Zelle des Musters, `touch-action: none`)
+  und vier Regeln auf dem Quadratgitter: Verschieben, Spiegeln (zwei Achsen), Drehen (Vierteldrehungen), Alles (acht Bilder je Zelle).
+  Das Bild darüber wiederholt die Striche in 4 × 4 Zellen. «Leeren» und «Bild mitnehmen» (PNG 1080 × 1350).
+  Die Seite scrollt überall ausser im Feld selbst; `spur.js PORT` prüft das mit Berührung (Pixel 7).
+- Bewusst nur vier Regeln und kein Satz über «17 Symmetrien»: dazu ist nichts gelesen.
+- Antwort auf Christians Frage: Nein, zur Kulturgeschichte weltweit ist zu wenig da. Gelesen sind fast nur europäische Stimmen
+  (Grimm, Jones, Semper, Riegl, Luhmann, Blair über Kaschmir); aus anderen Weltgegenden stehen nur die Stoffnamen, Paisley und die zwei
+  Malerinnen aus Reel 23 auf der Seite. Vorschlag von Claude: Station 9 aus Sammlungsstücken bauen, über die offenen Schnittstellen der
+  Museen, die in der Umgebung schon freigegeben sind (Met, Art Institute of Chicago, Cleveland, Smithsonian, Rijksmuseum, Wellcome,
+  Europeana): je Stück Titel, Kultur, Zeit, Material und ein gemeinfreies Bild, alles am Datensatz belegbar.

@@ -233,3 +233,17 @@ SZENEN.push({ dec: .74,
       const g = sstep(.78, .99, q) * 2.2; if (g > 0) for (const [x0, y0, z0, x1, y1, z1, geb, tf] of HA.R) { const u = clamp((g - geb) * 4); if (u <= 0) continue; LK.seg(x0, y0, z0, mix(x0, x1, u), mix(y0, y1, u), mix(z0, z1, u), tf % 2 ? GOLD : WEISS, w * (.85 - tf * .12) * bahn); }
       const P = HA.B[2][3], n = Math.min(60, Math.floor(sstep(.66, .84, q) * 60)); kopf = [P[n][0], 6, P[n][2]]; }
     if (!kopf) kopf = [0, 0, 4]; LK.glow(kopf[0], kopf[1], kopf[2], ROT, w * (24 + 6 * Math.sin(t * 3.1)), 5); } });
+// 11 Werkzeug «Spur»: Die Striche aus dem Zeichenfeld (in Zellkoordinaten −1…1) werden nach einer Regel wiederholt.
+// Regeln auf dem Quadratgitter: nur verschieben · dazu spiegeln (zwei Achsen) · dazu drehen (Vierteldrehungen) · alles (acht Bilder je Zelle)
+const SP = { regel: 'alles', striche: [], n: 4,
+  ops: { verschieben: [[1, 0, 0, 1]], spiegeln: [[1, 0, 0, 1], [-1, 0, 0, 1], [1, 0, 0, -1], [-1, 0, 0, -1]], drehen: [[1, 0, 0, 1], [0, -1, 1, 0], [-1, 0, 0, -1], [0, 1, -1, 0]],
+    alles: [[1, 0, 0, 1], [0, -1, 1, 0], [-1, 0, 0, -1], [0, 1, -1, 0], [-1, 0, 0, 1], [1, 0, 0, -1], [0, 1, 1, 0], [0, -1, -1, 0]] } };
+// Anfang: ein Haken und ein kurzer Bogen, damit das Feld nicht leer ist
+SP.striche = [(() => { const P = []; for (let k = 0; k <= 22; k++) { const u = k / 22; P.push([.12 + .62 * u, .78 - .55 * u - .32 * Math.sin(u * Math.PI)]); } return P; })(), (() => { const P = []; for (let k = 0; k <= 10; k++) { const a = k / 10 * 1.7 + .2; P.push([.2 + .2 * Math.cos(a), .3 + .2 * Math.sin(a)]); } return P; })()];
+SZENEN.push({ dec: .74,
+  kam: (LK, q, t, S) => { const A = 2 * 150 * SP.n, s = Math.min(LK.W * .92 / A, LK.H * S.buehne * .92 / A), z = 1100 * LK.u / s, ty = (S.cy - S.buehne / 2 - .015) * LK.H / s; return LK.CK(0, z, ty + 90, 0, 0, ty, 1100); },
+  mal: (LK, q, w, t) => { const h = 150, n = SP.n, O = SP.ops[SP.regel], a = w * .5;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const cx = (c - (n - 1) / 2) * 2 * h, cz = (r - (n - 1) / 2) * 2 * h;
+      O.forEach((o, oi) => { const col = oi % 2 ? GOLD : WEISS; for (const P of SP.striche) for (let k = 1; k < P.length; k++) { const x0 = P[k - 1][0], y0 = P[k - 1][1], x1 = P[k][0], y1 = P[k][1];
+          LK.seg(cx + (o[0] * x0 + o[1] * y0) * h, 0, cz + (o[2] * x0 + o[3] * y0) * h, cx + (o[0] * x1 + o[1] * y1) * h, 0, cz + (o[2] * x1 + o[3] * y1) * h, col, a); } }); }
+    const L = SP.striche[SP.striche.length - 1]; if (L && L.length) { const e = L[L.length - 1], c0 = (1 - (n - 1) / 2) * 2 * h; LK.glow(c0 + e[0] * h, 0, c0 + e[1] * h, ROT, w * (22 + 6 * Math.sin(t * 3.1)), 5); } } });

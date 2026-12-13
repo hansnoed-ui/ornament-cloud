@@ -96,8 +96,8 @@ a { color: inherit; text-decoration-color: var(--linie); text-underline-offset: 
 a:hover { text-decoration-color: var(--gold); }
 
 /* Schiene: wo man steht */
-.schiene { position: fixed; z-index: 3; right: 6px; top: 5%; display: flex; flex-direction: column; gap: 2px; }
-.schiene button { border: 0; border-radius: 0; background: none; padding: 7px 8px; min-width: 34px; font-family: var(--schmal); font-size: 0.9rem; letter-spacing: 0.08em; color: var(--leise); text-align: right; cursor: pointer; }
+.schiene { position: fixed; z-index: 3; right: 6px; top: 4%; display: flex; flex-direction: column; gap: 0; }
+.schiene button { border: 0; border-radius: 0; background: none; padding: 5px 8px; min-width: 34px; font-family: var(--schmal); font-size: 0.9rem; letter-spacing: 0.08em; color: var(--leise); text-align: right; cursor: pointer; }
 .schiene button::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 7px; border-radius: 50%; background: var(--linie); vertical-align: 0.14em; }
 .schiene button[aria-current="true"] { color: var(--licht); }
 .schiene button[aria-current="true"]::after { background: var(--rot); box-shadow: 0 0 8px var(--rot); }
@@ -123,6 +123,19 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
 .knoepfe button { font-family: var(--schmal); font-size: 0.92rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--licht); background: transparent; border: 1px solid var(--linie); border-radius: 0; padding: 0.7rem 1.1rem 0.66rem; cursor: pointer; }
 .knoepfe button:hover { border-color: var(--gold); }
 .stand { font-family: var(--schmal); font-size: 0.9rem; letter-spacing: 0.06em; color: var(--leise); min-height: 1.2em; }
+/* Werkzeug Spur: Zeichenfeld links, Regeln rechts */
+.spur .tafel { padding-bottom: 0.3rem; }
+.spur .tafel .marke { font-size: 0.8rem; }
+.werkzeug.spur h2 { font-size: min(6.6vw, 2.4rem); margin-top: 0.3rem; }
+.spur h2 + .gloss { font-size: min(4.8vw, 1.4rem); margin-top: 0.15rem; }
+.werkzeug.spur p.was { font-size: 0.92rem; line-height: 1.35; }
+.spur .stand { margin-top: 0.4rem; }
+.spur .werk { display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr); gap: 0.9rem; align-items: start; margin-top: 0.7rem; }
+#feld { width: 100%; aspect-ratio: 1; display: block; border: 1px solid var(--linie); touch-action: none; cursor: crosshair; }
+.spur .regeln { display: grid; gap: 0.4rem; }
+.spur .regeln button, .spur .knoepfe button { width: 100%; text-align: left; padding: 0.5rem 0.7rem 0.46rem; font-size: 0.86rem; }
+.spur .regeln button[aria-pressed="true"] { border-color: var(--rot); color: var(--licht); box-shadow: inset 2px 0 0 var(--rot); }
+.spur .knoepfe { margin-top: 0.5rem; display: grid; gap: 0.4rem; }
 /* Umschalter für das Kleid */
 .kleid { position: fixed; z-index: 3; left: 10px; top: 10px; display: flex; gap: 0; font-family: var(--schmal); }
 .kleid button { border: 1px solid var(--linie); border-left-width: 0; border-radius: 0; background: color-mix(in srgb, var(--grund) 70%, transparent); color: var(--leise); padding: 7px 10px 6px; font-family: inherit; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
@@ -172,7 +185,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
   .zahl b { font-size: 4.6rem; }
   .werkzeug { min-height: 100vh; padding-top: 0; justify-content: center; }
   .werkzeug h2 { font-size: 2.7rem; }
-  .regler, .knoepfe { max-width: 26rem; }
+  .regler, .knoepfe, .spur .werk { max-width: 26rem; }
   .schiene { top: 50%; right: 14px; transform: translateY(-50%); }
 }
 </style>
@@ -188,6 +201,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
 <nav class="schiene" aria-label="Stationen">
   <button type="button" data-ziel="auftakt" aria-label="Auftakt">0</button>
   <button type="button" data-ziel="hand" aria-label="Station 1, Hand">1</button>
+  <button type="button" data-ziel="spur" aria-label="Werkzeug Spur">S</button>
   <button type="button" data-ziel="markt" aria-label="Station 2, Markt">2</button>
   <button type="button" data-ziel="heer" aria-label="Station 3, Heer">3</button>
   <button type="button" data-ziel="webstuhl" aria-label="Station 4, Webstuhl">4</button>
@@ -196,7 +210,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
   <button type="button" data-ziel="maschine" aria-label="Station 7, Maschine">7</button>
   <button type="button" data-ziel="raster" aria-label="Station 8, Raster">8</button>
   <button type="button" data-ziel="welt" aria-label="Station 9, Welt">9</button>
-  <button type="button" data-ziel="werkzeug" aria-label="Werkzeug Abweichung">W</button>
+  <button type="button" data-ziel="werkzeug" aria-label="Werkzeug Abweichung">A</button>
 </nav>
 <main>
   <header class="st" data-szene="0" id="auftakt">
@@ -250,6 +264,33 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
           <li>Trinil, Blombos, Diepkloof: nur aus Suchtreffern bekannt, darum ohne Zahlen und Namen.</li>
         </ul>
       </details>
+    </div>
+  </section>
+
+  <section class="st werkzeug spur" data-szene="11" id="spur" aria-labelledby="sp">
+    <div class="text">
+      <div class="tafel">
+        <p class="marke"><b>Werkzeug</b></p>
+        <h2 id="sp">Spur</h2>
+        <p class="gloss">la trace</p>
+      </div>
+      <p class="was">Zieh mit dem Finger Linien ins Feld. Die Seite wiederholt sie nach der Regel, die du wählst.</p>
+      <div class="werk">
+        <canvas id="feld" width="368" height="368" aria-label="Zeichenfeld: eine Zelle des Musters"></canvas>
+        <div>
+          <div class="regeln knoepfe" role="group" aria-label="Regel der Wiederholung">
+            <button type="button" data-regel="verschieben" aria-pressed="false">Verschieben</button>
+            <button type="button" data-regel="spiegeln" aria-pressed="false">Spiegeln</button>
+            <button type="button" data-regel="drehen" aria-pressed="false">Drehen</button>
+            <button type="button" data-regel="alles" aria-pressed="true">Alles</button>
+          </div>
+          <div class="knoepfe">
+            <button type="button" id="leer">Leeren</button>
+            <button type="button" id="mit2">Bild mitnehmen</button>
+          </div>
+        </div>
+      </div>
+      <p class="stand" id="stand2" role="status"></p>
     </div>
   </section>
 
@@ -565,7 +606,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
     S.cy = breit ? .5 : .46; S.buehne = .86; cv.width = W; cv.height = H; LK = makeLK(W, H, breit ? .71 : .5, S.cy, KLEIDER[kleid]); rest = 12; }
   const kleider = [...document.querySelectorAll('.kleid button')];
   function kleiden(k) { kleid = k; document.documentElement.dataset.kleid = k; kleider.forEach(b => b.setAttribute('aria-pressed', b.dataset.kleid === k ? 'true' : 'false')); try { localStorage.setItem('muster-kleid', k); } catch (e) {} gross(true); }
-  kleider.forEach(b => b.addEventListener('click', () => kleiden(b.dataset.kleid))); kleiden(kleid);
+  kleider.forEach(b => b.addEventListener('click', () => { kleiden(b.dataset.kleid); if (window.__feldMalen) window.__feldMalen(); })); kleiden(kleid);
   addEventListener('resize', gross);
   const t0 = performance.now(); let zuletzt = 0, ys = -1, ort = ''; window.__ms = 0;
   function bild(jetzt) { requestAnimationFrame(bild); if (document.hidden || jetzt - zuletzt < 31) return;
@@ -578,7 +619,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
     LK.finish(o); window.__ms = window.__ms * .9 + (performance.now() - a) * .1; window.__pt = LK.punkte();
     // Rechnet das Gerät zu langsam, sinkt die Auflösung des Lichtbilds eine Stufe (nie wieder hinauf, damit es nicht pendelt)
     if (++zaehl > 24 && window.__ms > 27 && stufe < BUDGET.length - 1) { stufe++; zaehl = 0; window.__ms = 12; gross(true); } window.__stufe = stufe;
-    let best = G[0]; for (const g of G) if (g.w > best.w) best = g; const hier = teile[G.indexOf(best)].id || 'werkzeug'; if (hier !== ort) { ort = hier; marken.forEach(b => b.setAttribute('aria-current', b.dataset.ziel === ort ? 'true' : 'false')); } }
+    let best = G[0]; for (const g of G) if (g.w > best.w) best = g; const hier = teile[G.indexOf(best)].id; if (hier !== ort) { ort = hier; marken.forEach(b => b.setAttribute('aria-current', b.dataset.ziel === ort ? 'true' : 'false')); } }
   requestAnimationFrame(bild);
   const marken = [...document.querySelectorAll('.schiene button')];
   marken.forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.ziel).scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' })));
@@ -589,13 +630,31 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
   abw.addEventListener('input', setzen); setzen();
   document.getElementById('neu').addEventListener('click', () => { AB.saat++; abweichen(); rest = 12; stand.textContent = ''; });
   let DL = null; (async () => { try { DL = window.claude ? await window.claude.use('downloads') : null; } catch (e) { DL = null; } })();
-  document.getElementById('mit').addEventListener('click', async () => { stand.textContent = 'Bild wird gerechnet …';
+  async function mitnehmen(sz, name, stand) { stand.textContent = 'Bild wird gerechnet …';
     try { await new Promise(r => setTimeout(r, 30)); const E = makeLK(1080, 1350, .5, .5, KLEIDER[kleid]), c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'), SS = { alter: 9, cy: .5, buehne: .9 };
-      for (let k = 0; k < 14; k++) { E.decay(.74); E.useCam(SZENEN[3].kam(E, 0, 0, SS)); SZENEN[3].mal(E, 0, 1, 0, SS); } E.finish(x);
-      const blob = await new Promise(r => c.toBlob(r, 'image/png')), name = 'muster-abweichung-' + abw.value + (kleid === 'reel' ? '' : '-' + kleid) + '.png';
+      for (let k = 0; k < 14; k++) { E.decay(.74); E.useCam(SZENEN[sz].kam(E, 0, 0, SS)); SZENEN[sz].mal(E, 0, 1, 0, SS); } E.finish(x);
+      const blob = await new Promise(r => c.toBlob(r, 'image/png')); name += (kleid === 'reel' ? '' : '-' + kleid) + '.png';
       if (DL) { await DL.save({ filename: name, data: blob }); stand.textContent = 'Gespeichert: ' + name; }
       else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); stand.textContent = 'Bild: ' + name; }
-    } catch (e) { stand.textContent = 'Das Bild liess sich hier nicht speichern.'; } });
+    } catch (e) { stand.textContent = 'Das Bild liess sich hier nicht speichern.'; } }
+  document.getElementById('mit').addEventListener('click', () => mitnehmen(3, 'muster-abweichung-' + abw.value, stand));
+
+  // Werkzeug Spur: zeichnen im Feld, wiederholen im Bild
+  const feld = document.getElementById('feld'), fx = feld.getContext('2d'), stand2 = document.getElementById('stand2'), regeln = [...document.querySelectorAll('[data-regel]')];
+  const farbe = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function feldMalen() { const W = feld.width, m = W / 2, O = SP.ops[SP.regel]; fx.clearRect(0, 0, W, W); fx.lineCap = 'round'; fx.lineJoin = 'round';
+    fx.strokeStyle = farbe('--linie'); fx.lineWidth = 1; fx.beginPath(); fx.moveTo(m, 0); fx.lineTo(m, W); fx.moveTo(0, m); fx.lineTo(W, m); if (SP.regel === 'alles') { fx.moveTo(0, 0); fx.lineTo(W, W); fx.moveTo(W, 0); fx.lineTo(0, W); } fx.stroke();
+    O.forEach((o, oi) => { fx.strokeStyle = oi ? farbe('--leise') : farbe('--licht'); fx.globalAlpha = oi ? .5 : 1; fx.lineWidth = oi ? 1.5 : 3; for (const P of SP.striche) { fx.beginPath(); P.forEach((p, k) => { const x = m + (o[0] * p[0] + o[1] * p[1]) * m, y = m + (o[2] * p[0] + o[3] * p[1]) * m; k ? fx.lineTo(x, y) : fx.moveTo(x, y); }); fx.stroke(); } });
+    fx.globalAlpha = 1; const L = SP.striche[SP.striche.length - 1]; if (L && L.length) { const e = L[L.length - 1]; fx.fillStyle = farbe('--rot'); fx.beginPath(); fx.arc(m + e[0] * m, m + e[1] * m, 5, 0, 7); fx.fill(); } }
+  const stelle = e => { const r = feld.getBoundingClientRect(); return [clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1)]; };
+  let zieht = null; const punkte = () => SP.striche.reduce((n, P) => n + P.length, 0);
+  feld.addEventListener('pointerdown', e => { e.preventDefault(); try { feld.setPointerCapture(e.pointerId); } catch (f) {} if (punkte() > 360) SP.striche.shift(); zieht = [stelle(e)]; SP.striche.push(zieht); stand2.textContent = ''; feldMalen(); rest = 12; });
+  feld.addEventListener('pointermove', e => { if (!zieht) return; const p = stelle(e), l = zieht[zieht.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) < .035) return; zieht.push(p); while (punkte() > 420 && SP.striche.length > 1) SP.striche.shift(); feldMalen(); rest = 12; });
+  const ende = () => { if (zieht && zieht.length < 2) SP.striche.pop(); zieht = null; feldMalen(); }; feld.addEventListener('pointerup', ende); feld.addEventListener('pointercancel', ende);
+  regeln.forEach(b => b.addEventListener('click', () => { SP.regel = b.dataset.regel; regeln.forEach(c => c.setAttribute('aria-pressed', c === b ? 'true' : 'false')); feldMalen(); rest = 12; }));
+  document.getElementById('leer').addEventListener('click', () => { SP.striche = []; feldMalen(); rest = 12; stand2.textContent = 'Das Feld ist leer. Zieh eine Linie.'; });
+  document.getElementById('mit2').addEventListener('click', () => mitnehmen(11, 'muster-spur-' + SP.regel, stand2));
+  window.__feldMalen = feldMalen; feldMalen(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(feldMalen);
 })();
 </script>
 </body>
