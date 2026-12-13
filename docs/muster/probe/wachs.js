@@ -2,7 +2,7 @@
 const { chromium, devices } = require('playwright');
 (async () => { const port = process.argv[2], b = await chromium.launch({ args: ['--disable-gpu'] });
   const auf = async (opt, kleid) => { const cx = await b.newContext({ locale: 'de-CH', ...opt }), p = await cx.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (m.type() === 'error') console.log('con', m.text()); });
-    await p.goto(`http://127.0.0.1:${port}/index.html`); await p.waitForTimeout(1500); if (kleid) { await p.click(`.kleid button[data-kleid="${kleid}"]`); await p.waitForTimeout(500); }
+    await p.goto(`http://127.0.0.1:${port}/index.html`); await p.waitForTimeout(1500); if (kleid === 'hell') { await p.click('button.thema'); await p.waitForTimeout(500); }
     await p.click('.schiene button[data-ziel="wachsen"]'); await p.waitForTimeout(1600); return [cx, p]; };
   const stand = async (p, n) => { await p.screenshot({ path: `bilder/wa_${n}.png` }); console.log(n, '| F', await p.evaluate(() => WA.F), 'k', await p.evaluate(() => WA.k), '| Lage', await p.evaluate(() => WA.lage()), '| ms', await p.evaluate(() => window.__ms.toFixed(1)), 'Stufe', await p.evaluate(() => window.__stufe), '|', await p.textContent('#stand4')); };
   let [cx, p] = await auf({ ...devices['Pixel 7'] }); await p.waitForTimeout(2500); await stand(p, '1_start'); await p.waitForTimeout(12000); await stand(p, '2_flecken');

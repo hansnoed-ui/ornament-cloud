@@ -2,7 +2,7 @@
 const { chromium, devices } = require('playwright');
 (async () => { const port = process.argv[2], b = await chromium.launch({ args: ['--disable-gpu'] });
   const auf = async (opt, kleid) => { const cx = await b.newContext({ locale: 'de-CH', ...opt }), p = await cx.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (m.type() === 'error') console.log('con', m.text()); });
-    await p.goto(`http://127.0.0.1:${port}/index.html`); await p.waitForTimeout(1500); if (kleid) { await p.click(`.kleid button[data-kleid="${kleid}"]`); await p.waitForTimeout(500); }
+    await p.goto(`http://127.0.0.1:${port}/index.html`); await p.waitForTimeout(1500); if (kleid === 'hell') { await p.click('button.thema'); await p.waitForTimeout(500); }
     await p.click('.schiene button[data-ziel="wandern"]'); await p.waitForTimeout(1600); return [cx, p]; };
   const sag = async (p, n, warte = 1500) => { await p.waitForTimeout(warte); await p.screenshot({ path: `bilder/wd_${n}.png` }); console.log(n, '|', await p.textContent('#stand6'), '| ms', await p.evaluate(() => window.__ms.toFixed(1))); };
   let [cx, p] = await auf({ ...devices['Pixel 7'] }); await sag(p, '1_start');

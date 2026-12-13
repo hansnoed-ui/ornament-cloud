@@ -2,7 +2,7 @@
 const { chromium, devices } = require('playwright');
 (async () => { const port = process.argv[2], b = await chromium.launch({ args: ['--disable-gpu'] });
   const auf = async (opt, kleid) => { const cx = await b.newContext({ locale: 'de-CH', ...opt }), p = await cx.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (m.type() === 'error') console.log('con', m.text()); });
-    await p.goto(`http://127.0.0.1:${port}/index.html`); await p.waitForTimeout(1500); if (kleid) { await p.click(`.kleid button[data-kleid="${kleid}"]`); await p.waitForTimeout(500); }
+    await p.goto(`http://127.0.0.1:${port}/index.html`); await p.waitForTimeout(1500); if (kleid === 'hell') { await p.click('button.thema'); await p.waitForTimeout(500); }
     await p.click('.schiene button[data-ziel="weben"]'); await p.waitForTimeout(1600); return [cx, p]; };
   const loecher = p => p.evaluate(() => WS.K.reduce((n, r) => n + r.reduce((a, c) => a + c, 0), 0));
   // Handy mit Berührung

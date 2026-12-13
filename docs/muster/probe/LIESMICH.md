@@ -288,3 +288,17 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
   Rechenzeit Handy 4–5 ms, vierfach gedrosselt 18 ms, breit 8 ms; alle sieben Sprünge über die Schiene landen bei 0. Die Tests der
   anderen Werkzeuge und der Stationen laufen weiter. Bildschirmfotos in allen drei Kleidern. Nicht geprüft: ein echtes Telefon.
 - Die Texte des Werkzeugs sind ein Vorschlag von Claude.
+
+## Zwanzigste Fassung (13.12.2026): nur noch dunkel und hell
+
+- Christian zur offenen Frage, welches Kleid die Seite bekommt: «Gut, dann der Reihe nach: dunkel/hell». Das Kleid «Reel» ist nicht
+  mehr wählbar. Die Seite trägt Nachtblau oder Flieder wie ornament.cloud.
+- Schalter und Verhalten wie im Neubau (aus `origin/main` gelesen, `b/thema.js` und `b/b.css`): Dunkel ist der Standard, unabhängig
+  vom Gerät; ein runder Knopf oben links wechselt; die Wahl bleibt unter demselben Schlüssel `ornament-thema` im Browser. Das
+  Kleid wird schon im Kopf gesetzt, damit nichts aufblitzt; `theme-color` geht mit.
+- Die Regeln des Reel-Kleids stehen noch im Stylesheet, weil hell und dunkel sie überschreiben. Beim Bau der richtigen Seite fallen
+  sie weg, ebenso die drei Schriften der Reels (Bodoni, Barlow, Hanken); geladen werden sie schon jetzt nicht mehr.
+- Die Namen der mitgenommenen Bilder enden jetzt immer auf `-dunkel` oder `-hell`.
+- Geprüft (`thema.js PORT`): Start dunkel, Tipp macht hell, nach dem Neuladen bleibt hell, Tipp zurück; Bildschirmfotos von Anfang,
+  Markt, Webstuhl und Welt in beiden; die übrigen Tests laufen weiter (ihr Kleidwechsel geht jetzt über den Schalter).
+- Offen bleiben: Abnahme der Texte, Schalter für die drei Lesarten, Regler für die Schwelle der Maschine.
