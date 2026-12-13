@@ -101,3 +101,17 @@ einen Umschalter mit drei Kleidern (gemerkt im Gerät unter `muster-kleid`):
 - `kleid.js PORT kleid breite hoehe y…` macht Bildschirmfotos in einem Kleid.
 
 Welches Kleid die Seite bekommt, hat Christian noch nicht entschieden.
+
+## Neunte Fassung (13.12.2026): Flieder und Nachtblau
+
+Christian zur achten Fassung: «also die hintergrund farbe bei hell/dunkel scheint mir nicht wie ornament.cloud. in den animationen dürfen
+gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zeigt nachtblau oder ein helles lila?», «lavendel ists glaube ich».
+
+- Der Fehler: Die achte Fassung nahm Weiss und Schwarz aus dem Arbeitszweig. Auf `main` gelten seit 8.12.2026 Flieder mit nachtblauer
+  Schrift (hell) und Nachtblau (dunkel). Lehre in `CLAUDE.md`: Farben und Schriften immer aus `origin/main` lesen.
+- Jetzt, Werte aus `origin/main:b/b.css`: hell Papier `#e9e2f7`, Tinte `#121b30`, Grau `#575571`, Linie `#cdc2e4`, Faden `#3a3fc8`;
+  dunkel Papier `#121b30`, Tinte `#eeeae2`, Grau `#a7abb5`, Linie `#323d58`, Faden `#9fb8ff`.
+- Lichter im Bild (`tinte()` in `licht.js`): Was die Szenen rot zeichnen (Punkt, Faden), leuchtet in der Fadenfarbe mit Hof. Was sie golden
+  zeichnen (jede zweite Linie), wird hell zu Linien in Fadenblau (zweifarbige Zeichnung) und dunkel zu warmen Lichtern wie im Reel.
+- Verworfen, nicht veröffentlicht: eine Zwischenfassung mit einem Farbfeld je Station (Tannengrün, Papier, Rot, Senf, Rosa, Himmel, Tinte,
+  Sand, Flieder wie die Kapitel der Startseite). Sie entstand, bevor klar war, dass Christian Flieder und Nachtblau meinte.

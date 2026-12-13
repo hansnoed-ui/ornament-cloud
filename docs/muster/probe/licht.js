@@ -6,8 +6,7 @@ const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * 
 const mix = (a, b, t) => a + (b - a) * t;
 const easeS = u => u * u * (3 - 2 * u);
 const TAU = Math.PI * 2;
-// kleid: null = Licht auf dunklem Grund (Reel). Sonst Tinte auf Papier: { papier, tinte, faden: [r, g, b] in 0..1, bloom }.
-// Im Tintenkleid wird jede Linie Tinte; was die Szenen rot zeichnen (der Faden), bekommt die Fadenfarbe.
+// kleid: null = Licht auf dunklem Grund (Reel). Sonst Tinte auf Papier: { papier, tinte, licht, gold: [r, g, b] in 0..1, kg, hof }.
 function makeLK(W, H, cx = .5, cy = .45, kleid = null) {
   const u = Math.min(W / 1080, H / 1350 * 1.25);
   const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(2, w | 0); c.height = Math.max(2, h | 0); return c; };
@@ -45,14 +44,26 @@ function makeLK(W, H, cx = .5, cy = .45, kleid = null) {
   function glow(X, Y, Z, c, a, r = 5) { for (let k = 0; k < 10; k++) { const g = k / 10 * TAU; pt(X + Math.cos(g) * r, Y + Math.sin(g) * r, Z, c, a / 12); } pt(X, Y, Z, c, a / 4); }
   // Bei kleiner Leinwand liegen die Linien dichter: die Belichtung gleicht das aus
   const BEL = Math.pow(clamp(u / .36, .4, 1.7), .8);
-  function tinte(o) { const d = IMG.data, P = kleid.papier, T = kleid.tinte, F = kleid.faden, E = 1.5 * BEL * (kleid.bloom ? 1.25 : 2.1);
-    for (let i = 0, j = 0; i < d.length; i += 4, j += 3) { const r = LB[j], g = LB[j + 1], b = LB[j + 2], I = Math.max(r, g, b) * E;
-      if (I < .004) { d[i] = P[0] * 255; d[i + 1] = P[1] * 255; d[i + 2] = P[2] * 255; d[i + 3] = 255; continue; }
-      const a = I / (1 + I), k = r > 1.8 * g ? (r - 1.8 * g) / r : 0;
-      d[i] = 255 * (P[0] + (T[0] + (F[0] - T[0]) * k - P[0]) * a); d[i + 1] = 255 * (P[1] + (T[1] + (F[1] - T[1]) * k - P[1]) * a); d[i + 2] = 255 * (P[2] + (T[2] + (F[2] - T[2]) * k - P[2]) * a); d[i + 3] = 255; }
-    LX.putImageData(IMG, 0, 0); o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1; o.drawImage(LC, 0, 0);
-    if (kleid.bloom) { B1X.globalCompositeOperation = 'copy'; if (FILTER) B1X.filter = 'blur(1.2px)'; B1X.drawImage(LC, 0, 0, B1.width, B1.height); o.globalCompositeOperation = 'lighter'; o.imageSmoothingEnabled = true; o.globalAlpha = .5; o.drawImage(B1, 0, 0, W, H); }
-    o.restore(); }
+  // Tintenkleid (Farben von ornament.cloud): Linien als Tinte auf dem Papier. Was die Szenen rot zeichnen (Punkt, Faden), leuchtet in
+  // kleid.licht; was sie golden zeichnen (jede zweite Linie), zum Anteil kleid.kg in kleid.gold. Lichter bekommen einen Hof wie im Reel.
+  let LC2 = null, L2X = null, IMG2 = null;
+  function tinte(o) { if (!LC2) { LC2 = mk(W, H); L2X = LC2.getContext('2d'); IMG2 = L2X.createImageData(W, H); }
+    const d = IMG.data, e = IMG2.data, P = kleid.papier, T = kleid.tinte, L = kleid.licht, G = kleid.gold, KG = kleid.kg, hell = (P[0] + P[1] + P[2]) / 3, E = 1.5 * BEL * mix(1.25, 2.1, hell);
+    const p0 = P[0] * 255, p1 = P[1] * 255, p2 = P[2] * 255;
+    for (let i = 0, j = 0; i < d.length; i += 4, j += 3) { const r = LB[j], g = LB[j + 1], b = LB[j + 2], I = Math.max(r, g, b) * E; d[i + 3] = 255;
+      if (I < .004) { d[i] = p0; d[i + 1] = p1; d[i + 2] = p2; e[i + 3] = 0; continue; }
+      const a = I / (1 + I), k = r > 1.8 * g ? (r - 1.8 * g) / r : 0, kg = r > 1.6 * b ? Math.min(1, (r - 1.6 * b) / r * 2.1) * (1 - k) * KG : 0;
+      const ia = a * (1 - k - kg), lk = Math.min(1, a * k * 1.6), lg = Math.min(1, a * kg * 1.15), la = Math.min(1, lk + lg);
+      const c0 = P[0] + (T[0] - P[0]) * ia, c1 = P[1] + (T[1] - P[1]) * ia, c2 = P[2] + (T[2] - P[2]) * ia;
+      if (la < .003) { d[i] = 255 * c0; d[i + 1] = 255 * c1; d[i + 2] = 255 * c2; e[i + 3] = 0; continue; }
+      const n = 1 / (lk + lg), f0 = (L[0] * lk + G[0] * lg) * n, f1 = (L[1] * lk + G[1] * lg) * n, f2 = (L[2] * lk + G[2] * lg) * n;
+      d[i] = 255 * (c0 + (f0 - c0) * la); d[i + 1] = 255 * (c1 + (f1 - c1) * la); d[i + 2] = 255 * (c2 + (f2 - c2) * la);
+      e[i] = 255 * f0; e[i + 1] = 255 * f1; e[i + 2] = 255 * f2; e[i + 3] = 255 * la; }
+    LX.putImageData(IMG, 0, 0); L2X.putImageData(IMG2, 0, 0);
+    B1X.globalCompositeOperation = 'copy'; if (FILTER) B1X.filter = 'blur(2px)'; B1X.drawImage(LC2, 0, 0, B1.width, B1.height);
+    B2X.globalCompositeOperation = 'copy'; if (FILTER) B2X.filter = 'blur(2.4px)'; B2X.drawImage(B1, 0, 0, B2.width, B2.height);
+    o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1; o.drawImage(LC, 0, 0);
+    o.imageSmoothingEnabled = true; o.globalAlpha = kleid.hof; o.drawImage(B2, 0, 0, W, H); o.globalAlpha = kleid.hof * .95; o.drawImage(B1, 0, 0, W, H); o.restore(); }
   function finish(o, E = 1.5) { if (kleid) return tinte(o); const d = IMG.data; E *= BEL;
     for (let i = 0, j = 0; i < d.length; i += 4, j += 3) { const r = LB[j] * E, g = LB[j + 1] * E, b = LB[j + 2] * E; d[i] = 255 * r / (1 + r); d[i + 1] = 255 * g / (1 + g); d[i + 2] = 255 * b / (1 + b); d[i + 3] = 255; }
     LX.putImageData(IMG, 0, 0);
