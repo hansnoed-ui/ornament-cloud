@@ -332,3 +332,7 @@ Christian: «konzept für die musterseite». Vorschlag von Claude als Claude Doc
 https://claude.ai/artifact/1E6z2AW4AaBRYLHsajLoph . Kern: Bauweg C «Wanderung» (zehn Stationen: Auftakt, Hand, Markt, Heer, Webstuhl,
 Lehre, Roman, Maschine, Raster, Welt), die drei Lesarten als Schalter an jeder Station, sechs Werkzeuge, erste Etappe als private Probe
 (Auftakt, Markt und Heer, Werkzeug «Abweichung»). Sechs Entscheide sind offen; nichts ist abgenommen, nichts gebaut.
+
+Christian am 13.12.2026: «Probe bauen». Gebaut ist die erste Etappe als private Vorschau (https://claude.ai/artifact/ADATwsbciD6ApRkDCtu48m),
+Quelle in `docs/muster/probe/`. Die sechs Entscheide aus dem Konzept hat Christian nicht einzeln beantwortet; die Probe folgt den
+Empfehlungen (Weg C, Quellen aufklappbar, Werkzeug «Abweichung»). Die Texte der Probe sind ein Vorschlag von Claude.
