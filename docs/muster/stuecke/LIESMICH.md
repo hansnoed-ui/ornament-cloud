@@ -19,3 +19,18 @@ Muster, nur ein Bronzegefäss. Noch nicht durchsucht: Rijksmuseum, Wellcome, Smi
 
 Vorsicht bei den Kurztiteln: Sie sagen nur, was im Datensatz steht oder auf dem Bild zu sehen ist. «Kaschmir» und «Katagami» stehen bei
 den Schals und der Schablone nicht in den geprüften Feldern und sind darum nicht im Kurztitel.
+
+## Zweite Runde (13.12.2026)
+
+Christian: «Empfehlung nehmen» (die dreizehn Stücke 1, 2, 4, 5, 8, 9, 10, 12, 14, 15, 19, 23, 25 stehen in Station 9, Reihenfolge in
+`reihe.json`), dann «weiter suchen». Achtzehn neue Stücke, Nummern 27 bis 44 in `auswahl.json` und auf der Auswahlseite oben:
+China (Krug der Majiayao-Kultur, zwei Stoffe des 18. Jh., zwei Brokate der Yuan-Zeit), Australien (Schild aus Queensland), Korea
+(Schreibkasten, Brautgewand), Mexiko (Stempel, Sarape), Indien (Jali), Ägypten (Wandfeld aus Kairo, Stofffragment bei Fustat gefunden),
+England (Morris-Tapete), Schweiz (zwei bestickte Taschentücher), Südafrika (Halsschmuck mit Perlenfeld), Nordwestküste Amerikas
+(Chilkat-Decke der Tlingit). Zehn aus dem Metropolitan Museum, acht aus Cleveland.
+
+- Empfehlung von Claude für Station 9: 27, 30, 32, 34, 40, 41, 42. Noch nicht gewählt, noch nicht in der Musterseite.
+- `gen.py` baut die Auswahlseite aus `auswahl.json` und `kandidaten2.json` (liegt nur im Arbeitsordner der Sitzung).
+- Smithsonian (`api.si.edu`): mit `DEMO_KEY` nach wenigen Anfragen gesperrt; für eine ernsthafte Suche braucht es einen eigenen
+  Schlüssel von api.data.gov. Dort gäbe es Chilkat-Musterbretter (NMNH, NMAI, Daten CC0; Bildrechte nicht geprüft).
+- Weiterhin nichts Gemeinfreies aus lebenden Werkstätten (Ndebele, Mahlangu, Kngwarreye).

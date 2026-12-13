@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muster der Welt Auswahl</title>
-<meta name="claude:search" content="Auswahlseite mit 26 gemeinfreien Sammlungsstücken aus Museen, die ein Muster tragen: Stoffe, Fliesen, Gefässe und Gewänder aus Afrika, Europa, Asien, Ozeanien und Amerika. Zu jedem Stück stehen Bild, Titel, Kultur, Zeit, Material und Erwerb aus dem Datensatz des Museums. Man hakt Stücke an und kopiert die Nummern der Auswahl.">
+<meta name="claude:search" content="Auswahlseite mit 44 gemeinfreien Sammlungsstücken aus Museen, die ein Muster tragen: Stoffe, Fliesen, Gefässe und Gewänder aus Afrika, Europa, Asien, Ozeanien und Amerika. Zu jedem Stück stehen Bild, Titel, Kultur, Zeit, Material und Erwerb aus dem Datensatz des Museums. Man hakt Stücke an und kopiert die Nummern der Auswahl.">
 <style>
 @font-face { font-family: "Instrument Sans"; src: url("instrument-sans-normal-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
 @font-face { font-family: "Instrument Sans"; src: url("instrument-sans-normal-latin-ext.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
@@ -20,8 +20,8 @@ h1 { font-weight: 500; letter-spacing: -0.03em; line-height: 1; font-size: clamp
 h2 { margin: 52px 0 16px; padding-top: 14px; border-top: 1px solid var(--tinte); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; }
 .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px 20px; }
 .stueck { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.bild { display: block; background: var(--flaeche); aspect-ratio: 1; }
-.bild img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bild { display: block; position: relative; background: var(--flaeche); aspect-ratio: 1; }
+.bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .wahl { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 6px 0; border-bottom: 1px solid var(--linie); }
 .wahl input { width: 22px; height: 22px; accent-color: var(--faden); }
 .nr { font-weight: 600; font-size: 1.3rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; min-width: 1.6em; }
@@ -45,13 +45,265 @@ section.fehlt p + p { margin-top: 10px; }
 <body>
 <main>
   <h1>Muster der Welt</h1>
-  <p class="lead">26 Stücke aus offenen Museumssammlungen, zur Auswahl für die Station «Welt» der Musterseite. Hake an, was du willst, und kopiere unten die Nummern.</p>
+  <p class="lead">44 Stücke aus offenen Museumssammlungen für die Station «Welt» der Musterseite. Dreizehn stehen schon dort. Oben kommen achtzehn neue aus der zweiten Suche dazu: Hake an, was du willst, und kopiere unten die Nummern.</p>
   <p class="hinweis">Alle Angaben in Englisch stammen unverändert aus dem Datensatz des Museums, abgerufen am 13.12.2026. Die deutschen Kurztitel und die Empfehlung sind von Claude. Alle Bilder sind vom Museum als gemeinfrei freigegeben. Ein Tipp auf das Bild öffnet das Stück beim Museum.</p>
-<section><h2>Afrika</h2><div class="raster"><article class="stueck empf">
+  <section><h2>Zweite Runde: achtzehn neue Stücke</h2><div class="raster"><article class="stueck">
+  <label class="wahl"><input type="checkbox" value="27" checked><span class="nr">27</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://www.metmuseum.org/art/collection/search/44722"><img src="met-44722.jpg" alt="Krug (Guan), Majiayao-Kultur" loading="lazy"></a>
+  <h3>Krug (Guan), Majiayao-Kultur</h3>
+  <p class="land">China · <b>Empfehlung</b></p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Jar (Guan)</dd>
+    <dt>Kultur</dt><dd lang="en">China</dd>
+    <dt>Zeit</dt><dd lang="en">Machang phase, ca. 2350–2050 BCE</dd>
+    <dt>Material</dt><dd lang="en">Earthenware with pigment</dd>
+    <dt>Erwerb</dt><dd lang="en">Charlotte C. and John C. Weber Collection, Gift of Charlotte C. and John C. Weber, 1992</dd>
+    <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/44722">The Metropolitan Museum of Art, New York, 1992.165.8</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="28"><span class="nr">28</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://www.metmuseum.org/art/collection/search/60507"><img src="met-60507.jpg" alt="Stoff mit geometrischem Muster" loading="lazy"></a>
+  <h3>Stoff mit geometrischem Muster</h3>
+  <p class="land">China</p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Panel with Geometric Pattern</dd>
+    <dt>Kultur</dt><dd lang="en">China</dd>
+    <dt>Zeit</dt><dd lang="en">18th century</dd>
+    <dt>Material</dt><dd lang="en">Silk and metallic thread lampas</dd>
+    <dt>Erwerb</dt><dd lang="en">Fletcher Fund, 1934</dd>
+    <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/60507">The Metropolitan Museum of Art, New York, 34.98</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="29"><span class="nr">29</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://www.metmuseum.org/art/collection/search/50493"><img src="met-50493.jpg" alt="Stoff mit Päonien und Gitter" loading="lazy"></a>
+  <h3>Stoff mit Päonien und Gitter</h3>
+  <p class="land">China</p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Textile with Peonies and Lattice</dd>
+    <dt>Kultur</dt><dd lang="en">China</dd>
+    <dt>Zeit</dt><dd lang="en">18th century</dd>
+    <dt>Material</dt><dd lang="en">Silk lampas</dd>
+    <dt>Erwerb</dt><dd lang="en">Anonymous Gift, 1946</dd>
+    <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/50493">The Metropolitan Museum of Art, New York, 46.133.60</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="30" checked><span class="nr">30</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://www.metmuseum.org/art/collection/search/314016"><img src="met-314016.jpg" alt="Schild aus dem Regenwald, Queensland" loading="lazy"></a>
+  <h3>Schild aus dem Regenwald, Queensland</h3>
+  <p class="land">Australien · <b>Empfehlung</b></p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Rainforest shield</dd>
+    <dt>Kultur</dt><dd lang="en">Northeastern Queensland</dd>
+    <dt>Zeit</dt><dd lang="en">mid–late 19th century</dd>
+    <dt>Material</dt><dd lang="en">Wood, natural pigment</dd>
+    <dt>Erwerb</dt><dd lang="en">The Michael C. Rockefeller Memorial Collection, Bequest of Nelson A. Rockefeller, 1979</dd>
+    <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/314016">The Metropolitan Museum of Art, New York, 1979.206.1802</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="31"><span class="nr">31</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://www.metmuseum.org/art/collection/search/40527"><img src="met-40527.jpg" alt="Schreibkasten mit Päonienranken" loading="lazy"></a>
+  <h3>Schreibkasten mit Päonienranken</h3>
+  <p class="land">Korea</p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Stationery box decorated with peony scrolls</dd>
+    <dt>Kultur</dt><dd lang="en">Korea</dd>
+    <dt>Zeit</dt><dd lang="en">18th century</dd>
+    <dt>Material</dt><dd lang="en">Lacquer inlaid with mother-of-pearl</dd>
+    <dt>Erwerb</dt><dd lang="en">Gift of Florence and Herbert Irving, 2015</dd>
+    <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/40527">The Metropolitan Museum of Art, New York, 2015.500.3.5a, b</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="32" checked><span class="nr">32</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://www.metmuseum.org/art/collection/search/307741"><img src="met-307741.jpg" alt="Flacher Stempel mit geometrischen Linien" loading="lazy"></a>
+  <h3>Flacher Stempel mit geometrischen Linien</h3>
+  <p class="land">Mexiko · <b>Empfehlung</b></p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Flat stamp with geometric lines</dd>
+    <dt>Kultur</dt><dd lang="en">Mexican</dd>
+    <dt>Zeit</dt><dd lang="en">10th–15th century</dd>
+    <dt>Material</dt><dd lang="en">Ceramic</dd>
+    <dt>Erwerb</dt><dd lang="en">Museum Purchase, 1900</dd>
+    <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/307741">The Metropolitan Museum of Art, New York, 00.5.1158</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="33"><span class="nr">33</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://www.metmuseum.org/art/collection/search/453344"><img src="met-453344.jpg" alt="Durchbrochenes Fenstergitter (Jali)" loading="lazy"></a>
+  <h3>Durchbrochenes Fenstergitter (Jali)</h3>
+  <p class="land">Indien</p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Pierced Window Screen (Jali)</dd>
+    <dt>Kultur</dt><dd lang="en">India</dd>
+    <dt>Zeit</dt><dd lang="en">second half 16th century</dd>
+    <dt>Material</dt><dd lang="en">Red sandstone; pierced, carved</dd>
+    <dt>Erwerb</dt><dd lang="en">Rogers Fund, 1993</dd>
+    <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/453344">The Metropolitan Museum of Art, New York, 1993.67.2</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="34" checked><span class="nr">34</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://www.metmuseum.org/art/collection/search/452203"><img src="met-452203.jpg" alt="Wandfeld mit geometrischem Flechtwerk, Kairo zugeschrieben" loading="lazy"></a>
+  <h3>Wandfeld mit geometrischem Flechtwerk, Kairo zugeschrieben</h3>
+  <p class="land">Ägypten · <b>Empfehlung</b></p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Wall Panel with Geometric Interlace</dd>
+    <dt>Kultur</dt><dd lang="en">Egypt</dd>
+    <dt>Zeit</dt><dd lang="en">15th century</dd>
+    <dt>Material</dt><dd lang="en">Polychrome marble; mosaic</dd>
+    <dt>Erwerb</dt><dd lang="en">Gift of The Hagop Kevorkian Fund, 1970</dd>
+    <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/452203">The Metropolitan Museum of Art, New York, 1970.327.8</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="35"><span class="nr">35</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://www.metmuseum.org/art/collection/search/384017"><img src="met-384017.jpg" alt="Tapete «Daisy», William Morris" loading="lazy"></a>
+  <h3>Tapete «Daisy», William Morris</h3>
+  <p class="land">England</p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Daisy</dd>
+    <dt>Kultur</dt><dd lang="en">–</dd>
+    <dt>Zeit</dt><dd lang="en">1864</dd>
+    <dt>Material</dt><dd lang="en">Block-printed in distemper colors</dd>
+    <dt>Erwerb</dt><dd lang="en">Purchase, Edward C. Moore Jr. Gift, 1923</dd>
+    <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/384017">The Metropolitan Museum of Art, New York, 23.163.4b</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="36"><span class="nr">36</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://www.metmuseum.org/art/collection/search/448532"><img src="met-448532.jpg" alt="Stofffragment, bei Fustat gefunden" loading="lazy"></a>
+  <h3>Stofffragment, bei Fustat gefunden</h3>
+  <p class="land">Ägypten</p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Textile Fragment</dd>
+    <dt>Kultur</dt><dd lang="en">Egypt</dd>
+    <dt>Zeit</dt><dd lang="en">13th–14th century</dd>
+    <dt>Material</dt><dd lang="en">Cotton, plain weave; block-printed, resist dyed.</dd>
+    <dt>Erwerb</dt><dd lang="en">Purchase, V. Everit Macy Gift, 1930</dd>
+    <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/448532">The Metropolitan Museum of Art, New York, 30.112.38</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="37"><span class="nr">37</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://clevelandart.org/art/1994.293"><img src="cma-157441.jpg" alt="Brokat mit Lotosblüten" loading="lazy"></a>
+  <h3>Brokat mit Lotosblüten</h3>
+  <p class="land">China</p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Brocade with Lotus Flowers</dd>
+    <dt>Kultur</dt><dd lang="en">Northern China, Yuan dynasty (1271-1368)</dd>
+    <dt>Zeit</dt><dd lang="en">1200s–mid-1300s</dd>
+    <dt>Material</dt><dd lang="en">Silk: tabby, brocaded; gold thread</dd>
+    <dt>Erwerb</dt><dd lang="en">John L. Severance Fund</dd>
+    <dt>Haus</dt><dd><a href="https://clevelandart.org/art/1994.293">The Cleveland Museum of Art, 1994.293</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="38"><span class="nr">38</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://clevelandart.org/art/1991.113"><img src="cma-155786.jpg" alt="Brokat mit Hasen" loading="lazy"></a>
+  <h3>Brokat mit Hasen</h3>
+  <p class="land">China</p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Brocade with Hares</dd>
+    <dt>Kultur</dt><dd lang="en">Northern China, Yuan dynasty (1271-1368)</dd>
+    <dt>Zeit</dt><dd lang="en">1200s–mid-1300s</dd>
+    <dt>Material</dt><dd lang="en">Silk: tabby, brocaded; gold thread</dd>
+    <dt>Erwerb</dt><dd lang="en">Seventy-fifth anniversary gift of Lisbet Holmes</dd>
+    <dt>Haus</dt><dd><a href="https://clevelandart.org/art/1991.113">The Cleveland Museum of Art, 1991.113</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="39"><span class="nr">39</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://clevelandart.org/art/1936.66"><img src="cma-115960.jpg" alt="Besticktes Taschentuch" loading="lazy"></a>
+  <h3>Besticktes Taschentuch</h3>
+  <p class="land">Schweiz</p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Embroidered Handkerchief</dd>
+    <dt>Kultur</dt><dd lang="en">Switzerland</dd>
+    <dt>Zeit</dt><dd lang="en">1800s</dd>
+    <dt>Material</dt><dd lang="en">linen: embroidery</dd>
+    <dt>Erwerb</dt><dd lang="en">The Frances McIntosh Sherwin Collection</dd>
+    <dt>Haus</dt><dd><a href="https://clevelandart.org/art/1936.66">The Cleveland Museum of Art, 1936.66</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="40" checked><span class="nr">40</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://clevelandart.org/art/1936.734"><img src="cma-116063.jpg" alt="Taschentuch mit Stickerei" loading="lazy"></a>
+  <h3>Taschentuch mit Stickerei</h3>
+  <p class="land">Schweiz · <b>Empfehlung</b></p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Handkerchief</dd>
+    <dt>Kultur</dt><dd lang="en">Switzerland</dd>
+    <dt>Zeit</dt><dd lang="en">late 1800s</dd>
+    <dt>Material</dt><dd lang="en">linen: embroidery</dd>
+    <dt>Erwerb</dt><dd lang="en">Gift of Robert Livingston Ireland Jr. in memory of his mother, Mrs. P. W. Harvey</dd>
+    <dt>Haus</dt><dd><a href="https://clevelandart.org/art/1936.734">The Cleveland Museum of Art, 1936.734</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="41" checked><span class="nr">41</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://clevelandart.org/art/2010.207"><img src="cma-168428.jpg" alt="Halsschmuck mit Perlenfeld (umphapheni)" loading="lazy"></a>
+  <h3>Halsschmuck mit Perlenfeld (umphapheni)</h3>
+  <p class="land">Südafrika · <b>Empfehlung</b></p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Neckpiece with panel (umphapheni)</dd>
+    <dt>Kultur</dt><dd lang="en">Africa, Southern African, South Africa, Southeast Cape Region, Northern Nguni (Zulu)-style maker</dd>
+    <dt>Zeit</dt><dd lang="en">1800s–1900s</dd>
+    <dt>Material</dt><dd lang="en">Glass beads, plant fiber, copper alloy, and iron</dd>
+    <dt>Erwerb</dt><dd lang="en">Leonard C. Hanna Jr. Fund</dd>
+    <dt>Haus</dt><dd><a href="https://clevelandart.org/art/2010.207">The Cleveland Museum of Art, 2010.207</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="42" checked><span class="nr">42</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://clevelandart.org/art/1981.69"><img src="cma-150514.jpg" alt="Zeremonialgewand (Naaxein), Chilkat-Decke der Tlingit" loading="lazy"></a>
+  <h3>Zeremonialgewand (Naaxein), Chilkat-Decke der Tlingit</h3>
+  <p class="land">Nordwestküste Amerikas · <b>Empfehlung</b></p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Ceremonial Garment (Naaxein) (Chilkat Blanket)</dd>
+    <dt>Kultur</dt><dd lang="en">America, Native North American, Northwest Coast, Tlingit, late 19th century</dd>
+    <dt>Zeit</dt><dd lang="en">late 1800s</dd>
+    <dt>Material</dt><dd lang="en">weft twining: cedar bark wrapped with mountain goat hair </dd>
+    <dt>Erwerb</dt><dd lang="en">Gift of Mrs. A. Dean Perry</dd>
+    <dt>Haus</dt><dd><a href="https://clevelandart.org/art/1981.69">The Cleveland Museum of Art, 1981.69</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="43"><span class="nr">43</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://clevelandart.org/art/1921.569"><img src="cma-103622.jpg" alt="Sarape aus Saltillo" loading="lazy"></a>
+  <h3>Sarape aus Saltillo</h3>
+  <p class="land">Mexiko</p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Saltillo Sarape</dd>
+    <dt>Kultur</dt><dd lang="en">Mexico, Coahuila state, Saltillo Region</dd>
+    <dt>Zeit</dt><dd lang="en">c. 1820–50</dd>
+    <dt>Material</dt><dd lang="en">Wool, cotton; tapestry weave</dd>
+    <dt>Erwerb</dt><dd lang="en">Gift of J. H. Wade</dd>
+    <dt>Haus</dt><dd><a href="https://clevelandart.org/art/1921.569">The Cleveland Museum of Art, 1921.569</a></dd>
+  </dl>
+</article>
+<article class="stueck">
+  <label class="wahl"><input type="checkbox" value="44"><span class="nr">44</span><span class="ja">auswählen</span></label>
+  <a class="bild" href="https://clevelandart.org/art/1918.552"><img src="cma-98884.jpg" alt="Brautgewand (Hwarot)" loading="lazy"></a>
+  <h3>Brautgewand (Hwarot)</h3>
+  <p class="land">Korea</p>
+  <dl>
+    <dt>Titel im Museum</dt><dd lang="en">Bridal Robe (Hwarot)</dd>
+    <dt>Kultur</dt><dd lang="en">Korea, Joseon dynasty (1392–1910)</dd>
+    <dt>Zeit</dt><dd lang="en">late 1800s</dd>
+    <dt>Material</dt><dd lang="en">Silk: satin weave; embroidery; paper edging on neck and sleeves</dd>
+    <dt>Erwerb</dt><dd lang="en">The Worcester R. Warner Collection</dd>
+    <dt>Haus</dt><dd><a href="https://clevelandart.org/art/1918.552">The Cleveland Museum of Art, 1918.552</a></dd>
+  </dl>
+</article></div></section>
+  <section><h2>Erste Runde</h2><div class="raster"><article class="stueck">
   <label class="wahl"><input type="checkbox" value="1" checked><span class="nr">1</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://www.metmuseum.org/art/collection/search/548305"><img src="met-548305.jpg" alt="Deckenmuster aus dem Grab des Qenamun, Theben (Nachzeichnung in Tempera auf Papier)" loading="lazy"></a>
   <h3>Deckenmuster aus dem Grab des Qenamun, Theben (Nachzeichnung in Tempera auf Papier)</h3>
-  <p class="land">Ägypten · <b>Empfehlung</b></p>
+  <p class="land">Ägypten · <b>in Station 9</b></p>
   <dl>
     <dt>Titel im Museum</dt><dd lang="en">Ceiling Pattern, Tomb of Qenamun</dd>
     <dt>Kultur</dt><dd lang="en">Egypt</dd>
@@ -61,11 +313,11 @@ section.fehlt p + p { margin-top: 10px; }
     <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/548305">The Metropolitan Museum of Art, New York, 30.4.98</a></dd>
   </dl>
 </article>
-<article class="stueck empf">
+<article class="stueck">
   <label class="wahl"><input type="checkbox" value="2" checked><span class="nr">2</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://www.metmuseum.org/art/collection/search/318397"><img src="met-318397.jpg" alt="Zeremonialrock einer Frau, Kuba" loading="lazy"></a>
   <h3>Zeremonialrock einer Frau, Kuba</h3>
-  <p class="land">Kongo · <b>Empfehlung</b></p>
+  <p class="land">Kongo · <b>in Station 9</b></p>
   <dl>
     <dt>Titel im Museum</dt><dd lang="en">Woman&#x27;s ceremonial overskirt</dd>
     <dt>Kultur</dt><dd lang="en">Kuba peoples</dd>
@@ -89,11 +341,11 @@ section.fehlt p + p { margin-top: 10px; }
     <dt>Haus</dt><dd><a href="https://clevelandart.org/art/1991.224">The Cleveland Museum of Art, 1991.224</a></dd>
   </dl>
 </article>
-<article class="stueck empf">
+<article class="stueck">
   <label class="wahl"><input type="checkbox" value="4" checked><span class="nr">4</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://www.metmuseum.org/art/collection/search/85576"><img src="met-85576.jpg" alt="Kente eines Mannes, Asante" loading="lazy"></a>
   <h3>Kente eines Mannes, Asante</h3>
-  <p class="land">Ghana · <b>Empfehlung</b></p>
+  <p class="land">Ghana · <b>in Station 9</b></p>
   <dl>
     <dt>Titel im Museum</dt><dd lang="en">Man&#x27;s kente (prestige cloth)</dd>
     <dt>Kultur</dt><dd lang="en">Asante-Akan peoples</dd>
@@ -102,12 +354,12 @@ section.fehlt p + p { margin-top: 10px; }
     <dt>Erwerb</dt><dd lang="en">Purchase, Irene Lewisohn Bequest, 1972</dd>
     <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/85576">The Metropolitan Museum of Art, New York, 1972.56.1</a></dd>
   </dl>
-</article></div></section>
-<section><h2>Europa und Mittelmeer</h2><div class="raster"><article class="stueck empf">
+</article>
+<article class="stueck">
   <label class="wahl"><input type="checkbox" value="5" checked><span class="nr">5</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://www.metmuseum.org/art/collection/search/248904"><img src="met-248904.jpg" alt="Krater, spätgeometrisch, attisch" loading="lazy"></a>
   <h3>Krater, spätgeometrisch, attisch</h3>
-  <p class="land">Griechenland · <b>Empfehlung</b></p>
+  <p class="land">Griechenland · <b>in Station 9</b></p>
   <dl>
     <dt>Titel im Museum</dt><dd lang="en">Terracotta krater</dd>
     <dt>Kultur</dt><dd lang="en">Greek, Attic</dd>
@@ -145,11 +397,11 @@ section.fehlt p + p { margin-top: 10px; }
     <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/450456">The Metropolitan Museum of Art, New York, 41.165.40</a></dd>
   </dl>
 </article>
-<article class="stueck empf">
+<article class="stueck">
   <label class="wahl"><input type="checkbox" value="8" checked><span class="nr">8</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://www.metmuseum.org/art/collection/search/157900"><img src="met-157900.jpg" alt="Schal, Schottland" loading="lazy"></a>
   <h3>Schal, Schottland</h3>
-  <p class="land">Schottland · <b>Empfehlung</b></p>
+  <p class="land">Schottland · <b>in Station 9</b></p>
   <dl>
     <dt>Titel im Museum</dt><dd lang="en">Shawl</dd>
     <dt>Kultur</dt><dd lang="en">Scottish</dd>
@@ -158,12 +410,12 @@ section.fehlt p + p { margin-top: 10px; }
     <dt>Erwerb</dt><dd lang="en">Brooklyn Museum Costume Collection at The Metropolitan Museum of Art, Gift of the Brooklyn Museum, 2009; Gift of Catherine Courtney, 1933</dd>
     <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/157900">The Metropolitan Museum of Art, New York, 2009.300.3010</a></dd>
   </dl>
-</article></div></section>
-<section><h2>West- und Zentralasien</h2><div class="raster"><article class="stueck empf">
+</article>
+<article class="stueck">
   <label class="wahl"><input type="checkbox" value="9" checked><span class="nr">9</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://www.metmuseum.org/art/collection/search/445275"><img src="met-445275.jpg" alt="Sternfliese aus Kaschan" loading="lazy"></a>
   <h3>Sternfliese aus Kaschan</h3>
-  <p class="land">Iran · <b>Empfehlung</b></p>
+  <p class="land">Iran · <b>in Station 9</b></p>
   <dl>
     <dt>Titel im Museum</dt><dd lang="en">Star-Shaped Tile</dd>
     <dt>Kultur</dt><dd lang="en">Iran</dd>
@@ -173,11 +425,11 @@ section.fehlt p + p { margin-top: 10px; }
     <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/445275">The Metropolitan Museum of Art, New York, 08.110.18</a></dd>
   </dl>
 </article>
-<article class="stueck empf">
+<article class="stueck">
   <label class="wahl"><input type="checkbox" value="10" checked><span class="nr">10</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://www.metmuseum.org/art/collection/search/447013"><img src="met-447013.jpg" alt="Fliesenfeld aus Iznik" loading="lazy"></a>
   <h3>Fliesenfeld aus Iznik</h3>
-  <p class="land">Türkei · <b>Empfehlung</b></p>
+  <p class="land">Türkei · <b>in Station 9</b></p>
   <dl>
     <dt>Titel im Museum</dt><dd lang="en">Tile Panel</dd>
     <dt>Kultur</dt><dd lang="en">Turkey</dd>
@@ -200,12 +452,12 @@ section.fehlt p + p { margin-top: 10px; }
     <dt>Erwerb</dt><dd lang="en">Gift of The Arthur and Madeleine Lejwa Collection, 1975</dd>
     <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/85503">The Metropolitan Museum of Art, New York, 1975.388.1</a></dd>
   </dl>
-</article></div></section>
-<section><h2>Süd- und Südostasien</h2><div class="raster"><article class="stueck empf">
+</article>
+<article class="stueck">
   <label class="wahl"><input type="checkbox" value="12" checked><span class="nr">12</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://www.metmuseum.org/art/collection/search/84275"><img src="met-84275.jpg" alt="Schal, Indien" loading="lazy"></a>
   <h3>Schal, Indien</h3>
-  <p class="land">Indien · <b>Empfehlung</b></p>
+  <p class="land">Indien · <b>in Station 9</b></p>
   <dl>
     <dt>Titel im Museum</dt><dd lang="en">Shawl</dd>
     <dt>Kultur</dt><dd lang="en">Indian</dd>
@@ -229,11 +481,11 @@ section.fehlt p + p { margin-top: 10px; }
     <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/75909">The Metropolitan Museum of Art, New York, 2010.337</a></dd>
   </dl>
 </article>
-<article class="stueck empf">
+<article class="stueck">
   <label class="wahl"><input type="checkbox" value="14" checked><span class="nr">14</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://clevelandart.org/art/1917.26"><img src="cma-97613.jpg" alt="Sarong, Batik" loading="lazy"></a>
   <h3>Sarong, Batik</h3>
-  <p class="land">Java · <b>Empfehlung</b></p>
+  <p class="land">Java · <b>in Station 9</b></p>
   <dl>
     <dt>Titel im Museum</dt><dd lang="en">Sarong</dd>
     <dt>Kultur</dt><dd lang="en">Indonesia, Java, North Coast, mid-19th century</dd>
@@ -242,12 +494,12 @@ section.fehlt p + p { margin-top: 10px; }
     <dt>Erwerb</dt><dd lang="en">Gift of Mrs. James J. Tracy</dd>
     <dt>Haus</dt><dd><a href="https://clevelandart.org/art/1917.26">The Cleveland Museum of Art, 1917.26</a></dd>
   </dl>
-</article></div></section>
-<section><h2>Ostasien</h2><div class="raster"><article class="stueck empf">
+</article>
+<article class="stueck">
   <label class="wahl"><input type="checkbox" value="15" checked><span class="nr">15</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://www.metmuseum.org/art/collection/search/69935"><img src="met-69935.jpg" alt="Schablone aus Papier" loading="lazy"></a>
   <h3>Schablone aus Papier</h3>
-  <p class="land">Japan · <b>Empfehlung</b></p>
+  <p class="land">Japan · <b>in Station 9</b></p>
   <dl>
     <dt>Titel im Museum</dt><dd lang="en">Stencil</dd>
     <dt>Kultur</dt><dd lang="en">Japan</dd>
@@ -298,12 +550,12 @@ section.fehlt p + p { margin-top: 10px; }
     <dt>Erwerb</dt><dd lang="en">Munsey Fund, 1931</dd>
     <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/42176">The Metropolitan Museum of Art, New York, 24.72.13</a></dd>
   </dl>
-</article></div></section>
-<section><h2>Ozeanien</h2><div class="raster"><article class="stueck empf">
+</article>
+<article class="stueck">
   <label class="wahl"><input type="checkbox" value="19" checked><span class="nr">19</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://www.metmuseum.org/art/collection/search/316402"><img src="met-316402.jpg" alt="Rindenbaststoff (Masi kesa)" loading="lazy"></a>
   <h3>Rindenbaststoff (Masi kesa)</h3>
-  <p class="land">Fidschi · <b>Empfehlung</b></p>
+  <p class="land">Fidschi · <b>in Station 9</b></p>
   <dl>
     <dt>Titel im Museum</dt><dd lang="en">Masi kesa (bark cloth panels)</dd>
     <dt>Kultur</dt><dd lang="en">Fijian</dd>
@@ -326,8 +578,8 @@ section.fehlt p + p { margin-top: 10px; }
     <dt>Erwerb</dt><dd lang="en">Gift of Mark Blackburn, in celebration of the Museum&#x27;s 150th Anniversary, 2020</dd>
     <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/839896">The Metropolitan Museum of Art, New York, 2020.66</a></dd>
   </dl>
-</article></div></section>
-<section><h2>Amerika</h2><div class="raster"><article class="stueck">
+</article>
+<article class="stueck">
   <label class="wahl"><input type="checkbox" value="21"><span class="nr">21</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://www.metmuseum.org/art/collection/search/675980"><img src="met-675980.jpg" alt="Tunika, Wari" loading="lazy"></a>
   <h3>Tunika, Wari</h3>
@@ -355,11 +607,11 @@ section.fehlt p + p { margin-top: 10px; }
     <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/833953">The Metropolitan Museum of Art, New York, 2020.79</a></dd>
   </dl>
 </article>
-<article class="stueck empf">
+<article class="stueck">
   <label class="wahl"><input type="checkbox" value="23" checked><span class="nr">23</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://www.metmuseum.org/art/collection/search/751900"><img src="met-751900.jpg" alt="Schachbrett-Tunika, Inka" loading="lazy"></a>
   <h3>Schachbrett-Tunika, Inka</h3>
-  <p class="land">Anden · <b>Empfehlung</b></p>
+  <p class="land">Anden · <b>in Station 9</b></p>
   <dl>
     <dt>Titel im Museum</dt><dd lang="en">Votive checkerboard tunic</dd>
     <dt>Kultur</dt><dd lang="en">Inca</dd>
@@ -383,11 +635,11 @@ section.fehlt p + p { margin-top: 10px; }
     <dt>Haus</dt><dd><a href="https://www.metmuseum.org/art/collection/search/751901">The Metropolitan Museum of Art, New York, 2017.674</a></dd>
   </dl>
 </article>
-<article class="stueck empf">
+<article class="stueck">
   <label class="wahl"><input type="checkbox" value="25" checked><span class="nr">25</span><span class="ja">auswählen</span></label>
   <a class="bild" href="https://www.metmuseum.org/art/collection/search/823661"><img src="met-823661.jpg" alt="«Chief’s blanket», Diné" loading="lazy"></a>
   <h3>«Chief’s blanket», Diné</h3>
-  <p class="land">Nordamerika · <b>Empfehlung</b></p>
+  <p class="land">Nordamerika · <b>in Station 9</b></p>
   <dl>
     <dt>Titel im Museum</dt><dd lang="en">Chief&#x27;s blanket</dd>
     <dt>Kultur</dt><dd lang="en">Diné/Navajo</dd>
@@ -412,9 +664,9 @@ section.fehlt p + p { margin-top: 10px; }
   </dl>
 </article></div></section>
   <section class="fehlt">
-    <h2>Was sich nicht fand</h2>
-    <p>Arbeiten der Ndebele und von Malerinnen wie Esther Mahlangu oder Emily Kame Kngwarreye sind in diesen Sammlungen nicht gemeinfrei. Lebende und jüngere Traditionen fehlen in offenen Bildbeständen fast ganz.</p>
-    <p>Für China fand sich kein gemeinfreier Stoff mit klarem Muster, nur das Bronzegefäss. Hier lohnt eine zweite Suche, auch im Rijksmuseum und bei Wellcome.</p>
+    <h2>Was sich weiterhin nicht fand</h2>
+    <p>Arbeiten der Ndebele und von Malerinnen wie Esther Mahlangu oder Emily Kame Kngwarreye sind in diesen Sammlungen nicht gemeinfrei. Aus Südafrika und Australien gibt es je ein älteres Stück (41 und 30), aber keines aus einer lebenden Werkstatt.</p>
+    <p>Die Sammlung der Smithsonian Institution liess sich nur anreissen: Ohne eigenen Zugangsschlüssel sperrt die Schnittstelle nach wenigen Anfragen. Rijksmuseum, Wellcome und Europeana sind noch nicht durchsucht.</p>
   </section>
 </main>
 <div class="leiste"><output id="aus" for="">Auswahl:</output><button type="button" id="kop">Nummern kopieren</button></div>
