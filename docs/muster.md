@@ -289,6 +289,20 @@ drei Zitate daraus (Grimm «dirne», Jones «as savages», Kracauer «Tiller Gir
 Fast alles zu Überwachung, Recht und globaler Kunst stammt aus Suchtreffern und muss vor Gebrauch auf der Seite nachgelesen werden.
 Nicht erreichbar waren u. a. dwds.de, cnrtl.fr, bundesverfassungsgericht.de, eur-lex.europa.eu, fedlex.admin.ch, hls-dhs-dss.ch, e-flux.com.
 
+Nachprüfung (13.12.2026, nach Christians Freigabe von dwds.de, cnrtl.fr, bundesverfassungsgericht.de, fedlex.admin.ch, e-flux.com u. a.):
+46 Aussagen an der Quelle gelesen, 29 bestätigt, 9 teilweise oder erstmals belegt, 5 berichtigt, 3 trotz Lektüre nicht belegt; alles in
+Teil 8 des Berichts. Weiterhin nicht lesbar: EUR-Lex (KI-Verordnung), Historisches Lexikon der Schweiz, Etymonline (Bot-Prüfung der
+Seiten, nicht umgangen). Neu belegt, je mit Fundort im Bericht:
+- Das Bundesverfassungsgericht braucht 2023 selbst das Wort «Muster» und trennt «polizeiliche Suchmuster» (Rn. 93) von Mustern, die
+  lernfähige Systeme selbst erzeugen (Rn. 100). Zur Rasterfahndung nach 2001 (Beschluss 2006): in Nordrhein-Westfalen 5 233 721
+  Datensätze, und sie führte «in keinem Fall dazu, dass "Schläfer" aufgedeckt worden wären» (Rn. 10).
+- Frz. *montre* trägt laut TLFi schon 1350 die Warenprobe und 1376 die Heerschau; der Grimm lässt das «kriegswort» erst im Deutschen
+  entstehen. Widerspruch, bleibt stehen.
+- «Motiv» wandert im Kreis: Pfeifer führt den Kunstsinn des deutschen Worts auf ital./frz. zurück, der TLFi führt frz. *motif* als
+  Bildgegenstand (1824, Delacroix) auf das deutsche Wort zurück.
+- Das Schweizer Designgesetz ersetzt 2002 «Muster und Modelle» durch «Design»; «Muster» bleibt dort nur als Warenprobe des Zolls.
+- Berichtigt u. a.: «Raster» ist ein Druckerwort (lat. *rastrum*, Harke), kein Weberwort.
+
 Drei Funde, die für die Seite tragen könnten (Befund aus dem Bericht, Deutung jeweils Vorschlag):
 - Der Grimm (1885) kennt «Muster» als Probestück und Vorbild, nicht als Regelmässigkeit. Statistik und KI meinen das zweite. In der
   Überwachung fallen beide zusammen: Aus vielen wird ein Profil gezogen, an dem dann der Einzelne gemessen wird.
