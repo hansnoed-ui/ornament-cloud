@@ -77,3 +77,13 @@ der Text läuft darunter durch. Nebenbei rechnet das Lichtbild am Handy nur noch
   und Kap. I); Riegl, Stilfragen (Einleitung, Kap. IV). Mahlangu aus Reel 23, hier nicht neu nachgelesen.
 - Bewusst leer: «Wem gehört ein Muster?» (Bulun Bulun, Mexiko 2022, Maasai u. a.) ist nur aus Suchtreffern bekannt und steht auf der Seite
   als offene Lücke. Ebenso fehlen Wax Print, Pattern and Decoration und die Theorie der «global art»: nichts davon ist gelesen.
+
+## Siebte Fassung (13.12.2026): Station 4
+
+- Station 4 «Webstuhl» (Szene 8 in `szenen.js`), Tafel «Rapport · le rapport»: Die Kachel wird auf Punktpapier übertragen (24 × 24 Quadrate) →
+  die Quadrate werden Löcher einer Karte, ein roter Punkt liest Zeile um Zeile → darunter wächst der Stoff, drei Rapporte nebeneinander.
+- Quellen, am 13.12.2026 gelesen und gegengeprüft: Pfeifer im DWDS zu Patrone, Schablone, Rapport; Grimm, MODELBUCH (Egenolff 1527) und
+  MUSTER 2b; Blair 1904, Kap. IV und V (Punktpapier, 150 000 Schussfäden, Jacquard «first shown in 1801», Zugjunge «rarely employed after
+  1850»); Menabrea, übersetzt von Lovelace 1843; Designgesetz vom 5. Oktober 2001, in Kraft seit 1. Juli 2002 (Art. 1, Art. 52, Anhang).
+- Bewusst leer: St. Gallen, Indiennes, Zürcher Seide (das Historische Lexikon der Schweiz war nicht lesbar).
+- Christian, während des Baus: «man könnte die seite auch mit ornament.cloud schriften und farben machen (hell und dunkel)».

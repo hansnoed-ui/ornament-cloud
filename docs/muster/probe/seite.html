@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Musterseite Probe</title>
-<meta name="claude:search" content="Probe einer Seite über das Muster für ornament.cloud. Man scrollt durch sieben Stationen: das Wort und seine Herkunft, das Probestück auf dem Markt, die Musterung im Heer, Motiv und Charakter im Roman, die Mustererkennung der Maschine, das Raster der Fahndung, die Wanderung der Muster durch die Welt. Oben läuft ein Bild aus Lichtlinien auf dunklem Grund, darunter Text mit Titeltafeln, roten Jahreszahlen und Zitaten. Am Schluss ein Werkzeug mit einem Regler, der ein Kachelmuster von der Tapete bis zum Rauschen verändert.">
+<meta name="claude:search" content="Probe einer Seite über das Muster für ornament.cloud. Man scrollt durch acht Stationen: das Wort und seine Herkunft, das Probestück auf dem Markt, die Musterung im Heer, Vorlage und Lochkarte am Webstuhl, Motiv und Charakter im Roman, die Mustererkennung der Maschine, das Raster der Fahndung, die Wanderung der Muster durch die Welt. Oben läuft ein Bild aus Lichtlinien auf dunklem Grund, darunter Text mit Titeltafeln, roten Jahreszahlen und Zitaten. Am Schluss ein Werkzeug mit einem Regler, der ein Kachelmuster von der Tapete bis zum Rauschen verändert.">
 <style>
 @font-face { font-family: "Hanken Grotesk"; src: url("hanken-normal-latin.woff2") format("woff2"); font-weight: 300 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: "Hanken Grotesk"; src: url("hanken-normal-latin-ext.woff2") format("woff2"); font-weight: 300 600; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+0304, U+1E00-1E9F; }
@@ -142,6 +142,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
   <button type="button" data-ziel="auftakt" aria-label="Auftakt">0</button>
   <button type="button" data-ziel="markt" aria-label="Station 2, Markt">2</button>
   <button type="button" data-ziel="heer" aria-label="Station 3, Heer">3</button>
+  <button type="button" data-ziel="webstuhl" aria-label="Station 4, Webstuhl">4</button>
   <button type="button" data-ziel="roman" aria-label="Station 6, Roman">6</button>
   <button type="button" data-ziel="maschine" aria-label="Station 7, Maschine">7</button>
   <button type="button" data-ziel="raster" aria-label="Station 8, Raster">8</button>
@@ -215,6 +216,43 @@ input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
           <li>Grimm, Deutsches Wörterbuch, Bd. 6 (1885), MUSTERN 2 bis 5 und MUSTERUNG: «von bürgerlicher und kriegerischer aufstellung behufs untersuchung»; Musterrolle als «namenregister».</li>
           <li>Pfeifer im <a href="https://www.dwds.de/wb/Muster">DWDS</a>: <em>mustern</em> «(Truppen, Ausrüstung) prüfend besichtigen» 15. Jh.; «mit einer figürlichen Verzierung versehen» erst 18. Jh.</li>
           <li>Trésor de la langue française, <a href="https://www.cnrtl.fr/etymologie/montre">«montre»</a>, 1376: «inspection, revue d'une armée».</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="st station" data-szene="8" id="webstuhl">
+    <div class="text">
+      <div class="tafel">
+        <p class="marke"><b>Station 4</b> · Webstuhl</p>
+        <h2>Rapport</h2>
+        <p class="gloss">le rapport</p>
+      </div>
+      <p>In der Werkstatt ist das Muster kein Stück mehr. Es ist eine Vorlage, nach der viele Stücke entstehen. Die Wörter dafür kommen von überall her. Die Patrone ist die Musterform; so heisst später auch die abgemessene Ladung Pulver. Die Schablone kommt vom französischen <em>échantillon</em>, dem Probestück. Der Rapport ist zuerst die Meldung beim Vorgesetzten. In der Weberei wird daraus im 18. Jahrhundert die «regelmäßige Wiederkehr von Mustern oder Motiven».</p>
+      <p class="jahr"><b>1527</b><span>Frankfurt · ein Modelbuch</span></p>
+      <p>Der Grimm nennt für dieses Jahr ein gedrucktes Buch mit Vorlagen für Näherinnen und Stickerinnen. Ein Muster ist für sie</p>
+      <blockquote><p>«ein auf papier entworfener abrisz der blumen, gänge und zieraten, die sie zu nähen willens sind»</p><cite>Grimm 1885 · Artikel Muster</cite></blockquote>
+      <p class="jahr"><b>1820</b><span>Paisley · Punktpapier</span></p>
+      <p>In Paisley wird der Entwurf für einen Schal auf Punktpapier übertragen, Quadrat um Quadrat. Fertig bedeckt er manchmal den Boden eines Zimmers.</p>
+      <blockquote lang="en"><p>«Each small square must bear its own colour; no blurring was allowable.»</p><cite>Matthew Blair · The Paisley Shawl · 1904</cite></blockquote>
+      <p>Gewebt wird am Zugwebstuhl, mit Hilfe des <em>draw-boy</em>, des Zugjungen. Ein einziger Schal hat bis zu 150 000 Schussfäden.</p>
+      <p class="jahr"><b>1801</b><span>Joseph Marie Jacquard</span></p>
+      <p>Jacquard zeigt eine Maschine, die die Arbeit des Jungen mit gelochten Karten tut. In Paisley, schreibt Blair, wurde der Zugjunge nach 1850 kaum mehr gebraucht.</p>
+      <p class="jahr"><b>1843</b><span>Menabrea · übersetzt von Ada Lovelace</span></p>
+      <blockquote lang="en"><p>«The solution of this problem has been taken from Jacquard's apparatus, used for the manufacture of brocaded stuffs»</p><cite>Sketch of the Analytical Engine</cite></blockquote>
+      <p>Das Problem: wie eine Rechenmaschine von selbst, ohne Hand, von einer Stellung in die nächste kommt. Die Lösung ist die Karte des Webers. Ein Muster lässt sich aufschreiben, bevor es da ist.</p>
+      <p class="jahr"><b>2002</b><span>Schweiz · Designgesetz</span></p>
+      <p>Im Schweizer Recht hiess, was man schützen lassen konnte, «Muster und Modelle». Seit diesem Jahr heisst es «Design». Das Wort Muster steht im Gesetz noch für das, was vorher eingetragen wurde.</p>
+      <p class="frage">Die Vorlage macht das Muster wiederholbar. Die Karte macht es lesbar für eine Maschine. Der Zugjunge verschwindet. Wer webt, wenn das Muster schon geschrieben ist?</p>
+      <details>
+        <summary>Quellen</summary>
+        <ul>
+          <li>Pfeifer im DWDS: <a href="https://www.dwds.de/wb/Patrone">Patrone</a> («Form, Muster, Modell», aus frz. <em>patron</em>; gegen Ende des 16. Jh. auch die für eine Ladung ausreichende Menge Schiesspulver), <a href="https://www.dwds.de/wb/Schablone">Schablone</a> (über das Niederländische aus afrz. <em>eschantillon</em>), <a href="https://www.dwds.de/wb/Rapport">Rapport</a> (Anfang 17. Jh. «dienstliche Meldung»; in der Weberei 18. Jh.).</li>
+          <li>Grimm, Deutsches Wörterbuch, Bd. 6 (1885), MODELBUCH: «erschien zu Frankfurt bei Egenolff 1527»; MUSTER 2b nach Amaranthes, Frauenzimmer-Lexicon.</li>
+          <li>Matthew Blair, <a href="https://archive.org/details/paisleyshawlmenw00blairich">The Paisley Shawl and the Men Who Produced It</a>, Paisley 1904, Kap. IV und V: Punktpapier, 150 000 Schussfäden, Zugwebstuhl; Jacquards Maschine «first shown in 1801», der Zugjunge «rarely employed after 1850».</li>
+          <li>L. F. Menabrea, «Sketch of the Analytical Engine», übersetzt und mit Anmerkungen von Ada Lovelace, in: <a href="https://archive.org/details/india.history.resource.53369">Taylor's Scientific Memoirs, Bd. 3</a> (London 1843).</li>
+          <li><a href="https://www.fedlex.admin.ch/eli/cc/2002/226/de">Bundesgesetz über den Schutz von Design</a> vom 5. Oktober 2001, in Kraft seit 1. Juli 2002: Art. 1, Art. 52 («Eingetragene Muster und Modelle unterstehen … dem neuen Recht»); aufgehoben wird das Bundesgesetz vom 30. März 1900 «betreffend die gewerblichen Muster und Modelle».</li>
+          <li>Für St. Gallen, die Indiennes und die Zürcher Seide fehlen noch gelesene Quellen. Sie kommen darum hier nicht vor.</li>
         </ul>
       </details>
     </div>

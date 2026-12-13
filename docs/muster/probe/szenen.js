@@ -149,3 +149,28 @@ SZENEN.push({ dec: .74,
     else if (q < .45) kopf = h; else { const L = WE.tafel(0); kopf = [L[0], L[1], 6]; }
     if (q >= .45 && q < .62 && faden <= 0) { const o = WE.weg(1), m = easeS(sstep(.45, .62, q)), L = WE.tafel(0); kopf = [mix(o[0], L[0], m), mix(0, L[1], m), mix(o[2], 6, m)]; }
     LK.glow(kopf[0], kopf[1], kopf[2], ROT, w * (24 + 6 * Math.sin(t * 3.1)), 6); } });
+// 8 Webstuhl (Station 4): die Kachel wird auf Punktpapier übertragen, Quadrat um Quadrat → die Quadrate werden Löcher einer Karte,
+// ein roter Punkt liest Zeile um Zeile → darunter wächst der Stoff: dieselbe Figur, dreimal nebeneinander und immer wieder (Rapport)
+const WB = (() => { const G = 24, B = []; const d2 = (x, z, a, b) => { const vx = b[0] - a[0], vz = b[1] - a[1], u = clamp(((x - a[0]) * vx + (z - a[1]) * vz) / (vx * vx + vz * vz)); return Math.hypot(x - a[0] - u * vx, z - a[1] - u * vz); };
+  for (let r = 0; r < G; r++) { const row = []; for (let c = 0; c < G; c++) { const x = (c + .5) / G * CELL - 60, z = (r + .5) / G * CELL - 60; let m = 9;
+      for (const l of MOTIV) { const n = l.p.length, e = l.zu ? n : n - 1; for (let k = 0; k < e; k++) m = Math.min(m, d2(x, z, l.p[k], l.p[(k + 1) % n])); } row.push(m < 2.7 ? 1 : 0); } B.push(row); }
+  return { G, B }; })();
+SZENEN.push({ dec: .74,
+  kam: (LK, q, t) => camSeq(LK, q, [[0, LK.CK(160, 60, 1180, 0, 0, 0, 1050, .02)], [.5, LK.CK(-60, 20, 1200, 0, 0, 0, 1050)], [.64, LK.CK(0, -40, 1560, 0, -70, 0, 1050)], [1, LK.CK(120 + 30 * Math.sin(t * .2), -60, 1500, 0, -70, 0, 1050, -.015)]]),
+  mal: (LK, q, w, t) => { const G = WB.G, m = easeS(sstep(.5, .62, q)), sc = mix(1, .42, m), Y = mix(0, 345, m), Z = 30 * sc, auf = sstep(.04, .3, q), loch = sstep(.3, .44, q);
+    const vek = 1 - sstep(.12, .3, q); if (vek > .01) kachel(LK, (x, z) => [x * 6, -z * 6, 0], w * .55 * vek);
+    const lies = q < .56 ? sstep(.34, .52, q) * G : (sstep(.6, .95, q) * G * 2) % G, lr = Math.min(G - 1, Math.floor(lies));
+    for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) { const x = (c + .5 - G / 2) * Z, y = Y - (r + .5 - G / 2) * Z, da = clamp(auf * (G + 6) - r - (c / G) * 3);
+      if (!WB.B[r][c]) { if (da > 0 && m < .9) LK.pt(x, y, 0, ASCHE, w * 1.1 * da * (1 - m)); continue; } if (da <= 0) continue;
+      const h = Z * mix(.42, .2, loch), a = w * mix(.5, .7, loch) * da * (r === lr && loch > .5 ? 1.7 : 1), col = (r + c) % 2 ? GOLD : WEISS;
+      if (loch < .5) { LK.seg(x - h, y - h, 0, x + h, y - h, 0, col, a); LK.seg(x + h, y - h, 0, x + h, y + h, 0, col, a); LK.seg(x + h, y + h, 0, x - h, y + h, 0, col, a); LK.seg(x - h, y + h, 0, x - h, y - h, 0, col, a); }
+      else { LK.seg(x - h, y, 0, x, y - h, 0, col, a); LK.seg(x, y - h, 0, x + h, y, 0, col, a); LK.seg(x + h, y, 0, x, y + h, 0, col, a); LK.seg(x, y + h, 0, x - h, y, 0, col, a); } }
+    const rahmen = loch * w * .3, hb = G / 2 * Z + 6 * sc; if (rahmen > 0) { LK.seg(-hb, Y - hb, 0, hb, Y - hb, 0, WEISS, rahmen); LK.seg(hb, Y - hb, 0, hb, Y + hb, 0, WEISS, rahmen); LK.seg(hb, Y + hb, 0, -hb, Y + hb, 0, WEISS, rahmen); LK.seg(-hb, Y + hb, 0, -hb, Y - hb, 0, WEISS, rahmen); }
+    let kopf = [(-G / 2 - 1) * Z, Y - (lr + .5 - G / 2) * Z, 0];
+    // Stoff: drei Rapporte nebeneinander, zwei untereinander; Kette senkrecht, der Schuss liegt, wo die Karte ein Loch hat
+    const stoff = sstep(.6, .95, q) * G * 2; if (m > .5) { const S = 13.6, x0 = -1.5 * G * S, y0 = 150, voll = Math.floor(stoff), al = w * sstep(.5, 1, m);
+      for (let c = 0; c <= G * 3; c += 1) LK.seg(x0 + c * S, y0, 0, x0 + c * S, y0 - Math.max(1, stoff) * S, 0, ASCHE, al * .16);
+      for (let r = 0; r <= Math.min(G * 2 - 1, voll); r++) { const row = WB.B[r % G], y = y0 - (r + .5) * S, neu = r === voll, f = neu ? stoff - voll : 1;
+        for (let k = 0; k < 3; k++) for (let c = 0; c < G; c++) { if (!row[c] || (neu && (k * G + c) / (G * 3) > f)) continue; const x = x0 + (k * G + c) * S; LK.seg(x + 1.5, y, 0, x + S - 1.5, y, 0, k === 1 ? GOLD : WEISS, al * (neu ? 1.2 : .62)); } }
+      if (stoff > 0 && stoff < G * 2) kopf = [x0 + (stoff - voll) * G * 3 * S, y0 - (voll + .5) * S, 0]; }
+    if (q > .32) LK.glow(kopf[0], kopf[1], kopf[2], ROT, w * (24 + 6 * Math.sin(t * 3.1)), 5); else LK.glow(0, 0, 4, ROT, w * 22 * vek, 5); } });
