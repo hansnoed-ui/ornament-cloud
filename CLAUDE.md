@@ -28,6 +28,9 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - Farben, Schriften oder Texte der Website nie aus dem Arbeitszweig abschreiben, sondern aus `origin/main` (`git fetch origin main`, dann
   `git show origin/main:b/b.css`): Am 13.12.2026 baute eine Probe den Neubau mit Weiss und Schwarz nach, obwohl live seit 8.12. Flieder und
   Nachtblau gelten; der Zweig war fünf Tage alt.
+- Die Adresse einer neuen Seite erst nennen, wenn der Hostpoint-Lauf durch ist. Am 13.12.2026 zeigte Facebook für `/muster/` zuerst keine Karte,
+  obwohl Karte und Angaben stimmten: vermutlich las Facebook die Adresse in der Minute zwischen Merge und Hochladen und merkte sich das leere Ergebnis.
+  Abhilfe: im Sharing Debugger (`developers.facebook.com/tools/debug/?q=<Adresse>`) «Erneut scrapen»; danach erschien die Karte.
 - Vor jeder Meldung «bereit» den Merge-Status des PRs prüfen (`mergeable_state`).
   Mehrere Threads arbeiten parallel; Christian mergt teils selbst sofort, also
   vor neuen Commits nachsehen, ob der PR schon gemergt ist.
