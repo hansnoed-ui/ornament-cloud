@@ -56,33 +56,78 @@ Scroll), mit 2D-Fassung bei verlorenem WebGL (Regel in `CLAUDE.md`). Der Lichtke
 - **Wer über Muster nachgedacht hat** (Auswahl, alle Stellen prüfen): Owen Jones, *The Grammar of Ornament* (1856);
   Alois Riegl, *Stilfragen* (1893); Anni Albers, *On Weaving* (1965); Christopher Alexander, *A Pattern Language* (1977);
   Gregory Bateson, «the pattern which connects», *Mind and Nature* (1979); Ernst Gombrich, *The Sense of Order* (1979);
-  Alfred Gell, *Art and Agency* (1998); Luhmann, *Die Kunst der Gesellschaft* (1995), zum Ornament; Esther Mahlangu und
+  Alfred Gell, *Art and Agency* (1998); Luhmann, *Die Kunst der Gesellschaft* (1995), zum Ornament und zu Charakter/Geschichte (Abschnitt 4); Esther Mahlangu und
   Emily Kame Kngwarreye als Malerinnen (Reel 23). Was schon im Repo steht: `docs/skizzen.md` (Rapport, Rhythmus, Motiv),
   `docs/gotische-linie.md`.
 
 ## 4. Motiv und Charakter (Begriffsarbeit, offen)
 
-**Quelle zu finden:** Christian schreibt die Unterscheidung Motiv/Charakter Luhmann zu (Roman, Beobachtung von Figuren,
-Lebenslauf). Stelle noch nicht gefunden. Kandidaten zum Nachsehen: *Die Realität der Massenmedien* (1996), Kapitel
-Unterhaltung (Roman, Beobachtung zweiter Ordnung, Motivverdacht); *Gesellschaftsstruktur und Semantik*, Band 3, «Individuum,
-Individualität, Individualismus»; Aufsätze zum Lebenslauf. Erst zitieren, wenn die Stelle da ist; sonst «sinngemäss».
+**Quelle gefunden** (13.12.2026, Christian hat das PDF geschickt): Niklas Luhmann, *Die Kunst der Gesellschaft*, Frankfurt am Main:
+Suhrkamp 1995 (stw 1303, 1997; gleiche Seitenzählung). Drei Stellen, wörtlich:
+
+**a) Kap. 3 «Medium und Form», S. 196–198: Charakter und Geschichte als «inneres Ornament».** Unmittelbar nach dem Satz
+«Wenn man Kunstwerke als Kunstwerke auf ihr Formenspiel hin beobachten will, muß man nach ihrem Ornament fragen.» (S. 196):
+
+> «Indem das Ornament sich als Verzierung ins Äußerliche verliert, entsteht es im Inneren neu. Ähnlich kann in der Dichtung
+> Wortklang und Rhythmik mehr und mehr durch Wortbedeutungen ersetzt werden […]. Zum Beispiel hat eine Erzählung die
+> Möglichkeit und nutzt sie, durch Bezeichnung einer Handlung zwei Unterscheidungen zugleich zu bedienen: den Handelnden zu
+> charakterisieren und die Geschichte voranzutreiben.» (S. 196 f.)
+
+> «Der moderne Individuen-Roman entsteht durch eine intensivere Nutzung dieser Möglichkeiten. Die »flachen« Helden werden
+> »runde« Helden, ihre Motive werden erkennbar, die Durchhaltestärke von Motiven (typisch solche, die der Verfasser selbst
+> präferiert, etwa das Profitmotiv eines Robinson Crusoe oder einer Moll Flanders) wird vorgeführt, aber zugleich kann die
+> Geschichte auch Anlaß werden zur Veränderung des Charakters, zum Lernen, zur Bekehrung, zur Reue, und in dieser Form ihr
+> Resultat dann dem Leser als zu übernehmende Attitüde empfehlen. In dieser Entwicklung kann die Bindung an eine moralische
+> Leitlinie aufgegeben und der Leser mit Lebensmodellen und Lebenserfahrungen konfrontiert werden, die seine eigenen sein
+> könnten.» (S. 197) – «flach/rund» nach E. M. Forster, *Aspects of the Novel* (1927), Fn. 47.
+
+> Romane, die «keinerlei Rückschlüsse auf den Charakter und die Motive des Helden zulassen», beginnen mit Flauberts
+> «L'education sentimentale» (1869). – «Das innere Ornament dient der Selbstbeschreibung des Kunstwerks» (S. 198).
+
+**b) Kap. 2 «Die Beobachtung erster und die Beobachtung zweiter Ordnung», S. 142–145: Motive, Motivverdacht, Roman.**
+
+> «Die moderne Gesellschaft aber benötigt für soziale Verhältnisse Motive, und der Bedarf für Orientierung an Motiven erzeugt
+> Motivverdacht. Entsprechend geht die Führung in der Entwicklung von Latenzbeobachtungen auf das Theater und die Literatur und
+> speziell auf den Roman über.» (S. 142) Die erfundenen Figuren müssen «normale, aus dem Leben gegriffene Individuen» sein;
+> das Interesse verschiebt sich auf «komplexe Motivstrukturen, die verschieden gesehen werden je nachdem, ob es sich um
+> Selbstbeobachtung oder um Fremdbeobachtung handelt.» (S. 142) Fussnote S. 144 f.: Wenn latente Motive kulturell
+> selbstverständlich geworden sind, «kann [man] jetzt wieder mit Charakteren arbeiten, deren Motive keine Rolle mehr spielen.»
+
+**c) Kap. 6 «Evolution», S. 357 f.: Spannung «wie ein Ornament».** Im Roman sind «Handlungen und für Handlungen Motive
+erforderlich», die Erzählung bewegt sich «wie in Schlangenlinien», wie ein Labyrinth. «Wenn Spannung (wie ein Ornament) die
+Einheit des Kunstwerks garantiert, kann das Charakteristische der Personen durch Individualität ersetzt werden, ohne daß
+Wiedererkennbarkeit verloren ginge.» (S. 358) Dazu S. 195, Fn. 41: «Redundanz» sei «ein schönes, geradezu ornamentales Wort
+[…] – die Wiederkehr einer Welle (unda).»
+
+**Was Luhmann sagt und was Christian daraus macht** (Claude, Vorschlag):
+
+- Bei Luhmann ist die Unterscheidung **Charakter / Geschichte**, verbunden durch Handlungen, die beide zugleich informieren.
+  Die Motive gehören zum «runden» Helden. Und die Unterscheidung steht ausdrücklich im Abschnitt über das Ornament:
+  Charakter und Geschichte sind das Ornament, das ins Innere des Werks wandert. Das stützt Christians Idee, Motiv/Charakter auf
+  einer Musterseite zu verhandeln, stärker als erwartet.
+- **Widerspruch, nicht glätten:** Christian schreibt «Charakter (fest) und Motiven (wechseln)». Bei Luhmann ist es fast umgekehrt:
+  die Motive haben «Durchhaltestärke», und die Geschichte kann «Anlaß werden zur Veränderung des Charakters». Fest ist bei
+  Luhmann eher die Wiedererkennbarkeit (Redundanz), wechselnd die Varietät. Für die Seite wäre das kein Fehler, sondern
+  ein Fund: Christians Lesart ist die alltägliche (Biografie, Profil), Luhmanns die des Romans.
+- Das französische *motif* passt dazu genau: Wiederkehr (Muster, Leitmotiv) und Beweggrund (Motiv) in einem Wort, so wie
+  bei Luhmann die Handlung zugleich Charakter und Geschichte trägt.
 
 Christians Frage «(Streifen und Wurzeln?)» – drei Lesarten, Vorschlag:
 
 - **A. Streifen = Charakter, Wurzeln = Motive.** Die Bahnen sind fest und laufen durch das ganze Bild, die Wurzeln verzweigen sich
   und suchen. Kostet: Die Wurzeln sind bei Kngwarreye kein Wechsel, sondern das, was trägt (das Unsichtbare unter der Erde).
-- **B. Umgekehrt: Wurzeln = Charakter, Streifen = Motive.** Was hält, liegt unten und ist unsichtbar; was man sieht, sind wechselnde
-  Bahnen an der Oberfläche. Kostet: widerspricht dem Bild im Reel, wo die Bahnen ruhig liegen und die Wurzeln wachsen.
-- **C. Das Profil als Muster ohne Charakter.** Heute wird nicht mehr ein fester Charakter mit wechselnden Motiven beobachtet,
-  sondern ein Profil aus Mustern (Klicks, Bewegungen, Kompetenzen), das keinen Kern behauptet. Die biografische Erzählung bleibt
-  trotzdem im Kopf. Kostet: verlässt das Bild Streifen/Wurzeln und braucht ein eigenes (etwa der Feed im Reel).
+- **B. Streifen = Redundanz, Wurzeln = Varietät** (nach Luhmann S. 358): Wiedererkennbarkeit und Abweichung im selben Bild,
+  wie Charakter und Geschichte. Kostet: verschiebt Christians Paar Motiv/Charakter auf Luhmanns allgemeineres Paar.
+- **C. Das Profil als Muster ohne Charakter.** Heute wird nicht mehr ein Charakter mit Motiven beobachtet, sondern ein Profil
+  aus Mustern (Klicks, Bewegungen, Kompetenzen), das keinen Kern behauptet. Die biografische Erzählung bleibt trotzdem im Kopf.
+  Luhmanns Fussnote (S. 144 f.) und Flaubert (S. 197 f.) zeigen, dass der Roman das Ablösen schon kennt.
 
-Empfehlung: C als Leitfrage der Seite, A als Bild dafür, wie die Moderne gelernt hat zu beobachten. Grund: C trägt Christians
-Satz über Profile und Portfolios, A gibt die Szene dazu, die er schon mag. Der Widerspruch zwischen A und Kngwarreyes Wurzeln
-bleibt als offene Frage stehen, statt geglättet zu werden.
+Empfehlung: C als Leitfrage der Seite, A oder B als Bild dafür, wie die Moderne gelernt hat zu beobachten. Grund: C trägt
+Christians Satz über Profile und Portfolios, und Luhmann liefert die Vorgeschichte im Roman. Der Widerspruch fest/wechselnd
+bleibt sichtbar stehen.
 
 ## 5. Nächste Schritte (wenn Christian sagt)
 
-1. Stelle bei Luhmann suchen (Wiki `hansnoed-ui/wissen` zuerst).
+1. Luhmann-Stellen (oben) im Wiki `hansnoed-ui/wissen` nachführen; Forster, Flaubert, Hogarth («the art of varying») als Fäden.
 2. Konzept der Musterseite als Claude Doc: Stationen von den Anfängen bis KI, je ein Bild aus dem Lichtkern.
 3. Eine Probeszene für Web: Kachelfläche an den Scroll gebunden, 390 px und dunkel geprüft.
