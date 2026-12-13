@@ -407,3 +407,10 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
 - Station 9, Christian: «Die reihe behauptet nicht, dass eins vom anderen weiss... (komischer satz)». Neu (Vorschlag von Claude): «Eine
   Verwandtschaft ist damit nicht behauptet. Die Stücke stehen nebeneinander, weil sie alle dieselbe Aufgabe lösen: eine Fläche zu ordnen.»
   «Verwandtschaft» ist das Wort, das die Station weiter unten für Riegl braucht.
+
+## Abnahme (13.12.2026)
+
+- Christian, nach dem Lesen der live geschalteten Seite: «Texte sind soweit geprüft». Damit sind die Texte der Musterseite abgenommen,
+  mit den Änderungen, die er beim Lesen verlangt hat (Zitate oben weg, Satz zu den siebzehn Bauarten, sein Satz in Station 6 bereinigt,
+  Satz zur Reihe in Station 9). Wer sie geschrieben hat, bleibt vermerkt: Claude; geprüft hat Christian.
+- Offen: ob die Seite öffentlich wird (ohne noindex, in der Sitemap).

@@ -340,3 +340,5 @@ Empfehlungen (Weg C, Quellen aufklappbar, Werkzeug «Abweichung»). Die Texte de
 Christian am 13.12.2026: «ja, als Pull Request vorbereiten». Die Probe ist als Seite `muster/` eingebaut (nur per Direktlink, noindex);
 Stand und Einzelheiten in `docs/muster/probe/LIESMICH.md` (dreiundzwanzigste Fassung). Zu den Texten: «Die Texte lese ich intensiver
 nach live, so bin ich halt...». Bis dahin bleiben sie ein Vorschlag von Claude.
+
+Christian am 13.12.2026, nach dem Lesen der live geschalteten Seite: «Texte sind soweit geprüft». Die Texte sind damit abgenommen.
