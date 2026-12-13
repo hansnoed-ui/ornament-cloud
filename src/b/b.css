@@ -2,14 +2,16 @@
    Papier und Tinte in echter Umkehr, ein einziger Akzent (die Blaupause) für Fäden und das, was gerade aktiv ist.
    Instrument Sans für Oberfläche und Titel, Newsreader für die Texte des Zettelkastens. Dünne Linien statt Kästen. */
 
+/* Hell ist seit 8. Dezember 2026 Flieder mit nachtblauer Schrift (Christian: «Flieder, live»), vorher Weiss und Schwarz. Kontrast Schrift 13,6:1,
+   Grau 5,7:1, Faden 6,1:1. Dieselben Werte in src/b/tafeln.mjs. Gezeigt wird hell nur mit data-theme="light" (Schalter im Kopf, src/b/thema.js). */
 :root {
-  --papier: #ffffff;
-  --tinte: #000000;
-  --grau: #6f6f6f;
-  --linie: #dadada;
-  --flaeche: #f3f3f1;
-  --faden: #1d3fd6;
-  --faden-hell: rgba(29, 63, 214, 0.18);
+  --papier: #e9e2f7;
+  --tinte: #121b30;
+  --grau: #575571;
+  --linie: #cdc2e4;
+  --flaeche: #ddd4f1;
+  --faden: #3a3fc8;
+  --faden-hell: rgba(58, 63, 200, 0.16);
   --lab: #c2185b;   /* «Lab» in der Hauptnavigation führt aus der Seite weg: Rosa (27. Oktober 2026) */
   --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
@@ -18,18 +20,21 @@
   --takt: 8px;
   color-scheme: light dark;
 }
-/* Dunkel ist der Standard, unabhängig vom Gerät (27. Oktober 2026); data-theme="light" auf <html> holt Papier und Tinte hell zurück. */
+/* Dunkel ist der Standard, unabhängig vom Gerät (27. Oktober 2026); data-theme="light" auf <html> holt Papier und Tinte hell zurück.
+   Seit 8. Dezember 2026 Nachtblau statt Schwarz (Christian: «wären eine helle und eine dunkle Farbe nicht auch toll statt schwarz/weiss als hintergrund?»,
+   dann «Ich würde richtung nachtblau gehen, die helle farbe ist noch unsicher»). Kontrast Schrift 14:1, Grau 7:1, Faden 8,8:1. Dieselben Werte in src/b/tafeln.mjs. */
 :root:not([data-theme="light"]) {
-  --papier: #000000;
-  --tinte: #ffffff;
-  --grau: #9a9a9a;
-  --linie: #4a4a4a;   /* 8.12.2026: heller, Karten und Linien waren auf Schwarz kaum zu sehen */
-  --flaeche: #1c1c1c;
-  --faden: #8fb0ff;
-  --faden-hell: rgba(143, 176, 255, 0.22);
+  --papier: #121b30;
+  --tinte: #eeeae2;
+  --grau: #a7abb5;
+  --linie: #323d58;
+  --flaeche: #1b2640;
+  --faden: #9fb8ff;
+  --faden-hell: rgba(159, 184, 255, 0.22);
   --lab: #ffa3d1;
   color-scheme: dark;
 }
+:root[data-theme="light"] { color-scheme: light; }
 @media (min-width: 760px) { :root { --rand: 32px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -925,13 +930,19 @@ body.ef-modal { overflow: hidden; }
 /* ---------- Startseite nach Entwurf A «Liste» (8. Dezember 2026): ein Feld, die Schrift führt, ein Bild ---------- */
 .a-held { padding: clamp(20px, 5vw, 64px) 0 clamp(56px, 9vw, 112px); }
 .a-held-raster { display: grid; gap: 36px; align-items: end; }
-@media (min-width: 700px) { .a-held-raster { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; } }
+@media (min-width: 700px) { .a-held-raster { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; } }
 .a-titel { font-weight: 500; font-size: clamp(2.7rem, 8.2vw, 6.4rem); line-height: 0.96; letter-spacing: -0.04em; max-width: 9ch; }
 .a-lead { margin-top: 26px; max-width: 36ch; font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.4; }
 .a-held .knopfreihe { margin-top: 28px; }
 .a-bild { margin: 0; max-width: 440px; }
 .a-bild a { display: block; }
 .a-bild img { display: block; width: 100%; height: auto; }
+/* das Signet als Band statt eines Werks (8. Dezember 2026) */
+/* Das Signet auf der Startseite (8. Dezember 2026, Christian: Band «nicht animiert … schlecht platziert», dann «A aber die animation gefällt mir nicht.
+   ich würde in dem fall mit der früheren logo animation arbeiten»): die gezeichnete Schlaufe mit dem laufenden Punkt (tafeln-leben.js), gross, oben bündig mit dem Titel */
+.a-signet.signet-tafel { max-width: 520px; justify-self: end; align-self: start; width: 100%; margin: -2% 0 0; order: 0; }
+@media (min-width: 700px) { .a-signet.signet-tafel picture, .a-signet.signet-tafel svg { transform: scale(1.15); transform-origin: 50% 46%; } }   /* die Tafel hat viel Rand: das Zeichen selbst füllt sonst nur die halbe Spalte */
+@media (max-width: 699px) { .a-held-raster { gap: 4px; } .a-signet.signet-tafel { max-width: min(62vw, 250px); justify-self: center; margin-top: 0; } }   /* am Handy im ersten Bildschirm (8.12.2026, Christian: «das logo auf der titelseite sichtbar machen») */
 .a-bild figcaption { margin-top: 10px; font-size: 0.88rem; color: var(--grau); }
 .a-teil { padding: 0 0 clamp(64px, 10vw, 128px); }
 .a-klein { font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; padding-bottom: 18px; }
@@ -946,6 +957,8 @@ body.ef-modal { overflow: hidden; }
 .a-zeilen a:hover h3, .a-zeilen a:focus-visible h3 { color: var(--faden); }
 .a-daneben { display: grid; gap: 48px; }
 @media (min-width: 700px) { .a-daneben { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; } }
+/* Ohne den Abschnitt «Werke» (9. Dezember 2026, vorerst nicht verlinkt) stehen Theorie und Werkzeuge zu zweit */
+@media (min-width: 700px) { .a-daneben.zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .a-daneben > div { display: grid; gap: 14px; align-content: start; justify-items: start; }
 .a-daneben h2 { font-weight: 500; font-size: 1.5rem; letter-spacing: -0.02em; }
 .a-daneben .start-these { font-size: 1.5rem; max-width: 18ch; }
@@ -961,7 +974,7 @@ body.ef-modal { overflow: hidden; }
 .pp { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 10%; background: var(--flaeche); }
 .pp img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 .a-schluss { padding-bottom: clamp(48px, 7vw, 88px); }
-.a-schluss-raster { display: grid; gap: 24px; align-items: end; padding-top: 40px; border-top: 1px solid var(--linie); }
+.a-schluss-raster { display: grid; gap: 24px; align-items: start; padding-top: 40px; border-top: 1px solid var(--linie); }
 @media (min-width: 700px) { .a-schluss-raster { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; } }
 .a-schluss h2 { font-weight: 500; font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -0.035em; line-height: 1; }
 .a-schluss .knopfreihe { margin: 0; }
@@ -996,9 +1009,52 @@ body[data-bereich] main > :first-child .titel small { font-size: clamp(1.1rem, 1
 .schau-stueck:hover img { transform: none; }
 .schau-stueck h3, .schau.werkzeuge .schau-stueck h3 { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
 .schau-stueck p { color: var(--tinte); max-width: 52ch; font-size: 0.98rem; }
-.schau-stueck .weiter { justify-self: end; text-align: right; overflow-wrap: anywhere; font-size: 0.86rem; }
+/* Der Weg als Pfeillinie (8. Dezember 2026, Christian: «die verlinkung könnte anschaulicher sein (bitte nicht standart button)», Wahl «Pfeillinie»):
+   eine feine Linie vom Satz zum Rand mit Pfeilspitze; der Linktext bleibt im HTML (Vorleseprogramme), ist aber nicht zu sehen. */
+.schau-stueck .weiter { justify-self: stretch; align-self: center; position: relative; display: block; width: 100%; min-width: 48px; height: 1px; font-size: 0; line-height: 0; color: transparent; background: var(--linie); transition: background-color 0.25s; }
+.schau-stueck .weiter::after { content: ""; position: absolute; right: 0; top: -5px; width: 10px; height: 10px; border-top: 1px solid var(--linie); border-right: 1px solid var(--linie); transform: rotate(45deg); transform-origin: center; transition: border-color 0.25s; }
+.schau-stueck h3 { transition: color 0.25s; }
+.schau-stueck:hover .weiter, .schau-stueck:focus-visible .weiter { background: var(--faden); }
+.schau-stueck:hover .weiter::after, .schau-stueck:focus-visible .weiter::after { border-color: var(--faden); }
+.schau-stueck:hover h3, .schau-stueck:focus-visible h3 { color: var(--faden); }
 @media (max-width: 760px) {
   .schau-stueck, .schau.werkzeuge .schau-stueck { grid-template-columns: 96px minmax(0, 1fr); gap: 4px 16px; align-items: start; padding: 16px 0; }
   .schau-stueck .bild { grid-row: 1 / span 3; aspect-ratio: 1; }
-  .schau-stueck .weiter { justify-self: start; text-align: left; }
+  .schau-stueck .weiter { margin: 12px 0 6px; }
 }
+
+/* ---------- Zeichen statt Bildschirmbilder (8. Dezember 2026, Christian: Vorschaukarten «reduzierter und schöner», Wahl «Zeichen»):
+   Werkzeuge, Theorie und Atelier zeigen je ein Linienzeichen im gleichen quadratischen Feld (tools/build-b.mjs, SCHAU_ZEICHEN). ---------- */
+.schau-stueck .bild.zeichen-feld { aspect-ratio: 1; display: grid; place-items: center; background: var(--flaeche); }
+.schau-stueck .zeichen-feld .zeichen { width: 44%; height: 44%; color: var(--tinte); transition: color 0.25s; }
+.schau-stueck .zeichen-feld .zeichen * { stroke-dasharray: none; animation: none !important; }   /* gross gezeichnet bricht das Strichmuster der kleinen Zeichen */
+.schau-stueck:hover .zeichen-feld .zeichen, .schau-stueck:focus-visible .zeichen-feld .zeichen { color: var(--faden); }
+.schau-stueck:has(.zeichen-feld), .schau.werkzeuge .schau-stueck:has(.zeichen-feld) { grid-template-columns: 104px minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); }
+@media (max-width: 760px) {
+  .schau-stueck:has(.zeichen-feld), .schau.werkzeuge .schau-stueck:has(.zeichen-feld) { grid-template-columns: 72px minmax(0, 1fr); }
+}
+
+/* ---------- Kontakt (8. Dezember 2026, Christian: «Denkst du "Gespräch vereinbaren" soll so prominent sein (ist ja erst ein mail)», Wort «Kontakt»):
+   im Einstieg kein gefüllter Knopf mehr, sondern eine ruhige Zeile mit der Pfeillinie aus den Listen; sie führt zum Schluss der Seite, wo Mail, Telefon und
+   Instagram als Zeilen stehen («Bei kontakt füge ich dann auch noch Telefon und insta dazu»). ---------- */
+.a-kontakt { margin-top: 32px; }
+.a-kontakt a { display: inline-flex; align-items: center; gap: 18px; padding: 10px 0; color: var(--tinte); text-decoration: none; font-size: clamp(1.1rem, 1.7vw, 1.3rem); transition: color 0.25s; }
+.a-kontakt .pfeillinie { position: relative; display: block; width: clamp(64px, 9vw, 112px); height: 1px; background: currentColor; }
+.a-kontakt .pfeillinie::after { content: ""; position: absolute; right: 0; top: -5px; width: 10px; height: 10px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+.a-kontakt a:hover, .a-kontakt a:focus-visible { color: var(--faden); }
+.a-kanaele { list-style: none; margin: 0; padding: 0; }
+.a-kanaele li:first-child a { padding-top: 6px; }
+.a-kanaele li { border-bottom: 1px solid var(--linie); }
+.a-kanaele a { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; color: var(--tinte); text-decoration: none; transition: color 0.25s; }
+.a-kanaele .art { color: var(--grau); font-size: 0.92rem; }
+.a-kanaele .wert { font-size: clamp(1.05rem, 1.5vw, 1.2rem); overflow-wrap: anywhere; }
+.a-kanaele a:hover, .a-kanaele a:focus-visible { color: var(--faden); }
+.a-kontakt-liste > .weiter { display: inline-block; margin-top: 18px; color: var(--faden); text-decoration: none; font-size: 0.95rem; }
+.a-kontakt-liste > .weiter:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ---------- Schalter hell/dunkel (8. Dezember 2026, Christian: «Flieder, live»; Vorschlag: Dunkel bleibt Standard, der Schalter merkt sich die Wahl) ---------- */
+.thema { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: 2px; padding: 0; background: none; border: 0; border-radius: 50%; color: var(--grau); cursor: pointer; transition: color 0.2s; }
+.thema svg { width: 16px; height: 16px; }
+.thema circle { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.thema path { fill: currentColor; }
+.thema:hover, .thema:focus-visible { color: var(--tinte); }

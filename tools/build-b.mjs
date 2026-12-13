@@ -28,13 +28,19 @@ const AUS_DE = new URL("b/", ROOT);
 // Wunsch: «Nimm Angebote, zuletzt und werke mal unter "über"».
 // Seit 13. November 2026 steht «Werke» wieder für sich, zwischen «Über» und «Atelier» (Christian: «die werke können mittlerweile schon wieder raus
 // aus dem untermenu bei "über". zb zwischen über und atelier»).
-const UNTER_UEBER = ["ueber/", "zuletzt/"];
+// Seit 10. Dezember 2026 ohne «Zuletzt» (Christian: «Weg kann auch: zuletzt (unter: über)»): «Über» ist wieder ein einfacher Menüpunkt, die Seite
+// /zuletzt/ wird weiter erzeugt und bleibt über ihre Adresse erreichbar. Wieder ins Menü: "zuletzt/" hier anhängen.
+const UNTER_UEBER = ["ueber/"];
 // Seit 13. November 2026 (Entscheid von Christian: «Künstler zuerst», Paket «Schaufenster»): das Hauptmenü zeigt die drei Türen und sonst nichts –
 // Hören, Zettel, Apps, Raster, Angebot, Über (mit Werke und Zuletzt), Atelier. Animations, Multiverse, Lab, Das 3. Rad und Gamma stehen nicht mehr
 // im Menü, sondern auf der Seite «Atelier» (b/atelier/, aus src/register.json); «Beta» gibt es im Menü nicht mehr, «Raster» und «Angebot» stehen
 // wieder für sich. Das ersetzt die Wünsche vom 5. und 8. November 2026 (Animations zuvorderst, Multiverse im Hauptmenü, Raster unter Beta).
 // «Zettel» steht seit dem Abend des 13. November 2026 nicht mehr im Menü: der Zettelkasten wohnt im Atelier unter «Denken» (Christian: «so bauen»).
-const HAUPT = ["angebot/", "theorie/", "apps/", "werke/"];   // seit 8. Dezember 2026 fünf Punkte: Angebot, Theorie, Werkzeuge (apps/), Werke, Über; Hören und Atelier stehen im Fuss
+// Die Werke sind vorerst nicht verlinkt (9. Dezember 2026, Christian: «den link zu den werken vorerst unsichtbar auf der seite»): kein Punkt im Menü,
+// kein Abschnitt auf der Startseite, kein Verweis auf «Sehen» und auf der Fehlerseite. Die Seiten unter /werke/ bleiben, wie sie sind, und sind über
+// ihre Adresse erreichbar. Wieder sichtbar: WERKE_SICHTBAR = true.
+const WERKE_SICHTBAR = false;
+const HAUPT = ["angebot/", "theorie/", "apps/", ...(WERKE_SICHTBAR ? ["werke/"] : [])];   // seit 8. Dezember 2026: Angebot, Theorie, Werkzeuge (apps/), Werke, Über; Hören und Atelier stehen im Fuss
 // «Hören» steht am Schluss des Menüs, nach «Atelier» (Christian am selben Nachmittag: «Nimm das hören an den schluss»)
 // Menü seit dem Nachmittag des 13. November 2026 (Christian: «Im menu steht immer noch hören als erstes», und genauer: «Das meinte ich nicht wegen
 // "hören", sondern, dass das sehen nicht dabei ist»): Sehen, Hören, Zettel, Apps, Angebot, Über (mit Werke und Zuletzt), Atelier. «Sehen» ist eine
@@ -44,7 +50,7 @@ const HAUPT = ["angebot/", "theorie/", "apps/", "werke/"];   // seit 8. Dezember
 // Fäden, Dialog und Sitemap. Wer die Adresse kennt, erreicht sie; ein Passwortschutz wäre ein eigener Schritt auf dem Webspace.
 // Wieder öffentlich: RASTER_OEFFENTLICH = true.
 const RASTER_OEFFENTLICH = false;
-const V = 73;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
+const V = 82;                                     // Versionsmarke für b.css und b.js (?v=), bei Änderungen hochzählen
 const BASIS = "https://ornament.cloud";
 // Dateipfad im Repo → Adresse der Seite (seit 16. November 2026 liegt der Neubau an der Wurzel, die Dateien bleiben unter b/): «b/zettel/» → «zettel/»
 const zuAdresse = (pfad) => String(pfad).replace(/^b\//, "");
@@ -101,6 +107,8 @@ const signetPfad = (() => {
 })();
 // der Punkt läuft die Schlaufe entlang (SMIL; startet nur ohne «weniger Bewegung», b.js ruft beginElement): die Bahn relativ zum Punkt
 const SIGNET_BAHN = signetPfad.d.replace(/([ML])([\d.]+) ([\d.]+)/g, (m, b, x, y) => `${b}${(+x - signetPfad.punkt[0]).toFixed(2)} ${(+y - signetPfad.punkt[1]).toFixed(2)}`);
+// Schalter hell/dunkel im Kopf (8. Dezember 2026): ein Kreis, halb gefüllt; src/b/thema.js schaltet und merkt sich die Wahl
+const THEMA_KNOPF = (T) => `<button class="thema" type="button" aria-pressed="false" aria-label="${T.thema}" title="${T.thema}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.3"/><path d="M8 1.7a6.3 6.3 0 0 1 0 12.6z"/></svg></button>`;
 const SIGNET = `<svg viewBox="0 0 34 24" aria-hidden="true" focusable="false"><path class="schlaufe" d="${signetPfad.d}"/><circle class="punkt" cx="${signetPfad.punkt[0]}" cy="${signetPfad.punkt[1]}" r="2.2"><animateMotion class="lauf" begin="indefinite" dur="16s" repeatCount="indefinite" path="${SIGNET_BAHN}"/></circle></svg>`;
 const ICON = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 24"><path d="${signetPfad.d}" fill="none" stroke="#000" stroke-width="1.8"/><circle cx="${signetPfad.punkt[0]}" cy="${signetPfad.punkt[1]}" r="2.6" fill="#1d3fd6"/></svg>`)}`;
 
@@ -132,7 +140,7 @@ const kachelSeiten = { de: [], en: [], zh: [] };    // je Sprache: die Vorschauk
 /* ========== Eine Sprache ========== */
 function bau(sprache) {
   const T = UI[sprache], I = INHALT[sprache];
-  const { SEITE, APPS, RASTER, ANGEBOTE, PRODUKTE, UEBER, ZEIGEN, ZEIGEN_FILM, DENKEN, WERKZEUGE, THEORIE } = I;
+  const { SEITE, APPS, RASTER, ANGEBOTE, PRODUKTE, UEBER, ZEIGEN, ZEIGEN_FILM, DENKEN, WERKZEUGE, WELT, THEORIE } = I;
   const B = T.praefix;                                   // Adresse der Seiten: "/" oder "/en/" (bis 16. November 2026 "/b/" und "/b/en/")
   const D = `/${T.ordner}`;                              // Ort der Dateien: "/b/" oder "/b/en/" (Vorschaukarten); .htaccess liefert die Seiten von dort aus
   const AUS = new URL(T.ordner, ROOT);
@@ -264,7 +272,7 @@ function bau(sprache) {
   ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${attr(url)}">`}${kopfMehr ? `\n  ${kopfMehr}` : ""}
   ${noindex || nurDe ? "" : `<link rel="alternate" hreflang="de" href="${BASIS}/${pfad}">\n  <link rel="alternate" hreflang="en" href="${BASIS}/en/${pfad}">\n${hatZh(pfad) ? `  <link rel="alternate" hreflang="zh-Hans" href="${BASIS}/zh/${pfad}">\n` : ""}  <link rel="alternate" hreflang="x-default" href="${BASIS}/${pfad}">`}
   <meta name="author" content="${attr(SEITE.person.name)}">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#121b30">
   <link rel="icon" href="${ICON}">
   <!-- Vorschaukarte beim Teilen (Open Graph, X); Bild: tools/b-kacheln.mjs -->
   <meta property="og:type" content="${typ}">
@@ -286,14 +294,15 @@ function bau(sprache) {
   <link rel="preload" href="/vendor/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/vendor/fonts/fonts.css">
   <link rel="stylesheet" href="/b/b.css?v=${V}">
+  <script src="/b/thema.js?v=${V}"></script>
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
 <body${aktiv ? ` data-bereich="${aktiv.replace(/\/$/, "")}"` : ""}>
   <a class="sprung" href="#inhalt">${esc(T.sprung)}</a>
   <header class="kopf">
     <div class="spalte">
-      <div class="marke"><a class="signet" href="${B}"${pfad === "" ? ' aria-current="page"' : ""}>${SIGNET}<span>ornament.cloud</span></a>${sprachwahl(pfad, nurDe)}</div>
-      <nav class="hauptnav" aria-label="${attr(T.hauptnav)}">${HAUPT.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}<details class="beta ueber"><summary${UNTER_UEBER.includes(aktiv) ? ' class="aktiv"' : ""}>${T.nav["ueber/"]}</summary><span class="beta-liste">${UNTER_UEBER.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}</span></details></nav>
+      <div class="marke"><a class="signet" href="${B}"${pfad === "" ? ' aria-current="page"' : ""}>${SIGNET}<span>ornament.cloud</span></a>${sprachwahl(pfad, nurDe)}${THEMA_KNOPF(T)}</div>
+      <nav class="hauptnav" aria-label="${attr(T.hauptnav)}">${HAUPT.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}${UNTER_UEBER.length > 1 ? `<details class="beta ueber"><summary${UNTER_UEBER.includes(aktiv) ? ' class="aktiv"' : ""}>${T.nav["ueber/"]}</summary><span class="beta-liste">${UNTER_UEBER.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}</span></details>` : `<a href="${B}ueber/"${aktiv === "ueber/" ? ' aria-current="page"' : ""}>${T.nav["ueber/"]}</a>`}</nav>
     </div>
   </header>
   <main id="inhalt">
@@ -346,10 +355,11 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
   <title>${esc(name)} – ornament.cloud</title>
   <meta name="robots" content="noindex">
   <link rel="canonical" href="${BASIS}${B}${zurueck}">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#121b30">
   <link rel="icon" href="${ICON}">
   <link rel="stylesheet" href="/vendor/fonts/fonts.css">
   <link rel="stylesheet" href="/b/b.css?v=${V}">
+  <script src="/b/thema.js?v=${V}"></script>
 </head>
 <body class="buehne-seite">
   <div class="app-leiste">
@@ -370,6 +380,7 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
 
   function personLd() {
     return { "@context": "https://schema.org", "@type": "Person", name: SEITE.person.name, url: `${BASIS}${B}ueber/`, email: `mailto:${SEITE.person.mail}`,
+      ...(SEITE.person.telefon ? { telephone: SEITE.person.telefon.replace(/\s+/g, "") } : {}), ...(SEITE.person.instagram ? { sameAs: [`https://www.instagram.com/${SEITE.person.instagram.replace(/^@/, "")}/`] } : {}),
       address: { "@type": "PostalAddress", streetAddress: SEITE.person.strasse, postalCode: "5466", addressLocality: "Kaiserstuhl", addressRegion: "AG", addressCountry: "CH" },
       jobTitle: T.person.jobTitle, knowsAbout: T.person.knowsAbout,
       alumniOf: [{ "@type": "CollegeOrUniversity", name: "Universität Zürich" }, { "@type": "CollegeOrUniversity", name: "Fachhochschule für Soziale Arbeit St. Gallen" }, { "@type": "EducationalOrganization", name: "iac Zürich" }], makesOffer: ANGEBOTE.map((a) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: a.name, url: `${BASIS}${B}angebot/${a.slug}/` } })) };
@@ -405,10 +416,15 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
     </a>`;
 
   /** Ein Schaubild mit Name, Satz und Weg: auf der Startseite (ZEIGEN) und als Referenz auf einer Leistung (schau). Bild 1280 × 800 aus tools/b-schaubilder.mjs */
-  function schauStueck(s) {
+  // Werkzeuge, Theorie und Atelier zeigen statt kleiner Bildschirmbilder ein Linienzeichen (8. Dezember 2026, Christian: «Diese vorschaukarten
+  // können auch noch reduzierter und schöner werden», Wahl «Zeichen»). Die Referenzen der Leistungen behalten ihre Bilder: dort zeigen sie die Arbeit.
+  const SCHAU_ZEICHEN = { world: "faecher", animations: "linie", "deleuze-start": "scherbe", composer: "hoeren", "drittes-rad": "rad", lab: "teile", theorie: "denken", zettelkasten: "zettel" };
+  const mitZeichen = (s) => (SCHAU_ZEICHEN[s.slug] ? { ...s, zeichen: SCHAU_ZEICHEN[s.slug] } : s);
+  // Ohne Unterzeile unter dem Namen (8. Dezember 2026, Christian zu den Referenzen: «Keine Untertitel hier»); «von» und «jahr» bleiben in den Daten.
+function schauStueck(s) {
     const aussen = /^https?:/.test(s.ziel || s.url || ""), ziel = s.url || (s.ziel.startsWith("/") ? s.ziel : `${B}${s.ziel}`);
     const neu = aussen || s.neuesFenster || s.url;
-    return `<a class="schau-stueck" href="${attr(ziel)}"${neu ? ' target="_blank" rel="noopener"' : ""}><span class="bild${s.ganz ? " ganz" : ""}">${s.film ? `<video class="kachel-film" muted loop playsinline preload="none" poster="${attr(mitMarke(s.bild))}" width="960" height="600" aria-label="${attr(s.bildAlt)}"><source src="${attr(mitMarke(s.film))}" type="video/mp4"></video>` : `<img src="${attr(mitMarke(s.bild))}" alt="${attr(s.bildAlt)}" width="${s.mass?.[0] || 1280}" height="${s.mass?.[1] || 800}" loading="lazy">`}</span><h3>${esc(s.name)}${s.von ? `<small>${esc(s.von)}, ${esc(s.jahr)}</small>` : ""}</h3><p>${esc(s.kurz || s.text)}</p><span class="weiter">${esc(s.adresse || s.weiter)}${neu ? " ↗" : ""}</span></a>`;
+    return `<a class="schau-stueck" href="${attr(ziel)}"${neu ? ' target="_blank" rel="noopener"' : ""}>${s.zeichen ? `<span class="bild zeichen-feld">${zeichen(s.zeichen)}</span>` : `<span class="bild${s.ganz ? " ganz" : ""}">${s.film ? `<video class="kachel-film" muted loop playsinline preload="none" poster="${attr(mitMarke(s.bild))}" width="960" height="600" aria-label="${attr(s.bildAlt)}"><source src="${attr(mitMarke(s.film))}" type="video/mp4"></video>` : `<img src="${attr(mitMarke(s.bild))}" alt="${attr(s.bildAlt)}" width="${s.mass?.[0] || 1280}" height="${s.mass?.[1] || 800}" loading="lazy">`}</span>`}<h3>${esc(s.name)}</h3><p>${esc(s.kurz || s.text)}</p><span class="weiter">${esc(s.adresse || s.weiter)}${neu ? " ↗" : ""}</span></a>`;
   }
 
   /** Eine Musik-Veröffentlichung als Platte: Cover, Name, Titel, Art, Tracks mit Dauer, «Anhören» führt auf die Hörseite listen/<slug>/ (seit 13. November 2026) */
@@ -437,16 +453,24 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
     const vier = echteWerke.length
       ? echteWerke.slice(0, 4).map((w) => `<a class="pp" href="${B}werke/${w.slug}/"><img src="/art/bilder/${w.slug}-1-800.webp" alt="${attr(w.bilder[0].alt)}" loading="lazy" width="600" height="800"></a>`)
       : PRINTS.filter((f) => f !== held).slice(0, 4).map((f) => { const [b, h] = fotoMass[f.slug], k = 400 / Math.max(b, h); return `<a class="pp" href="${B}werke/" title="${attr(f.titel[sprache])}"><img src="${bild(f.slug)}" alt="${attr(f.alt[sprache])}" loading="lazy" width="${Math.round(b * k)}" height="${Math.round(h * k)}"></a>`; });
+    // ornament.world stand vom 9. bis 10. Dezember 2026 hier zuoberst; seither auf «Theorie» (Christian: «Bitte die Theorie weg von den Werkzeugen, auf die Theorie seite»)
     const werkzeugNamen = [{ name: ZEIGEN_FILM.name, ziel: ZEIGEN_FILM.ziel }, ...WERKZEUGE];
+    // Kontakt (8. Dezember 2026, Christian: «Denkst du "Gespräch vereinbaren" soll so prominent sein (ist ja erst ein mail)», Wort «Kontakt»; «Bei kontakt füge ich
+    // dann auch noch Telefon und insta dazu»): oben eine ruhige Zeile mit Pfeillinie, die hierher führt; hier jeder Weg als Zeile. Leere Felder in SEITE.person erscheinen nicht.
+    const { mail, telefon, instagram } = SEITE.person, insta = (instagram || "").replace(/^@/, "");
+    const kanaele = [
+      { art: T.start.kanaele.mail, wert: mail, href: `mailto:${mail}` },
+      telefon && { art: T.start.kanaele.telefon, wert: telefon, href: `tel:${telefon.replace(/[^+0-9]/g, "")}` },
+      insta && { art: T.start.kanaele.instagram, wert: `@${insta}`, href: `https://www.instagram.com/${insta}/`, extern: true },
+    ].filter(Boolean);
     const body = `
 <section class="a-held" aria-labelledby="einstieg-titel">
   <div class="spalte a-held-raster">
     <div class="a-held-text">
       <h1 class="a-titel" id="einstieg-titel">${esc(SEITE.titel)}</h1>
-      <p class="a-lead">${esc(SEITE.lead)}</p>
-      <p class="knopfreihe"><a class="knopf voll" href="mailto:${SEITE.person.mail}">${esc(T.start.gespraech)}</a></p>
+      <p class="a-kontakt"><a href="#kontakt">${esc(T.start.kontakt)}<span class="pfeillinie" aria-hidden="true"></span></a></p>
     </div>
-    <figure class="a-bild"><a href="${B}werke/"><img src="${bild(held.slug)}" srcset="${bild(held.slug)} 800w, ${attr(mitMarke(`b/bilder/fotografie/${held.slug}-1600.jpg`))} 1600w" sizes="(max-width: 860px) 100vw, 400px" alt="${attr(held.alt[sprache])}" width="${hb}" height="${hh}" fetchpriority="high"></a><figcaption>${esc(held.titel[sprache])}, ${esc(T.start.print)}</figcaption></figure>
+    ${SIGNET_TAFEL.replace('class="tafel-lebt signet-tafel"', 'class="tafel-lebt signet-tafel a-bild a-signet"')}
   </div>
 </section>
 
@@ -457,21 +481,24 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
   </div>
 </section>
 
-<section class="a-teil a-daneben-teil" aria-label="${attr(T.start.danebenAria)}">
-  <div class="spalte a-daneben">
+<section class="a-teil a-daneben-teil" aria-label="${attr(WERKE_SICHTBAR ? T.start.danebenAria : T.start.danebenAriaOhneWerke)}">
+  <div class="spalte a-daneben${WERKE_SICHTBAR ? "" : " zwei"}">
     <div id="theorie"><h2>${esc(T.start.theorie)}</h2><figure class="start-these"><blockquote><p>${esc(T.start.these)}</p></blockquote></figure><a class="weiter" href="${B}theorie/">${esc(T.start.zurTheorie)}</a></div>
     <div id="werkzeuge"><h2>${esc(T.start.werkzeuge)}</h2><ul class="a-namen">${werkzeugNamen.map((w) => `<li><a href="${attr(w.ziel)}" target="_blank" rel="noopener">${esc(w.name)}</a></li>`).join("")}</ul><a class="weiter" href="${B}apps/">${esc(T.start.alleWerkzeuge)}</a></div>
-    <div id="werke"><h2 id="werke-titel">${esc(T.start.werke)}</h2><div class="a-vier">${vier.join("")}</div><a class="weiter" href="${B}werke/">${esc(T.start.alleWerke)}</a></div>
+    ${WERKE_SICHTBAR ? `<div id="werke"><h2 id="werke-titel">${esc(T.start.werke)}</h2><div class="a-vier">${vier.join("")}</div><a class="weiter" href="${B}werke/">${esc(T.start.alleWerke)}</a></div>` : ""}
   </div>
 </section>
 
 <section class="a-teil a-schluss" id="kontakt" aria-labelledby="kontakt-titel">
   <div class="spalte a-schluss-raster">
-    <h2 id="kontakt-titel">${esc(T.start.mailGenuegt)}</h2>
-    <p class="knopfreihe"><a class="knopf voll" href="mailto:${SEITE.person.mail}">${esc(T.start.schreiben)}</a><a class="knopf still" href="${B}ueber/">${esc(T.start.ueberPerson)}</a></p>
+    <h2 id="kontakt-titel">${esc(T.start.kontakt)}</h2>
+    <div class="a-kontakt-liste">
+      <ul class="a-kanaele">${kanaele.map((k) => `<li><a href="${attr(k.href)}"${k.extern ? ' target="_blank" rel="noopener"' : ""}><span class="art">${esc(k.art)}</span><span class="wert">${esc(k.wert)}</span></a></li>`).join("")}</ul>
+      <a class="weiter" href="${B}ueber/">${esc(T.start.ueberPerson)}</a>
+    </div>
   </div>
 </section>`;
-    veroeffentliche({ pfad: "", titel: "ornament.cloud", beschreibung: SEITE.beschreibung, body, jsonld: [personLd()], bildAlt: T.start.bildAlt });
+    veroeffentliche({ pfad: "", titel: "ornament.cloud", beschreibung: SEITE.beschreibung, body, module: ["tafeln-leben.js"], jsonld: [personLd()], bildAlt: T.start.bildAlt });
   }
 
   /* ---------- Sehen (seit 13. November 2026, Christian: «dass das sehen nicht dabei ist»): das Gegenstück zu «Hören». Seit dem Nachmittag desselben Tages («weg 1») nur noch
@@ -489,7 +516,7 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
   ${fotoGalerie(FOTOS)}
 </div></section>
 <section class="abschnitt" aria-labelledby="sehen-prints-titel"><div class="spalte">
-  <div class="abschnitt-kopf"><h2 id="sehen-prints-titel">${zeichen("werke")}${esc(T.sehen.prints)}</h2><p>${esc(T.sehen.printsText)}</p><a class="weiter" href="${B}werke/">${esc(T.start.alleWerke)}</a></div>
+  <div class="abschnitt-kopf"><h2 id="sehen-prints-titel">${zeichen("werke")}${esc(T.sehen.prints)}</h2><p>${esc(T.sehen.printsText)}</p>${WERKE_SICHTBAR ? `<a class="weiter" href="${B}werke/">${esc(T.start.alleWerke)}</a>` : ""}</div>
   ${fotoGalerie(PRINTS, { ohneZeile: true })}
 </div></section>
 <section class="abschnitt" aria-labelledby="sehen-ausstellung-titel"><div class="spalte">
@@ -519,7 +546,11 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
   }
 
   /* ---------- Theorie (seit 8. Dezember 2026, Entscheid von Christian: Menüpunkt «Theorie», der Zettelkasten darunter): die Theorie der Kunst (Probeseite
-     alpha/theorie/, bis zur Durchsicht noindex), Zettelkasten und Hypertext. Es heisst nie «eigene Theorie» (Christian: «es gibt keine ‹eigene Theorie›»). ---------- */
+     alpha/theorie/, bis zur Durchsicht noindex) und der Zettelkasten, in einer Liste ohne Zwischentitel; der Hypertext steht nur noch im Atelier
+     (Christian, 8. Dezember 2026: «den hypertext würde ich hier wieder raus. den zwischentitel scheints nicht zu brauchen»). Es heisst nie «eigene Theorie» (Christian: «es gibt keine ‹eigene Theorie›»).
+     Seit 10. Dezember 2026 auch ornament.world, Reihenfolge Zettelkasten, Theorie der Kunst, ornament.world (Christian: «Bitte die Theorie weg von den Werkzeugen,
+     auf die Theorie seite. Dort: zuerst Zettelkasten, dann Theorie der Kunst, dann ornament.world»); eine Stunde später ornament.world zuerst
+     (Christian: «Als erster eintrag beim menupunkt Theorie»). ---------- */
   if (T.theorie) {
     const body = `
 <section class="stueck-kopf"><div class="spalte">
@@ -528,11 +559,7 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
 <section class="abschnitt" aria-labelledby="kern-titel"><div class="spalte">
   <div class="abschnitt-kopf"><h2 id="kern-titel">${zeichen("zettel")}${esc(T.theorie.kern)}</h2></div>
   <figure class="start-these"><blockquote><p>${esc(T.start.these)}</p></blockquote><figcaption>${esc(T.start.theseQuelle)}</figcaption></figure>
-  <div class="schau eins">${schauStueck(THEORIE)}</div>
-</div></section>
-<section class="abschnitt" aria-labelledby="material-titel"><div class="spalte">
-  <div class="abschnitt-kopf"><h2 id="material-titel">${esc(T.theorie.material)}</h2><p>${esc(T.theorie.materialText)}</p></div>
-  <div class="schau">${DENKEN.map(schauStueck).join("")}</div>
+  <div class="schau">${[WELT, DENKEN.find((d) => d.slug === "zettelkasten"), THEORIE].map(mitZeichen).map(schauStueck).join("")}</div>
 </div></section>
 <section class="spalte">${teilen({ pfad: "theorie/", titel: T.theorie.teilenTitel, text: T.theorie.teilenText })}</section>`;
     veroeffentliche({ pfad: "theorie/", aktiv: "theorie/", titel: T.theorie.seitenTitel, beschreibung: T.theorie.beschreibung, body, bildAlt: T.theorie.bildAlt, module: ["tafeln-leben.js"] });
@@ -550,7 +577,7 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
 </div></section>
 <section class="abschnitt" id="denken" aria-labelledby="denken-titel"><div class="spalte">
   <div class="abschnitt-kopf"><h2 id="denken-titel">${zeichen("zettel")}${esc(T.atelier.denken)}</h2><p>${esc(T.atelier.denkenText)}</p></div>
-  <div class="schau">${DENKEN.map(schauStueck).join("")}</div>
+  <div class="schau">${DENKEN.map(mitZeichen).map(schauStueck).join("")}</div>
 </div></section>
 <section class="abschnitt" aria-labelledby="werkstatt-titel"><div class="spalte">
   <div class="abschnitt-kopf"><h2 id="werkstatt-titel">${zeichen("tab")}${esc(T.atelier.werkstatt)}</h2></div>
@@ -640,11 +667,10 @@ ${faeden(faedenListe)}`;
   <h1 class="titel">${esc(T.apps.titel)}<small>${esc(T.apps.small)}</small></h1>
 </div></section>
 <section class="abschnitt"><div class="spalte">
-  <div class="schau werkzeuge">${[{ ...ZEIGEN_FILM, film: null, neuesFenster: true, ganz: true }, ...WERKZEUGE].map(schauStueck).join("")}</div>
+  <!-- ornament.world steht seit 10. Dezember 2026 auf «Theorie», nicht mehr hier -->
+  <div class="schau werkzeuge">${[{ ...ZEIGEN_FILM, film: null, neuesFenster: true, ganz: true }, ...WERKZEUGE].map(mitZeichen).map(schauStueck).join("")}</div>
 </div></section>
-<section class="abschnitt" aria-labelledby="weitere-titel"><div class="spalte">
-  <div class="abschnitt-kopf"><h2 id="weitere-titel">${zeichen("spielen")}${esc(T.apps.weitere)}</h2><p>${esc(T.apps.weitereText)}</p></div>
-</div></section>
+<!-- kein Zwischentitel «Weitere Apps» mehr (Christian, 8. Dezember 2026: «das mit den apps scheint ein unnötiger zwischentitel») -->
 ${gruppen.map((g) => `<section class="abschnitt" aria-labelledby="g-${g.replace(/\W+/g, "-")}"><div class="spalte">
   <div class="abschnitt-kopf"><h3 id="g-${g.replace(/\W+/g, "-")}">${esc(g)}</h2></div>
   <div class="reihe zeilen">${APPS.filter((a) => a.gattung === g).map(appKachel).join("")}</div>
@@ -747,7 +773,8 @@ ${faeden([...zs.map((z) => fZettel(z)), r.slug === "nebeneinander-nacheinander" 
   {
     const HAUPT_LEISTUNGEN = ["webdesign", "vermittlung", "kuration"];
     const vorn = HAUPT_LEISTUNGEN.map(angebotVon), hinten = ANGEBOTE.filter((a) => !HAUPT_LEISTUNGEN.includes(a.slug));
-    const beispiele3 = vorn.filter((a) => a.schau?.length).map((a) => ({ ...a.schau[0], kurz: a.schau[0].kurz || a.schau[0].text, von: undefined, name: `${a.name}: ${a.schau[0].name}` }));
+    // Webdesign zeigt zwei Beispiele, die ersten zwei Referenzen (8. Dezember 2026: Kaiserbühne und Principesse)
+    const beispiele3 = vorn.filter((a) => a.schau?.length).flatMap((a) => a.schau.slice(0, a.slug === "webdesign" ? 2 : 1).map((x) => ({ ...x, kurz: x.kurz || x.text, von: undefined, name: `${a.name}: ${x.name}` })));
     const body = `
 <section class="stueck-kopf"><div class="spalte">
   <h1 class="titel">${esc(T.angebot.titel)}<small>${esc(T.angebot.small)}</small></h1>
@@ -894,7 +921,8 @@ ${form}</div>`;
 
     /* Rahmen für den Zettelkasten «Social Media» (seit 14. November 2026, Wunsch: die Seiten unter /social-media/ im neuen Design): Kopf und Fuss
        des Neubaus als Modul b/rahmen.js. social-media/js/darstellung.js setzt damit die Seiten zusammen, in Node und in der Redaktion im Browser,
-       darum hier aus derselben seite() geschnitten statt nachgebaut. In der Navigation gehören die Seiten zu «Über → Zuletzt». */
+       darum hier aus derselben seite() geschnitten statt nachgebaut. In der Navigation gehörten die Seiten zu «Über → Zuletzt»; seit 10. Dezember 2026
+       steht «Zuletzt» nicht mehr im Menü, kein Punkt ist hervorgehoben. */
     const muster = seite({ pfad: "@@PFAD@@", titel: "", beschreibung: "", body: "@@INHALT@@", aktiv: "zuletzt/", nurDe: true });
     const kopf = muster.slice(muster.indexOf("  <a class=\"sprung\""), muster.indexOf("  <main id=\"inhalt\">"))
       .replace(/<a href="\/b\/@@PFAD@@" lang="de"/, '<a href="/@@PFAD@@" lang="de"').replace(/ aria-current="page">Zuletzt</, ">Zuletzt<");
@@ -989,6 +1017,75 @@ export const FUSS = ${JSON.stringify(fuss)};
     writeFileSync(new URL("alpha/voice/index.html", ROOT), html.replace("<head>", "<head>\n  <!-- Erzeugt von tools/build-b.mjs (Abschnitt «Stimme») – nicht von Hand bearbeiten. Nur per Direktlink, nur mit Passwort. -->"));
   }
 
+  /* ---------- Privater Bereich (privat/, 8. Dezember 2026, Christian: «ich bräucht irgendwie dann noch ein privates login mit passwort
+     auf der website, unter welchem ich: meine stimme, eigene ki, den facebook und twitter zettelkasten etc erreichen kann»): nur per
+     Direktlink, noindex, nicht gezählt. Die Seite selbst ist eine leere Hülle; was privat ist, liefern privat/*.php nur angemeldet aus
+     (Regeln in privat/_zugang.php). Dasselbe Passwort wie die Stimme. ---------- */
+  if (istDe) {
+    const PRIVAT_V = 2;
+    const WEGE = [
+      { name: "Stimme", kurz: "Texte in meiner Stimme sprechen lassen, als WAV oder MP3.", ziel: "/alpha/voice/" },
+      { name: "Hypertext", kurz: "2725 Facebook-Beiträge, 2013 bis 2026, verknüpft über Schlagwörter. Seit 8. Dezember 2026 privat.", ziel: "/alpha/kunst/" },
+      { name: "X-Zettelkasten", kurz: "Folgt, sobald das Archiv von X da ist.", ziel: "" },
+      { name: "Redaktion", kurz: "Social-Media-Beiträge vorbereiten.", ziel: "/redaktion/" },
+      { name: "Werke erfassen", kurz: "Ein Werk mit Bild und Angaben in den Verkauf stellen.", ziel: "/werke/erfassen/" },
+    ];
+    const body = `
+<section class="stueck-kopf"><div class="spalte">
+  <p class="gattung">Privat · nur mit Passwort</p>
+  <h1 class="titel">Privat<small>Meine Werkzeuge an einem Ort: Stimme, Suche in meinen Texten, Hypertext und was dazukommt.</small></h1>
+</div></section>
+<section class="abschnitt privat" id="privat"><div class="spalte">
+  <p class="stand" id="stand" role="status">Ich sehe nach, ob du angemeldet bist …</p>
+
+  <section class="teil" id="anmeldung" hidden aria-labelledby="anmelden-titel">
+    <h2 id="anmelden-titel">Anmelden</h2>
+    <form class="reihe-knopf" id="anmeldeform">
+      <label class="unsichtbar" for="passwort">Passwort</label>
+      <input type="password" id="passwort" autocomplete="current-password" placeholder="Passwort" required>
+      <button class="knopf voll" type="submit">Anmelden</button>
+    </form>
+    <p class="klein">Dasselbe Passwort wie bei der Stimme. Angemeldet bleibst du 30 Tage auf diesem Gerät.</p>
+  </section>
+
+  <section class="teil" id="bereich" hidden aria-labelledby="wege-titel">
+    <h2 id="wege-titel">Werkzeuge</h2>
+    <ul class="liste-linien wege">${WEGE.map((w) => w.ziel
+      ? `<li><a href="${attr(w.ziel)}"><span class="name">${esc(w.name)}</span><span class="kurz">${esc(w.kurz)}</span></a></li>`
+      : `<li><span class="leer"><span class="name">${esc(w.name)}</span><span class="kurz">${esc(w.kurz)}</span></span></li>`).join("")}</ul>
+  </section>
+
+  <section class="teil" id="suche" hidden aria-labelledby="suche-titel">
+    <h2 id="suche-titel">In meinen Texten suchen</h2>
+    <p class="klein">Die erste Stufe der eigenen KI: Suche in der Wissensbasis, den Zetteln, den Begegnungen von ORNA und den Arbeitsdokumenten. Jeder Treffer sagt, wer ihn geschrieben hat.</p>
+    <form class="reihe-knopf" id="suchform">
+      <label class="unsichtbar" for="frage">Frage</label>
+      <input type="search" id="frage" maxlength="500" placeholder="z. B. Was ist ein Anschluss?" required>
+      <button class="knopf voll" type="submit">Suchen</button>
+    </form>
+    <fieldset class="sprechweise">
+      <legend class="klein">Nur</legend>
+      <div class="chips">
+        <input type="radio" name="art" value="" id="art-alle" checked><label class="chip" for="art-alle">Alles</label>
+        <input type="radio" name="art" value="eigen" id="art-eigen"><label class="chip" for="art-eigen">Meine Texte</label>
+        <input type="radio" name="art" value="eigen-gemischt" id="art-gemischt"><label class="chip" for="art-gemischt">Gemischt</label>
+        <input type="radio" name="art" value="gespraech" id="art-gespraech"><label class="chip" for="art-gespraech">Gespräche</label>
+        <input type="radio" name="art" value="wiki" id="art-wiki"><label class="chip" for="art-wiki">Wiki</label>
+      </div>
+    </fieldset>
+    <p class="klein" id="suchstand" role="status"></p>
+    <ol class="treffer" id="treffer"></ol>
+  </section>
+
+  <div class="reihe-knopf" id="ende" hidden><button class="knopf still" id="abmelden" type="button">Abmelden</button></div>
+</div></section>`;
+    const html = seite({ pfad: "privat/", titel: "Privat", kopfTitel: "Privat – ornament.cloud", noindex: true, nurDe: true, zaehlen: false, aktiv: "atelier/", body,
+      beschreibung: "Privater Bereich von Christian Strickler, nur mit Passwort.", bild: `${BASIS}/b/kacheln/atelier.png`, bildAlt: "ornament.cloud",
+      kopfMehr: `<link rel="stylesheet" href="/privat/privat.css?v=${PRIVAT_V}">`, skripte: [`/privat/privat.js?v=${PRIVAT_V}`] })
+      .replace(/ aria-current="page">Atelier</, ">Atelier<");
+    writeFileSync(new URL("privat/index.html", ROOT), html.replace("<head>", "<head>\n  <!-- Erzeugt von tools/build-b.mjs (Abschnitt «Privater Bereich») – nicht von Hand bearbeiten. Nur per Direktlink, nur mit Passwort. -->"));
+  }
+
   /* ---------- Werkstatt (nicht verlinkt, noindex; nur deutsch) ---------- */
   if (istDe) {
     const body = `
@@ -1025,7 +1122,7 @@ Schlagworte: ${p.schlagworte.map(esc).join("; ")}</pre>
   if (istDe) {
     const tueren = [
       { ziel: "/", zeichen: "denken", name: "Startseite", kurz: "Theorie, die man anfassen kann.", weiter: "Zur Startseite" },
-      { ziel: "/werke/", zeichen: "werke", name: "Werke", kurz: "Räder, Bilder, Texte und Musik.", weiter: "Zu den Werken" },
+      ...(WERKE_SICHTBAR ? [{ ziel: "/werke/", zeichen: "werke", name: "Werke", kurz: "Räder, Bilder, Texte und Musik.", weiter: "Zu den Werken" }] : []),
       { ziel: "/zettel/", zeichen: "zettel", name: "Zettelkasten", kurz: `${zettel.length} Zettel in sieben Zyklen.`, weiter: "Zum Zettelkasten" },
       { ziel: "/apps/", zeichen: "app", name: "Apps", kurz: "Werkzeuge zum Spielen und Denken.", weiter: "Zu den Apps" },
     ];
@@ -1057,6 +1154,7 @@ bau("zh");
 /* ---------- Dateien, Sitemap ---------- */
 copyFileSync(new URL("src/b/b.css", ROOT), new URL("b.css", AUS_DE));
 copyFileSync(new URL("src/b/b.js", ROOT), new URL("b.js", AUS_DE));
+copyFileSync(new URL("src/b/thema.js", ROOT), new URL("thema.js", AUS_DE));
 copyFileSync(new URL("src/b/werk.js", ROOT), new URL("werk.js", AUS_DE));
 copyFileSync(new URL("src/b/erfassen.js", ROOT), new URL("erfassen.js", AUS_DE));
 copyFileSync(new URL("tools/werke/qr.mjs", ROOT), new URL("qr.mjs", AUS_DE));   // für das Zertifikat aus der Erfassung

@@ -15,11 +15,13 @@ export const SEITE = {
   // Seit 8. Dezember 2026 «auf den Punkt» (Christian: «zentral für mein Angebot: Webdesign, Vermittlung, Kuration»; die Startseite gehe «immer noch zu sehr
   // um alles oder nichts»): der Titel nennt die drei Leistungen, die Startseite hat fünf Abschnitte (Leistungen, Theorie, Werkzeuge, Werke, Kontakt).
   // Kein «eigene Theorie», und die Vermittlung wird nicht aus der Theorie abgeleitet (Christian am selben Tag).
-  titel: "Webdesign, Vermittlung, Kuration.",
+  // Titel «Design» statt «Webdesign» und ohne Absatz darunter (8. Dezember 2026, Christian: «Aus Webdesign: Design», «das ausgeschriebene intro weglassen,
+  // und dafür das logo auf der titelseite sichtbar machen»); lead steht nur noch hier, die Startseite zeigt ihn nicht
+  titel: "Design, Vermittlung, Kuration.",
   lead: "Christian Strickler gestaltet Websites, vermittelt Kunst und kuratiert Ausstellungen. Daneben entstehen Werkzeuge, Werke und eine Theorie der Kunst.",
   claimAlt: "Theorie, die man anfassen kann.",
   beschreibung: "Christian Strickler: Webdesign, Kunstvermittlung und Kuration zwischen Zürich, Basel und Aarau. Dazu eine Theorie der Kunst, Werkzeuge im Browser und Werke.",
-  person: { name: "Christian Strickler", ort: "zwischen Zürich, Basel und Aarau", strasse: "Rheingasse 8b", plz: "CH-5466 Kaiserstuhl", mail: "hansnoed@gmail.com" },
+  person: { name: "Christian Strickler", ort: "zwischen Zürich, Basel und Aarau", strasse: "Rheingasse 8b", plz: "CH-5466 Kaiserstuhl", mail: "info@ornament.cloud", telefon: "+41 79 666 42 15", instagram: "stricklerchristian" },   // Telefon und Instagram seit 8.12.2026 (Christian: «Bei kontakt füge ich dann auch noch Telefon und insta dazu»); leer = keine Zeile
   sprache: "de-CH",
 };
 
@@ -41,14 +43,17 @@ export const DIALOG = {
 // Schlaufe, 1080 × 1350); hier 720 × 900 ohne Ton (b/bilder/schau/animations.mp4 und .jpg, mit ffmpeg aus dem Original, crf 28). Die Seite «Animations»
 // selbst bleibt ohne Beispielbilder (Wunsch vom 4. November 2026); der Film steht nur hier.
 export const ZEIGEN_FILM = { slug: "animations", name: "Animations", kurz: "Ein Bild, 24 Effekte, bis zu drei Ebenen. Am Mischpult entsteht daraus eine Animation wie diese: eine Mischung, zwölf Sekunden als Schlaufe.",
-  ziel: "/animations/", weiter: "Zum Mischpult", film: "b/bilder/schau/animations.mp4", bild: "b/bilder/schau/animations.jpg", mass: [720, 900],
+  ziel: "/animations/", weiter: "Öffnen", film: "b/bilder/schau/animations.mp4", bild: "b/bilder/schau/animations.jpg", mass: [720, 900],
   bildAlt: "Animations: eine helle, faserige Gestalt aus feinen Linien mit farbigen Rändern, die sich auf schwarzem Grund langsam windet" };
 // «Denken» (13. November 2026, Christian: den Zettelkasten «ins Atelier … eventuell sogar in Zusammenhang mit dem Facebook-Hypertext»; Vorschlag von
 // Claude: ein Block «Denken» zuoberst im Atelier mit beiden, Zettel aus dem Hauptmenü, auf der Startseite ein kurzer Abschnitt statt des Felds; «so bauen»).
-export const DENKEN = [
+export const DENKEN = [   // der Hypertext ist seit 8. Dezember 2026 privat (privat/, Christian: «privat»)
   { slug: "zettelkasten", name: "Zettelkasten", kurz: "49 Zettel in sieben Zyklen: Operation, Kunst, Gesellschaft, künstliche Kommunikation. Jeder mit Leitsatz, Text und vier Verweisen; Fäden zeigen, wer dieselben Personen nennt.", ziel: "zettel/", bild: "b/bilder/schau/zettelkasten.jpg", bildAlt: "Der Zettelkasten: Titel und Einleitung, darunter das Feld der 49 Zettel mit ihren Namen", weiter: "Zum Zettelkasten" },
-  { slug: "kunst-hypertext", name: "Hypertext", kurz: "2725 Beiträge aus Facebook, 2013 bis 2026, zu Kunst, Kommunikation, Wahrnehmung, Psyche und Gesellschaft. Verknüpft über Schlagwörter; bis zu vier Beiträge lassen sich zu einem neuen montieren, dazu ein Zettel und eine ORNA-Begegnung.", ziel: "/alpha/kunst/", neuesFenster: true, bild: "b/bilder/schau/kunst.jpg", bildAlt: "Der Hypertext: links Beiträge mit Themen und Jahren, in der Mitte der Titel und die häufigsten Schlagwörter, rechts der lokale Graph", weiter: "Zum Hypertext" },
 ];
+// ornament.world steht zuoberst bei den Werkzeugen (9. Dezember 2026, Christian: «Bitte die world-seite zuoberst bei den werkzeugen»).
+// Die Seite selbst bleibt noindex und ausserhalb der Sitemap (Register: verlinkt).
+export const WELT = { slug: "world", name: "ornament.world", kurz: "Ein Lexikon in Bewegung: 162 Namen in neun Bereichen, jeder Eintrag beginnt mit einem bewegten Bild.",
+  ziel: "/world/", neuesFenster: true, bild: "world/og-world.jpg", mass: [1200, 630], ganz: true, bildAlt: "ornament.world: links der Titel, rechts ein Fächer aus neun farbigen Blättern mit 162 Punkten", weiter: "Öffnen" };
 // Die Werkzeuge (8. Dezember 2026, Christian: «von den Anwendungen finde ich die Animations, The Deleuzian Scheme, den Composer, das Dritte Rad … sehr wichtig
 // (in der Präsentation und zum Weiterentwickeln)»): Animations steht als Film davor (ZEIGEN_FILM), die anderen als Standbilder (tools/b-schaubilder.mjs).
 export const WERKZEUGE = [
@@ -57,14 +62,14 @@ export const WERKZEUGE = [
   { slug: "composer", name: "Composer", kurz: "Spuren erzeugen, schneiden und mischen: Synthesizer, Perkussion, Naturklänge und eigene Plugins.",
     ziel: "/alpha/composer/", neuesFenster: true, bild: "b/bilder/schau/composer.jpg", bildAlt: "ORNAMENT COMPOSER: Leiste mit Tempo und Schlaufe, darunter die Felder zum Erzeugen von Spuren", weiter: "Öffnen" },
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Zeit, Form und Farbe drehen gegeneinander. Jede Drehung zieht einen Zettel, eine Begegnung und eine Übung.",
-    ziel: "/beta/drittes-rad/?sprache=de", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: drei Ringe auf gelbem Grund, aussen Zeichen, in der Mitte ein Farbrad", weiter: "Drehen" },
+    ziel: "/beta/drittes-rad/?sprache=de", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: drei Ringe auf gelbem Grund, aussen Zeichen, in der Mitte ein Farbrad", weiter: "Öffnen" },
   // Das Lab gehört dazu (8. Dezember 2026, Christian: «dass das Lab auch noch dazu gehört»); die Lab-Seiten selbst bleiben noindex
-  { slug: "lab", name: "ORNAMENT LAB", kurz: "Ein Bild wird Material, Operationen verändern es, der Verlauf bleibt erhalten.",
+  { slug: "lab", name: "Ornament Lab", kurz: "Ein Bild wird Material, Operationen verändern es, der Verlauf bleibt erhalten.",
     ziel: "/beta/lab/", neuesFenster: true, bild: "beta/lab/og-lab.jpg", mass: [1200, 630], ganz: true, bildAlt: "ORNAMENT LAB: fünf Fassungen eines gemalten Gesichts auf rotem Grund, darunter der Satz «Ein Bild wird Material.»", weiter: "Öffnen" },
 ];
 // Die Theorie der Kunst (Probeseite alpha/theorie/, vier Sprachen) als Stück auf der Seite «Theorie»
-export const THEORIE = { slug: "theorie", name: "Theorie der Kunst", kurz: "Ein Kerntext, neun Bereiche und 57 verknüpfte Zettel, als Ornament in der Mitte. Probeseite: Sie wächst und verändert sich.",
-  ziel: "/alpha/theorie/", neuesFenster: true, bild: "alpha/theorie/og-theorie.png", mass: [1200, 630], ganz: true, bildAlt: "Theorie der Kunst: links Titel und Hauptthese, rechts der Körper der Theorie aus feinen Linien", weiter: "Zur Theorie der Kunst" };
+export const THEORIE = { slug: "theorie", name: "Theorie der Kunst", kurz: "Ein Kerntext, neun Bereiche und 60 verknüpfte Zettel, als Ornament in der Mitte. Probeseite: Sie wächst und verändert sich.",
+  ziel: "/alpha/theorie/", neuesFenster: true, bild: "alpha/theorie/og-theorie.png", mass: [1200, 630], ganz: true, bildAlt: "Theorie der Kunst: links Titel und Leitsatz, rechts der Körper der Theorie aus feinen Linien", weiter: "Zur Theorie der Kunst" };
 export const ZEIGEN = [
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Zeit, Form und Farbe drehen gegeneinander. Jede Drehung zieht einen Zettel, eine Begegnung aus ORNA und eine Übung aus OMNA COLOR.",
     ziel: "/beta/drittes-rad/?sprache=de", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: drei Ringe auf gelbem Grund, aussen Zeichen, in der Mitte ein Farbrad", weiter: "Drehen" },
@@ -192,11 +197,26 @@ export const ANGEBOTE = [
     // Kaiserbühne seit 13. November 2026 (Christian: «nimm zu den referenzen website auch noch kaiserbuehne.ch auf, die habe ich auch gemacht»). Das Bild
     // ist ein Bildschirmfoto der Seite, das Christian am selben Tag geschickt hat (b/bilder/schau/kaiserbuehne.jpg; die Seite ist aus der Cloud-Sitzung nicht erreichbar).
     schau: [
+      // Reihenfolge seit 8. Dezember 2026 nachmittags (Christian: «kaiserbühne, pricipesse, brillante ideen, supervisionen, gamma etc»); die ersten zwei stehen auch auf /angebot/
+      { name: "Kaiserbühne", von: "Website eines Theaters", jahr: "2026", url: "https://kaiserbuehne.ch/", adresse: "kaiserbuehne.ch", bild: "b/bilder/schau/kaiserbuehne.jpg", mass: [1165, 728],
+        bildAlt: "Website der Kaiserbühne: der Spielplan der Saison 2026/27 als farbige Kacheln mit den Titeln der Stücke, darüber die Kopfzeile mit Aktuell, Tickets, Spielplan, Über uns und Vermietung",
+        text: "Die Website der Kaiserbühne mit dem Spielplan als farbigen Kacheln." },
+      { name: "Principesse", von: "für Katharina Strickler", jahr: "2026", url: "https://principesse.ch/", adresse: "principesse.ch", bild: "b/bilder/schau/principesse.jpg", film: "b/bilder/schau/principesse.mp4",
+        bildAlt: "Principesse im Film: drei gezeichnete Prinzessinnen mit Kronen und ein Hund mit Krone schweben als Figuren im Raum vor einem Nachthimmel mit Mond und Sternen",
+        text: "Ein One-Pager, der mit einem kleinen Film beginnt: Die Principessa löst sich aus ihrem gezeichneten Bild, springt heraus und fliegt beim Scrollen durch die Seite. Am Ende eine Bestellkarte mit Auswahl und Vorschau." },
       // Brillante Ideen zuoberst seit 22. November 2026 (Christian: «mach wieder die Beta Seite zur Einstiegsseite und präsentiere Brillant zuoberst
       // bei den webdesign referenzen»); bis dahin war die Seite die Startseite von ornament.cloud. Bild: tools/b-schaubilder.mjs brillant
       { name: "Brillante Ideen", von: "Einstiegsseite mit Brillant", jahr: "2026", url: "/alpha/brillant/?lang=de", adresse: "ornament.cloud/alpha/brillant", bild: "b/bilder/schau/brillant.jpg",
         bildAlt: "Brillante Ideen: auf nachtblauem Grund der Schriftzug «Brillante Ideen.», der i-Punkt ist ein funkelnder Diamant, von dem feine Strahlen in Spektralfarben ausgehen",
         text: "Eine Einstiegsseite, auf der ein Brillant der i-Punkt ist. In Ruhe dreht er sich langsam und wirft feine Spektralstrahlen; wer ihn antippt und dreht, blättert durch Websites, Apps, Anwendungen, Produkte und Vermittlung, jedes mit einem Beispiel. In vier Sprachen." },
+      // Supervisionen und Das Dritte Rad seit 13. November 2026 (Christian: «nimm zu den website referenzen noch dazu: Das Dritte Rad (Website als
+      // Anwendung) und die Supervisionen Website (www.oberer-turm.ch)»); das Bild von Supervisionen ist sein Bildschirmfoto vom selben Tag.
+      { name: "Supervisionen", von: "Website einer Ausstellung", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen-web.jpg", mass: [1158, 742],
+        bildAlt: "Website der Ausstellung «Supervisionen»: gelbes Kopfband mit dem Titel und «Werkdialog», darunter die Einladung zu einer Vernissage mit dem Bild einer liegenden Figur",
+        text: "Die Website zur Ausstellung im Oberen Turm Kaiserstuhl: Programm, Vernissagen, Rückblicke und der Turm als Ausstellungsraum. Schlicht gebaut, damit sie über sechs Monate schnell nachgeführt werden kann." },
+      { name: "ornament.cloud, Fassung Gamma", von: "eigene Seite", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg",   // ohne den Film von November: er zeigt noch die alten Bereiche
+        bildAlt: "Gamma: die Seite als farbiges Band im dunklen Raum, mit den Bereichen Websites, Vermittlung, Kuration, Werkzeuge, Theorie und Werke",
+        text: "Das ganze Angebot als Raum: sechs Bereiche auf einem Band, durch das man scrollt, auf Wunsch auch flach zum Lesen. Sie zeigt, wie weit sich eine Website von der üblichen Form entfernen kann." },
       // Spektralmenü seit 22. November 2026 (Christian: «Ich möchte dass du die seite als referenzseite für webdesign auf ornament.cloud verlinkst»),
       // zuoberst seit demselben Tag («Kannst du die referenz zuoberst platzieren?»)
       { name: "Spektralmenü", von: "Einstiegsseite mit Prisma", jahr: "2026", url: "/references/webdesign/colorpicker/", adresse: "ornament.cloud/references/webdesign/colorpicker", bild: "b/bilder/schau/spektralmenue.jpg",
@@ -206,26 +226,13 @@ export const ANGEBOTE = [
       { name: "Prints", von: "Einstiegsseite für Prints", jahr: "2026", url: "/references/webdesign/prints/", adresse: "ornament.cloud/references/webdesign/prints", bild: "b/bilder/schau/prints.jpg",
         bildAlt: "Prints: ein Druckbogen mit einem Frauenkopf im Vierfarbenraster aus Punkten in Gelb, Magenta, Cyan und Schwarz, mit Schnittmarken, Passerkreuzen und Farbkontrollstreifen",
         text: "Eine Einstiegsseite für Prints: Das erste Motiv entsteht als Vierfarbenraster, Platte um Platte. Darunter acht Motive, jedes mit Lupe und Ansicht an der Wand." },
-      { name: "Kaiserbühne", von: "Website eines Theaters", jahr: "2026", url: "https://kaiserbuehne.ch/", adresse: "kaiserbuehne.ch", bild: "b/bilder/schau/kaiserbuehne.jpg", mass: [1165, 728],
-        bildAlt: "Website der Kaiserbühne: der Spielplan der Saison 2026/27 als farbige Kacheln mit den Titeln der Stücke, darüber die Kopfzeile mit Aktuell, Tickets, Spielplan, Über uns und Vermietung",
-        text: "Die Website der Kaiserbühne mit dem Spielplan als farbigen Kacheln." },
-      // Supervisionen und Das Dritte Rad seit 13. November 2026 (Christian: «nimm zu den website referenzen noch dazu: Das Dritte Rad (Website als
-      // Anwendung) und die Supervisionen Website (www.oberer-turm.ch)»); das Bild von Supervisionen ist sein Bildschirmfoto vom selben Tag.
-      { name: "Supervisionen", von: "Website einer Ausstellung", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen-web.jpg", mass: [1158, 742],
-        bildAlt: "Website der Ausstellung «Supervisionen»: gelbes Kopfband mit dem Titel und «Werkdialog», darunter die Einladung zu einer Vernissage mit dem Bild einer liegenden Figur",
-        text: "Die Website zur Ausstellung im Oberen Turm Kaiserstuhl: Programm, Vernissagen, Rückblicke und der Turm als Ausstellungsraum. Schlicht gebaut, damit sie über sechs Monate schnell nachgeführt werden kann." },
-      { name: "Principesse", von: "für Katharina Strickler", jahr: "2026", url: "https://principesse.ch/", adresse: "principesse.ch", bild: "b/bilder/schau/principesse.jpg", film: "b/bilder/schau/principesse.mp4",
-        bildAlt: "Principesse im Film: drei gezeichnete Prinzessinnen mit Kronen und ein Hund mit Krone schweben als Figuren im Raum vor einem Nachthimmel mit Mond und Sternen",
-        text: "Ein One-Pager, der mit einem kleinen Film beginnt: Die Principessa löst sich aus ihrem gezeichneten Bild, springt heraus und fliegt beim Scrollen durch die Seite. Am Ende eine Bestellkarte mit Auswahl und Vorschau." },
       { name: "Das Dritte Rad", von: "Website als Anwendung", jahr: "2026", url: "/beta/drittes-rad/?sprache=de", adresse: "ornament.cloud/beta/drittes-rad", bild: "b/bilder/schau/drittes-rad.jpg", film: "b/bilder/schau/drittes-rad.mp4",
         bildAlt: "Das Dritte Rad im Film: das Zeichen des Rads baut sich langsam auf, ein Farbenkreis dreht über die ganze Fläche, dann erscheint die Anwendung mit den drei Ringen",
         text: "Eine Website, die man bedient statt liest: Drei Ringe drehen gegeneinander, jede Drehung zieht einen Zettel, eine Begegnung und eine Gestaltungsübung. Läuft im Browser, ohne Installation." },
       { name: "Multiverse", von: "Website als Arbeitsfläche", jahr: "2026", url: "/multiverse/", adresse: "ornament.cloud/multiverse", bild: "b/bilder/schau/multiverse.jpg",
         bildAlt: "Multiverse: vier Anwendungen nebeneinander in Spalten, ORNA, PHORMA III, Das Dritte Rad und The Fictory, darüber eine Leiste zum Ein- und Ausschalten",
         text: "Neun Anwendungen, übersichtlich zum Ein- und Ausblenden nebeneinander. Diese Art, eine Website zu gestalten, ist bei den Kund:innen zurzeit besonders beliebt." },
-      { name: "ornament.cloud, Fassung Gamma", von: "eigene Seite", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg", film: "b/bilder/schau/gamma.mp4",
-        bildAlt: "Gamma im Film: die Seite rollt als farbiges Band durch den dunklen Raum, mit den Feldern Websites, Apps, Kunst und Specials und Drahtmodellen daneben",
-        text: "Dieselben Inhalte in einer zweiten Gestaltung: dunkel, mit dem Signet in Bewegung und Filmen als Kacheln. Sie zeigt, wie weit sich eine Seite verändern lässt, ohne dass sich ihre Inhalte ändern." },
+
     ],
     dialog: [
       { frage: "Was soll entstehen?", wahlen: ["eine Website", "eine App", "beides", "weiss ich noch nicht"] },
@@ -263,7 +270,7 @@ export const ANGEBOTE = [
     referenzen: [["2026", "«Supervisionen», Oberer Turm, Kaiserstuhl: sechs Monate, neun Künstler:innen; für Pro Kaiserstuhl, Gemeinde Zurzach. Ausstellung und Website.", "https://www.oberer-turm.ch/", "oberer-turm.ch"], ["2024", "Ausstellung mit Werken von Klient:innen, Behmen, Aarau: ein Jahr; für das BKS Aargau und die Stiftung FARO"]],
     // Bildschirmfoto vom Handy, von Christian am 13. November 2026 geschickt («Supervisionen website smartphone»)
     schau: [{ name: "Supervisionen", von: "Website der Ausstellung", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen.jpg", bildAlt: "Die Website der Ausstellung «Supervisionen» auf dem Handy: gelbes Kopfband, der Titel «Der Obere Turm als Ausstellungsraum» und ein Foto des Turms über den Dächern von Kaiserstuhl", text: "Die Website zur Ausstellung: Programm, Vernissagen und der Turm als Ausstellungsraum. Auch sie stammt von Christian Strickler." }],
-    fotos: "supervisionen", fotosTitel: "Ansichten aus «Supervisionen», Oberer Turm Kaiserstuhl, 2026. Die Werke stammen von den ausstellenden Künstler:innen.",   // Ansichten der Ausstellung (src/b/fotos.mjs, AUSSTELLUNG), seit 13. November 2026
+    // Ansichten aus «Supervisionen» (fotos, fotosTitel) standen vom 13. November bis 10. Dezember 2026 hier; Christian: «Ansichten bitte weg». Die Website bleibt unter «Zum Anschauen».
     dialog: [
       { frage: "Welcher Raum?", wahlen: ["ein Haus mit Geschichte", "ein White Cube", "ein öffentlicher Ort", "ein Büro oder Betrieb"] },
       { frage: "Wer stellt aus?", wahlen: ["eine Person", "eine Gruppe", "eine Sammlung", "offen"] },
@@ -316,12 +323,12 @@ export const UEBER = {
   hintergrund: {
     titel: "Hintergrund",
     text: [
-      "Seit 1998 arbeitet er in der Sozialen Arbeit, in Wohnheimen, Werkstätten und Stiftungen für Menschen mit Behinderung: Stiftung Wagerenhof, NOVEOS Zürcher Oberland, wohnstätten zwyssig, Stiftung Züriwerk, Stiftung Kind & Autismus, Stiftung FARO in Windisch. Dort hat er Ateliers aufgebaut, Werke von Klient:innen gezeigt und gelernt, wie Kunst in einem Haus wirkt, das nicht für Kunst gebaut ist.",
+      "Seit 1998 arbeitet Christian Strickler in der Sozialen Arbeit, in Wohnheimen, Werkstätten und Stiftungen für Menschen mit Behinderung: Stiftung Wagerenhof, NOVEOS Zürcher Oberland, wohnstätten zwyssig, Stiftung Züriwerk, Stiftung Kind & Autismus, Stiftung FARO in Windisch. Dort hat er Ateliers aufgebaut, Werke von Klient:innen gezeigt und gelernt, wie Kunst in einem Haus wirkt, das nicht für Kunst gebaut ist.",
       "Dazu kommen das Studium der Germanistik an der Universität Zürich (1994–1998), die Fachhochschule für Soziale Arbeit St. Gallen (2011–2013) und die Ausbildung in Maltherapie am iac Zürich (2022–2025).",
       "Kuratorisch zuletzt: ein Jahr lang Werke von Klient:innen im Behmen in Aarau, für das BKS Aargau und die Stiftung FARO (2024), und «Supervisionen» im Oberen Turm Kaiserstuhl, sechs Monate, neun Künstler:innen, für Pro Kaiserstuhl und die Gemeinde Zurzach (2026).",
     ],
   },
-  liste: { titel: "Wenn etwas fertig ist, schreibe ich", text: "Kein Rhythmus und keine Ankündigungen. Eine kurze Mail, wenn eine App, ein Werk oder ein Text so weit ist, dass man damit arbeiten kann.", mailto: "mailto:hansnoed@gmail.com?subject=Liste&body=Bitte%20nimm%20mich%20in%20die%20Liste%20auf." },
+  liste: { titel: "Wenn etwas fertig ist, schreibe ich", text: "Kein Rhythmus und keine Ankündigungen. Eine kurze Mail, wenn eine App, ein Werk oder ein Text so weit ist, dass man damit arbeiten kann.", mailto: "mailto:info@ornament.cloud?subject=Liste&body=Bitte%20nimm%20mich%20in%20die%20Liste%20auf." },
 };
 
 /** Stichworte für Suchmaschinen je Seite (Deutschschweiz zuerst). */

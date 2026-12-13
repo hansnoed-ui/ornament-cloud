@@ -7,7 +7,7 @@
 // Für das Telefon gebaut: einfache Körper statt gezwirnter Fäden (der Film dazu ist mit Blender gerechnet, src/videos/src/gpu/khipu.py).
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { BEREICHE, ZETTEL } from './daten.js?v=3';
+import { BEREICHE, ZETTEL } from './daten.js?v=4';
 // Englische Fassung (6. Dezember 2026, alpha/theorie/en/khipu/): die Seite lädt vorher ../daten.js (window.THEORIE_EN); Bereichsnamen,
 // Kurztitel und Leitsätze kommen dann von dort, Aufbau und Verweise weiter aus daten.js.
 // Chinesische Fassung (7. Dezember 2026, alpha/theorie/zh/khipu/): gleich, mit ../daten.js (window.THEORIE_ZH).

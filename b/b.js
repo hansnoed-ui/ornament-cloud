@@ -143,7 +143,7 @@ function briefing(form) {
     out.textContent = fertig || form.dataset.leer || "Wähle oben, dann steht hier dein Briefing.";
     out.classList.toggle("leer", !fertig);
     const body = (fertig || `${t("Angebot", "Service", "服务 / Service")}: ${angebot}`) + t("\n\nDazu noch:\n", "\n\nAnd also:\n", "\n\n补充 / And also:\n");
-    mail.href = `mailto:hansnoed@gmail.com?subject=${encodeURIComponent((form.dataset.anfrage || "Anfrage: ") + angebot)}&body=${encodeURIComponent(body)}`;
+    mail.href = `mailto:info@ornament.cloud?subject=${encodeURIComponent((form.dataset.anfrage || "Anfrage: ") + angebot)}&body=${encodeURIComponent(body)}`;
     return fertig;
   }
   form.addEventListener("change", setzen);
@@ -191,6 +191,7 @@ if (titelEl && !ruhig) (async () => {
 
 /* ---------- Signet: der Punkt läuft die Schlaufe entlang ---------- */
 if (!ruhig) document.querySelectorAll(".signet animateMotion").forEach((a) => { try { a.beginElement(); } catch {} });
+
 
 /* ---------- Start ---------- */
 const start = document.querySelector(".buehne");

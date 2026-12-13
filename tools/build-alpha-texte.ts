@@ -267,7 +267,7 @@ ${vorschlag === undefined ? "" : vorschlagBlock(vorschlag)}  </main>
   <!-- Kontakt (seit 5. Oktober 2026 auf allen Seiten) -->
   <footer class="site-footer">
     <div class="wrap">
-      <p>Fragen und Anmerkungen zur Website: <a href="mailto:hansnoed@gmail.com">hansnoed@gmail.com</a></p>
+      <p>Fragen und Anmerkungen zur Website: <a href="mailto:info@ornament.cloud">info@ornament.cloud</a></p>
       <p><a href="../../impressum/">Impressum</a></p>
     </div>
   </footer>

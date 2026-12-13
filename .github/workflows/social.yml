@@ -74,5 +74,5 @@ jobs:
           name: social-${{ inputs.slug }}
           path: docs/social/${{ inputs.slug }}/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 3   # Actions-Speicher sparen (11.12.2026)
           compression-level: 0

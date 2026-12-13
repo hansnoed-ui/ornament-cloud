@@ -10,7 +10,7 @@ export const SEITE = {
   ...EN.SEITE,
   adresse: "https://ornament.cloud/zh/",
   claim: "观察是现实发生变化的契机。",
-  titel: "网页设计、艺术教育、策展。",
+  titel: "设计、艺术教育、策展。",
   lead: "Christian Strickler 设计网站、从事艺术教育并策划展览。此外还有工具、作品和一套艺术理论。",
   claimAlt: "可以触摸的理论。",
   beschreibung: "Christian Strickler：位于苏黎世、巴塞尔与阿劳之间的网页设计、艺术教育与策展。另有一套艺术理论、浏览器中的工具和作品。",
@@ -36,17 +36,17 @@ export const ZEIGEN_FILM = { ...EN.ZEIGEN_FILM, kurz: "一张图像，24 种效�
 export const DENKEN = [
   { ...EN.DENKEN[0], name: "卡片盒", kurz: "七个循环中的 49 张卡片：运作、艺术、社会、人工交流。每张都有一句主旨、一段文字和四条参考；线索显示谁提到了相同的人。", ziel: "zettel/",
     bildAlt: "卡片盒：标题与导言，下面是 49 张卡片及其名称组成的场域", weiter: "前往卡片盒" },
-  { ...EN.DENKEN[1], name: "超文本", kurz: "2013 年至 2026 年间关于艺术、交流、感知、心理与社会的 2725 篇 Facebook 帖子，以关键词相连；最多四篇帖子可以与一张卡片和一次 ORNA 相遇一起拼贴成新的一篇。德语。",
-    bildAlt: "超文本：左侧是带主题与年份的帖子，中间是标题和最常见的关键词，右侧是局部关系图", weiter: "前往超文本（德语）" },
 ];
 
+// ornament.world 排在工具之首（2026 年 12 月 9 日）；页面为英语和德语。
+export const WELT = { ...EN.WELT, kurz: "一部运动中的词典：九个领域，162 个名字，每个条目都以一幅动态图像开始。页面为英语和德语。", bildAlt: "ornament.world：左侧为标题，右侧是由九片彩色叶子和 162 个点组成的扇形" };
 export const WERKZEUGE = [
   { ...EN.WERKZEUGE[0], kurz: "把德勒兹的八个概念当作方法：一颗晶体，每个切面通过一个概念呈现你自己的图像。", bildAlt: "The Deleuzian Scheme：左侧是由八个图像切面组成的八边形，右侧是大字排列的八个概念", weiter: "打开（英语）" },
   { ...EN.WERKZEUGE[1], kurz: "生成、剪切并混合音轨：合成器、打击乐、自然声音和自制插件。", bildAlt: "ORNAMENT COMPOSER：带速度与循环的工具条，下面是生成音轨的栏目", weiter: "打开（英语）" },
   { ...EN.WERKZEUGE[2], kurz: "时间、形式与色彩彼此逆向转动。每转一次，抽出一张卡片、一次相遇和一个练习。", bildAlt: "Das Dritte Rad：黄色背景上的三个圆环，外圈是符号，中间是一个色轮", weiter: "转一转" },
   { ...EN.WERKZEUGE[3], kurz: "一张图像成为材料，操作改变它，整个过程都被保留。界面为德语。", bildAlt: "ORNAMENT LAB：红色背景上一张画出的面孔的五个版本，下面是一句话「Ein Bild wird Material.」", weiter: "打开（德语）" },
 ];
-export const THEORIE = { ...EN.THEORIE, name: "艺术理论", kurz: "一篇核心文本、九个领域和 57 张相互连接的卡片，中心是一个装饰。试行页面：它还在生长和变化。", ziel: "/alpha/theorie/zh/", bild: "alpha/theorie/og-theorie-zh.png",
+export const THEORIE = { ...EN.THEORIE, name: "艺术理论", kurz: "一篇核心文本、九个领域和 60 张相互连接的卡片，中心是一个装饰。试行页面：它还在生长和变化。", ziel: "/alpha/theorie/zh/", bild: "alpha/theorie/og-theorie-zh.png",
   bildAlt: "艺术理论：左侧是标题与主命题，右侧是由细线构成的理论之体", weiter: "前往艺术理论" };
 export const ZEIGEN = [
   { ...EN.ZEIGEN[0], kurz: "时间、形式与色彩彼此逆向转动。每转一次，抽出一张卡片、一次来自 ORNA 的相遇和一个来自 OMNA COLOR 的练习。德语与英语。",
@@ -73,24 +73,24 @@ const ANGEBOTE_ZH = {
     fuer: "适合需要一个长久地址、或一个不住在应用商店里的工具的艺术家、诊所、协会、画廊、博物馆、学校和小企业。",
     ablauf: ["一次谈话：网站或应用要做什么，为谁而做。", "在浏览器里的草稿，可以亲手试用，而不只是一张图；应用在几天内就有可运行的原型。", "制作、文字、图片，在你自己的地址上线；之后一切都在你手中。"],
     schau: [
+      { von: "一家剧院的网站", bildAlt: "Kaiserbühne 网站：2026/27 演出季的节目以彩色方块呈现，上面是剧目名称，顶部是新闻、票务、节目、关于和场地租用",
+        text: "Kaiserbühne 剧院的网站，节目以彩色方块呈现。德语。" },
+      { von: "为 Katharina Strickler 而作", bildAlt: "Principesse 影片：三位戴王冠的手绘公主和一只戴王冠的狗，作为人物漂浮在有月亮和星星的夜空前",
+        text: "一个以小影片开场的单页网站：公主走出她的画，跳出来，随着滚动在页面中飞行。结尾是一张可以选择并预览的订购卡。德语。" },
       { von: "以一颗钻石为入口的页面", bildAlt: "Brillante Ideen：夜蓝色背景上写着“Brillante Ideen.”，字母 i 上的点是一颗闪烁的钻石，发出细细的光谱色光线",
         text: "一个入口页面，字母 i 上的点是一颗明亮式切割的钻石。静止时它缓缓转动，投出细细的光谱光线；点一下、转一转，就能翻阅网站、应用、程序、作品与教育，每一项都配有例子。四种语言。" },
+      { von: "展览网站", bildAlt: "展览《Supervisionen》的网站：黄色页头上是标题和“Werkdialog”，下面是一场开幕的邀请和一幅斜卧人像",
+        text: "凯泽斯图尔上塔展览的网站：节目、开幕、评论，以及作为展览空间的塔楼。做得朴素，好在六个月里随时快速更新。" },
+      { name: "ornament.cloud，Gamma 版", von: "自己的网站", bildAlt: "Gamma：页面像一条彩带穿过黑暗空间，上面是网站、艺术教育、策展、工具、理论和作品六个区域",
+        text: "整个服务作为一个空间：六个区域排在一条带子上，随着滚动穿行其间；也可以切换成平面阅读。它显示一个网站可以离开常见形式多远。德语。" },
       { name: "光谱菜单", von: "以棱镜为入口的页面", bildAlt: "光谱菜单：一束白光射入玻璃棱镜，散开成光谱；棱镜周围的色环选择颜色，选中的菜单项大字显示在下方",
         text: "一个几乎没有文字的入口页面：转动棱镜周围的圆环，屏幕上便换成另一种光谱色，每种颜色对应一个菜单项。折射是计算出来的，不是画出来的。" },
       { name: "版画", von: "版画的入口页面", bildAlt: "版画：一张印刷样张，上面是一个由黄、品红、青、黑四色网点组成的女性头像，带裁切线、套准标记和色条",
         text: "一个版画的入口页面：第一个图像以四色网点一版一版地叠印出来。下面是八个图像，每个都有放大镜和挂在墙上的效果。" },
-      { von: "一家剧院的网站", bildAlt: "Kaiserbühne 网站：2026/27 演出季的节目以彩色方块呈现，上面是剧目名称，顶部是新闻、票务、节目、关于和场地租用",
-        text: "Kaiserbühne 剧院的网站，节目以彩色方块呈现。德语。" },
-      { von: "展览网站", bildAlt: "展览《Supervisionen》的网站：黄色页头上是标题和“Werkdialog”，下面是一场开幕的邀请和一幅斜卧人像",
-        text: "凯泽斯图尔上塔展览的网站：节目、开幕、评论，以及作为展览空间的塔楼。做得朴素，好在六个月里随时快速更新。" },
-      { von: "为 Katharina Strickler 而作", bildAlt: "Principesse 影片：三位戴王冠的手绘公主和一只戴王冠的狗，作为人物漂浮在有月亮和星星的夜空前",
-        text: "一个以小影片开场的单页网站：公主走出她的画，跳出来，随着滚动在页面中飞行。结尾是一张可以选择并预览的订购卡。德语。" },
       { von: "作为应用的网站", bildAlt: "Das Dritte Rad 影片：轮盘的标志慢慢成形，一个色环转过整个画面，然后出现带三个圆环的应用",
         text: "一个用来操作而不是阅读的网站：三个圆环彼此逆向转动，每转一次抽出一张卡片、一次相遇和一个造型练习。在浏览器中运行，无需安装。" },
       { von: "作为工作台的网站", bildAlt: "Multiverse：四个应用并排成列，ORNA、PHORMA III、Das Dritte Rad 和 The Fictory，上方有一条用来开关它们的栏",
         text: "九个应用，清楚排开，可以并排显示或隐藏。这种网站设计方式目前特别受委托人欢迎。" },
-      { name: "ornament.cloud，Gamma 版", von: "自己的网站", bildAlt: "Gamma 影片：页面像一条彩带穿过黑暗空间滚动，旁边是网站、应用、艺术和特别项目几个区域，以及线框模型",
-        text: "同样的内容，第二种设计：深色，标志在运动，影片作为方块。它显示一个网站可以变化多远，而内容保持不变。德语。" },
     ],
     dialog: [
       { frage: "要做出什么？", wahlen: ["一个网站", "一个应用", "两者都要", "还不知道"] },
@@ -121,7 +121,6 @@ const ANGEBOTE_ZH = {
     ablauf: ["带着主题走一遍空间。", "把构想、作品选择和活动安排写在纸上，包括预算和日期。", "布展、开幕、配套活动、撤展。"],
     referenzen: [["2026", "《Supervisionen》，凯泽斯图尔上塔：六个月，九位艺术家；为 Pro Kaiserstuhl 与楚尔察赫市镇。展览与网站。", "https://www.oberer-turm.ch/", "oberer-turm.ch"], ["2024", "服务对象作品展，阿劳 Behmen：为期一年；为阿尔高 BKS 与 FARO 基金会"]],
     schau: [{ von: "展览网站", bildAlt: "手机上的《Supervisionen》展览网站：黄色页头，标题“Der Obere Turm als Ausstellungsraum”，以及凯泽斯图尔屋顶上方塔楼的照片", text: "这场展览的网站：节目、开幕，以及作为展览空间的塔楼。它同样出自 Christian Strickler 之手。" }],
-    fotosTitel: "《Supervisionen》现场，凯泽斯图尔上塔，2026。作品出自参展艺术家之手。",
     dialog: [
       { frage: "什么空间？", wahlen: ["一栋有历史的房子", "白立方", "公共场所", "办公室或店铺"] },
       { frage: "谁来展出？", wahlen: ["一个人", "一个团体", "一项收藏", "待定"] },
@@ -151,12 +150,12 @@ export const UEBER = {
   hintergrund: {
     titel: "背景",
     text: [
-      "自 1998 年起，他在社会工作领域工作，在为残障人士服务的住宿机构、工坊和基金会里：Stiftung Wagerenhof、NOVEOS Zürcher Oberland、wohnstätten zwyssig、Stiftung Züriwerk、Stiftung Kind & Autismus、温迪施的 Stiftung FARO。他在那里建立工作室，展示服务对象的作品，也学会了艺术如何在一栋并非为艺术而建的房子里发生作用。",
+      "自 1998 年起，Christian Strickler 在社会工作领域工作，在为残障人士服务的住宿机构、工坊和基金会里：Stiftung Wagerenhof、NOVEOS Zürcher Oberland、wohnstätten zwyssig、Stiftung Züriwerk、Stiftung Kind & Autismus、温迪施的 Stiftung FARO。他在那里建立工作室，展示服务对象的作品，也学会了艺术如何在一栋并非为艺术而建的房子里发生作用。",
       "此外，他曾在苏黎世大学学习德语语言文学（1994–1998），在圣加仑社会工作应用科学大学学习（2011–2013），并在苏黎世 iac 接受艺术治疗训练（2022–2025）。",
       "最近的策展工作：在阿劳 Behmen 为期一年的服务对象作品展，为阿尔高 BKS 与 FARO 基金会（2024）；以及在凯泽斯图尔上塔的《Supervisionen》，六个月，九位艺术家，为 Pro Kaiserstuhl 与楚尔察赫市镇（2026）。",
     ],
   },
-  liste: { titel: "有新作品完成时，我会写信", text: "没有固定节奏，也没有预告。当一个应用、一件作品或一篇文字可以使用时，发一封简短的邮件。邮件为英语或德语。", mailto: "mailto:hansnoed@gmail.com?subject=List&body=Please%20add%20me%20to%20the%20list." },
+  liste: { titel: "有新作品完成时，我会写信", text: "没有固定节奏，也没有预告。当一个应用、一件作品或一篇文字可以使用时，发一封简短的邮件。邮件为英语或德语。", mailto: "mailto:info@ornament.cloud?subject=List&body=Please%20add%20me%20to%20the%20list." },
 };
 
 export const SEO = {

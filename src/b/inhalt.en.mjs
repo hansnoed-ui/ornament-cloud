@@ -9,11 +9,11 @@ export const SEITE = {
   name: "ornament.cloud",
   adresse: "https://ornament.cloud/en/",
   claim: "Observation is an occasion for change in reality.",
-  titel: "Web design, education, curating.",
+  titel: "Design, education, curating.",
   lead: "Christian Strickler designs websites, works in art education and curates exhibitions. Alongside: tools, works and a theory of art.",
   claimAlt: "Theory you can touch.",
   beschreibung: "Christian Strickler: web design, art education and curating between Zurich, Basel and Aarau. Plus a theory of art, tools in the browser and works.",
-  person: { name: "Christian Strickler", ort: "between Zurich, Basel and Aarau", strasse: "Rheingasse 8b", plz: "CH-5466 Kaiserstuhl", mail: "hansnoed@gmail.com" },
+  person: { name: "Christian Strickler", ort: "between Zurich, Basel and Aarau", strasse: "Rheingasse 8b", plz: "CH-5466 Kaiserstuhl", mail: "info@ornament.cloud", telefon: "+41 79 666 42 15", instagram: "stricklerchristian" },   // Telefon und Instagram seit 8.12.2026 (Christian: «Bei kontakt füge ich dann auch noch Telefon und insta dazu»); leer = keine Zeile
   sprache: "en",
 };
 
@@ -29,13 +29,15 @@ export const DIALOG = {
 };
 
 export const ZEIGEN_FILM = { slug: "animations", name: "Animations", kurz: "One image, 24 effects, up to three layers. At the mixing desk they become an animation like this one: a mix, twelve seconds as a loop.",
-  ziel: "/animations/", weiter: "To the mixing desk", film: "b/bilder/schau/animations.mp4", bild: "b/bilder/schau/animations.jpg", mass: [720, 900],
+  ziel: "/animations/", weiter: "Open", film: "b/bilder/schau/animations.mp4", bild: "b/bilder/schau/animations.jpg", mass: [720, 900],
   bildAlt: "Animations: a bright, fibrous figure of fine lines with coloured edges, slowly winding on a black ground" };
 // «Denken» (13 November 2026): Zettelkasten and hypertext at the top of the studio.
-export const DENKEN = [
+export const DENKEN = [   // der Hypertext ist seit 8. Dezember 2026 privat (privat/, Christian: «privat»)
   { slug: "zettelkasten", name: "Zettelkasten", kurz: "49 notes in seven cycles: operation, art, society, artificial communication. Each with a lead sentence, a text and four references; threads show who names the same people.", ziel: "zettel/", bild: "b/bilder/schau/zettelkasten.jpg", bildAlt: "The Zettelkasten: title and introduction, below it the field of the 49 notes with their names", weiter: "To the Zettelkasten" },
-  { slug: "kunst-hypertext", name: "Hypertext", kurz: "2725 Facebook posts from 2013 to 2026 on art, communication, perception, psyche and society. Linked by keywords; up to four posts can be montaged into a new one, together with a note and an ORNA encounter. In German.", ziel: "/alpha/kunst/", neuesFenster: true, bild: "b/bilder/schau/kunst.jpg", bildAlt: "The hypertext: posts with topics and years on the left, the title and most frequent keywords in the centre, the local graph on the right", weiter: "To the hypertext" },
 ];
+// ornament.world comes first among the tools (9 December 2026); the English version lives at /world/en/.
+export const WELT = { slug: "world", name: "ornament.world", kurz: "A lexicon in motion: 162 names in nine areas, and every entry begins with a moving image.",
+  ziel: "/world/en/", neuesFenster: true, bild: "world/en/og-world.jpg", mass: [1200, 630], ganz: true, bildAlt: "ornament.world: the title on the left, on the right a fan of nine coloured leaves with 162 points", weiter: "Open" };
 // The tools on the start page (8 December 2026): Animations as a film (ZEIGEN_FILM), these three as stills.
 export const WERKZEUGE = [
   { slug: "deleuze-start", name: "The Deleuzian Scheme", kurz: "Eight concepts of Deleuze as procedures: a crystal whose facets show your own image through one concept each.",
@@ -43,12 +45,12 @@ export const WERKZEUGE = [
   { slug: "composer", name: "Composer", kurz: "Generate, cut and mix tracks: synthesizers, percussion, nature sounds and custom plugins.",
     ziel: "/alpha/composer/", neuesFenster: true, bild: "b/bilder/schau/composer.jpg", bildAlt: "ORNAMENT COMPOSER: a bar with tempo and loop, below it the fields for generating tracks", weiter: "Open" },
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Time, form and colour turn against each other. Each spin draws a note, an encounter and an exercise.",
-    ziel: "/beta/drittes-rad/?sprache=en", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: three rings on a yellow ground, signs on the outside, a colour wheel in the middle", weiter: "Spin" },
-  { slug: "lab", name: "ORNAMENT LAB", kurz: "An image becomes material, operations change it, the whole course is kept. In German.",
+    ziel: "/beta/drittes-rad/?sprache=en", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: three rings on a yellow ground, signs on the outside, a colour wheel in the middle", weiter: "Open" },
+  { slug: "lab", name: "Ornament Lab", kurz: "An image becomes material, operations change it, the whole course is kept. In German.",
     ziel: "/beta/lab/", neuesFenster: true, bild: "beta/lab/og-lab.jpg", mass: [1200, 630], ganz: true, bildAlt: "ORNAMENT LAB: five versions of a painted face on a red ground, below them the sentence «Ein Bild wird Material.»", weiter: "Open" },
 ];
-export const THEORIE = { slug: "theorie", name: "Theory of Art", kurz: "A core text, nine areas and 57 linked notes, with an ornament at the centre. A trial page: it grows and changes.",
-  ziel: "/alpha/theorie/en/", neuesFenster: true, bild: "alpha/theorie/og-theorie-en.png", mass: [1200, 630], ganz: true, bildAlt: "Theory of Art: title and main thesis on the left, the body of the theory in fine lines on the right", weiter: "To the Theory of Art" };
+export const THEORIE = { slug: "theorie", name: "Theory of Art", kurz: "A core text, nine areas and 60 linked notes, with an ornament at the centre. A trial page: it grows and changes.",
+  ziel: "/alpha/theorie/en/", neuesFenster: true, bild: "alpha/theorie/og-theorie-en.png", mass: [1200, 630], ganz: true, bildAlt: "Theory of Art: title and guiding sentence on the left, the body of the theory in fine lines on the right", weiter: "To the Theory of Art" };
 export const ZEIGEN = [
   { slug: "drittes-rad", name: "Das Dritte Rad", kurz: "Time, form and colour turn against each other. Each spin draws a note, an encounter from ORNA and an exercise from OMNA COLOR. In German and English.",
     ziel: "/beta/drittes-rad/?sprache=en", neuesFenster: true, bild: "b/bilder/schau/drittes-rad.jpg", bildAlt: "Das Dritte Rad: three rings on a yellow ground, signs on the outside, a colour wheel in the middle", weiter: "Spin" },
@@ -167,33 +169,35 @@ export const ANGEBOTE = [
     fuer: "For artists, practices, associations, galleries, museums, schools and small businesses that need an address that lasts, or a tool that does not live in an app store.",
     ablauf: ["A conversation about what the site or the app should do, and for whom.", "A draft in the browser, to touch rather than a picture; for apps a working prototype within days.", "Build, texts, images, publication at your own address; afterwards everything stays in your hands."],
     schau: [
+      // Reihenfolge seit 8. Dezember 2026 nachmittags (Christian: «kaiserbühne, pricipesse, brillante ideen, supervisionen, gamma etc»); die ersten zwei stehen auch auf /angebot/
+      { name: "Kaiserbühne", von: "website of a theatre", jahr: "2026", url: "https://kaiserbuehne.ch/", adresse: "kaiserbuehne.ch", bild: "b/bilder/schau/kaiserbuehne.jpg", mass: [1165, 728],
+        bildAlt: "Website of the Kaiserbühne: the programme of the 2026/27 season as coloured tiles with the titles of the plays, above it the header with news, tickets, programme, about and rental",
+        text: "The website of the Kaiserbühne theatre with the programme as coloured tiles. In German." },
+      { name: "Principesse", von: "for Katharina Strickler", jahr: "2026", url: "https://principesse.ch/", adresse: "principesse.ch", bild: "b/bilder/schau/principesse.jpg", film: "b/bilder/schau/principesse.mp4",
+        bildAlt: "Principesse on film: three drawn princesses with crowns and a dog with a crown float as figures in space before a night sky with moon and stars",
+        text: "A one-pager that opens with a small film: the principessa leaves her drawn picture, jumps out and flies through the page as you scroll. At the end an order card with choices and a preview. In German." },
       { name: "Brillante Ideen", von: "entry page with a brilliant", jahr: "2026", url: "/alpha/brillant/?lang=en", adresse: "ornament.cloud/alpha/brillant", bild: "b/bilder/schau/brillant.jpg",
         bildAlt: "Brillante Ideen: on a night-blue ground the lettering «Brillante Ideen.», the dot on the i is a sparkling diamond sending out fine rays in spectral colours",
         text: "An entry page where a brilliant-cut diamond is the dot on the i. At rest it turns slowly and casts fine spectral rays; tap it and turn it to leaf through websites, apps, applications, products and mediation, each with an example. In four languages." },
+      { name: "Supervisionen", von: "exhibition website", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen-web.jpg", mass: [1158, 742],
+        bildAlt: "Website of the exhibition «Supervisionen»: yellow header with the title and «Werkdialog», below it the invitation to an opening with the picture of a reclining figure",
+        text: "The website for the exhibition in the Oberer Turm Kaiserstuhl: programme, openings, reviews and the tower as an exhibition space. Built plainly so that it can be updated quickly over six months." },
+      { name: "ornament.cloud, Gamma version", von: "own site", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg",   // ohne den Film von November: er zeigt noch die alten Bereiche
+        bildAlt: "Gamma: the page as a coloured band in dark space, with the areas Websites, Mediation, Curation, Tools, Theory and Works",
+        text: "The whole offer as a space: six areas on a band you scroll through, or flat for reading. It shows how far a website can move away from the usual form. In German." },
       { name: "Spectral menu", von: "entry page with a prism", jahr: "2026", url: "/references/webdesign/colorpicker/", adresse: "ornament.cloud/references/webdesign/colorpicker", bild: "b/bilder/schau/spektralmenue.jpg",
         bildAlt: "Spectral menu: a white beam strikes a glass prism and fans out into a spectrum, a colour ring around the prism picks the colour, the chosen menu item stands large below",
         text: "An entry page with almost no text: turning the ring around the prism puts another spectral colour on the screen, and with each colour another menu item. The refraction is computed, not drawn." },
       { name: "Prints", von: "entry page for prints", jahr: "2026", url: "/references/webdesign/prints/", adresse: "ornament.cloud/references/webdesign/prints", bild: "b/bilder/schau/prints.jpg",
         bildAlt: "Prints: a press sheet with a woman's head in four-colour halftone dots of yellow, magenta, cyan and black, with crop marks, registration marks and a colour bar",
         text: "An entry page for prints: the first motif is built up as a four-colour halftone, plate by plate. Below, eight motifs, each with a loupe and a view on the wall." },
-      { name: "Kaiserbühne", von: "website of a theatre", jahr: "2026", url: "https://kaiserbuehne.ch/", adresse: "kaiserbuehne.ch", bild: "b/bilder/schau/kaiserbuehne.jpg", mass: [1165, 728],
-        bildAlt: "Website of the Kaiserbühne: the programme of the 2026/27 season as coloured tiles with the titles of the plays, above it the header with news, tickets, programme, about and rental",
-        text: "The website of the Kaiserbühne theatre with the programme as coloured tiles. In German." },
-      { name: "Supervisionen", von: "exhibition website", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen-web.jpg", mass: [1158, 742],
-        bildAlt: "Website of the exhibition «Supervisionen»: yellow header with the title and «Werkdialog», below it the invitation to an opening with the picture of a reclining figure",
-        text: "The website for the exhibition in the Oberer Turm Kaiserstuhl: programme, openings, reviews and the tower as an exhibition space. Built plainly so that it can be updated quickly over six months." },
-      { name: "Principesse", von: "for Katharina Strickler", jahr: "2026", url: "https://principesse.ch/", adresse: "principesse.ch", bild: "b/bilder/schau/principesse.jpg", film: "b/bilder/schau/principesse.mp4",
-        bildAlt: "Principesse on film: three drawn princesses with crowns and a dog with a crown float as figures in space before a night sky with moon and stars",
-        text: "A one-pager that opens with a small film: the principessa leaves her drawn picture, jumps out and flies through the page as you scroll. At the end an order card with choices and a preview. In German." },
       { name: "Das Dritte Rad", von: "website as application", jahr: "2026", url: "/beta/drittes-rad/?sprache=en", adresse: "ornament.cloud/beta/drittes-rad", bild: "b/bilder/schau/drittes-rad.jpg", film: "b/bilder/schau/drittes-rad.mp4",
         bildAlt: "Das Dritte Rad on film: the sign of the wheel slowly builds up, a colour circle turns across the whole surface, then the application with its three rings appears",
         text: "A website you operate rather than read: three rings turn against each other, each turn draws a note, an encounter and a design exercise. Runs in the browser, nothing to install." },
       { name: "Multiverse", von: "website as workspace", jahr: "2026", url: "/multiverse/", adresse: "ornament.cloud/multiverse", bild: "b/bilder/schau/multiverse.jpg",
         bildAlt: "Multiverse: four applications side by side in columns, ORNA, PHORMA III, Das Dritte Rad and The Fictory, with a bar above to switch them on and off",
         text: "Nine applications, clearly laid out to show and hide side by side. This way of designing a website is especially popular with clients at the moment." },
-      { name: "ornament.cloud, Gamma version", von: "own site", jahr: "2026", url: "/gamma/", adresse: "ornament.cloud/gamma", bild: "b/bilder/schau/gamma.jpg", film: "b/bilder/schau/gamma.mp4",
-        bildAlt: "Gamma on film: the page rolls as a coloured band through dark space, with the fields Websites, Apps, Art and Specials and wireframe models beside it",
-        text: "The same content in a second design: dark, with the signet in motion and films as tiles. It shows how far a site can change while its content stays the same. In German." },
+
     ],
     dialog: [
       { frage: "What should come into being?", wahlen: ["a website", "an app", "both", "I don't know yet"] },
@@ -225,7 +229,7 @@ export const ANGEBOTE = [
     referenzen: [["2026", "«Supervisionen», Oberer Turm, Kaiserstuhl: six months, nine artists; for Pro Kaiserstuhl, municipality of Zurzach. Exhibition and website.", "https://www.oberer-turm.ch/", "oberer-turm.ch"], ["2024", "Exhibition of clients' works, Behmen, Aarau: one year; for the BKS Aargau and the FARO Foundation"]],
     // Bildschirmfoto vom Handy, von Christian am 13. November 2026 geschickt («Supervisionen website smartphone»)
     schau: [{ name: "Supervisionen", von: "Exhibition website", jahr: "2026", url: "https://www.oberer-turm.ch/", adresse: "oberer-turm.ch", bild: "b/bilder/schau/supervisionen.jpg", bildAlt: "The website of the exhibition «Supervisionen» on a phone: yellow header, the title «Der Obere Turm als Ausstellungsraum» and a photo of the tower above the roofs of Kaiserstuhl", text: "The website for the exhibition: programme, openings and the tower as an exhibition space. It too was made by Christian Strickler." }],
-    fotos: "supervisionen", fotosTitel: "Views of «Supervisionen», Oberer Turm Kaiserstuhl, 2026. The works are by the exhibiting artists.",   // Ansichten der Ausstellung (src/b/fotos.mjs, AUSSTELLUNG), seit 13. November 2026
+    // Ansichten aus «Supervisionen» (fotos, fotosTitel) standen vom 13. November bis 10. Dezember 2026 hier; Christian: «Ansichten bitte weg». Die Website bleibt unter «Zum Anschauen».
     dialog: [
       { frage: "Which space?", wahlen: ["a house with a history", "a white cube", "a public place", "an office or a business"] },
       { frage: "Who exhibits?", wahlen: ["one person", "a group", "a collection", "open"] },
@@ -253,12 +257,12 @@ export const UEBER = {
   hintergrund: {
     titel: "Background",
     text: [
-      "Since 1998 he has worked in social work, in residential homes, workshops and foundations for people with disabilities: Stiftung Wagerenhof, NOVEOS Zürcher Oberland, wohnstätten zwyssig, Stiftung Züriwerk, Stiftung Kind & Autismus, Stiftung FARO in Windisch. There he set up studios, showed clients' works and learned how art works in a house that was not built for art.",
+      "Since 1998 Christian Strickler has worked in social work, in residential homes, workshops and foundations for people with disabilities: Stiftung Wagerenhof, NOVEOS Zürcher Oberland, wohnstätten zwyssig, Stiftung Züriwerk, Stiftung Kind & Autismus, Stiftung FARO in Windisch. There he set up studios, showed clients' works and learned how art works in a house that was not built for art.",
       "Added to this are German studies at the University of Zurich (1994–1998), the University of Applied Sciences for Social Work in St. Gallen (2011–2013) and training in art therapy at iac Zurich (2022–2025).",
       "Curatorial work most recently: a year of clients' works at the Behmen in Aarau, for the BKS Aargau and the FARO Foundation (2024), and «Supervisionen» in the Oberer Turm in Kaiserstuhl, six months, nine artists, for Pro Kaiserstuhl and the municipality of Zurzach (2026).",
     ],
   },
-  liste: { titel: "When something is finished, I write", text: "No rhythm and no announcements. A short email when an app, a work or a text is ready to work with.", mailto: "mailto:hansnoed@gmail.com?subject=List&body=Please%20add%20me%20to%20the%20list." },
+  liste: { titel: "When something is finished, I write", text: "No rhythm and no announcements. A short email when an app, a work or a text is ready to work with.", mailto: "mailto:info@ornament.cloud?subject=List&body=Please%20add%20me%20to%20the%20list." },
 };
 
 export const SEO = {

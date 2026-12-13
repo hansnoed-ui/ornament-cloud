@@ -1,0 +1,58 @@
+// Englische Texte zu den Bildern von Bereich 6 (nur mit ?l=en). S: Titel und Fusstext je Szene, T: feste Etiketten, R: zusammengesetzte.
+(function(){var LX=window.LX;if(!LX||!LX.en)return;
+function pl(a,e,m){return a+(a==="1"?e:m)}
+LX.EN={S:{
+ukeles:["Shaking everyone's hand","Each dot stands for a hundred people who keep a city clean. A thread goes from one to the next, for almost a year, through all the districts. With each it stays briefly: a handshake, a word of thanks. In the end there are over 8,500. No thing comes into being; the work is that someone is meant. Tap to shake the next hand."],
+piper:["Handing over the card","Dots around a table, a conversation of fine arcs. Then a remark is dropped, hard and jagged. From one dot a small rectangle passes across without a word: a printed card. It says politely whom the remark has hit. After that the conversation is a different one. Tap to let another remark drop."],
+abramovic:["Sitting opposite","Two chairs, two dots, nothing between them but the gaze. One dot stays, for two and a half months. The other gets up after a while, and someone new sits down. The form is always the same; the difference is made by who sits opposite. Each encounter lays a fine ring around the one who stays. Tap to let the next person take a seat."],
+nkanga:["Following the material on its way","Materials flow together from several sides and become a block in the middle: a soap. Piece by piece it goes out, from hand to hand. What comes back for it runs as a fine thread back into the cycle and feeds the next thing. The work is not a thing but this cycle. Tap to send a piece on its way."],
+bruguera:["One minute of free speech","In the middle, a microphone. Whoever wishes steps up and has one minute; while the ring is closing, the room belongs to this voice. Then the next person comes. The artist says nothing. She has built a form that others fill, differently each time. Here the minute runs in fast motion. Tap to let someone step up to the microphone."],
+minujin:["A temple of banned books","Book by book a temple grows: columns, entablature, pediment, all of books that were banned. Once it stands, it is not preserved. The books come loose and go to all who have come. Of the monument an outline remains; the real thing is now in many hands. Tap to pass a book on."],
+kapur:["Turning the question round","For a long time a single timeline held: modern art begins in one place, all others come later. Here further lines are added, each with a beginning of its own. The vertical thread passes through all of them and meets the beginnings at different times. Tap to add a line."],
+cixous:["Giving without reckoning","On the left a circle: what is given comes back as a return. On the right a spring: it gives without counting, and nothing has to come back. The threads branch and lose themselves in the ground. Tap to let the spring overflow."],
+arendt:["Distinguishing three activities","On the left, labour: it begins again and again from the start, and what it produces is used up. In the middle, work: at the end stands a thing that lasts. On the right, action: someone begins something, others take it up, and no one knows where it leads. Tap to set a new beginning."],
+danto:["Comparing two identical things","Two cubes, the same to the eye. Around one lies a fine mesh: what is known about it, where it stands, what was made before it. This mesh cannot be seen in the thing, and yet it makes the difference between a work of art and a mere object. Tap to lay the mesh around the other cube."],
+enwezor:["Distributing the exhibition","At the beginning one dot stands in the middle: the great exhibition in its traditional place. Then further places light up, far apart from one another, and lines connect them. The picture moves along until the whole net has room. The first dot is now one of five and stands at the edge. Tap to open the next platform."],
+gaba:["A museum without a building","Twelve rooms, each open on one side. They fit together into a ground plan, come apart again and stand together differently in another place. There is no building that holds them for good. The museum is what the rooms form with one another at the moment. Tap to arrange them anew."],
+meireles:["Slipping into circulation","Things that pass from hand to hand anyway: banknotes, returnable bottles. Some have a small message printed on them and go back into circulation. No one exhibits them; the circuit itself carries them on, to where no exhibition reaches. Tap to insert another message."],
+tiravanija:["Cooking instead of exhibiting","In the middle a steaming pot. Whoever comes in is given a plate and sits down. Between those who eat together, fine threads arise. At the end everyone leaves again; the work was not the food but what came about between the people. Tap to hand out another plate."],
+"gonzalez-torres":["A heap that dwindles and grows again","A heap of small, wrapped pieces with a fixed weight. Whoever passes may take one. The heap grows lighter, piece by piece. Then it is filled up again until the weight is right. The work is neither the full nor the half heap, but this shrinking and returning. Tap to take a piece."],
+foucault:["Seeing the author as a function","Scattered texts drift along side by side. Then someone sets a name above them, and some move together: they now count as one body of work, belong together, are read together. The rest step back. The name here is not a person but a way of ordering. Tap to set the name or take it away."],
+guenther:["Thinking several contexts at once","Seven points, always the same. Over them lie three translucent fields, each a context of its own. When one comes to the front, different points are filled and different ones empty: what holds here does not hold there. None of the fields has the last word, and the figure remains what it is. Tap to bring the next context to the front."],
+mauss:["The circle of the gift","Five dots, and a gift travels between them. Three steps repeat: giving, accepting, returning. Whoever accepts is under an obligation to give again. With each round the thread between two grows stronger. In this way gifts make a bond that holds a community together. Tap to bring another gift into the circle."]
+},T:{
+"Über 8500 Hände":"Over 8,500 hands",
+"Ein Gespräch":"A conversation","Eine Bemerkung fällt":"A remark is dropped","Die Karte geht hinüber":"The card passes across","Jemand ist gemeint":"Someone is meant","Das Gespräch geht anders weiter":"The conversation goes on differently",
+"Jemand Neues setzt sich":"Someone new sits down","Der Stuhl wird frei":"The chair becomes free",
+"Ein Stück geht hinaus":"A piece goes out","Die Stoffe kommen zusammen":"The materials come together","Hinaus und zurück":"Out and back",
+"Die Nächste am Mikrofon":"The next person at the microphone","Die Minute ist um":"The minute is up",
+"Ein Buch geht weiter":"A book is passed on","Der Tempel steht":"The temple stands","Alle Bücher sind verschenkt":"All the books have been given away",
+"Wieder eine einzige Uhr":"A single clock again","Noch eine Uhr":"Another clock","Eine Zeitlinie, ein Anfang":"One timeline, one beginning",
+"Die Quelle fliesst über":"The spring overflows","Links kehrt es zurück, rechts nicht":"Left it comes back, right it does not",
+"Ein neuer Anfang":"A new beginning","Drei Tätigkeiten":"Three activities","ARBEITEN":"LABOUR","kehrt wieder":"returns","HERSTELLEN":"WORK","bleibt":"lasts","HANDELN":"ACTION","geht weiter":"goes on",
+"Das Geflecht wechselt die Seite":"The mesh changes sides","Links ein Ding, rechts ein Kunstwerk":"Left a thing, right a work of art","Links ein Kunstwerk, rechts ein Ding":"Left a work of art, right a thing",
+"Wieder ein Punkt in der Mitte":"One dot in the middle again","Fünf Plattformen, keine Mitte":"Five platforms, no centre",
+"Neu aufgestellt":"Arranged anew","Zwölf Räume, kein Haus":"Twelve rooms, no building",
+"Eine Botschaft eingeschleust":"A message inserted","Der Umlauf, noch ohne Botschaft":"The circulation, as yet without a message",
+"Ein Teller mehr":"One plate more","Was bleibt: die Verbindungen":"What remains: the connections","Der Topf steht bereit":"The pot stands ready","Ein Gast am Topf":"One guest at the pot",
+"Der Name ordnet":"The name orders","Der Name fällt weg":"The name drops away","Mit Namen: ein Werk":"With a name: a body of work","Ohne Namen: verstreute Texte":"Without a name: scattered texts",
+"Anderer Zusammenhang, andere Werte":"Another context, other values",
+"Eine weitere Gabe":"Another gift","Annehmen":"Accepting","Erwidern":"Returning","Geben":"Giving"
+},R:[
+[/^«Danke» · (\d+) Hände$/,"‘Thank you’ · $1 hands"],
+[/^(\d+) von 8500 Händen$/,"$1 of 8,500 hands"],
+[/^Begegnung (\d+) von 1545$/,"Encounter $1 of 1,545"],
+[/^Begegnung (\d+)$/,"Encounter $1"],
+[/^Stimme (\d+) · (.*)$/,"Voice $1 · $2"],
+[/^(\d+) Bücher verschenkt$/,function(m,a){return pl(a," book"," books")+" given away"}],
+[/^(\d+) Bücher$/,function(m,a){return pl(a," book"," books")}],
+[/^(\d+) Zeitlinien, (\d+) Anfänge$/,"$1 timelines, $2 beginnings"],
+[/^Plattform (\d+) ist offen$/,"Platform $1 is open"],
+[/^Plattform (\d+) von 5$/,"Platform $1 of 5"],
+[/^Botschaften im Umlauf: (\d+)$/,"Messages in circulation: $1"],
+[/^(\d+) Gäste am Topf$/,"$1 guests at the pot"],
+[/^Eines genommen · (\d+),(\d) kg$/,"One taken · $1.$2 kg"],
+[/^Wieder aufgefüllt · (\d+),(\d) kg$/,"Filled up again · $1.$2 kg"],
+[/^(\d+),(\d) kg$/,"$1.$2 kg"],
+[/^Zusammenhang (\d+) von 3$/,"Context $1 of 3"]
+]};LX.enFertig()})();

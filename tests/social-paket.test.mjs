@@ -223,7 +223,7 @@ test("Workflow: von Hand zu starten, nennt das Werkzeug, reicht Eingaben nur üb
   assert.match(wf, /curl [^\n]*--fail/);
   assert.ok(wf.includes("^[a-z0-9-]+$"));
   assert.match(wf, /name: social-\$\{\{ inputs\.slug \}\}/);
-  assert.match(wf, /retention-days: 14/);
+  assert.match(wf, /retention-days: 3\b/);
   assert.ok(!/secrets\./.test(wf), "keine Secrets");
   // keine ${{ }} in Shell-Schritten: jede Zeile eines run-Blocks ist frei davon
   const zeilen = wf.split("\n");

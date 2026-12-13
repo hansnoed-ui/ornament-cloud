@@ -7,7 +7,7 @@
 export const UI = {
   de: {
     lang: "de", locale: "de-CH", ogLocale: "de_CH", inLanguage: "de-CH", praefix: "/", ordner: "b/", andere: "en",
-    sprache: { aria: "Sprache", de: "Deutsch", en: "English" },
+    sprache: { aria: "Sprache", de: "Deutsch", en: "English" }, thema: "Hell oder dunkel",
     sprung: "Zum Inhalt", hauptnav: "Hauptnavigation",
     nav: { "sehen/": "Sehen", "hoeren/": "Hören", "zettel/": "Zettel", "theorie/": "Theorie", "apps/": "Werkzeuge", "raster/": "Raster", "angebot/": "Angebot", "werke/": "Werke", "zuletzt/": "Zuletzt", "ueber/": "Über", "atelier/": "Atelier" },
     kopfTitelStart: "ornament.cloud – Kunst, Design und Theorie, Christian Strickler", feedTitel: "ornament.cloud – News",
@@ -33,12 +33,12 @@ export const UI = {
       ],
       tuerenAria: "Die drei Türen",
       // Startseite in fünf Abschnitten (8. Dezember 2026): Leistungen, Theorie, Werkzeuge, Werke, Kontakt
-      leistungenAria: "Die drei Leistungen", gespraech: "Gespräch vereinbaren", namen: { webdesign: "Webdesign", vermittlung: "Vermittlung", kuration: "Kuration" }, briefing: "Briefing", print: "Print", danebenAria: "Theorie, Werkzeuge, Werke", mailGenuegt: "Eine Mail genügt.",
+      leistungenAria: "Die drei Leistungen", namen: { webdesign: "Webdesign", vermittlung: "Vermittlung", kuration: "Kuration" }, briefing: "Briefing", print: "Print", danebenAria: "Theorie, Werkzeuge, Werke", danebenAriaOhneWerke: "Theorie und Werkzeuge",
       theorie: "Theorie", // Der Satz (8. Dezember 2026, Wahl von Christian statt der Hauptthese «Kunst baut Stellen …», die ihm «unglücklich formuliert» und zu gross war): Leitsatz 3/1, nach seinem Beitrag vom 10.12.2019
-      these: "Das Ornament ist für die Kunst, was die Schrift für die Gesellschaft ist.", theseQuelle: "Aus der Theorie der Kunst",
+      these: "Das Ornament ordnet Zeit und Raum, auch ohne feste Bedeutung.", theseQuelle: "Aus der Theorie der Kunst",
       theorieText: "Eine Theorie der Kunst, die beim Ornament ansetzt. Dazu ein Zettelkasten mit 49 Zetteln, aus dem sie entsteht.", zurTheorie: "Zur Theorie",
       werkzeuge: "Werkzeuge", werkzeugeText: "Fünf Werkzeuge für Bild, Klang und Begriff. Sie laufen im Browser und rechnen auf dem eigenen Gerät.", alleWerkzeuge: "Alle Werkzeuge",
-      kontakt: "Kontakt", kontaktText: "Jede Zusammenarbeit beginnt mit einem Gespräch. Eine Mail genügt.", schreiben: "Mail schreiben",
+      kontakt: "Kontakt", kanaele: { mail: "Mail", telefon: "Telefon", instagram: "Instagram" }, kontaktText: "Jede Zusammenarbeit beginnt mit einem Gespräch. Eine Mail genügt.", schreiben: "Mail schreiben",
       hoeren: "Sehen", hoerenText: "Was fertig ist und sich zeigen lässt: ein Film, zwei Räder, Fotografien.", alleMusik: "Alle Musik", musik: "Musik", musikText: "the i: die erste Veröffentlichung.",
       neu: "Neu", anhoeren: "Anhören", tracks: (n) => `${n} Tracks`, minuten: (m) => `${m} Minuten`,
       beauftragen: "Beauftragen", beauftragenText: "Fünf Leistungen, made in Switzerland. Jede beginnt mit einem Gespräch und einem Briefing.", alleAngebote: "Alle Leistungen",
@@ -73,9 +73,9 @@ export const UI = {
     },
     theorie: {
       titel: "Theorie", small: "Eine Theorie der Kunst, die beim Ornament ansetzt. Dazu die Quellen, aus denen sie entsteht. Nichts davon ist abgeschlossen.",
-      seitenTitel: "Theorie – Theorie der Kunst, Zettelkasten, Hypertext", beschreibung: "Theorie der Kunst vom Ornament aus: ein Kerntext mit neun Bereichen, ein Zettelkasten mit 49 Zetteln und ein Hypertext aus 2725 Beiträgen.", bildAlt: "Theorie",
-      kern: "Theorie der Kunst", material: "Zettelkasten und Hypertext", materialText: "Woraus die Theorie entsteht: 49 Zettel in sieben Zyklen und 2725 Beiträge aus dreizehn Jahren.",
-      teilenTitel: "Theorie – ornament.cloud", teilenText: "Theorie der Kunst, Zettelkasten, Hypertext.",
+      seitenTitel: "Theorie – ornament.world, Zettelkasten, Theorie der Kunst", beschreibung: "Theorie der Kunst vom Ornament aus: ornament.world, ein Lexikon mit 162 Namen, ein Zettelkasten mit 49 Zetteln und ein Kerntext mit neun Bereichen.", bildAlt: "Theorie",
+      kern: "Theorie der Kunst",
+      teilenTitel: "Theorie – ornament.cloud", teilenText: "ornament.world, Zettelkasten und Theorie der Kunst.",
     },
     atelier: {
       titel: "Atelier", small: "Wo gearbeitet wird: Werkzeuge im Bau, Proben und andere Fassungen dieser Website. Nicht alles ist fertig, manches verändert sich von Tag zu Tag.",
@@ -98,12 +98,12 @@ export const UI = {
     },
     apps: {
       // Seit 8. Dezember 2026 heisst die Seite «Werkzeuge» (Entscheid von Christian, «1a»): die vier Werkzeuge zuerst, die sieben Apps darunter; die Adresse bleibt /apps/
-      titel: "Werkzeuge", small: "Fünf Werkzeuge für Bild, Klang und Begriff, darunter sieben Apps. Alles läuft im Browser und rechnet auf deinem Gerät; Bilder und Antworten verlassen es nicht.",
-      weitere: "Weitere Apps", weitereText: "Sieben Anwendungen, die sich auf den Startbildschirm legen lassen und ohne Netz weiterarbeiten.",
+      titel: "Werkzeuge", small: "Ein Lexikon in Bewegung und fünf Werkzeuge für Bild, Klang und Begriff, darunter sieben Apps. Alles läuft im Browser und rechnet auf deinem Gerät; Bilder und Antworten verlassen es nicht.",
+      
       rad: "Zum Drehen", radText: "Ein Rad, das etwas zieht: einen Zettel, eine Begegnung, eine Übung.",
       ergebnis: "Was dabei herauskommt", ergebnisText: "Eine Konstellation und eine Übung. Die Filme der Bild-Apps stehen auf ihren Seiten.",
       seitenTitel: "Werkzeuge – fünf Werkzeuge für Bild, Klang und Begriff, sieben Apps",
-      beschreibung: "Werkzeuge im Browser: Animations, The Deleuzian Scheme, Composer, Das Dritte Rad und ORNAMENT LAB. Dazu sieben Apps von ORNA bis The Fictory, die ohne Netz weiterarbeiten.", bildAlt: "Die Werkzeuge von ornament.cloud",
+      beschreibung: "Werkzeuge im Browser: ornament.world, Animations, The Deleuzian Scheme, Composer, Das Dritte Rad und Ornament Lab. Dazu sieben Apps von ORNA bis The Fictory, die ohne Netz weiterarbeiten.", bildAlt: "Die Werkzeuge von ornament.cloud",
       zu: (werk) => ` · zu «${werk}»`, oeffnen: (name) => `${name} öffnen`, installieren: "Als App installieren", feld: "Alle 326 im Feld", deutsch: "",
     },
     raster: {
@@ -171,7 +171,7 @@ export const UI = {
   },
   en: {
     lang: "en", locale: "en-GB", ogLocale: "en_GB", inLanguage: "en", praefix: "/en/", ordner: "b/en/", andere: "de",
-    sprache: { aria: "Language", de: "Deutsch", en: "English" },
+    sprache: { aria: "Language", de: "Deutsch", en: "English" }, thema: "Light or dark",
     sprung: "Skip to content", hauptnav: "Main navigation",
     nav: { "sehen/": "Look", "hoeren/": "Listen", "zettel/": "Notes", "theorie/": "Theory", "apps/": "Tools", "raster/": "Grids", "angebot/": "Services", "werke/": "Works", "zuletzt/": "Latest", "ueber/": "About", "atelier/": "Studio" },
     kopfTitelStart: "ornament.cloud – art, design and theory, Christian Strickler", feedTitel: "ornament.cloud – News",
@@ -193,11 +193,11 @@ export const UI = {
         { id: "spielen-denken", name: "Play and think", kurz: "A Zettelkasten and seven apps.", weiter: "To the Zettelkasten", ziel: "#spielen-denken", zeichen: "spielen" },
       ],
       tuerenAria: "The three doors",
-      leistungenAria: "The three services", gespraech: "Get in touch", namen: { webdesign: "Web design", vermittlung: "Education", kuration: "Curating" }, briefing: "Briefing", print: "print", danebenAria: "Theory, tools, works", mailGenuegt: "One email is enough.",
-      theorie: "Theory", these: "Ornament is to art what writing is to society.", theseQuelle: "From the Theory of Art",
+      leistungenAria: "The three services", namen: { webdesign: "Web design", vermittlung: "Education", kuration: "Curating" }, briefing: "Briefing", print: "print", danebenAria: "Theory, tools, works", danebenAriaOhneWerke: "Theory and tools",
+      theorie: "Theory", these: "Ornament orders time and space, even without fixed meaning.", theseQuelle: "From the Theory of Art",
       theorieText: "A theory of art that starts with the ornament. Plus the Zettelkasten of 49 notes it comes from.", zurTheorie: "To the theory",
       werkzeuge: "Tools", werkzeugeText: "Five tools for image, sound and concept. They run in the browser and compute on your own device.", alleWerkzeuge: "All tools",
-      kontakt: "Contact", kontaktText: "Every collaboration begins with a conversation. An email is enough.", schreiben: "Write an email",
+      kontakt: "Contact", kanaele: { mail: "Email", telefon: "Phone", instagram: "Instagram" }, kontaktText: "Every collaboration begins with a conversation. An email is enough.", schreiben: "Write an email",
       hoeren: "Look", hoerenText: "What is finished and can be shown: a film, two wheels, photographs.", alleMusik: "All music", musik: "Music", musikText: "the i: the first release.",
       neu: "New", anhoeren: "Listen", tracks: (n) => `${n} tracks`, minuten: (m) => `${m} minutes`,
       beauftragen: "Commission", beauftragenText: "Five services, made in Switzerland. Each begins with a conversation and a briefing.", alleAngebote: "All services",
@@ -232,9 +232,9 @@ export const UI = {
     },
     theorie: {
       titel: "Theory", small: "A theory of art that starts with the ornament. Plus the sources it comes from. None of it is finished.",
-      seitenTitel: "Theory – Theory of Art, Zettelkasten, hypertext", beschreibung: "A theory of art starting from the ornament: a core text with nine areas, a Zettelkasten of 49 notes and a hypertext of 2725 posts.", bildAlt: "Theory",
-      kern: "Theory of Art", material: "Zettelkasten and hypertext", materialText: "Where the theory comes from: 49 notes in seven cycles and 2725 posts from thirteen years.",
-      teilenTitel: "Theory – ornament.cloud", teilenText: "Theory of Art, Zettelkasten, hypertext.",
+      seitenTitel: "Theory – ornament.world, Zettelkasten, Theory of Art", beschreibung: "A theory of art starting from the ornament: ornament.world, a lexicon of 162 names, a Zettelkasten of 49 notes and a core text with nine areas.", bildAlt: "Theory",
+      kern: "Theory of Art",
+      teilenTitel: "Theory – ornament.cloud", teilenText: "ornament.world, Zettelkasten and Theory of Art.",
     },
     atelier: {
       titel: "Studio", small: "Where the work happens: tools under construction, trials and other versions of this website. Not everything is finished, some of it changes from day to day.",
@@ -256,12 +256,12 @@ export const UI = {
       beschreibung: (z) => `${z.bottom_line} Note ${z.number} of 49 from the Zettelkasten, cycle ${z.cycle.roman} ${z.cycle.name}.`, bildAlt: (z) => `Note ${z.number}, ${z.title}: ${z.bottom_line}`,
     },
     apps: {
-      titel: "Tools", small: "Five tools for image, sound and concept, and seven apps below. Everything runs in the browser and computes on your device; images and answers never leave it.",
-      weitere: "More apps", weitereText: "Seven applications that can be placed on the home screen and keep working without a network.",
+      titel: "Tools", small: "A lexicon in motion and five tools for image, sound and concept, with seven apps below. Everything runs in the browser and computes on your device; images and answers never leave it.",
+      
       rad: "To spin", radText: "A wheel that draws something: a note, an encounter, an exercise.",
       ergebnis: "What comes out of it", ergebnisText: "A constellation and an exercise. The films of the image apps are on their pages.",
       seitenTitel: "Tools – five tools for image, sound and concept, seven apps",
-      beschreibung: "Tools in the browser: Animations, The Deleuzian Scheme, Composer, Das Dritte Rad and ORNAMENT LAB. Plus seven apps from ORNA to The Fictory that keep working without a network.", bildAlt: "The tools of ornament.cloud",
+      beschreibung: "Tools in the browser: ornament.world, Animations, The Deleuzian Scheme, Composer, Das Dritte Rad and Ornament Lab. Plus seven apps from ORNA to The Fictory that keep working without a network.", bildAlt: "The tools of ornament.cloud",
       zu: (werk) => ` · on «${werk}»`, oeffnen: (name) => `Open ${name}`, installieren: "Install as an app", feld: "All 326 in the field", deutsch: "The app itself is in German.",
     },
     raster: {
@@ -336,7 +336,7 @@ export const UI = {
 const mische = (a, b) => { const r = { ...a }; for (const [k, v] of Object.entries(b)) r[k] = v && typeof v === "object" && !Array.isArray(v) && a[k] && typeof a[k] === "object" && !Array.isArray(a[k]) ? mische(a[k], v) : v; return r; };
 UI.zh = mische(UI.en, {
   lang: "zh-Hans", locale: "zh-CN", ogLocale: "zh_CN", inLanguage: "zh-Hans", praefix: "/zh/", ordner: "b/zh/", andere: "en",
-  sprache: { aria: "语言", de: "Deutsch", en: "English", zh: "中文" },
+  sprache: { aria: "语言", de: "Deutsch", en: "English", zh: "中文" }, thema: "浅色或深色",
   sprung: "跳到正文", hauptnav: "主导航",
   nav: { "sehen/": "观看", "hoeren/": "聆听", "zettel/": "卡片", "theorie/": "理论", "apps/": "工具", "raster/": "检验框架", "angebot/": "服务", "werke/": "作品", "zuletzt/": "近期", "ueber/": "关于", "atelier/": "工作室" },
   kopfTitelStart: "ornament.cloud – 艺术、设计与理论，Christian Strickler",
@@ -371,11 +371,11 @@ UI.zh = mische(UI.en, {
       { id: "spielen-denken", name: "游戏与思考", kurz: "一个卡片盒和七个应用。", weiter: "查看应用", ziel: "#spielen-denken", zeichen: "spielen" },
     ],
     tuerenAria: "三扇门",
-    leistungenAria: "三项服务", gespraech: "约个时间聊聊", namen: { webdesign: "网页设计", vermittlung: "艺术教育", kuration: "策展" }, briefing: "需求说明", print: "版画", danebenAria: "理论、工具、作品", mailGenuegt: "一封邮件就够了。",
-    theorie: "理论", these: "装饰之于艺术，犹如文字之于社会。", theseQuelle: "出自艺术理论",
+    leistungenAria: "三项服务", namen: { webdesign: "网页设计", vermittlung: "艺术教育", kuration: "策展" }, briefing: "需求说明", print: "版画", danebenAria: "理论、工具、作品", danebenAriaOhneWerke: "理论与工具",
+    theorie: "理论", these: "装饰安排时间与空间，即使没有固定的意义。", theseQuelle: "出自艺术理论",
     theorieText: "一套从装饰出发的艺术理论，以及作为其来源的 49 张卡片。", zurTheorie: "前往理论（英语）",
     werkzeuge: "工具", werkzeugeText: "五个处理图像、声音与概念的工具。它们在浏览器中运行，在你自己的设备上计算。", alleWerkzeuge: "全部工具（英语）",
-    kontakt: "联系", kontaktText: "每一次合作都从一次谈话开始。写一封邮件就够了，请用英语或德语。", schreiben: "写邮件",
+    kontakt: "联系", kanaele: { mail: "邮件", telefon: "电话", instagram: "Instagram" }, kontaktText: "每一次合作都从一次谈话开始。写一封邮件就够了，请用英语或德语。", schreiben: "写邮件",
     hoeren: "观看", hoerenText: "已经完成、可以展示的：一部影片、两个轮盘、摄影作品。", alleMusik: "全部音乐", musik: "音乐", musikText: "the i：第一张发行作品。",
     neu: "新", anhoeren: "收听", tracks: (n) => `${n} 首`, minuten: (m) => `${m} 分钟`,
     beauftragen: "委托", beauftragenText: "五项服务，瑞士制作。每一项都从一次谈话和一份需求简报开始。", alleAngebote: "全部服务",

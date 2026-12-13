@@ -108,18 +108,37 @@
    "art": "Übersicht",
    "status": "oeffentlich",
    "adresse": "b/theorie/",
-   "kurz": "Menüpunkt «Theorie» seit 8.12.2026: Hauptthese, Weg zur Theorie der Kunst (Probeseite), Zettelkasten und Hypertext."
+   "kurz": "Menüpunkt «Theorie» seit 8.12.2026: Leitsatz, Weg zur Theorie der Kunst (Probeseite), Zettelkasten und Hypertext."
+  },
+  {
+   "id": "world",
+   "name": "ornament.world",
+   "tuer": "spielen-denken",
+   "art": "Lexikon",
+   "status": "verlinkt",
+   "adresse": "world/",
+   "kurz": "Lexikon der Kunsttheorie: 162 Personen, 81 Frauen und 81 Männer, in neun Bereichen, je mit einem bewegten Bild zum zentralen Verfahren und einem Eintrag zum Lesen (Leben, Verfahren, Ort in der Theorie, Übersetzungen); drei Wege Rapport, Fächer, Flechtband.",
+   "wartet": "Seit 10.12.2026 auf der Seite «Theorie» als erster Eintrag verlinkt (vom 9. bis 10.12. zuoberst bei den Werkzeugen), weiter noindex. Christian entscheidet, ob therapie-und-praxis.ch es zeigt; einige Angaben der Einträge sind noch nicht am Beleg geprüft."
+  },
+  {
+   "id": "world-en",
+   "name": "ornament.world (englisch)",
+   "tuer": "spielen-denken",
+   "art": "Lexikon",
+   "status": "verlinkt",
+   "adresse": "world/en/",
+   "kurz": "Englische Fassung von ornament.world (9.12.2026): Oberfläche, Kurzsätze, lange Einträge und Bildtexte der 162 Personen übersetzt, gleiche Gestaltung, dieselben Bilder; seit 10.12.2026 von der englischen Seite «Theory» aus verlinkt (vom 9. bis 10.12. bei den Werkzeugen), sonst über die Sprachwahl DE · EN."
   },
   {
    "id": "kunst-hypertext",
    "name": "Hypertext",
    "tuer": "spielen-denken",
    "art": "Theorie",
-   "status": "verlinkt",
+   "status": "direktlink",
    "adresse": "alpha/kunst/",
-   "kurz": "2725 Facebook-Beiträge zu Kunst, Kommunikation, Wahrnehmung, Psyche und Gesellschaft, verknüpft über Schlagwörter.",
-   "kurzEn": "2725 Facebook posts on art, communication, perception, psyche and society, linked by keywords.",
-   "atelier": true
+   "kurz": "2725 Facebook-Beiträge zu Kunst, Kommunikation, Wahrnehmung, Psyche und Gesellschaft, verknüpft über Schlagwörter. Seit 8.12.2026 privat: nur angemeldet über /privat/.",
+   "kurzEn": "2725 Facebook posts on art, communication, perception, psyche and society, linked by keywords. Private since 8 December 2026.",
+   "privat": true
   },
   {
    "id": "deleuze-kristall",
@@ -250,15 +269,6 @@
    "kurz": "Englische Fassung des Khipu (6.12.2026), im englischen Menü der Theorie verlinkt; öffnet die englischen Zettel."
   },
   {
-   "id": "theorie-en-stein",
-   "name": "Theorie der Kunst · In Stein (englisch)",
-   "tuer": "spielen-denken",
-   "art": "Versuch",
-   "status": "direktlink",
-   "adresse": "alpha/theorie/en/stein/",
-   "kurz": "Englische Fassung von «In Stein» (6.12.2026): dieselben sieben Sätze als Gravur, übersetzt."
-  },
-  {
    "id": "theorie-zh",
    "name": "Theorie der Kunst (Probeseite, chinesisch)",
    "tuer": "spielen-denken",
@@ -277,15 +287,6 @@
    "kurz": "Chinesische Fassung des Khipu (7.12.2026), im chinesischen Menü der Theorie verlinkt; öffnet die chinesischen Zettel."
   },
   {
-   "id": "theorie-zh-stein",
-   "name": "Theorie der Kunst · In Stein (chinesisch)",
-   "tuer": "spielen-denken",
-   "art": "Versuch",
-   "status": "direktlink",
-   "adresse": "alpha/theorie/zh/stein/",
-   "kurz": "Chinesische Fassung von «In Stein» (7.12.2026): dieselben sieben Sätze als Gravur, übersetzt."
-  },
-  {
    "id": "theorie-it",
    "name": "Theorie der Kunst (Probeseite, italienisch)",
    "tuer": "spielen-denken",
@@ -302,24 +303,6 @@
    "status": "verlinkt",
    "adresse": "alpha/theorie/it/khipu/",
    "kurz": "Italienische Fassung des Khipu (7.12.2026), im italienischen Menü der Theorie verlinkt; öffnet die italienischen Zettel."
-  },
-  {
-   "id": "theorie-it-stein",
-   "name": "Theorie der Kunst · In Stein (italienisch)",
-   "tuer": "spielen-denken",
-   "art": "Versuch",
-   "status": "direktlink",
-   "adresse": "alpha/theorie/it/stein/",
-   "kurz": "Italienische Fassung von «In Stein» (7.12.2026): dieselben sieben Sätze als Gravur, übersetzt."
-  },
-  {
-   "id": "theorie-stein",
-   "name": "Theorie der Kunst · In Stein",
-   "tuer": "spielen-denken",
-   "art": "Versuch",
-   "status": "direktlink",
-   "adresse": "alpha/theorie/stein/",
-   "kurz": "Versuch (28.11.2026): ein Satz der Theorie als Gravur in Marmor, nur im Streiflicht lesbar; das Licht folgt dem Finger."
   },
   {
    "id": "theorie-khipu",
@@ -633,6 +616,16 @@
    "status": "direktlink",
    "adresse": "alpha/voice/",
    "kurz": "Texte in Christians Stimme."
+  },
+  {
+   "id": "privat",
+   "name": "Privat",
+   "tuer": "atelier",
+   "art": "Werkzeug",
+   "status": "direktlink",
+   "adresse": "privat/",
+   "kurz": "Privater Bereich mit Passwort (seit 8.12.2026): Stimme, Suche in Christians Texten, Hypertext, später X-Zettelkasten.",
+   "privat": true
   },
   {
    "id": "hochrendern",

@@ -404,7 +404,7 @@ test("Alpha, Metastabilität: Seite mit PDF und Vorschaubild, ohne Navigation, v
   assert.match(html, /<meta name="robots" content="noindex">/);
   assert.ok(!html.includes('class="seitenweg"'), "keine Navigation oben links");
   const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(links, ["../allgemeines-konkretes-metastabilitaet.pdf", "mailto:hansnoed@gmail.com"], "führt nur zum PDF (und zur Kontaktadresse)");
+  assert.deepEqual(links, ["../allgemeines-konkretes-metastabilitaet.pdf", "mailto:info@ornament.cloud"], "führt nur zum PDF (und zur Kontaktadresse)");
   assert.ok(html.includes('<meta property="og:image" content="https://ornament.cloud/alpha/metastabilitaet/og-metastabilitaet.png">'));
   const png = readFileSync(new URL("alpha/metastabilitaet/og-metastabilitaet.png", root));
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
@@ -450,13 +450,14 @@ test("Alpha: nur News, Apps, Masterprompts und Web verlinken den Alpha-Bereich (
     "masterprompts/index.html": ["/alpha/pruefraster/", "/alpha/verteilapparat/", "/alpha/gesellschaftskonzepte/", "/alpha/journalistische-texte/"],
     "web/index.html": ["/alpha/sketchory/", "/alpha/the-fictory/", "/alpha/drittes-rad/", "/alpha/poststrukturalismus-doppelpruefung.pdf"],   // das PDF zum Comic-Video seit 6. Oktober 2026; die Stadt war vom 9. bis 10. Oktober 2026 hier
     "web/poststrukturalismus/index.html": ["/alpha/poststrukturalismus-doppelpruefung.pdf"],   // die Videoseite, ebenso
+    "gamma/index.html": ["/alpha/composer/", "/alpha/deleuze/start/"],   // Gamma nennt seit 8. Dezember 2026 die Werkzeuge der Seite «Werkzeuge» (Christian: Gamma «inhaltlich auf den stand bringen»); beide stehen dort öffentlich
   };
   const allowed = new Set(Object.keys(ziele));
   const gefunden = new Set();
   const found = new Set();
   // Der Neubau unter b/ (20. Oktober 2026) stellt die Apps und Raster aus dem Alpha-Bereich dar und verlinkt sie darum; er hat eigene Tests (tests/b.test.mjs)
   // Die Beta-Fassungen (beta/, seit Oktober 2026: Das Dritte Rad zweisprachig, Lab-Landing) bauen auf den Alpha-Seiten auf und verlinken sie (OMNA COLOR, Lab); nur per Direktlink, noindex
-  const skip = new Set(["node_modules", "alpha", "dist", ".git", "b", "beta", "docs", "epsilon"]);   // docs/ (Cockpit) liegt nicht auf dem Webspace; Epsilon (26. November 2026) ist die Übersicht der laufenden Projekte, nur per Direktlink, noindex
+  const skip = new Set(["node_modules", "alpha", "dist", ".git", "b", "beta", "docs", "epsilon", "privat"]);   // privat/ (8. Dezember 2026) ist der private Bereich mit Passwort und führt zu Stimme und Hypertext unter alpha/; docs/ (Cockpit) liegt nicht auf dem Webspace; Epsilon (26. November 2026) ist die Übersicht der laufenden Projekte, nur per Direktlink, noindex
   const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e =>
     skip.has(e.name) || e.name.startsWith(".") ? [] : e.isDirectory() ? walk(new URL(e.name + "/", d)) : e.name.endsWith(".html") ? [new URL(e.name, d)] : []);
   for (const f of walk(root)) {
@@ -602,7 +603,7 @@ test("Alpha: Prüfraster in Arbeit – Seiten aktuell, markiert, unten in der Ü
   // seit 20. Oktober 2026 der Kopf der App statt der Kopfleiste: Signet (Weg nach /b/ bzw. /b/en/), der Schalter d · e, «Über die App»
   assert.match(omna, /<header class="app-kopf">\s*<a class="app-kopf-signet" href="\.\.\/\.\.\/b\/" data-t-href="\.\.\/\.\.\/b\/\|\.\.\/\.\.\/b\/en\/"/);
   assert.match(omna, /<nav class="sprache" aria-label="Sprache"[^>]*><button type="button" data-sprache="de" lang="de" title="Deutsch">d<\/button><button type="button" data-sprache="en" lang="en" title="English">e<\/button><\/nav>/);
-  assert.ok(omna.includes('<script src="sprache.js?v=2"></script>') && omna.includes('<script src="ex.en.js?v=1"></script>'), "Sprache und die Übungen auf Englisch vor dem eigenen Skript");
+  assert.ok(omna.includes('<script src="sprache.js?v=3"></script>') && omna.includes('<script src="ex.en.js?v=1"></script>'), "Sprache und die Übungen auf Englisch vor dem eigenen Skript");
   assert.ok(!omna.includes('class="seitenweg"') && !omna.includes('class="menu"'), "ohne die Kopfleiste der bisherigen Website");
   const fenster = {}; new Function("window", readFileSync(new URL("alpha/omna-color/ex.en.js", root), "utf8"))(fenster);
   assert.equal(Object.keys(fenster.EX_EN).length, 180, "alle 180 Übungen auf Englisch");

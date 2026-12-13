@@ -52,6 +52,19 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - **Chinesisch (seit 7.12.2026):** `/zh/` (Dateien `b/zh/`) nur für Start, Über, Angebot, Sehen, Werke, Zettelkasten (`ZH_SEITEN` in
   `tools/build-b.mjs`); andere Links führen dort auf `/en/`. Texte in `src/b/inhalt.zh.mjs`, `UI.zh` in `src/b/ui.mjs`, Zettel in
   `src/data/zu-seiner-zeit.zh.json`, Fotos in `src/b/fotos.mjs` (ZH). Wer Zettel oder Leistungen ändert, zieht zh nach. Karten: `CJK_SCHRIFT=<Ordner> … b-kacheln.mjs zh`.
+- **ornament.world (seit 9.12.2026):** `world/index.html` kommt aus `python3 tools/world/bau.py` (Vorlage `tools/world/vorlage.html`, Personen
+  `src/world/personen.json`, Zettel-Titel aus `alpha/theorie/theorie.js`). Die Bilder entstehen im Projektordner `kunsttheorie/lexikon/bilder/` und
+  kommen mit `--bilder <ordner>` ins Repo (Schriften lokal statt Google Fonts); `world/bilder/` nicht von Hand ändern. Pfade relativ halten (eigene Adresse geplant).
+  Die langen Einträge liegen in `src/world/eintraege/bereich-N.json` (aus dem Projektordner mit `--eintraege <ordner>`); daraus entsteht `world/eintraege/bereich-N.js`,
+  das die Seite je Bereich nachlädt. Keine Belege und keine internen Notizen in diese Dateien (`tests/world.test.mjs`).
+  Englisch (`world/en/`) entsteht im selben Lauf: sichtbare Texte stehen in der Vorlage als `⟦deutsch¦english⟧`, Personen in `src/world/en/personen.json`,
+  lange Einträge in `src/world/en/eintraege/` (aus dem Projektordner mit `--en <ordner>`), Bereichs- und Zettelnamen aus `alpha/theorie/en/daten.js`,
+  Bildtexte je Bereich in `bilder/bereich-N/en.js` (Schalter `&l=en`). Wer deutschen Text der Seite, der Personen oder der Einträge ändert, zieht Englisch nach.
+  Bühne mit Text (10.12.2026): am Handy legt die Navigation ihre Zeile «‹ n / 18 › Eintrag lesen» genau über die Blätterzeile der Bilderseite und blendet deren
+  `nav` aus (Klasse `ow-b`), damit das Bild keine Höhe verliert; am Laptop steht der Eintrag neben dem Bild. Wer in den Bilderseiten `nav`, `.fuss`, die ids
+  `zurueck`/`weiter` oder `LX.szenen` ändert, führt `.bleiste` in `tools/world/vorlage.html` nach (`tests/world.test.mjs` wacht darüber).
+  Teilen (10.12.2026): je Person `world/p/<kurz>/` und `world/en/p/<kurz>/` (aus `bau.py`) mit Karte `world/karten/<kurz>.jpg` aus `tools/world/karten.mjs`;
+  ein neues oder geändertes Bild braucht eine neue Karte (`node tools/world/karten.mjs <kurz>`, dann `bau.py`). Facebook merkt sich Karten je Adresse.
 - **Startseite:** `/` ist der Neubau. Vom 21. bis 22.11.2026 stand dort die Brillant-Seite und der Neubau-Start hiess `/start/`;
   `/start/` leitet seither per 301 auf `/`, die Brillant-Seite liegt wieder unter `/alpha/brillant/` (noindex, erste Webdesign-Referenz).
 - SEO: Gibt es eine Seite im Neubau und ältere Fassungen, zeigt das canonical der alten auf
@@ -63,9 +76,15 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - **Werke zum Kaufen (seit 2.12.2026):** Daten in `src/art/werke.json`, Seiten aus `tools/b-werke.mjs` (`/werke/<slug>/`, Register
   `/werke/echtheit/<nummer>/`), Anfrage und Reservation `b/werke/anfrage.php` (Daten in `b/werke/anfragen/`, vom Deploy ausgenommen),
   Zertifikat `tools/werke-zertifikat.mjs`. Muster nur mit `WERKE_MUSTER=1` als Vorschau bauen, so nie committen.
+- **Werke vorerst nicht verlinkt (seit 9.12.2026, Christian: «den link zu den werken vorerst unsichtbar auf der seite»):** `WERKE_SICHTBAR = false` in
+  `tools/build-b.mjs` nimmt «Werke» aus dem Menü, den Abschnitt von der Startseite und die Verweise auf «Sehen» und der Fehlerseite; die Seiten unter
+  `/werke/` bleiben erreichbar. Zurück nur mit seinem Wort: Schalter auf `true`, neu bauen, die datierten Erwartungen in `tests/b.test.mjs` und `tests/hostpoint.test.mjs` umkehren.
 - **Werke erfassen (seit 6.12.2026):** `/werke/erfassen/` (noindex, nur DE, `src/b/erfassen.js`) schreibt mit dem Schlüssel der Redaktion
   direkt per GitHub-API auf `main`: ein Commit mit `src/art/werke.json` (`"erfasst": true`, nicht auch unter `/art/`) und den WebP in `art/bilder/`.
   Danach baut `.github/workflows/neubau-zuletzt.yml` den Neubau. Status `entwurf` erscheint nirgends. Test: `tests/werke-erfassen.e2e.mjs`.
+- **Privater Bereich (seit 8.12.2026):** `/privat/` (Seite aus `tools/build-b.mjs`, PHP in `privat/`) mit dem Passwort der Stimme,
+  Cookie 30 Tage. Was privat ist, nie als Datei ins öffentliche Repo, sondern aus ornament-studio (Artefakt) nach `~/ornament-geheim/`;
+  Seiten im öffentlichen Repo nur über `privat/tor.php` sperren (`.htaccess`, z. B. der Hypertext `alpha/kunst/`). Test: `tests/privat-php.test.mjs`.
 - Vorschaukarten gezielt rechnen (`tools/b-kacheln.mjs de hoeren`), nie alle: ein Lauf ohne
   Namen ändert rund 250 PNG ohne sichtbaren Unterschied (13.11.2026).
 
@@ -114,7 +133,8 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
   (`fictory.e2e.mjs` braucht `LANG=de_CH.UTF-8`, sonst läuft die Seite englisch).
 - Nach Änderungen an Kopf, Menü oder neuen Seiten: `tests/struktur.test.mjs`,
   `tests/navigation.test.mjs`; nach Änderungen am Deploy: `tests/hostpoint.test.mjs`.
-- Sichtbares mit Playwright als Bild prüfen, auch in Handybreite (390 px) und dunkel.
+- Sichtbares mit Playwright als Bild prüfen, auch in Handybreite (390 px) und dunkel. Christians Handy ist nur 360 px breit
+  (1080 px bei dreifacher Dichte): auch in 360 × 640 prüfen (9.12.2026, der Fächer von ornament.world stiess dort an den Rand).
 - WebGL kann am Handy jederzeit verloren gehen (Speicher, Tab im Hintergrund): Chrome zeigt dann eine weisse Fläche mit
   traurigem Symbol. Liegt Schrift mit `mix-blend-mode: difference` darüber, wird sie unlesbar (Theorie-Probeseite, 26.11.2026).
   Auf `webglcontextlost` reagieren: `preventDefault()` und auf eine 2D-Fassung wechseln oder die Leinwand ausblenden.

@@ -40,7 +40,7 @@ test("Werkseite: Angaben, Preis, Status, Im Raum, Anfrage, Register und schema.o
   for (const sprache of ["de", "en"]) {
     const seiten = [];
     const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    const r = baueWerke({ T: UI[sprache], B: sprache === "en" ? "/en/" : "/", sprache, esc, attr: esc, BASIS: "https://ornament.cloud", SEITE: { person: { name: "Christian Strickler", mail: "hansnoed@gmail.com" } }, daten: echt, veroeffentliche: (o) => seiten.push(o) });
+    const r = baueWerke({ T: UI[sprache], B: sprache === "en" ? "/en/" : "/", sprache, esc, attr: esc, BASIS: "https://ornament.cloud", SEITE: { person: { name: "Christian Strickler", mail: "info@ornament.cloud" } }, daten: echt, veroeffentliche: (o) => seiten.push(o) });
     const w = echt.werke[0], seite = seiten.find((s) => s.pfad === `werke/${w.slug}/`), reg = seiten.find((s) => s.pfad === `werke/echtheit/${w.inventar.toLowerCase()}/`);
     assert.ok(seite && reg, "Werkseite und Registereintrag");
     assert.equal(seite.noindex, false); assert.equal(reg.noindex, true);
@@ -71,7 +71,7 @@ test("Wurzel: Werkseiten, Register und Anfrage kommen aus b/werke/, die älteren
 
 test("Anfrage: PHP ohne Fehler, Daten vom Deploy ausgenommen, keine Mail an fremde Adressen", () => {
   const php = lies("b/werke/anfrage.php");
-  assert.match(php, /const EMPFAENGER = 'hansnoed@gmail\.com'/);
+  assert.match(php, /const EMPFAENGER = 'info@ornament\.cloud'/);
   assert.equal((php.match(/@mail\(/g) || []).length, 1, "genau ein Mailversand");
   assert.match(php, /@mail\(EMPFAENGER,/);
   assert.match(lies("tools/hostpoint/ausschluss.txt"), /^b\/werke\/anfragen\/$/m);

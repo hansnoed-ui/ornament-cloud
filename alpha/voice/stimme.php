@@ -16,6 +16,7 @@
 //   GET  stimme.php?liste                          → { auftraege: [{ id, zeit, stil, sprache, anfang, status, dauer? }] }
 //   GET  stimme.php?laden=ID&format=wav|mp3        → die Datei als Download
 declare(strict_types=1);
+require_once dirname(__DIR__, 2) . '/privat/_zugang.php';   // wer im privaten Bereich (/privat/) angemeldet ist, ist es hier auch (8. Dezember 2026)
 
 const HERKUNFT = 'https://ornament.cloud';
 const MAX_BYTES = 40000;
@@ -135,7 +136,7 @@ $z = zugang($geheim);
 session_name('ornament_stimme');
 session_set_cookie_params(['lifetime' => 0, 'path' => '/alpha/voice/', 'secure' => strncmp($herkunft, 'https://', 8) === 0, 'httponly' => true, 'samesite' => 'Strict']);
 session_start();
-$angemeldet = $z !== null && ($_SESSION['stimme'] ?? '') === hash('sha256', $z['passwort_hash']);
+$angemeldet = $z !== null && (($_SESSION['stimme'] ?? '') === hash('sha256', $z['passwort_hash']) || privat_angemeldet($z));
 $methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($methode === 'GET') {
@@ -195,6 +196,7 @@ switch ($b['aktion'] ?? '') {
     antwort(200, ['angemeldet' => true]);
   case 'abmelden':
     $_SESSION = []; session_destroy();
+    privat_abmelden();   // auch im privaten Bereich, sonst wäre man gleich wieder angemeldet
     antwort(200, ['angemeldet' => false]);
   case 'sprechen':
     if (!$angemeldet) antwort(401, ['fehler' => 'Bitte anmelden']);

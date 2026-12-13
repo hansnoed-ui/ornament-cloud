@@ -35,7 +35,7 @@
     "hinweis.2": "Without AI the depth is estimated from the picture – from sharpness, position, colour and sky – and laid against the edges of the photo.",
     "hinweis.3": "Format: portrait 4 : 5 (1080 × 1350, for the feed), or 9 : 16 (1080 × 1920, for reels and stories); the photo is cropped centrally if needed.",
     "hinweis.4": "Video: MP4 (H.264), 30 frames per second, without sound. PHORMA II needs WebGL 2.",
-    "fuss.fragen": "Questions and comments about the website: <a href=\"mailto:hansnoed@gmail.com\">hansnoed@gmail.com</a>", "fuss.impressum": "Imprint",
+    "fuss.fragen": "Questions and comments about the website: <a href=\"mailto:info@ornament.cloud\">info@ornament.cloud</a>", "fuss.impressum": "Imprint",
     // app.js
     "Das ist weder Foto noch Video. Bitte ein Foto (JPG, PNG, HEIC je nach Browser) oder ein Video (MP4, MOV, WebM) verwenden.": "That is neither a photo nor a video. Please use a photo (JPG, PNG, HEIC depending on the browser) or a video (MP4, MOV, WebM).",
     "Foto wird gelesen …": "Reading the photo …", "Dieses Foto kann der Browser nicht öffnen. Versuche es als JPG oder PNG.": "The browser cannot open this photo. Try it as JPG or PNG.",
