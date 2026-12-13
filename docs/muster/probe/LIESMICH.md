@@ -41,3 +41,16 @@ und `node test.js PORT` (Regler, Export, Drosselung, breiter Schirm).
   Text nach Luhmann (Christians Entscheid: auf Luhmanns Linie), Stellen aus `docs/muster.md` Abschnitt 4; dazu TLFi und Pfeifer
   zu «motif» und «Motiv», am heruntergeladenen Text gegengeprüft. Christians Satz zur biografischen Erzählform steht wörtlich,
   samt Tippfehlern, bis er eine andere Fassung gibt.
+
+## Vierte Fassung (13.12.2026)
+
+- Christian: «zuoberst würde ich schreiben. Das Wort heisst: zeigen.» So steht es jetzt unter dem Titel (sein Satz, wörtlich).
+- Station 7 «Maschine» (Szene 6 in `szenen.js`), Tafel «Erkennen · la reconnaissance»: eine Reihe gezeigter Stücke, jedes etwas anders →
+  übereinandergelegt tritt hervor, was ihnen gemeinsam ist → nur noch Rauschen, und die Figur erscheint trotzdem darin (Apophänie).
+- Quellen, alle am 13.12.2026 im Volltext gelesen und die Zitate gegengeprüft: Lovelace 1843 (Scientific Memoirs 3, Note A, S. 696);
+  Rosenblatt, Principles of Neurodynamics (Bericht vom 16. März 1961, archive.org `DTIC_AD0256582`: Vorwort mit der Schlagzeile von 1958
+  und «A perceptron is first and foremost a brain model, not an invention for pattern recognition»; Einleitung zum geschlossenen Versuch
+  mit «reinforcement»); DWDS «Mustererkennung» (2023) und «Muster» (1974); Steyerl 2016; Bender, Gebru, McMillan-Major, Mitchell 2021
+  (archive.org `stochastic-parrots-3442188.3445922`, Abschnitt 6.1).
+- Nicht lesbar: Selfridge, «Pandemonium» (Mechanisation of Thought Processes, bei archive.org nur zur Ausleihe); darum fehlt er.
+  Die Gegenposition zu den «stochastic parrots» ist noch aus keiner gelesenen Quelle belegt und steht so in den Quellen der Station.

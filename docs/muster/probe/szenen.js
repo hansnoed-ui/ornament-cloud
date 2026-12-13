@@ -111,3 +111,21 @@ SZENEN.push({ dec: .74,
     const fk = sstep(.82, .97, q), Hd = F(knoten(ph), fk);
     if (q > .18 && zer < 1) for (let k = 1; k < 60; k++) { const a = knoten(ph - k * .006), b = knoten(ph - (k + 1) * .006); LK.seg(a[0], a[1], a[2], b[0], b[1], b[2], ROT, w * 1.5 * (1 - k / 60) * (1 - zer)); }
     LK.glow(Hd[0], Hd[1] + 6 * fk, Hd[2], ROT, w * (26 + 6 * Math.sin(t * 3.1)), 6); } });
+// 6 Maschine (Station 7): viele Stücke werden gezeigt, jedes etwas anders → übereinandergelegt tritt hervor, was ihnen gemeinsam ist →
+// dann nur noch Rauschen, und die Figur erscheint trotzdem darin (Apophänie)
+const MA = (() => { const n = MOTIV.n * 2, S = []; for (let k = 0; k < 14; k++) { const o = new Float32Array(n); for (let i = 0; i < n; i++) o[i] = 3.4 * gauss(k * 131 + i * 1.9 + 40); S.push(o); }
+  const R = []; for (let i = 0; i < 460; i++) { const rr = Math.sqrt(hash(i * 2.3 + 70)) * 440, a = hash(i * 3.7 + 71) * TAU; R.push([rr * Math.cos(a), rr * Math.sin(a), hash(i * 5.1 + 72) * TAU]); }
+  // die Figur im Rauschen: zu jedem Eckpunkt von Raute und Stern der nächste Rauschpunkt
+  const sc = 5, F = MOTIV.slice(0, 2).map(l => l.p.map(([x, z]) => { let b = 0, d = 1e9; R.forEach((r, i) => { const e = (r[0] - x * sc) ** 2 + (r[1] + z * sc) ** 2; if (e < d) { d = e; b = i; } }); return b; }));
+  return { S, R, F, sc }; })();
+SZENEN.push({ dec: .74,
+  kam: (LK, q, t) => camSeq(LK, q, [[0, LK.CK(1700, 460, 1000, 0, 60, -1900, 1050)], [.26, LK.CK(1450, 400, 1150, 0, 60, -1600, 1050)], [.5, LK.CK(40 * Math.sin(t * .2), 60, 1420, 0, 60, 0, 1050)], [1, LK.CK(-60, 60, 1380, 0, 60, 0, 1050, .02)]]),
+  mal: (LK, q, w, t) => { const zus = easeS(sstep(.28, .5, q)), weg = sstep(.6, .72, q), sc = MA.sc, N = MA.S.length, Y = 60;
+    const zeige = Math.min(N - 1, Math.floor(sstep(.02, .27, q) * N));
+    if (weg < 1) { for (let k = 0; k < N; k++) { const z0 = -k * 290 * (1 - zus), a = w * mix(.42, .1, zus) * (1 - weg) * (k <= zeige || zus > 0 ? 1 : .3);
+        kachel(LK, (x, z) => [x * sc, Y - z * sc, z0], a, MA.S[k], k % 2 ? GOLD : WEISS, k % 2 ? WEISS : GOLD); }
+      if (zus < .05) LK.glow(0, Y, -zeige * 290, ROT, w * 26, 6);
+      const mit = sstep(.42, .58, q) * (1 - weg); if (mit > 0) kachel(LK, (x, z) => [x * sc, Y - z * sc, 2], w * .85 * mit, null, GOLD, GOLD); }
+    const rau = sstep(.6, .7, q); if (rau > 0) { for (const [x, y, p] of MA.R) LK.glow(x, Y + y, 0, WEISS, w * rau * (2.2 + 1.8 * Math.sin(t * 2.3 + p)), 3);
+      const fig = sstep(.74, .88, q); if (fig > 0) MA.F.forEach((l, li) => { for (let i = 0; i < l.length; i++) { if (i / l.length > fig * 1.05) break; const A = MA.R[l[i]], B = MA.R[l[(i + 1) % l.length]]; LK.seg(A[0], Y + A[1], 0, B[0], Y + B[1], 0, KALT, w * .8); } });
+      const I = MA.R[MA.F[1][0]]; LK.glow(I[0], Y + I[1], 0, ROT, w * (24 + 6 * Math.sin(t * 3.1)), 6); } } });
