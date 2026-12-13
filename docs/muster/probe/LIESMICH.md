@@ -224,3 +224,24 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
   bleibt dabei stehen; Vorlagen, Leeren und Bild mitnehmen gehen; Rechenzeit Handy 5 ms, vierfach gedrosselt 17 ms, breit 9 ms;
   Sprünge zu vier Zielen landen bei 0 und bleiben dort. Bildschirmfotos in allen drei Kleidern. Nicht geprüft: ein echtes Telefon.
 - Der Text des Werkzeugs ist ein Vorschlag von Claude.
+
+## Siebzehnte Fassung (13.12.2026): Werkzeug Wachstum
+
+- Christian: «weiter mit dem Werkzeug Wachstum». Neuer Abschnitt `#wachsen` nach Station 5, Szene 13. In der Schiene heissen die
+  Werkzeuge jetzt «We» (Webstuhl) und «Wa» (Wachstum).
+- Reaktion und Diffusion nach Gray und Scott, live gerechnet auf 64 × 64 Zellen (Rand an Rand geschlossen), rund 420 Schritte je Sekunde.
+  Zwei Regler: Zufuhr (F, 0.014 bis 0.062) und Abbau (k, 0.047 bis 0.067). Drei Knöpfe säen neu: Flecken (0.030 / 0.061), Streifen
+  (0.054 / 0.065), Labyrinth (0.046 / 0.063); dazu «Neu säen» und «Bild mitnehmen».
+- Die Zahlen der Knöpfe sind ausprobiert, nicht aus einer Quelle: eine Übersicht von 13 × 9 Paaren, je 7000 Schritte, in Python
+  gerechnet und angesehen. Die Namen sind nach dem Augenschein gewählt; das steht so unter dem Werkzeug.
+- Befund beim Bauen: Ein Sprung der Zahlen löscht das Feld oft aus (Flecken → Streifen, Labyrinth → Flecken). Darum gleiten die Zahlen
+  zum Ziel der Regler (F höchstens 2.5e-5, k höchstens 1e-5 je Schritt); alle zwölf Übergänge zwischen vier Lagen überleben so
+  (in Python nachgerechnet). Und: Dieselben Zahlen geben nicht dasselbe Bild. Flecken bleiben bei den Zahlen der Streifen Flecken;
+  frisch gesät werden es Streifen. Der Satz dazu steht unter dem Werkzeug.
+- Meldungen: «Erloschen» (nichts mehr da) und «Gleichmässig» (der Stoff füllt alles). Wer dann einen Regler bewegt, sät von selbst neu.
+- Dass das Modell von Gray und Scott stammt, steht aus dem Gedächtnis; die Seite sagt das. Turing 1952 ist bei Station 5 belegt.
+- Ruhige Fassung: Das Feld wird nach jeder Änderung auf Vorrat gerechnet (3500 Schritte) und steht dann.
+- Geprüft im unsichtbaren Browser (`wachs.js PORT`): Start, drei Vorlagen, Regler von Labyrinth zu Flecken und zu Streifen, beide
+  Meldungen, Neu säen, Bild mitnehmen; ein Fingerzug am Regler verschiebt die Seite nicht; Rechenzeit Handy 4–5 ms, vierfach
+  gedrosselt 24 ms, breit 8 ms. Bildschirmfotos in allen drei Kleidern. Nicht geprüft: ein echtes Telefon.
+- Der Text des Werkzeugs ist ein Vorschlag von Claude.

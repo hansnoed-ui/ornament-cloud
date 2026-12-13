@@ -139,6 +139,10 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
 .spur .werk { display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr); gap: 0.9rem; align-items: start; margin-top: 0.7rem; }
 #feld { width: 100%; aspect-ratio: 1; display: block; border: 1px solid var(--linie); touch-action: none; cursor: crosshair; }
 #karte { width: 100%; aspect-ratio: 390 / 364; display: block; border: 1px solid var(--linie); touch-action: none; cursor: pointer; }
+.spur.wachs .regler { margin-top: 0.35rem; }
+.spur.wachs .regler input[type=range] { height: 36px; }
+.spur.wachs .regeln, .spur.wachs .knoepfe { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
+.spur.wachs .regeln button, .spur.wachs .knoepfe button { width: auto; flex: 1 1 auto; text-align: center; }
 .spur p.nach { margin-top: 0.7rem; font-size: 0.86rem; line-height: 1.4; color: var(--leise); max-width: 26rem; }
 .spur .regeln { display: grid; gap: 0.4rem; }
 .spur .regeln button, .spur .knoepfe button { width: 100%; text-align: left; padding: 0.5rem 0.7rem 0.46rem; font-size: 0.86rem; }
@@ -213,8 +217,9 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
   <button type="button" data-ziel="markt" aria-label="Station 2, Markt">2</button>
   <button type="button" data-ziel="heer" aria-label="Station 3, Heer">3</button>
   <button type="button" data-ziel="webstuhl" aria-label="Station 4, Webstuhl">4</button>
-  <button type="button" data-ziel="weben" aria-label="Werkzeug Webstuhl">W</button>
+  <button type="button" data-ziel="weben" aria-label="Werkzeug Webstuhl">We</button>
   <button type="button" data-ziel="lehre" aria-label="Station 5, Lehre">5</button>
+  <button type="button" data-ziel="wachsen" aria-label="Werkzeug Wachstum">Wa</button>
   <button type="button" data-ziel="roman" aria-label="Station 6, Roman">6</button>
   <button type="button" data-ziel="maschine" aria-label="Station 7, Maschine">7</button>
   <button type="button" data-ziel="raster" aria-label="Station 8, Raster">8</button>
@@ -484,6 +489,36 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
           <li>Die siebzehn Symmetriegruppen der Ebene (Fedorow 1891, Pólya 1924) stehen hier aus dem Gedächtnis; gelesen ist dazu noch nichts.</li>
         </ul>
       </details>
+    </div>
+  </section>
+
+  <section class="st werkzeug spur wachs" data-szene="13" id="wachsen" aria-labelledby="wa">
+    <div class="text">
+      <div class="tafel">
+        <p class="marke"><b>Werkzeug</b></p>
+        <h2 id="wa">Wachstum</h2>
+        <p class="gloss">la croissance</p>
+      </div>
+      <p class="was">Zwei Stoffe: Der eine fliesst nach, der andere zehrt von ihm und zerfällt. Zwei Zahlen sagen, wie schnell. Verschieb sie und sieh zu, was wächst.</p>
+      <div class="regler">
+        <input type="range" id="zuf" min="14" max="62" value="30" aria-label="Zufuhr, in Tausendsteln">
+        <div class="enden"><span>Zufuhr</span><output id="zufz" for="zuf">0.030</output></div>
+      </div>
+      <div class="regler">
+        <input type="range" id="abb" min="94" max="134" value="122" aria-label="Abbau, in Zweitausendsteln">
+        <div class="enden"><span>Abbau</span><output id="abbz" for="abb">0.0610</output></div>
+      </div>
+      <div class="regeln knoepfe" role="group" aria-label="Vorlage">
+        <button type="button" data-wachs="30,122">Flecken</button>
+        <button type="button" data-wachs="54,130">Streifen</button>
+        <button type="button" data-wachs="46,126">Labyrinth</button>
+      </div>
+      <div class="knoepfe">
+        <button type="button" id="saat">Neu säen</button>
+        <button type="button" id="mit4">Bild mitnehmen</button>
+      </div>
+      <p class="stand" id="stand4" role="status"></p>
+      <p class="nach">Gerechnet wird das Modell von Gray und Scott, ein späterer Verwandter von Turings Gleichungen von 1952 (Station 5). Diese Zuschreibung steht hier aus dem Gedächtnis. Die Namen Flecken, Streifen und Labyrinth sind nach dem Augenschein gewählt. Die drei Knöpfe säen neu. Die Regler lassen stehen, was schon gewachsen ist: Dieselben Zahlen geben darum nicht immer dasselbe Bild.</p>
     </div>
   </section>
 
@@ -801,10 +836,11 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
     // Rechnet das Gerät zu langsam, sinkt die Auflösung des Lichtbilds eine Stufe (nie wieder hinauf, damit es nicht pendelt)
     if (++zaehl > 24 && window.__ms > 27 && stufe < BUDGET.length - 1) { stufe++; zaehl = 0; window.__ms = 12; gross(true); } window.__stufe = stufe;
     const gk = G[webenNr]; if (gk && gk.w > .004 && WS.karte !== kz) { kz = WS.karte; karteMalen(); }
+    const gw2 = G[wachsNr]; if (gw2 && gw2.w > .004 && ++wz % 30 === 0) { const l = LAGE[WA.lage()]; if (l || stand4.textContent in { [LAGE.erloschen]: 1, [LAGE.gleich]: 1 }) stand4.textContent = l; }
     let best = G[0]; for (const g of G) if (g.w > best.w) best = g; const hier = teile[G.indexOf(best)].id; if (hier !== ort) { ort = hier; marken.forEach(b => b.setAttribute('aria-current', b.dataset.ziel === ort ? 'true' : 'false')); } }
   requestAnimationFrame(bild);
   const marken = [...document.querySelectorAll('.schiene button')];
-  const halte = [...document.querySelectorAll('figure.stueck[data-halt]')], weltNr = teile.findIndex(el => el.id === 'welt'), webenNr = teile.findIndex(el => el.id === 'weben'); let kz = -1;
+  const halte = [...document.querySelectorAll('figure.stueck[data-halt]')], weltNr = teile.findIndex(el => el.id === 'welt'), webenNr = teile.findIndex(el => el.id === 'weben'), wachsNr = teile.findIndex(el => el.id === 'wachsen'); let kz = -1, wz = 0;
   marken.forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.ziel).scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' })));
 
   // Werkzeug
@@ -852,7 +888,17 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
   document.querySelectorAll('[data-vorlage]').forEach(b => b.addEventListener('click', () => { WS.vorlage(b.dataset.vorlage); stand3.textContent = ''; karteMalen(); rest = 12; }));
   document.getElementById('leer3').addEventListener('click', () => { WS.vorlage('leer'); karteMalen(); rest = 12; stand3.textContent = 'Kein Loch: Die Karten heben alle Fäden.'; });
   document.getElementById('mit3').addEventListener('click', () => mitnehmen(12, 'muster-webstuhl', stand3));
-  window.__feldMalen = () => { feldMalen(); karteMalen(); }; feldMalen(); karteMalen(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(window.__feldMalen);
+  window.__feldMalen = () => { feldMalen(); karteMalen(); }; feldMalen(); karteMalen();
+  // Werkzeug Wachstum: zwei Regler (Zufuhr, Abbau); das Feld bleibt stehen und wächst unter den neuen Zahlen weiter
+  const zuf = document.getElementById('zuf'), abb = document.getElementById('abb'), zufz = document.getElementById('zufz'), abbz = document.getElementById('abbz'), stand4 = document.getElementById('stand4');
+  const LAGE = { muster: '', erloschen: 'Erloschen: Bei diesen Zahlen hält sich nichts.', gleich: 'Gleichmässig: Der Stoff füllt alles, kein Muster.' };
+  const wachsen = neu => { WA.Fz = zuf.value / 1000; WA.kz = abb.value / 2000; zufz.textContent = WA.Fz.toFixed(3); abbz.textContent = WA.kz.toFixed(4); if (neu === true || ruhig || WA.lage() !== 'muster') { WA.F = WA.Fz; WA.k = WA.kz; }
+    if (neu === true || WA.lage() !== 'muster') WA.saeen(); if (ruhig) WA.vor(3500); stand4.textContent = ''; rest = 12; };
+  zuf.addEventListener('input', wachsen); abb.addEventListener('input', wachsen);
+  document.querySelectorAll('[data-wachs]').forEach(b => b.addEventListener('click', () => { const [f, k] = b.dataset.wachs.split(','); zuf.value = f; abb.value = k; wachsen(true); }));
+  document.getElementById('saat').addEventListener('click', () => { WA.saeen(); if (ruhig) WA.vor(3500); stand4.textContent = ''; rest = 12; });
+  document.getElementById('mit4').addEventListener('click', () => mitnehmen(13, 'muster-wachstum-' + zuf.value + '-' + abb.value, stand4));
+  if (ruhig) setTimeout(() => WA.vor(3500), 1200); if (document.fonts && document.fonts.ready) document.fonts.ready.then(window.__feldMalen);
 })();
 </script>
 </body>

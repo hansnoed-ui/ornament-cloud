@@ -271,3 +271,23 @@ SZENEN.push({ dec: .74,
     if (still) { for (let i = 0; i < R; i++) zeile(WS.K[i % G], zt + i * s, w * .62, 0); LK.glow(x0 + C * s + 14, 0, zt + (R - 1) * s, ROT, w * 22, 5); return; }
     for (let i = 0; i < R; i++) { const row = WS.stoff[i], z = zt + i * s, a = w * mix(.74, .34, clamp((WS.n - WS.wann[i]) / R)); if (i === WS.pos) { if (row) zeile(row, z, w * .3, 2); zeile(akt, z, w * .9, 1); } else if (row) zeile(row, z, a, 0); }
     LK.glow(x0 + (rueck ? 1 - f : f) * C * s, 0, zt + WS.pos * s, ROT, w * (22 + 6 * Math.sin(t * 3.1)), 5); } });
+// 13 Werkzeug «Wachstum»: Reaktion und Diffusion nach Gray und Scott auf einem Feld von 64 × 64 Zellen (Rand an Rand geschlossen), live gerechnet.
+// Zwei Zahlen: F (Zufuhr des einen Stoffs) und k (Abbau des andern). Das Feld bleibt stehen, wenn sich die Zahlen ändern, und wächst unter den
+// neuen weiter. Dieselben Zahlen geben darum nicht immer dasselbe Bild: Flecken bleiben bei den Zahlen der Streifen Flecken, frisch gesät werden es Streifen.
+// S.still (Bild mitnehmen, ruhige Fassung): das Feld, wie es steht, ohne weiterzurechnen; die Seite rechnet dann mit WA.vor() auf Vorrat.
+const WA = (() => { const N = 64, M = N * N; let u = new Float32Array(M), v = new Float32Array(M), un = new Float32Array(M), vn = new Float32Array(M);
+  const o = { N, F: .030, k: .061, Fz: .030, kz: .061, saat: 0, tl: 0, ort: [0, 0], feld: () => v,
+    saeen() { u.fill(1); v.fill(0); o.saat++; for (let s = 0; s < 10; s++) { const cx = 4 + Math.floor(hash(o.saat * 17.3 + s * 3.1) * (N - 8)), cy = 4 + Math.floor(hash(o.saat * 29.7 + s * 5.9 + 81) * (N - 8)); if (!s) o.ort = [cx, cy];
+        for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) { v[(cy + y) * N + cx + x] = 1; u[(cy + y) * N + cx + x] = .5; } } },
+    vor(n) { const F = o.F, fk = o.F + o.k; for (let r = 0; r < n; r++) { for (let y = 0; y < N; y++) { const ym = (y + N - 1) % N * N, yp = (y + 1) % N * N, y0 = y * N; for (let x = 0; x < N; x++) { const xm = (x + N - 1) % N, xp = (x + 1) % N, i = y0 + x, a = u[i], b = v[i], abb = a * b * b;
+            un[i] = a + .16 * (u[y0 + xm] + u[y0 + xp] + u[ym + x] + u[yp + x] - 4 * a) - abb + F * (1 - a); vn[i] = b + .08 * (v[y0 + xm] + v[y0 + xp] + v[ym + x] + v[yp + x] - 4 * b) + abb - fk * b; } } let t = u; u = un; un = t; t = v; v = vn; vn = t; } },
+    // die Zahlen gleiten zum Ziel der Regler (ein Sprung löscht das Feld oft aus, ein Gleiten nicht; in Python nachgerechnet, 13.12.2026)
+    schritt(t) { const dt = clamp(t - o.tl, 0, .1), n = Math.round(dt * 420); o.tl = t; o.F += clamp(o.Fz - o.F, -2.5e-5 * n, 2.5e-5 * n); o.k += clamp(o.kz - o.k, -1e-5 * n, 1e-5 * n); o.vor(n); },
+    // erloschen (nichts mehr da) · gleich (der Stoff füllt alles, kein Muster) · muster
+    lage() { let m = 0, q = 0; for (let i = 0; i < M; i++) { m += v[i]; q += v[i] * v[i]; } m /= M; return q / M - m * m > 2e-5 ? 'muster' : m < .02 ? 'erloschen' : 'gleich'; } };
+  o.saeen(); return o; })();
+SZENEN.push({ dec: .74,
+  kam: (LK, q, t, S) => { const A = 1130, s = Math.min(LK.W * .92 / A, LK.H * S.buehne * .92 / A), z = 1100 * LK.u / s, ty = (S.cy - S.buehne / 2 - .015) * LK.H / s; return LK.CK(0, z, ty + 90, 0, 0, ty, 1100); },
+  mal: (LK, q, w, t, S) => { if (!(S && S.still)) WA.schritt(t); const N = WA.N, Z = 15.5, v = WA.feld(), h = N / 2;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const b = Math.min(1, v[y * N + x] * 2.5); if (b < .16) continue; const X = (x + .5 - h) * Z, Y = (y + .5 - h) * Z, c = b > .55 ? GOLD : WEISS, al = w * b; LK.pt(X, 0, Y, c, al * 1.5); LK.pt(X - 2.4, 0, Y, c, al * .55); LK.pt(X + 2.4, 0, Y, c, al * .55); LK.pt(X, 0, Y - 2.4, c, al * .55); LK.pt(X, 0, Y + 2.4, c, al * .55); }
+    LK.glow((WA.ort[0] + .5 - h) * Z, 0, (WA.ort[1] + .5 - h) * Z, ROT, w * (22 + 6 * Math.sin(t * 3.1)), 5); } });
