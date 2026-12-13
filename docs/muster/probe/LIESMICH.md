@@ -1,11 +1,12 @@
 # Musterseite – Probe (13.12.2026)
 
 Erste Etappe aus dem Konzept: Auftakt (Fläche aus Reel 23, an das Scrollen gebunden), Stationen 2 und 3 (Markt, Heer),
-Werkzeug «Abweichung». Private Vorschau: https://claude.ai/artifact/ADATwsbciD6ApRkDCtu48m . Nicht auf ornament.cloud.
+Werkzeug «Abweichung». Zweite Fassung am selben Tag: Station 8 (Raster) und neue Schrift. Private Vorschau: https://claude.ai/artifact/ADATwsbciD6ApRkDCtu48m . Nicht auf ornament.cloud.
 
 - `seite.html` ist die Seite (in der Vorschau als `index.html`; hier anders benannt, damit sie nicht als Seite der Website gilt).
-  Sie lädt `licht.js`, `szenen.js` und drei Schriften, die im Repo unter `src/orma/app/schrift/` liegen
-  (`newsreader-normal-latin.woff2`, `newsreader-italic-latin.woff2`, `instrument-sans-normal-latin.woff2`).
+  Sie lädt `licht.js`, `szenen.js` und fünf Schriften: Newsreader normal und kursiv (im Repo unter `src/orma/app/schrift/`),
+  dazu Bodoni Moda 700 und 400 kursiv und Barlow Condensed 400 aus den Reels (`bodoni-700.woff2`, `bodoni-400i.woff2`,
+  `barlow-400.woff2`; alle unter der SIL Open Font License, noch nicht im Repo).
 - `licht.js`: der Lichtkern der Reels für jede Leinwandgrösse (Canvas 2D, kein WebGL). `u` ist die Einheit (1 bei 1080 px Breite).
 - `szenen.js`: vier Szenen `{dec, kam(LK, q, t, S), mal(LK, q, w, t, S)}`; `q` ist der Weg durch den Abschnitt (0 bis 1), `w` das Gewicht.
 - Bild oben fest, Text läuft darunter und wird nach oben ausgeblendet (Maske auf `#rolle`); am breiten Schirm Bild rechts, Text links.
@@ -17,3 +18,14 @@ Auf einem echten Telefon ist das noch nicht gemessen.
 
 Prüfen: im Ordner mit `index.html` einen Server starten, dann `node schau.js PORT AUSGABE 390 844 1 0 0.2 0.4 …` (Bildschirmfotos)
 und `node test.js PORT` (Regler, Export, Drosselung, breiter Schirm).
+
+## Zweite Fassung (13.12.2026, nach Christians «schrift und design könnten noch einige aufgepeppt werden»)
+
+- Schrift wie die Tafeln der Reels: Wort in Bodoni-Versalien, französische Glosse blau und kursiv, Jahreszahlen rot,
+  Beschriftung in Barlow Condensed; gelesen wird weiter in Newsreader. Dazu Zitate als eigene Blöcke, eine grosse Zahl
+  (5 233 721) und rechts eine Schiene mit den Stationen.
+- Station 8 «Raster» (Szene 4 in `szenen.js`): Masse als Ornament, erst von der Seite, dann von oben (Kracauer) → Menge →
+  drei Gänge des Rasters, wer übrig bleibt, bekommt einen Rahmen, der rote Punkt ist darunter → Linien zwischen Nachbarn,
+  die kommen und gehen (Muster, die die Maschine selbst zieht).
+- Alle Zitate von Station 8 sind am heruntergeladenen Text gegengeprüft (BVerfG 2006 Rn. 8, 10, 28 bis 30; BVerfG 2023 Rn. 93, 100;
+  Steyerl; DWDS «Raster»). Kracauer nur sinngemäss, weil nur die englische Übersetzung gelesen ist.

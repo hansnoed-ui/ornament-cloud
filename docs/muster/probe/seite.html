@@ -4,14 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Musterseite Probe</title>
-<meta name="claude:search" content="Probe einer Seite über das Muster für ornament.cloud. Man scrollt durch drei Stationen: das Wort und seine Herkunft, das Probestück auf dem Markt, die Musterung im Heer. Dahinter läuft ein Bild aus Lichtlinien auf dunklem Grund. Am Schluss ein Werkzeug mit einem Regler, der ein Kachelmuster von der Tapete bis zum Rauschen verändert.">
+<meta name="claude:search" content="Probe einer Seite über das Muster für ornament.cloud. Man scrollt durch vier Stationen: das Wort und seine Herkunft, das Probestück auf dem Markt, die Musterung im Heer, das Raster der Fahndung. Oben läuft ein Bild aus Lichtlinien auf dunklem Grund, darunter Text mit Titeltafeln, roten Jahreszahlen und Zitaten. Am Schluss ein Werkzeug mit einem Regler, der ein Kachelmuster von der Tapete bis zum Rauschen verändert.">
 <style>
 @font-face { font-family: "Newsreader"; src: url("newsreader-normal-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
 @font-face { font-family: "Newsreader"; src: url("newsreader-italic-latin.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
-@font-face { font-family: "Instrument Sans"; src: url("instrument-sans-normal-latin.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url("bodoni-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url("bodoni-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("barlow-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 :root {
-  /* Eine Welt: Licht auf dunklem, warmem Grund, wie in den Reels. Bild hinten und fest, Text läuft darüber;
-     am Handy steht das Bild oben und der Text unten, am breiten Schirm das Bild rechts und der Text links. */
+  /* Eine Welt: Licht auf dunklem, warmem Grund. Die Schrift spricht wie die Tafeln der Reels: Wort in Bodoni-Versalien,
+     französische Glosse blau und kursiv, Jahreszahlen rot, Beschriftung in schmalen Versalien; gelesen wird in Newsreader.
+     Am Handy steht das Bild oben fest und der Text läuft darunter, am breiten Schirm Bild rechts, Text links. */
   color-scheme: dark;
   --grund: #15110d;
   --licht: #f1e8d6;
@@ -19,86 +22,135 @@
   --linie: rgba(241, 232, 214, 0.24);
   --gold: #deb268;
   --rot: #e0412f;
-  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --blau: #8ea8ff;
+  --tafel: "Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif;
+  --lesen: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --schmal: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --rand: 22px;
 }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; }
 html { background: var(--grund); }
-body { background: var(--grund); color: var(--licht); font-family: var(--serif); font-size: 1.16rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body { background: var(--grund); color: var(--licht); font-family: var(--lesen); font-size: 1.16rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 #licht { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
 .schleier { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(21, 17, 13, 0) 38%, rgba(21, 17, 13, 0.9) 50%); }
 #rolle { position: fixed; inset: 0; z-index: 2; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 39%, #000 50%); mask-image: linear-gradient(180deg, transparent 0, transparent 39%, #000 50%); }
 #rolle:focus-visible { outline: none; }
+main { position: relative; }
 .st { display: flex; flex-direction: column; justify-content: flex-end; }
 .erste { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
-.station { padding-top: 38vh; }
+.station { padding-top: 52vh; }
 .text { padding: 1.2rem var(--rand) 2.6rem; }
 .text > * { max-width: 33rem; }
-.marke { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--leise); }
-.marke b { font-weight: 500; color: var(--gold); }
-h1 { font-weight: 300; font-size: clamp(4rem, 21vw, 8.5rem); line-height: 0.92; letter-spacing: -0.03em; margin: 0.9rem 0 1.1rem -0.04em; }
-h2 { font-weight: 400; font-size: clamp(2rem, 8.4vw, 3rem); line-height: 1.04; letter-spacing: -0.015em; margin: 0.7rem 0 1.2rem; text-wrap: balance; }
-.leit { font-style: italic; font-size: 1.5rem; line-height: 1.28; margin-bottom: 1.3rem; text-wrap: balance; }
+
+/* Tafel: Beschriftung, Wort, Glosse */
+.tafel { text-align: center; padding-bottom: 1.5rem; }
+.tafel > * { margin-inline: auto; }
+.marke { font-family: var(--schmal); font-size: 0.92rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--leise); }
+.marke b { font-weight: 400; color: var(--gold); }
+h1, h2 { font-family: var(--tafel); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-right: -0.08em; line-height: 1; }
+h1 { font-size: min(17vw, 8.2rem); margin-top: 1.1rem; }
+h2 { font-size: min(10vw, 3.6rem); margin-top: 0.9rem; }
+.gloss { font-family: var(--tafel); font-style: italic; font-weight: 400; color: var(--blau); font-size: min(7.6vw, 2.3rem); line-height: 1.1; margin-top: 0.35rem; }
+h2 + .gloss { font-size: min(6vw, 1.75rem); margin-top: 0.4rem; }
+.leit { font-style: italic; font-size: 1.36rem; line-height: 1.3; margin-top: 1.5rem; text-wrap: balance; }
+.weiter { font-family: var(--schmal); font-size: 0.86rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--leise); margin-top: 1.6rem; }
+
 p + p { margin-top: 0.95em; }
 em { font-style: italic; }
-.frage { margin-top: 1.5em; padding-top: 1.1em; border-top: 1px solid var(--linie); font-style: italic; font-size: 1.3rem; line-height: 1.32; }
-details { margin-top: 1.7rem; font-family: var(--sans); font-size: 0.86rem; line-height: 1.5; color: var(--leise); }
-summary { cursor: pointer; width: fit-content; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.76rem; padding: 0.5rem 0; }
+/* Jahreskarte: rote Zahl, schmale Beschriftung */
+.jahr { display: flex; flex-direction: column; gap: 0.45rem; margin: 2.4rem 0 0.7rem; padding-top: 1.1rem; border-top: 1px solid var(--linie); }
+.jahr b { font-family: var(--tafel); font-weight: 700; font-size: 3.1rem; line-height: 0.9; letter-spacing: 0.02em; color: var(--rot); font-variant-numeric: lining-nums; }
+.jahr span { font-family: var(--schmal); font-size: 0.92rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--leise); line-height: 1.35; }
+/* grosse Zahl */
+.zahl { margin: 1.8rem 0 1.1rem; }
+.zahl b { display: block; font-family: var(--tafel); font-weight: 700; font-size: min(14.4vw, 5.2rem); line-height: 1; letter-spacing: 0.01em; font-variant-numeric: lining-nums; white-space: nowrap; }
+.zahl span { display: block; margin-top: 0.5rem; font-family: var(--schmal); font-size: 0.92rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--leise); }
+/* Zitat aus einer Quelle */
+blockquote { margin: 1.5rem 0; padding-left: 1.1rem; border-left: 1px solid var(--gold); }
+blockquote p { font-style: italic; font-size: 1.36rem; line-height: 1.34; text-wrap: pretty; }
+blockquote cite { display: block; margin-top: 0.7rem; font-family: var(--schmal); font-style: normal; font-size: 0.86rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--leise); }
+.frage { margin-top: 2.4rem; padding-top: 1.3rem; border-top: 1px solid var(--linie); font-style: italic; font-size: 1.36rem; line-height: 1.32; }
+details { margin-top: 1.9rem; font-family: var(--lesen); font-size: 0.95rem; line-height: 1.45; color: var(--leise); }
+summary { cursor: pointer; width: fit-content; font-family: var(--schmal); letter-spacing: 0.26em; text-transform: uppercase; font-size: 0.86rem; padding: 0.5rem 0; }
 summary:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-input[type=range]:focus-visible { outline: none; }
-input[type=range]:focus-visible::-webkit-slider-thumb { border-width: 2px; }
-input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
 details ul { list-style: none; padding: 0.3rem 0 0; display: grid; gap: 0.7rem; }
 details li { padding-left: 0.9rem; border-left: 1px solid var(--linie); }
 a { color: inherit; text-decoration-color: var(--linie); text-underline-offset: 0.18em; }
 a:hover { text-decoration-color: var(--gold); }
-.weiter { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--leise); margin-top: 2.2rem; }
+
+/* Schiene: wo man steht */
+.schiene { position: fixed; z-index: 3; right: 6px; top: 5%; display: flex; flex-direction: column; gap: 2px; }
+.schiene button { border: 0; border-radius: 0; background: none; padding: 7px 8px; min-width: 34px; font-family: var(--schmal); font-size: 0.9rem; letter-spacing: 0.08em; color: var(--leise); text-align: right; cursor: pointer; }
+.schiene button::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 7px; border-radius: 50%; background: var(--linie); vertical-align: 0.14em; }
+.schiene button[aria-current="true"] { color: var(--licht); }
+.schiene button[aria-current="true"]::after { background: var(--rot); box-shadow: 0 0 8px var(--rot); }
+
 /* Werkzeug */
 .werkzeug { min-height: 150vh; min-height: 150svh; padding-top: 50vh; padding-top: 50svh; justify-content: flex-start; }
 .werkzeug .text { padding-top: 0.6rem; position: sticky; top: 50vh; top: 50svh; }
-.werkzeug h2 { font-size: clamp(1.5rem, 6vw, 2.1rem); margin: 0.5rem 0 0.6rem; }
-.werkzeug p { font-size: 1.02rem; color: var(--leise); }
-.regler { margin-top: 1.3rem; display: grid; gap: 0.35rem; font-family: var(--sans); }
-.regler .enden { display: flex; justify-content: space-between; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--leise); }
-.regler output { font-variant-numeric: tabular-nums; color: var(--licht); letter-spacing: 0.04em; }
+.werkzeug .tafel { padding-bottom: 0.7rem; }
+.werkzeug h2 { font-size: min(8.4vw, 3rem); margin-top: 0.5rem; }
+.werkzeug p.was { font-size: 1.02rem; line-height: 1.4; color: var(--leise); }
+.regler { margin-top: 0.7rem; display: grid; gap: 0.2rem; font-family: var(--schmal); }
+.regler .enden { display: flex; justify-content: space-between; font-size: 0.86rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--leise); }
+.regler output { font-family: var(--tafel); font-weight: 700; font-size: 1.15rem; line-height: 1; letter-spacing: 0.04em; color: var(--rot); font-variant-numeric: lining-nums tabular-nums; }
 input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
 input[type=range]::-webkit-slider-runnable-track { height: 1px; background: var(--licht); }
 input[type=range]::-moz-range-track { height: 1px; background: var(--licht); }
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: var(--grund); border: 1px solid var(--gold); box-shadow: inset 0 0 0 7px var(--grund), inset 0 0 0 13px var(--rot); }
 input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--rot); border: 6px solid var(--grund); outline: 1px solid var(--gold); }
-.knoepfe { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; align-items: center; margin-top: 0.9rem; font-family: var(--sans); }
-button { font: inherit; font-size: 0.86rem; letter-spacing: 0.06em; color: var(--licht); background: transparent; border: 1px solid var(--linie); border-radius: 999px; padding: 0.62rem 1.15rem; cursor: pointer; }
-button:hover { border-color: var(--gold); }
-.stand { font-size: 0.82rem; color: var(--leise); min-height: 1.2em; }
+input[type=range]:focus-visible { outline: none; }
+input[type=range]:focus-visible::-webkit-slider-thumb { border-width: 2px; }
+input[type=range]:focus-visible::-moz-range-thumb { outline-width: 2px; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 0.6rem 0.8rem; align-items: center; margin-top: 0.8rem; }
+.knoepfe button { font-family: var(--schmal); font-size: 0.92rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--licht); background: transparent; border: 1px solid var(--linie); border-radius: 0; padding: 0.7rem 1.1rem 0.66rem; cursor: pointer; }
+.knoepfe button:hover { border-color: var(--gold); }
+.stand { font-family: var(--schmal); font-size: 0.9rem; letter-spacing: 0.06em; color: var(--leise); min-height: 1.2em; }
 footer { padding-top: 6vh; }
 footer .text { padding-bottom: 5rem; }
-footer p { font-family: var(--sans); font-size: 0.9rem; color: var(--leise); }
+footer p { font-size: 0.98rem; color: var(--leise); }
 @media (min-width: 900px) and (min-aspect-ratio: 11/10) {
   :root { --rand: 6vw; }
   .schleier { background: linear-gradient(90deg, rgba(21, 17, 13, 0.92) 0, rgba(21, 17, 13, 0.92) calc(6vw + 27rem), rgba(21, 17, 13, 0) calc(6vw + 40rem)); }
   #rolle { -webkit-mask-image: none; mask-image: none; }
   .text > * { max-width: 31rem; }
+  .jahr { flex-direction: row; align-items: baseline; gap: 0.9rem; }
+  .tafel { text-align: left; }
+  .tafel > * { margin-inline: 0; }
   .erste { justify-content: center; }
   .station { padding-top: 46vh; }
+  h1 { font-size: min(8.6vw, 7.4rem); }
+  h2 { font-size: 3.3rem; }
+  .gloss { font-size: 2.2rem; }
+  h2 + .gloss { font-size: 1.6rem; }
+  .zahl b { font-size: 4.6rem; }
   .werkzeug { min-height: 100vh; padding-top: 0; justify-content: center; }
   .werkzeug .text { position: static; }
+  .werkzeug h2 { font-size: 2.7rem; }
   .regler, .knoepfe { max-width: 26rem; }
-  h1 { font-size: clamp(5rem, 11vw, 9.5rem); }
+  .schiene { top: 50%; right: 14px; transform: translateY(-50%); }
 }
 </style>
 </head>
 <body>
 <canvas id="licht" aria-hidden="true"></canvas>
 <div class="schleier"></div>
+<nav class="schiene" aria-label="Stationen">
+  <button type="button" data-ziel="auftakt" aria-label="Auftakt">0</button>
+  <button type="button" data-ziel="markt" aria-label="Station 2, Markt">2</button>
+  <button type="button" data-ziel="heer" aria-label="Station 3, Heer">3</button>
+  <button type="button" data-ziel="raster" aria-label="Station 8, Raster">8</button>
+  <button type="button" data-ziel="werkzeug" aria-label="Werkzeug Abweichung">W</button>
+</nav>
 <div id="rolle" tabindex="0">
 <main>
-  <header class="st" data-szene="0">
-    <div class="text erste">
-      <p class="marke">ornament.cloud · <b>Probe</b> vom 13.12.2026</p>
+  <header class="st" data-szene="0" id="auftakt">
+    <div class="text erste tafel">
+      <p class="marke">ornament.cloud · <b>Probe</b></p>
       <h1>Muster</h1>
+      <p class="gloss">le motif</p>
       <p class="leit">Das Wort heisst zeigen.</p>
       <p class="weiter">Weiter: scrollen</p>
     </div>
@@ -115,12 +167,18 @@ footer p { font-family: var(--sans); font-size: 0.9rem; color: var(--leise); }
     </div>
   </header>
 
-  <section class="st station" data-szene="1">
+  <section class="st station" data-szene="1" id="markt">
     <div class="text">
-      <p class="marke"><b>Station 2</b> · Markt</p>
-      <h2>Das Probestück</h2>
-      <p>Ein Tuchhändler schneidet vom Ballen ein Stück ab und schickt es voraus. Der Käufer sieht das Stück und bestellt das Ganze. Der Grimm nennt das 1885 «ein von einer gröszeren menge entnommenes stück».</p>
-      <p>Das französische Schwesterwort <em>montre</em> ist 1350 genau so belegt: als der Teil der Ware, den man zeigt, damit der Rest beurteilt werden kann.</p>
+      <div class="tafel">
+        <p class="marke"><b>Station 2</b> · Markt</p>
+        <h2>Probestück</h2>
+        <p class="gloss">la montre</p>
+      </div>
+      <p>Ein Tuchhändler schneidet vom Ballen ein Stück ab und schickt es voraus. Der Käufer sieht das Stück und bestellt das Ganze.</p>
+      <p class="jahr"><b>1350</b><span>montre · die Warenprobe</span></p>
+      <p>Das französische Schwesterwort ist in diesem Jahr genau so belegt: als der Teil der Ware, den man zeigt, damit der Rest beurteilt werden kann.</p>
+      <p class="jahr"><b>1885</b><span>Grimm · Deutsches Wörterbuch</span></p>
+      <blockquote><p>«ein von einer gröszeren menge entnommenes stück»</p><cite>Artikel Muster, 2d</cite></blockquote>
       <p>Die Zeichnung auf dem Stoff heisst erst später Muster. Der Grimm führt sie als Übertragung von der Warenprobe. Eine eigene Bedeutung «regelmässige Wiederholung» hat sein Artikel nicht.</p>
       <p class="frage">Ein Stück steht für alle. Was geschieht mit den vielen, wenn eines für sie spricht?</p>
       <details>
@@ -134,13 +192,19 @@ footer p { font-family: var(--sans); font-size: 0.9rem; color: var(--leise); }
     </div>
   </section>
 
-  <section class="st station" data-szene="2">
+  <section class="st station" data-szene="2" id="heer">
     <div class="text">
-      <p class="marke"><b>Station 3</b> · Heer</p>
-      <h2>Die Musterung</h2>
+      <div class="tafel">
+        <p class="marke"><b>Station 3</b> · Heer</p>
+        <h2>Musterung</h2>
+        <p class="gloss">la revue</p>
+      </div>
       <p>Aus dem Hauptwort wird ein Tätigkeitswort, und es wechselt die Seite. Wer mustert, zeigt nicht mehr. Er lässt sich etwas zeigen.</p>
-      <p>Im 15. Jahrhundert stellen sich die Bürger zur Besichtigung auf. Dann, schreibt der Grimm, «wird das wort kriegswort; mustern, truppen besichtigen, ihre vollzähligkeit und ausrüstung prüfen». Wer besteht, kommt in die Musterrolle. Die übrigen Bedeutungen folgen: prüfend beschauen, rügen, aussondern.</p>
-      <p>Ein Widerspruch bleibt stehen. Der Grimm lässt das Kriegswort auf deutschem Boden entstehen. Das französische Wörterbuch belegt <em>montre</em> als Heerschau aber schon 1376.</p>
+      <p>Im 15. Jahrhundert stellen sich die Bürger zur Besichtigung auf. Dann, schreibt der Grimm:</p>
+      <blockquote><p>«so wird das wort kriegswort; mustern, truppen besichtigen, ihre vollzähligkeit und ausrüstung prüfen»</p><cite>Grimm 1885 · Artikel Mustern, 3</cite></blockquote>
+      <p>Wer besteht, kommt in die Musterrolle. Die übrigen Bedeutungen folgen: prüfend beschauen, rügen, aussondern.</p>
+      <p class="jahr"><b>1376</b><span>montre · die Heerschau</span></p>
+      <p>Ein Widerspruch bleibt stehen. Der Grimm lässt das Kriegswort auf deutschem Boden entstehen. Das französische Wörterbuch belegt es schon in diesem Jahr.</p>
       <p class="frage">Auf dem Markt wird ein Stück gezeigt, damit man das Ganze beurteilt. Auf dem Musterplatz wird jeder Einzelne besehen. Was geschieht, wenn beides zusammenfällt?</p>
       <details>
         <summary>Quellen</summary>
@@ -153,11 +217,53 @@ footer p { font-family: var(--sans); font-size: 0.9rem; color: var(--leise); }
     </div>
   </section>
 
-  <section class="st werkzeug" data-szene="3" aria-labelledby="wz">
+  <section class="st station" data-szene="4" id="raster">
     <div class="text">
-      <p class="marke"><b>Werkzeug</b> · Abweichung</p>
-      <h2 id="wz">Wie stark weicht die Wiederholung ab?</h2>
-      <p>Jede Kachel übernimmt die Form der vorigen und verändert sie um so viel, wie der Regler sagt.</p>
+      <div class="tafel">
+        <p class="marke"><b>Station 8</b> · Raster</p>
+        <h2>Raster</h2>
+        <p class="gloss">la trame</p>
+      </div>
+      <p>Raster ist ein Wort der Drucker: eine Glasplatte mit einem Netz aus feinen Linien, das ein Bild in Punkte zerlegt. Dahinter steht das lateinische <em>rastrum</em>, die Harke.</p>
+      <p class="jahr"><b>1927</b><span>Siegfried Kracauer · Das Ornament der Masse</span></p>
+      <p>Kracauer sieht Tanzgruppen und Stadien, in denen Menschen ein Ornament bilden, das sie selbst nicht sehen. Wie das Muster im Stadion, schreibt er sinngemäss, steht die Organisation über der Masse: eine Figur, die den Blicken ihrer Träger entzogen ist. Die Hände in der Fabrik entsprechen den Beinen der Tänzerinnen.</p>
+      <p class="jahr"><b>2001</b><span>Rasterfahndung</span></p>
+      <p>Nach dem 11. September erheben deutsche Kriminalämter Daten bei Universitäten, Einwohnermeldeämtern und dem Ausländerzentralregister und rastern sie nach diesen Merkmalen:</p>
+      <blockquote><p>«männlich, Alter 18 bis 40 Jahre, Student oder ehemaliger Student, islamische Religionszugehörigkeit, Geburtsland oder Nationalität bestimmter, im Einzelnen benannter Länder»</p><cite>Bundesverfassungsgericht 2006 · Rn. 8</cite></blockquote>
+      <p class="zahl"><b>5 233 721</b><span>Datensätze · allein in Nordrhein-Westfalen</span></p>
+      <p>Nach dem Abgleich bleiben dort 11 004.</p>
+      <p class="jahr"><b>2006</b><span>Bundesverfassungsgericht</span></p>
+      <blockquote><p>«Die Rasterfahndung führte, soweit ersichtlich, in keinem Fall dazu, dass "Schläfer" aufgedeckt worden wären»</p><cite>Beschluss vom 4. April 2006 · Rn. 10</cite></blockquote>
+      <p>Das Gericht lässt eine solche Fahndung nur noch zu, wenn eine konkrete Gefahr besteht. Eine allgemeine Bedrohungslage genügt nicht.</p>
+      <p class="jahr"><b>2016</b><span>Hito Steyerl · A Sea of Data</span></p>
+      <blockquote lang="en"><p>«Who is “signal,” and who disposable “noise”?»</p><cite>e-flux journal 72</cite></blockquote>
+      <p>Wer gilt als Signal, und wer als Rauschen, das man wegwerfen kann?</p>
+      <p class="jahr"><b>2023</b><span>Bundesverfassungsgericht</span></p>
+      <p>Nun geht es um Software, die Polizeidaten selbst auswertet. Das Gericht braucht das Wort Muster und trennt zwei Arten. Die einen legt ein Mensch an die Daten an: «polizeiliche Suchmuster». Die andern entstehen in der Maschine, wenn</p>
+      <blockquote><p>«solche Muster automatisiert weiterentwickelt oder überhaupt erst generiert und dann in weiteren Analysestufen weiter verknüpft werden»</p><cite>Urteil vom 16. Februar 2023 · Rn. 100</cite></blockquote>
+      <p>Lernende Systeme könnten sich von ihrer Programmierung lösen, schreibt das Gericht. «Dann droht zugleich die staatliche Kontrolle über diese Anwendung verloren zu gehen.»</p>
+      <p class="frage">Auf dem Markt stand ein Stück für alle. Hier wird aus allen ein Muster gezogen, und an ihm wird jede und jeder gemessen. Wer hat es entworfen, wenn die Maschine es erzeugt?</p>
+      <details>
+        <summary>Quellen</summary>
+        <ul>
+          <li>Pfeifer im <a href="https://www.dwds.de/wb/Raster">DWDS, Artikel «Raster»</a>: «gelehrte Entlehnung (19. Jh.) aus lat. rāster, rāstrum ‘Hacke, Harke’».</li>
+          <li>Siegfried Kracauer, «Das Ornament der Masse», Frankfurter Zeitung, 9. und 10. Juni 1927. Gelesen in der englischen Übersetzung von Thomas Y. Levin (The Mass Ornament, 1995, S. 78); darum hier sinngemäss und ohne Anführungszeichen. Der deutsche Wortlaut wird nachgetragen.</li>
+          <li>Bundesverfassungsgericht, <a href="https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2006/04/rs20060404_1bvr051802.html">Beschluss vom 4. April 2006, 1 BvR 518/02</a>: Merkmale Rn. 8, Ertrag Rn. 10, Zahlen Rn. 28 bis 30, Leitsatz zur konkreten Gefahr.</li>
+          <li>Bundesverfassungsgericht, <a href="https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2023/02/rs20230216_1bvr154719.html">Urteil vom 16. Februar 2023, 1 BvR 1547/19 und 1 BvR 2634/20</a>: «polizeiliche Suchmuster» Rn. 93, lernfähige Systeme Rn. 100.</li>
+          <li>Hito Steyerl, <a href="https://www.e-flux.com/journal/72/60480/a-sea-of-data-apophenia-and-pattern-mis-recognition/">«A Sea of Data: Apophenia and Pattern (Mis-)Recognition»</a>, e-flux journal 72 (2016). Die deutsche Fassung der Frage ist eine Übersetzung von Claude.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="st werkzeug" data-szene="3" id="werkzeug" aria-labelledby="wz">
+    <div class="text">
+      <div class="tafel">
+        <p class="marke"><b>Werkzeug</b></p>
+        <h2 id="wz">Abweichung</h2>
+        <p class="gloss">l'écart</p>
+      </div>
+      <p class="was">Jede Kachel übernimmt die Form der vorigen und verändert sie um so viel, wie der Regler sagt.</p>
       <div class="regler">
         <input type="range" id="abw" min="0" max="100" value="28" aria-label="Abweichung von 0 bis 100">
         <div class="enden"><span>Tapete</span><output id="abwz" for="abw">28</output><span>Rauschen</span></div>
@@ -172,7 +278,7 @@ footer p { font-family: var(--sans); font-size: 0.9rem; color: var(--leise); }
 
   <footer class="st" data-szene="3">
     <div class="text">
-      <p>Hier endet die Probe. Es folgen Hand, Webstuhl, Lehre, Roman, Maschine, Raster und Welt.</p>
+      <p>Hier endet die Probe vom 13.12.2026. Es folgen Hand, Webstuhl, Lehre, Roman, Maschine und Welt.</p>
       <p>Die Texte sind ein Vorschlag von Claude und noch nicht abgenommen. Zitate stehen in der Schreibung der Quelle.</p>
     </div>
   </footer>
@@ -191,7 +297,7 @@ footer p { font-family: var(--sans); font-size: 0.9rem; color: var(--leise); }
     const s = Math.min(1, Math.sqrt(BUDGET[stufe] / (cw * ch))), W = Math.round(cw * s), H = Math.round(ch * s), breit = cw >= 900 && cw > ch * 1.1;
     S.cy = breit ? .5 : .23; S.buehne = breit ? .86 : .42; cv.width = W; cv.height = H; LK = makeLK(W, H, breit ? .71 : .5, S.cy); rest = 12; }
   gross(); addEventListener('resize', gross);
-  const t0 = performance.now(); let zuletzt = 0, ys = -1; window.__ms = 0;
+  const t0 = performance.now(); let zuletzt = 0, ys = -1, ort = ''; window.__ms = 0;
   function bild(jetzt) { requestAnimationFrame(bild); if (document.hidden || jetzt - zuletzt < 31) return;
     if (ruhig) { if (rolle.scrollTop !== ys) { ys = rolle.scrollTop; rest = 10; } if (rest <= 0) return; rest--; }
     zuletzt = jetzt; const a = performance.now(), t = ruhig ? 0 : (jetzt - t0) / 1000, vh = innerHeight, mid = vh * .5, band = vh * .28; if (!ruhig) S.alter = t;
@@ -201,8 +307,11 @@ footer p { font-family: var(--sans); font-size: 0.9rem; color: var(--leise); }
     for (const g of G) { if (g.w <= .004) continue; const sz = SZENEN[g.n]; LK.useCam(sz.kam(LK, g.q, t, S)); sz.mal(LK, g.q, g.w, t, S); }
     LK.finish(o); window.__ms = window.__ms * .9 + (performance.now() - a) * .1; window.__pt = LK.punkte();
     // Rechnet das Gerät zu langsam, sinkt die Auflösung des Lichtbilds eine Stufe (nie wieder hinauf, damit es nicht pendelt)
-    if (++zaehl > 45 && window.__ms > 27 && stufe < BUDGET.length - 1) { stufe++; zaehl = 0; window.__ms = 12; gross(true); } window.__stufe = stufe; }
+    if (++zaehl > 45 && window.__ms > 27 && stufe < BUDGET.length - 1) { stufe++; zaehl = 0; window.__ms = 12; gross(true); } window.__stufe = stufe;
+    let best = G[0]; for (const g of G) if (g.w > best.w) best = g; const hier = teile[G.indexOf(best)].id || 'werkzeug'; if (hier !== ort) { ort = hier; marken.forEach(b => b.setAttribute('aria-current', b.dataset.ziel === ort ? 'true' : 'false')); } }
   requestAnimationFrame(bild);
+  const marken = [...document.querySelectorAll('.schiene button')];
+  marken.forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.ziel).scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' })));
 
   // Werkzeug
   const abw = document.getElementById('abw'), abwz = document.getElementById('abwz'), stand = document.getElementById('stand');

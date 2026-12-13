@@ -64,3 +64,30 @@ SZENEN.push({ dec: .74,
   mal: (LK, q, w, t) => { for (let r = 0; r < AR; r++) for (let c = 0; c < AC; c++) { const k = r * AC + c, cx = (c - (AC - 1) / 2) * CELL, cz = (r - (AR - 1) / 2) * CELL;
       kachel(LK, (x, z) => [cx + x, 0, cz + z], w * mix(.4, .22, AB.d * AB.d), AB.off[k], (r + c) % 2 ? GOLD : WEISS, (r + c) % 2 ? WEISS : GOLD); }
     const k = Math.floor((t * 5) % (AC * AR)), c = k % AC, r = Math.floor(k / AC); LK.glow((c - (AC - 1) / 2) * CELL, 0, (r - (AR - 1) / 2) * CELL, ROT, w * 20, 5); } });
+// 4 Raster (Station 8): Masse als Ornament, nur von oben lesbar → Raster in drei Gängen über die Menge → Muster, die die Maschine selbst zieht
+const KALT = [.5, .68, 1.0];
+const RA = (() => { const P = []; for (let k = 0; k < 13; k++) { const n = 16 * (k + 1); for (let j = 0; j < n; j++) { const i = P.length, th = j / n * TAU, rr = Math.sqrt(hash(i * 3.1 + 1)) * 700, ra = hash(i * 5.7 + 2) * TAU;
+      P.push({ k, th, r0: 55 + 50 * k, x: rr * Math.cos(ra), z: rr * Math.sin(ra), c: [hash(i * 7.3 + 3) < .38, hash(i * 9.1 + 4) < .36, hash(i * 11.7 + 5) < .34], ph: hash(i * 13.3 + 6) * TAU, nb: [] }); } }
+  const ich = 700; P[ich].x = 130; P[ich].z = -40; P[ich].c = [true, true, true];
+  P.forEach((p, i) => { let a = -1, b = -1, da = 1e9, db = 1e9; for (let j = 0; j < P.length; j++) { if (j === i) continue; const d = (P[j].x - p.x) ** 2 + (P[j].z - p.z) ** 2; if (d < da) { b = a; db = da; a = j; da = d; } else if (d < db) { b = j; db = d; } } p.nb = [a, b]; });
+  return { P, ich, A: [.38, .47, .56], D: [[0, 1], [1, 0], [.7071, .7071]] }; })();
+SZENEN.push({ dec: .74,
+  kam: (LK, q, t) => { const hoch = LK.W < LK.H ? 1720 : 1500, dr = .12 * Math.sin(t * .11);
+    return camSeq(LK, q, [[0, LK.CK(0, 230, 1500, 0, 0, -80, 1050)], [.05, LK.CK(0, 300, 1500, 0, 0, -80, 1050)], [.15, LK.CK(0, hoch, 200, 0, 0, 0, 1100)], [.3, LK.CK(40, hoch, 200, 0, 0, 0, 1100, .06)], [.4, LK.CK(-260, 1050, 1180, 0, 0, -60, 1050)],
+      [.66, LK.CK(160, 980, 1220, 0, 0, -60, 1050)], [.82, LK.CK(380 + 300 * dr, 640, 1180, 0, 0, -80, 1050)], [1, LK.CK(760, 440, 980, 0, 20, -80, 1050, .03)]]); },
+  mal: (LK, q, w, t) => { const m = easeS(sstep(.24, .36, q)), frei = sstep(.7, .8, q), rahm = sstep(.62, .68, q) * (1 - .6 * frei), R = 780;
+    const pg = RA.A.map(a => mix(-R, R, sstep(a, a + .08, q)));
+    // Rasterlinien, die jeder Gang zurücklässt, und die Linie, die gerade läuft
+    RA.D.forEach(([dx, dz], g) => { if (q < RA.A[g]) return; const al = w * (1 - .75 * frei);
+      const lin = (p, a) => { const h = Math.sqrt(Math.max(0, R * R - p * p)); LK.seg(dx * p - dz * h, 0, dz * p + dx * h, dx * p + dz * h, 0, dz * p - dx * h, WEISS, a); };
+      for (let p = -720; p < pg[g]; p += 90) lin(p, al * .16); if (pg[g] < R - 1) lin(pg[g], al * .75); });
+    const P = RA.P, X = new Float32Array(P.length), Z = new Float32Array(P.length); const flach = mix(.35, 1, sstep(.04, .15, q));
+    for (let i = 0; i < P.length; i++) { const p = P[i], rr = p.r0 * (1 + .1 * Math.cos(8 * p.th)) * (1 + .05 * Math.sin(t * 1.6 - p.k * .5)), th = p.th + (p.k % 2 ? 1 : -1) * t * .05;
+      const x = mix(rr * Math.cos(th), p.x + 5 * Math.sin(t * .7 + p.ph), m), z = mix(rr * Math.sin(th), p.z + 5 * Math.cos(t * .6 + p.ph), m); X[i] = x; Z[i] = z;
+      let aus = 0; for (let g = 0; g < 3; g++) if (!p.c[g]) aus = Math.max(aus, sstep(-20, 30, pg[g] - (x * RA.D[g][0] + z * RA.D[g][1])) * (q >= RA.A[g] ? 1 : 0));
+      const ich = i === RA.ich, hell = mix(1, .16 + .2 * frei, aus), ho = mix(30, 14, aus), treffer = p.c[0] && p.c[1] && p.c[2];
+      LK.seg(x, 0, z, x, ho, z, aus > .5 ? ASCHE : q > RA.A[0] + .08 && !aus ? GOLD : WEISS, w * .62 * hell * flach);
+      if (treffer && rahm > 0) { const s = 24; LK.seg(x - s, 0, z - s, x + s, 0, z - s, GOLD, w * .7 * rahm); LK.seg(x + s, 0, z - s, x + s, 0, z + s, GOLD, w * .7 * rahm); LK.seg(x + s, 0, z + s, x - s, 0, z + s, GOLD, w * .7 * rahm); LK.seg(x - s, 0, z + s, x - s, 0, z - s, GOLD, w * .7 * rahm); }
+      if (ich) LK.glow(x, ho + 8, z, ROT, w * (24 + 6 * Math.sin(t * 3.1)), 6); }
+    // Muster, die niemand angelegt hat: Linien zwischen Nachbarn, die kommen und gehen
+    if (frei > 0) for (let i = 0; i < P.length; i++) for (let n = 0; n < 2; n++) { const j = P[i].nb[n], a = Math.pow(Math.max(0, Math.sin(t * .8 + P[i].ph + n * 2.1)), 4) * frei; if (a < .05) continue; LK.seg(X[i], 8, Z[i], X[j], 8, Z[j], KALT, w * .55 * a); } } });
