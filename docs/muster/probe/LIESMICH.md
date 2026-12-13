@@ -342,3 +342,15 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
 - Die Erzeuger in `docs/muster/stuecke/` (`welt_bauen.py`, `stationen_bauen.py`, `bildmasse.py`) schrieben in die Vorschau; für die
   Seite im Repo müssten ihre Pfade angepasst werden. Sie bleiben als Beleg, wie die Blöcke der Stücke entstanden sind.
 - Nicht gemacht: englische oder chinesische Fassung (die Seite steht für sich, nicht im Neubau); kein Eintrag im Menü.
+
+## Vierundzwanzigste Fassung (13.12.2026): 360 × 640
+
+- Nach dem Zusammenführen mit `main` gilt die Regel vom 9.12.2026: Christians Handy ist 360 px breit, auch in 360 × 640 prüfen.
+  Befund (`schmal.js PORT`, Server an der Wurzel des Repos): keine Überbreite, aber die Schiene mit sechzehn Einträgen reichte bis
+  442 px und damit 110 px unter das Bild (333 px) in den Text. Jetzt misst sich die Höhe je Eintrag an der Schirmhöhe
+  (`min(27px, 2.95vh)`); die Schiene endet bei 328 px.
+- Auf niedrigen Schirmen (bis 720 px Höhe) sind die Werkzeuge enger gesetzt (kleinerer Titel, engere Knöpfe). Ganz auf einen Schirm
+  passen in 360 × 640 nur «Von Hand zu Hand» und «Abweichung»; bei Spur, Webstuhl und Wachstum fehlen 70 bis 80 px, bei «Was sieht die
+  Maschine?» 145 px. Dort scrollt man ein Stück; das Bild bleibt stehen.
+- Geprüft: Bildschirmfotos von Anfang, allen sechs Werkzeugen und einem Sammlungsstück in 360 × 640, dunkel, dazu die Maschine hell;
+  die übrigen Prüfungen (Sprünge, Webstuhl, Regler) laufen weiter.
