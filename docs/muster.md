@@ -310,7 +310,7 @@ Drei Funde, die für die Seite tragen könnten (Befund aus dem Bericht, Deutung 
 - Owen Jones ordnet Ornament nach dem «progress in civilisation» und schreibt im selben Buch «we must even be as little children or as
   savages». Die Frage, ob das Muster eine gemeinsame Sprache oder eine koloniale Geste ist, steckt schon in der Quelle.
 
-### Spielen (Vorschlag von Claude, nichts davon gebaut)
+### Spielen (Vorschlag von Claude; seit 13.12.2026 sind alle sechs Werkzeuge in der Probe gebaut, siehe `docs/muster/probe/LIESMICH.md`)
 
 Drei Verben aus Christians Satz, je mit einem Werkzeug. Jedes gehört zu einer der drei Lesarten aus Abschnitt 7.
 

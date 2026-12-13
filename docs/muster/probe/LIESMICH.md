@@ -269,3 +269,22 @@ gerne etwas lichter drin sein wie im reel», dann «ich denke ornament.cloud zei
   10 ms. Bildschirmfotos in allen drei Kleidern. Nicht geprüft: ein echtes Telefon, echte Handzeichnungen.
 - Die Texte des Werkzeugs sind ein Vorschlag von Claude. Möglich als nächster Schritt: ein Regler für die Schwelle (je tiefer,
   desto eher sieht sie etwas im Rauschen).
+
+## Neunzehnte Fassung (13.12.2026): Werkzeug «Von Hand zu Hand» (im Konzept «Wandern»)
+
+- Christian: «weiter mit dem Werkzeug Wandern». Neuer Abschnitt `#wandern` nach Station 9, in der Schiene «Wn», Szene 15. Damit sind alle
+  sechs Werkzeuge des Konzepts gebaut: Spur, Webstuhl, Wachstum, Was sieht die Maschine?, Von Hand zu Hand, Abweichung.
+- Der Titel heisst «Von Hand zu Hand» (de main en main), weil Station 9 schon «Wandern» heisst (Entscheid von Claude, offen).
+- Ein Motiv wird von Halt zu Halt kopiert, immer von der letzten Kopie; zwölf Halte in Schlangenlinie, der rote Faden verbindet sie.
+  Drei Arten, je ein Knopf: «Von Hand» (die Linie verwackelt in weichen Wellen, Ecken runden sich, das Ganze dreht und dehnt sich um
+  ein Weniges), «Gedruckt» (seitenverkehrt), «Gewebt» (die Linie muss auf ein Raster von 0.2, Stufen statt Schrägen). Die Reise zum
+  nächsten Halt wird als Verwandlung gezeichnet (jede Kopie hat gleich viele Punkte je Strich wie die vorige).
+- Es wandert die Kachel vom Anfang der Seite; «Spur holen» nimmt stattdessen die Striche aus dem Werkzeug Spur (höchstens acht).
+  «Von vorn» beginnt mit demselben Motiv neu. Nach zwölf Halten sind die drei Knöpfe gesperrt.
+- Was das Werkzeug nicht behauptet: Die drei Arten sind Regeln dieser Seite, stark vereinfacht; sie stehen für keine Werkstatt und
+  keinen Ort. Im Konzept standen «Paisley, Wax Print» als Beispiele; dazu ist nichts Neues gelesen, darum nennt das Werkzeug sie nicht.
+  Der Bezug zur Seite ist Blair bei Station 9 (was mit der Nadel entstand, kommt vom Webstuhl) und das Punktpapier bei Station 4.
+- Geprüft im unsichtbaren Browser (`wand.js PORT`): Start, Reise, zwölf Halte, Sperre, Von vorn, Spur holen, Bild mitnehmen;
+  Rechenzeit Handy 4–5 ms, vierfach gedrosselt 18 ms, breit 8 ms; alle sieben Sprünge über die Schiene landen bei 0. Die Tests der
+  anderen Werkzeuge und der Stationen laufen weiter. Bildschirmfotos in allen drei Kleidern. Nicht geprüft: ein echtes Telefon.
+- Die Texte des Werkzeugs sind ein Vorschlag von Claude.

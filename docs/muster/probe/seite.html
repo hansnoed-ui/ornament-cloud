@@ -155,6 +155,8 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
 .werte b { font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
 .werte li[aria-current="true"] { color: var(--licht); }
 .werte li[aria-current="true"] i::before { background: var(--gold); }
+.knoepfe button:disabled { opacity: 0.38; cursor: default; }
+.spur.wachs .stand { margin-top: 0.6rem; min-height: 2.6em; line-height: 1.4; }
 .spur p.nach { margin-top: 0.7rem; font-size: 0.86rem; line-height: 1.4; color: var(--leise); max-width: 26rem; }
 .spur .regeln { display: grid; gap: 0.4rem; }
 .spur .regeln button, .spur .knoepfe button { width: 100%; text-align: left; padding: 0.5rem 0.7rem 0.46rem; font-size: 0.86rem; }
@@ -238,6 +240,7 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
   <button type="button" data-ziel="sehen" aria-label="Werkzeug Was sieht die Maschine?">M</button>
   <button type="button" data-ziel="raster" aria-label="Station 8, Raster">8</button>
   <button type="button" data-ziel="welt" aria-label="Station 9, Welt">9</button>
+  <button type="button" data-ziel="wandern" aria-label="Werkzeug Von Hand zu Hand">Wn</button>
   <button type="button" data-ziel="werkzeug" aria-label="Werkzeug Abweichung">A</button>
 </nav>
 <main>
@@ -823,6 +826,30 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
     </div>
   </section>
 
+  <section class="st werkzeug spur wachs" data-szene="15" id="wandern" aria-labelledby="wd">
+    <div class="text">
+      <div class="tafel">
+        <p class="marke"><b>Werkzeug</b></p>
+        <h2 id="wd">Von Hand zu Hand</h2>
+        <p class="gloss">de main en main</p>
+      </div>
+      <p class="was">Das Motiv geht auf die Reise. An jedem Halt wird es kopiert, immer von der letzten Kopie. Du wählst, wie.</p>
+      <div class="regeln knoepfe" role="group" aria-label="Wie wird kopiert?">
+        <button type="button" data-art="hand">Von Hand</button>
+        <button type="button" data-art="druck">Gedruckt</button>
+        <button type="button" data-art="web">Gewebt</button>
+      </div>
+      <div class="knoepfe">
+        <button type="button" id="holen">Spur holen</button>
+        <button type="button" id="vorn">Von vorn</button>
+        <button type="button" id="mit6">Bild mitnehmen</button>
+      </div>
+      <p class="stand" id="stand6" role="status"></p>
+      <p class="nach">Von Hand: Die Linie verwackelt ein wenig, und die Ecken runden sich. Gedruckt: Das Bild kommt seitenverkehrt. Gewebt: Die Linie muss auf das Raster des Punktpapiers (Station 4). Das sind drei Regeln dieser Seite, stark vereinfacht; sie stehen für keine bestimmte Werkstatt und für keinen Ort.</p>
+      <p class="nach">Es wandert die Kachel vom Anfang der Seite. «Spur holen» schickt stattdessen deine Striche aus dem Werkzeug Spur los.</p>
+    </div>
+  </section>
+
   <section class="st werkzeug" data-szene="3" id="werkzeug" aria-labelledby="wz">
     <div class="text">
       <div class="tafel">
@@ -956,6 +983,14 @@ figure.stueck .haus { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.45; 
   document.getElementById('leer5').addEventListener('click', () => { MS.striche = []; MS.ruhe(); sagen(); });
   document.getElementById('mit5').addEventListener('click', () => mitnehmen(14, 'muster-maschine', stand5));
   window.__feldMalen = () => { feldMalen(); karteMalen(); blickMalen(); }; feldMalen(); karteMalen(); sagen();
+  // Werkzeug «Von Hand zu Hand»: das Motiv von Halt zu Halt kopieren lassen (von Hand, gedruckt, gewebt)
+  const stand6 = document.getElementById('stand6'), arten = [...document.querySelectorAll('[data-art]')], ART = { hand: 'von Hand', druck: 'gedruckt', web: 'gewebt' };
+  const reisen = zusatz => { const n = WD.kette.length; stand6.textContent = (zusatz || '') + (n === 1 ? 'Halt 1 von ' + WD.MAX + ': der Anfang.' : 'Halt ' + n + ' von ' + WD.MAX + ': ' + WD.kette.slice(1).map(h => ART[h.art]).join(' · ') + '.' + (n === WD.MAX ? ' Vergleich den ersten mit dem letzten.' : '')); arten.forEach(b => { b.disabled = n >= WD.MAX; }); rest = 12; };
+  arten.forEach(b => b.addEventListener('click', () => { WD.weiter(b.dataset.art); reisen(); }));
+  document.getElementById('vorn').addEventListener('click', () => { WD.start(WD.kette[0].S); reisen(); });
+  document.getElementById('holen').addEventListener('click', () => { const P = SP.striche.filter(P => P.length > 1); if (P.length) { WD.start(P); reisen(); } else reisen('Im Werkzeug Spur ist nichts gezeichnet. '); });
+  document.getElementById('mit6').addEventListener('click', () => mitnehmen(15, 'muster-von-hand-zu-hand', stand6));
+  reisen();
   // Werkzeug Wachstum: zwei Regler (Zufuhr, Abbau); das Feld bleibt stehen und wächst unter den neuen Zahlen weiter
   const zuf = document.getElementById('zuf'), abb = document.getElementById('abb'), zufz = document.getElementById('zufz'), abbz = document.getElementById('abbz'), stand4 = document.getElementById('stand4');
   const LAGE = { muster: '', erloschen: 'Erloschen: Bei diesen Zahlen hält sich nichts.', gleich: 'Gleichmässig: Der Stoff füllt alles, kein Muster.' };

@@ -337,3 +337,34 @@ SZENEN.push({ dec: .74,
       if (v > .12) { const fuer = !!m0 && m0[i] > 0, c = fuer ? GOLD : WEISS, a = w * v * (fuer ? 2.3 : .8); for (let j = -1; j <= 1; j++) for (let e = -1; e <= 1; e++) LK.pt(X + e * 15, 0, Y + j * 15, c, a); if (fuer && v * m0[i] > tv) { tv = v * m0[i]; top = i; } }
       else if (mu && mu[i] > .3) LK.pt(X, 0, Y, ASCHE, w * 2.2 * mu[i]); else LK.pt(X, 0, Y, ASCHE, w * .4); }
     if (!MS.nStoer && top >= 0) LK.glow((top % G + .5 - h) * Z, 0, (Math.floor(top / G) + .5 - h) * Z, ROT, w * (22 + 6 * Math.sin(t * 3.1)), 5); } });
+// 15 Werkzeug «Von Hand zu Hand» (im Konzept «Wandern»): Ein Motiv wird von Halt zu Halt kopiert, immer von der letzten Kopie, auf eine von drei Arten.
+// hand: die Linie verwackelt (weiche Wellen, kein Zittern), Ecken runden sich, das Ganze dreht und dehnt sich um ein Weniges · druck: seitenverkehrt ·
+// web: die Linie muss auf ein Raster (Punktpapier, Station 4), Stufen statt Schrägen. Das sind drei Regeln dieser Seite, keine Aussage über einen Ort.
+// Jede Kopie hat gleich viele Punkte je Strich wie die vorige (K), damit die Reise von Halt zu Halt als Verwandlung gezeichnet werden kann.
+const WD = (() => { const K = 36, MAX = 12;
+  const abtasten = P => { const L = [0]; for (let k = 1; k < P.length; k++) L.push(L[k - 1] + Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1])); const T = L[L.length - 1] || 1e-6, Q = []; let j = 1;
+    for (let i = 0; i < K; i++) { const d = i / (K - 1) * T; while (j < P.length - 1 && L[j] < d) j++; const f = clamp((d - L[j - 1]) / Math.max(1e-9, L[j] - L[j - 1])); Q.push([mix(P[j - 1][0], P[j][0], f), mix(P[j - 1][1], P[j][1], f)]); } return Q; };
+  const zu = P => Math.hypot(P[0][0] - P[K - 1][0], P[0][1] - P[K - 1][1]) < .03;
+  const ARTEN = {
+    hand: (S, n) => { const dr = (hash(n * 7.7 + 1) - .5) * .14, sc = 1 + (hash(n * 3.3 + 2) - .5) * .08, co = Math.cos(dr) * sc, si = Math.sin(dr) * sc;
+      return S.map((P, s) => { const g = zu(P), ph = i => hash(n * 31.7 + s * 5.3 + i * 11.1) * TAU, a = [ph(0), ph(1), ph(2), ph(3)];
+        const W = P.map((p, k) => { const u = k / (K - 1) * TAU; return [p[0] + .05 * (.7 * Math.sin(u * 2 + a[0]) + .5 * Math.sin(u * 5 + a[1])), p[1] + .05 * (.7 * Math.sin(u * 3 + a[2]) + .5 * Math.sin(u * 4 + a[3]))]; });
+        const Q = W.map((p, k) => { if (!g && (k === 0 || k === K - 1)) return p; const v = W[k === 0 ? K - 2 : k - 1], nx = W[k === K - 1 ? 1 : k + 1]; return [.22 * v[0] + .56 * p[0] + .22 * nx[0], .22 * v[1] + .56 * p[1] + .22 * nx[1]]; }); if (g) Q[K - 1] = Q[0].slice();
+        return Q.map(p => [clamp(p[0] * co - p[1] * si, -1.12, 1.12), clamp(p[0] * si + p[1] * co, -1.12, 1.12)]); }); },
+    druck: S => S.map(P => P.map(p => [-p[0], p[1]])),
+    web: S => S.map(P => { const R = .2, Q = []; P.forEach((p, k) => { let x = Math.round(p[0] / R) * R, y = Math.round(p[1] / R) * R; if (k) { const v = Q[k - 1]; if (Math.abs(x - v[0]) > 1e-6 && Math.abs(y - v[1]) > 1e-6) y = v[1]; } Q.push([x, y]); }); if (zu(P)) Q[K - 1] = Q[0].slice(); return Q; }) };
+  const o = { K, MAX, kette: [], neu: false, t0: 0,
+    start(striche) { o.kette = [{ art: 'start', S: striche.filter(P => P.length > 1).slice(-8).map(abtasten) }]; o.neu = false; },
+    kachel() { o.start(MOTIV.map(l => { const P = l.p.map(p => [p[0] / 60 * .9, p[1] / 60 * .9]); if (l.zu) P.push(P[0].slice()); return P; })); },
+    weiter(art) { const n = o.kette.length; if (n >= MAX || !ARTEN[art]) return false; o.kette.push({ art, S: ARTEN[art](o.kette[n - 1].S, n) }); o.neu = true; return true; } };
+  o.kachel(); return o; })();
+SZENEN.push({ dec: .74,
+  kam: (LK, q, t, S) => { const A = 1130, s = Math.min(LK.W * .92 / A, LK.H * S.buehne * .92 / A), z = 1100 * LK.u / s, ty = (S.cy - S.buehne / 2 - .015) * LK.H / s; return LK.CK(0, z, ty + 90, 0, 0, ty, 1100); },
+  mal: (LK, q, w, t, S) => { const n = WD.kette.length, Z = 250, sc = 100, K = WD.K, still = !!(S && S.still), F = { start: WEISS, hand: GOLD, druck: [1, .64, .5], web: [.62, .68, 1] }; if (WD.neu) { WD.t0 = t; WD.neu = false; }
+    const p = still || n < 2 ? 1 : easeS(clamp((t - WD.t0) / 1.1)), ort = j => { const r = Math.floor(j / 4), c = r % 2 ? 3 - j % 4 : j % 4; return [(c - 1.5) * Z, (r - 1) * Z]; };   // in Schlangenlinie, damit der Faden keine langen Schrägen zieht
+    for (let j = 0; j < WD.MAX; j++) { const [cx, cz] = ort(j); if (j >= n) { LK.pt(cx, 0, cz, ASCHE, w * .6); continue; } const H = WD.kette[j], c = F[H.art];
+      if (j === n - 1 && j > 0 && p < 1) { const V = WD.kette[j - 1], [px, pz] = ort(j - 1), x0 = mix(px, cx, p), z0 = mix(pz, cz, p), cc = mixc(F[V.art], c, p);
+        H.S.forEach((P, s) => { const Q = V.S[s]; for (let k = 1; k < K; k++) LK.seg(x0 + mix(Q[k - 1][0], P[k - 1][0], p) * sc, 0, z0 + mix(Q[k - 1][1], P[k - 1][1], p) * sc, x0 + mix(Q[k][0], P[k][0], p) * sc, 0, z0 + mix(Q[k][1], P[k][1], p) * sc, cc, w * .75); }); }
+      else for (const P of H.S) for (let k = 1; k < K; k++) LK.seg(cx + P[k - 1][0] * sc, 0, cz + P[k - 1][1] * sc, cx + P[k][0] * sc, 0, cz + P[k][1] * sc, c, w * (j === n - 1 ? .75 : .5)); }
+    let kopf = ort(0); for (let j = 1; j < n; j++) { const a = ort(j - 1), b = ort(j), f = j === n - 1 ? p : 1; kopf = [mix(a[0], b[0], f), mix(a[1], b[1], f)]; LK.seg(a[0], 4, a[1], kopf[0], 4, kopf[1], ROT, w * .4); }
+    LK.glow(kopf[0], 4, kopf[1], ROT, w * (22 + 6 * Math.sin(t * 3.1)), 5); } });
