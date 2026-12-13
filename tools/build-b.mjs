@@ -140,7 +140,7 @@ const kachelSeiten = { de: [], en: [], zh: [] };    // je Sprache: die Vorschauk
 /* ========== Eine Sprache ========== */
 function bau(sprache) {
   const T = UI[sprache], I = INHALT[sprache];
-  const { SEITE, APPS, RASTER, ANGEBOTE, PRODUKTE, UEBER, ZEIGEN, ZEIGEN_FILM, DENKEN, WERKZEUGE, WELT, THEORIE } = I;
+  const { SEITE, APPS, RASTER, ANGEBOTE, PRODUKTE, UEBER, ZEIGEN, ZEIGEN_FILM, DENKEN, WERKZEUGE, WELT, THEORIE, MUSTER } = I;
   const B = T.praefix;                                   // Adresse der Seiten: "/" oder "/en/" (bis 16. November 2026 "/b/" und "/b/en/")
   const D = `/${T.ordner}`;                              // Ort der Dateien: "/b/" oder "/b/en/" (Vorschaukarten); .htaccess liefert die Seiten von dort aus
   const AUS = new URL(T.ordner, ROOT);
@@ -418,7 +418,7 @@ ${zaehlen ? '  <script data-goatcounter="https://ornament-cloud.goatcounter.com/
   /** Ein Schaubild mit Name, Satz und Weg: auf der Startseite (ZEIGEN) und als Referenz auf einer Leistung (schau). Bild 1280 × 800 aus tools/b-schaubilder.mjs */
   // Werkzeuge, Theorie und Atelier zeigen statt kleiner Bildschirmbilder ein Linienzeichen (8. Dezember 2026, Christian: «Diese vorschaukarten
   // können auch noch reduzierter und schöner werden», Wahl «Zeichen»). Die Referenzen der Leistungen behalten ihre Bilder: dort zeigen sie die Arbeit.
-  const SCHAU_ZEICHEN = { world: "faecher", animations: "linie", "deleuze-start": "scherbe", composer: "hoeren", "drittes-rad": "rad", lab: "teile", theorie: "denken", zettelkasten: "zettel" };
+  const SCHAU_ZEICHEN = { world: "faecher", animations: "linie", "deleuze-start": "scherbe", composer: "hoeren", "drittes-rad": "rad", lab: "teile", theorie: "denken", zettelkasten: "zettel", muster: "raster" };
   const mitZeichen = (s) => (SCHAU_ZEICHEN[s.slug] ? { ...s, zeichen: SCHAU_ZEICHEN[s.slug] } : s);
   // Ohne Unterzeile unter dem Namen (8. Dezember 2026, Christian zu den Referenzen: «Keine Untertitel hier»); «von» und «jahr» bleiben in den Daten.
 function schauStueck(s) {
@@ -550,7 +550,8 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
      (Christian, 8. Dezember 2026: «den hypertext würde ich hier wieder raus. den zwischentitel scheints nicht zu brauchen»). Es heisst nie «eigene Theorie» (Christian: «es gibt keine ‹eigene Theorie›»).
      Seit 10. Dezember 2026 auch ornament.world, Reihenfolge Zettelkasten, Theorie der Kunst, ornament.world (Christian: «Bitte die Theorie weg von den Werkzeugen,
      auf die Theorie seite. Dort: zuerst Zettelkasten, dann Theorie der Kunst, dann ornament.world»); eine Stunde später ornament.world zuerst
-     (Christian: «Als erster eintrag beim menupunkt Theorie»). ---------- */
+     (Christian: «Als erster eintrag beim menupunkt Theorie»). Seit 13. Dezember 2026 zuunterst die Musterseite (Christian: «gerne dann noch auf der
+     ornament.cloud seite bei der theorie zuunterst linken»). ---------- */
   if (T.theorie) {
     const body = `
 <section class="stueck-kopf"><div class="spalte">
@@ -559,7 +560,7 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
 <section class="abschnitt" aria-labelledby="kern-titel"><div class="spalte">
   <div class="abschnitt-kopf"><h2 id="kern-titel">${zeichen("zettel")}${esc(T.theorie.kern)}</h2></div>
   <figure class="start-these"><blockquote><p>${esc(T.start.these)}</p></blockquote><figcaption>${esc(T.start.theseQuelle)}</figcaption></figure>
-  <div class="schau">${[WELT, DENKEN.find((d) => d.slug === "zettelkasten"), THEORIE].map(mitZeichen).map(schauStueck).join("")}</div>
+  <div class="schau">${[WELT, DENKEN.find((d) => d.slug === "zettelkasten"), THEORIE, MUSTER].map(mitZeichen).map(schauStueck).join("")}</div>
 </div></section>
 <section class="spalte">${teilen({ pfad: "theorie/", titel: T.theorie.teilenTitel, text: T.theorie.teilenText })}</section>`;
     veroeffentliche({ pfad: "theorie/", aktiv: "theorie/", titel: T.theorie.seitenTitel, beschreibung: T.theorie.beschreibung, body, bildAlt: T.theorie.bildAlt, module: ["tafeln-leben.js"] });

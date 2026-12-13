@@ -54,6 +54,10 @@ export const DENKEN = [   // der Hypertext ist seit 8. Dezember 2026 privat (pri
 // Die Seite selbst bleibt noindex und ausserhalb der Sitemap (Register: verlinkt).
 export const WELT = { slug: "world", name: "ornament.world", kurz: "Ein Lexikon in Bewegung: 162 Namen in neun Bereichen, jeder Eintrag beginnt mit einem bewegten Bild.",
   ziel: "/world/", neuesFenster: true, bild: "world/og-world.jpg", mass: [1200, 630], ganz: true, bildAlt: "ornament.world: links der Titel, rechts ein Fächer aus neun farbigen Blättern mit 162 Punkten", weiter: "Öffnen" };
+// Die Musterseite steht zuunterst auf der Seite «Theorie» (13. Dezember 2026, Christian: «gerne dann noch auf der ornament.cloud seite bei der theorie
+// zuunterst linken»). Die Seite selbst bleibt noindex und ausserhalb der Sitemap (Register: verlinkt); ihre Texte sind noch nicht abgenommen.
+export const MUSTER = { slug: "muster", name: "Muster", kurz: "Das Wort heisst: zeigen. Eine Wanderung in neun Stationen vom Probestück des Händlers bis zur Rasterfahndung, mit sechs Werkzeugen zum Zeichnen, Weben und Stören.",
+  ziel: "/muster/", neuesFenster: true, bild: "muster/og-muster.jpg", mass: [1200, 630], ganz: true, bildAlt: "Muster, le motif: links der Titel, rechts eine Fläche aus Rauten, Sternen und Kreisen in Lichtpunkten auf Nachtblau", weiter: "Öffnen" };
 // Die Werkzeuge (8. Dezember 2026, Christian: «von den Anwendungen finde ich die Animations, The Deleuzian Scheme, den Composer, das Dritte Rad … sehr wichtig
 // (in der Präsentation und zum Weiterentwickeln)»): Animations steht als Film davor (ZEIGEN_FILM), die anderen als Standbilder (tools/b-schaubilder.mjs).
 export const WERKZEUGE = [
