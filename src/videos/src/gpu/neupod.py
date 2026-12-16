@@ -9,7 +9,7 @@ NAME = sys.argv[1]; DATEIEN = sys.argv[2:]
 def hoch(lokal, ziel): subprocess.run(['python3', 'hoch.py', lokal, ziel], check=True, capture_output=True)
 for versuch in range(4):
     for n, gpu in enumerate(["NVIDIA GeForce RTX 4090", "NVIDIA GeForce RTX 3090", "NVIDIA RTX A5000", "NVIDIA GeForce RTX 4080 SUPER"]):
-        body = {"name": NAME, "cloud": "COMMUNITY", "gpu": {"id": gpu, "count": 1}, "image": "nvidia/cuda:12.4.1-base-ubuntu22.04",
+        body = {"name": NAME, "cloud": os.environ.get("CLOUD", "COMMUNITY"), "gpu": {"id": gpu, "count": 1}, "image": "nvidia/cuda:12.4.1-base-ubuntu22.04",
                 "env": {"NVIDIA_DRIVER_CAPABILITIES": "all"}, "disk": 40, "args": '{"entrypoint":["/bin/bash","-c"],"cmd":["sleep infinity"]}'}
         r = rufe('create-pod', {"Idempotency-Key": f"{NAME}-{versuch}-{n}-{int(time.time())}", "body": body}, zeit=180)
         print(gpu, r.get('id'), r.get('cost'), str(r.get('detail', ''))[:50], flush=True)
