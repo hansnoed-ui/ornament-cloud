@@ -37,7 +37,9 @@ enthält auch die bewährten Schreibweisen und geht diesem Skill vor, wo beide a
    Wort lieber in die Ausspracheliste, allein bringt es das Modell aus dem Tritt.
 6. **Ganze Texte in anderer Sprache:** Feld `sprache` (`en`, `fr`, `es`, `it`, `zh`), der Text schon übersetzt. Die
    Ausspracheliste gilt nur für Deutsch.
-   - Ein Doppelpunkt macht keine Pause: vor Zitaten und Aufzählungen einen Punkt oder Gedankenstrich setzen.
+   - Nach einem Doppelpunkt kommt eine Pause wie nach einem Punkt (Christian, 16.12.2026: «Als Regel kann das immer gelten»).
+     `sprechen.py` macht das selbst (ornament-studio PR 24); bis der Arbeiter bei Runpod neu gebaut ist, im Sprechtext statt «:» einen
+     Punkt setzen und gross weiterschreiben. Ein Gedankenstrich gibt nur eine kurze Pause, nicht die eines Satzendes.
    - Gleiche Wortfolge zweimal («Was bleibt, bleibt») klingt wie Stottern: nur im Sprechtext umformulieren («Was bleibt, das bleibt»).
    - `Künstler:in` wird als «Künstler-in» mit kurzer Stockung gesprochen (Christians Wahl). Jahreszahlen im Englischen selbst ausschreiben.
    - Ganze Namen als `[en: …]` markieren, nie ein einzelnes kurzes Wort. Den Text der Website dafür nie ändern.
