@@ -130,6 +130,12 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   Farbhöhe als Beule, im Chor das fertige Bild 6,6 × 9,2 m mit den Strichkörpern als Glasrelief. Sonne von Süden, Dunst 0.018.
   64 Proben, rund 3 s je Bild auf einer RTX 4090 SECURE (0.89 Dollar pro Stunde; im Community-Bereich startete am Abend keine
   brauchbare Karte). Rund 1.50 Dollar, davon gut 0.60 für unbrauchbare Pods.
+- `bleiglas.py` und `gotik.py`: «Gotische Halle», 20 s (Christian: «Toll wäre, die Kathedrale noch realistischer darzustellen und das Bild
+  ähnlicher an echte Kirchenfenster anzupassen», gewählt «Blei + Schwarzlot»). `bleiglas.py` rechnet ohne Blender die Fenster: Glasstücke
+  (felzenszwalb, grosse Flächen per Voronoi geteilt), Farben zu mittelalterlichen Glasfarben gezogen, Bleiruten, Schwarzlot auf den
+  Strichkanten, Schlieren und Blasen, Rand und Rosette im Spitzbogen. `gotik.py` baut eine Hallenkirche mit Bündelpfeilern und
+  Kreuzrippengewölbe, Steine von Poly Haven (CC0, im Pod geholt: sandstone_blocks_04, monastery_stone_floor). 64 Proben, rund 3 s je Bild,
+  RTX 4090 SECURE, rund 50 Minuten samt Proben: rund 0.80 Dollar.
 
 Lehren:
 
@@ -148,6 +154,14 @@ Lehren:
 - apt im Pod kann unvollständig bleiben («Some index files failed to download»), dann fehlen wget und Blender: `einrichten-malen.sh`
   versucht es bis zu fünfmal. Bei `neupod.py` wählt `CLOUD=SECURE` den teureren, verlässlicheren Bereich.
 - Halbe Probenzahl (64 statt 128) ist nach der Entrauschung kaum zu sehen und halbiert die Zeit; erst ein Einzelbild vergleichen.
+- Kirchenfenster wirken von innen blass, wenn der Himmel dahinter so hell ist, wie es der Raum als Licht braucht (AgX entsättigt
+  Überstrahltes). Abhilfe in `gotik.py`: die Brechung (der Durchblick) bekommt die Glasfarbe satter und gedämpft (`--sicht`), der
+  Schattenstrahl (das Licht in den Raum) die volle Farbe. Den Himmel über Light Path zu dämpfen half nicht: durchs Glas gebrochene
+  Strahlen sind keine Kamerastrahlen mehr, und «Is Shadow Ray» gilt beim Auswerten des Lichts nicht.
+- Kamera mit Ziel zwischen zwei Seiten (links Fenster, dann rechts Fenster) dreht beim Interpolieren nach oben: einen Zwischenschritt
+  mit Blick nach vorn setzen. Sichtlinien zu den Fenstern zwischen den Pfeilern prüfen.
+- Poly Haven: `api.polyhaven.com` ist aus dem Container gesperrt, im Pod erreichbar (ohne curl: wget). Manche Farbtexturen heissen
+  `_diff_png_`; die Dateinamen aus `api.polyhaven.com/files/<name>` lesen.
 
 ## Lehren (28. November 2026)
 
