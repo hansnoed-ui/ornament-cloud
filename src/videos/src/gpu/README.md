@@ -125,6 +125,11 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   Glasrelief rückwärts durch die Lichtbahnen bis zum Bild am Boden, 6 bis 42 s je Bild (die Nahaufnahme am Glas ist teuer).
   «Sonne wandert» (`--modus sonne --belichtung 1.1`): die Kamera fast still, die Sonne zieht weiter, rund 3,5 s je Bild.
   Zwei RTX 4090 parallel, rund 1.10 Dollar samt zwei unbrauchbaren Pods. Christian: «Schöne Filme, die sind wirklich toll!»
+- `kathedrale.py`: «Kathedrale», 20 s (Christian: «Wir können gerne noch ein spektakuläreres Versuchen, mit mehr Raum und Licht»).
+  Kirchenschiff 14 × 40 m mit Tonnengewölbe, zehn Fenster mit den Ständen des Bildes (12 bis 92 Prozent der Striche) als Textur mit
+  Farbhöhe als Beule, im Chor das fertige Bild 6,6 × 9,2 m mit den Strichkörpern als Glasrelief. Sonne von Süden, Dunst 0.018.
+  64 Proben, rund 3 s je Bild auf einer RTX 4090 SECURE (0.89 Dollar pro Stunde; im Community-Bereich startete am Abend keine
+  brauchbare Karte). Rund 1.50 Dollar, davon gut 0.60 für unbrauchbare Pods.
 
 Lehren:
 
@@ -137,6 +142,11 @@ Lehren:
 - `exec-pod` erlaubt höchstens 25 s: lange Läufe mit `nohup … &` starten und abfragen.
 - Wieder passiert: `pkill -f kirchenfilm` über `exec-pod` beendete den eigenen Befehl. Muster nehmen, das nur im Zielprozess steht
   (`pkill -f "blender -b"`), oder per PID.
+- Erste Probe der Kathedrale: Wer gegen die Sonne in den Dunst schaut, sieht nur Weiss (Vorwärtsstreuung): Anisotropie 0.35 statt 0.6,
+  die Kamera schaut dann zur Schattenseite. Fast unbemalte Stände (unter 10 Prozent) lassen weisse Lichtbahnen durch.
+- Ziegeltextur mit Objektkoordinaten x, y läuft auf senkrechten Wänden als Streifen: dort x + y waagrecht und z senkrecht nehmen.
+- apt im Pod kann unvollständig bleiben («Some index files failed to download»), dann fehlen wget und Blender: `einrichten-malen.sh`
+  versucht es bis zu fünfmal. Bei `neupod.py` wählt `CLOUD=SECURE` den teureren, verlässlicheren Bereich.
 - Halbe Probenzahl (64 statt 128) ist nach der Entrauschung kaum zu sehen und halbiert die Zeit; erst ein Einzelbild vergleichen.
 
 ## Lehren (28. November 2026)
