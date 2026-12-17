@@ -136,6 +136,8 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   Strichkanten, Schlieren und Blasen, Rand und Rosette im Spitzbogen. `gotik.py` baut eine Hallenkirche mit Bündelpfeilern und
   Kreuzrippengewölbe, Steine von Poly Haven (CC0, im Pod geholt: sandstone_blocks_04, monastery_stone_floor). 64 Proben, rund 3 s je Bild,
   RTX 4090 SECURE, rund 50 Minuten samt Proben: rund 0.80 Dollar.
+  Schlussbild 3240 × 4050 mit 768 Proben (`--zeiten 20 --png`, rund 3 Minuten): rund 0.35 Dollar, fast alles Einrichten
+  (Blender-Download am Morgen gut 15 Minuten).
 
 Lehren:
 

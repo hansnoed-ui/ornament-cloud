@@ -18,6 +18,7 @@ FPS = 30
 ap = argparse.ArgumentParser()
 ap.add_argument('--bilder', default='')
 ap.add_argument('--zeiten', default='')
+ap.add_argument('--png', action='store_true')    # Einzelbilder als PNG (Schlussbild in hoher Auflösung)
 ap.add_argument('--proben', type=int, default=64)
 ap.add_argument('--b', type=int, default=1080)
 ap.add_argument('--h', type=int, default=1350)
@@ -40,7 +41,7 @@ cy.use_denoising = True; cy.denoiser = 'OPTIX'
 cy.max_bounces = 24; cy.transmission_bounces = 16; cy.glossy_bounces = 4; cy.diffuse_bounces = 3; cy.transparent_max_bounces = 32
 cy.volume_bounces = 1; cy.caustics_refractive = False; cy.caustics_reflective = False; cy.blur_glossy = 1.0; cy.sample_clamp_indirect = 8
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = ARGS.b, ARGS.h, 100
-sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 95
+sc.render.image_settings.file_format = 'PNG' if ARGS.png else 'JPEG'; sc.render.image_settings.quality = 95; sc.render.image_settings.compression = 30
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = ARGS.belichtung
 w = bpy.data.worlds.new('aussen'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs['Color'].default_value = (0, 0, 0, 1)
 
@@ -300,7 +301,7 @@ def kamera_setzen(t):
     kam.matrix_world = Matrix.Translation(ort) @ Matrix(((rechts.x, oben.x, -f.x), (rechts.y, oben.y, -f.y), (rechts.z, oben.z, -f.z))).to_4x4()
     cd.dof.focus_distance = (ziel - ort).length; cd.dof.aperture_fstop = float(v[7])
 
-if ARGS.zeiten: liste = [(float(x), f'{ARGS.aus}{float(x):05.1f}.jpg') for x in ARGS.zeiten.split(',')]
+if ARGS.zeiten: liste = [(float(x), f'{ARGS.aus}{float(x):05.1f}.' + ('png' if ARGS.png else 'jpg')) for x in ARGS.zeiten.split(',')]
 else:
     b0, b1 = (int(x) for x in ARGS.bilder.split('-')); liste = [((i - 1) / FPS, f'{ARGS.aus}{i:04d}.jpg') for i in range(b0, b1 + 1)]
 os.makedirs(os.path.dirname(ARGS.aus), exist_ok=True)
