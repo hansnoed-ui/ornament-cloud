@@ -713,6 +713,16 @@
    "adresse": "references/webdesign/prints/",
    "kurz": "Einstiegsseite für Prints als Referenz: ein Motiv als Vierfarbenraster auf dem Druckbogen, darunter die acht Motive mit Lupe und Wand.",
    "wartet": "Prints: Titel, Format, Papier, Auflage und Preis der acht Motive."
+  },
+  {
+   "id": "prozesse",
+   "name": "Prozesse (Dreifachrad)",
+   "tuer": "spielen-denken",
+   "art": "Werkzeug",
+   "status": "direktlink",
+   "adresse": "prozesse/",
+   "kurz": "Neue Verfahren aus Bewegung (ornament.world), Zettel (Kunsttheorie) und Schwelle (Verteilapparat): Dreifachrad mit Zufallszug und Prozessblatt, sieben ausgearbeitete Prozesse mit Kurz- und Langtext, Karte nach Nebeneinander und Nacheinander.",
+   "wartet": "Christian prüft die Kurz- und Langtexte (Vorschlag von Claude, 17.12.2026) und entscheidet, ob der Bereich verlinkt wird; die Prüfraster sind seit 13.11.2026 nicht öffentlich."
   }
  ]
 }

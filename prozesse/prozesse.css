@@ -1,0 +1,89 @@
+/* Prozesse (17.12.2026): Farben und Schriften wie der Neubau (b/b.css auf origin/main: Flieder und Nachtblau). */
+:root {
+  --papier: #e9e2f7; --tinte: #121b30; --grau: #575571; --linie: #cdc2e4; --flaeche: #ddd4f1;
+  --faden: #3a3fc8; --faden-hell: rgba(58, 63, 200, 0.16);
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --rand: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --papier: #121b30; --tinte: #eeeae2; --grau: #a7abb5; --linie: #323d58; --flaeche: #1b2640; --faden: #9fb8ff; --faden-hell: rgba(159, 184, 255, 0.22); }
+}
+@media (min-width: 760px) { :root { --rand: 32px; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--tinte); font-family: var(--sans); font-size: 17px; line-height: 1.55; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--linie); }
+a:hover { color: var(--faden); }
+:focus-visible { outline: 2px solid var(--faden); outline-offset: 3px; }
+.sprung { position: absolute; left: -999px; }
+.sprung:focus { left: var(--rand); top: 12px; background: var(--papier); padding: 6px 10px; z-index: 5; }
+.spalte { max-width: 1120px; margin: 0 auto; padding: 0 var(--rand); }
+
+.kopf { padding-top: 28px; padding-bottom: 8px; }
+.marke { font-size: 14px; color: var(--grau); text-decoration: none; letter-spacing: .02em; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 9vw, 84px); line-height: 1; margin: 28px 0 16px; letter-spacing: -.01em; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 5vw, 40px); line-height: 1.1; margin: 0 0 8px; }
+h3 { font-size: 19px; font-weight: 600; margin: 0; line-height: 1.3; }
+.lead { font-family: var(--serif); font-size: clamp(19px, 2.6vw, 23px); line-height: 1.45; max-width: 40em; margin: 0 0 20px; }
+.inhalt { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; padding: 12px 0; border-top: 1px solid var(--linie); }
+.hinweis { color: var(--grau); font-size: 15px; max-width: 44em; margin: 0 0 24px; }
+.abschnitt { padding-top: 48px; padding-bottom: 24px; }
+
+/* Rad */
+.rad-zeile { display: grid; gap: 24px; align-items: start; }
+@media (min-width: 860px) { .rad-zeile { grid-template-columns: minmax(320px, 440px) 1fr; gap: 48px; } }
+.rad { margin: 0; position: relative; max-width: 440px; }
+.rad svg { width: 100%; height: auto; display: block; }
+.rad .ring { transition: transform 2s cubic-bezier(.16, .84, .24, 1); transform-origin: 200px 200px; }
+.rad .r1 { transition-duration: 1.6s; } .rad .r3 { transition-duration: 2.4s; }
+@media (prefers-reduced-motion: reduce) { .rad .ring { transition: none; } }
+.knopf { font: inherit; font-size: 16px; font-weight: 600; color: var(--papier); background: var(--tinte); border: 0; border-radius: 999px; padding: 12px 28px; cursor: pointer; min-height: 44px; }
+.rad .knopf { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.knopf:hover { background: var(--faden); }
+.knopf.still { background: transparent; color: var(--tinte); border: 1px solid var(--linie); font-weight: 500; padding: 8px 16px; font-size: 15px; }
+.knopf.still:hover { border-color: var(--faden); color: var(--faden); }
+
+.zug .leer { color: var(--grau); }
+.karte3 { border-top: 1px solid var(--linie); padding: 14px 0 16px; }
+.karte3 .art { font-size: 13px; color: var(--grau); letter-spacing: .04em; text-transform: uppercase; }
+.karte3 .titel { font-family: var(--serif); font-size: 22px; line-height: 1.25; margin: 4px 0; }
+.karte3 p { margin: 4px 0 0; font-size: 15.5px; }
+.bild { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 70vh; border: 1px solid var(--linie); border-radius: 8px; overflow: hidden; background: var(--flaeche); margin-top: 12px; }
+.bild iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.blatt { margin-top: 32px; border: 1px solid var(--linie); border-radius: 8px; padding: 20px; background: var(--flaeche); }
+.blatt h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin-bottom: 8px; }
+.blatt .satz { font-family: var(--serif); font-size: 20px; line-height: 1.4; margin: 0 0 16px; }
+.blatt ol, .blatt ul { padding-left: 1.3em; margin: 8px 0 0; font-size: 15.5px; }
+.blatt li { margin: 4px 0; }
+.blatt .feld { margin: 16px 0 0; }
+.blatt .feld b { display: block; font-size: 13px; color: var(--grau); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; }
+.verweis { font-size: 14px; color: var(--grau); margin-top: 16px; word-break: break-all; }
+
+/* Prozesse */
+.prozess { border-top: 1px solid var(--linie); padding: 24px 0; display: grid; gap: 8px; }
+@media (min-width: 860px) { .prozess { grid-template-columns: 220px 1fr; column-gap: 48px; } .prozess > :not(.kopfz) { grid-column: 2; } .prozess .kopfz { grid-row: 1 / span 6; } }
+.prozess .nr { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--faden); }
+.prozess .kern { font-family: var(--serif); font-size: 21px; line-height: 1.4; margin: 0; }
+.prozess .kurz { margin: 0; max-width: 42em; }
+.quelle { font-size: 14.5px; color: var(--grau); margin: 0; }
+.prozess details { border-top: 1px solid var(--linie); padding-top: 8px; margin-top: 4px; }
+.prozess summary { cursor: pointer; font-weight: 600; font-size: 15.5px; padding: 6px 0; min-height: 32px; }
+.prozess dl { margin: 8px 0 0; max-width: 42em; }
+.prozess dt { font-size: 13px; color: var(--grau); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; margin-top: 14px; }
+.prozess dd { margin: 2px 0 0; }
+.prozess .knopf { justify-self: start; margin-top: 4px; }
+
+/* Karte */
+#karte { overflow-x: auto; }
+#kartenbild { width: 100%; min-width: 600px; max-width: 760px; height: auto; display: block; }
+#kartenbild text { fill: var(--tinte); font-family: var(--sans); }
+#kartenbild .leise { fill: var(--grau); }
+#kartenbild .rahmen { fill: none; stroke: var(--grau); stroke-width: 1; }
+#kartenbild .gitter { stroke: var(--linie); stroke-width: 1; }
+#kartenbild .punkt { fill: var(--papier); stroke: var(--faden); stroke-width: 2; }
+#kartenbild .bereich { fill: var(--faden-hell); stroke: var(--faden); stroke-dasharray: 4 4; }
+
+.fuss { border-top: 1px solid var(--linie); margin-top: 48px; padding-top: 16px; padding-bottom: 48px; font-size: 14px; color: var(--grau); }
+.fuss p { margin: 4px 0; max-width: 48em; }

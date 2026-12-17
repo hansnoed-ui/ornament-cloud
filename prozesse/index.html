@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- ornament.cloud/prozesse/ – Bereich «Prozesse» (17. Dezember 2026). Daten aus tools/build-prozesse.mjs (Quelle src/prozesse/inhalt.json),
+     Seite, Stil und Skript von Hand. Status direktlink: noindex, nicht verlinkt, nicht in der Sitemap, weil die Prüfraster nicht öffentlich sind. -->
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prozesse – ornament.cloud</title>
+  <meta name="description" content="Neue Verfahren aus einer Bewegung, einem Zettel der Kunsttheorie und einer Schwelle: gezogen, ausgeführt, geprüft.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Prozesse – ornament.cloud">
+  <meta property="og:description" content="Neue Verfahren aus Bewegung, Zettel und Schwelle: gezogen, ausgeführt, geprüft.">
+  <meta property="og:image" content="https://ornament.cloud/world/og-world.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/vendor/fonts/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="prozesse.css?v=1a000002">
+  <!-- Besuchsstatistik ohne Cookies: https://ornament-cloud.goatcounter.com (zählt nur Seitenaufrufe, kein Material) -->
+  <script data-goatcounter="https://ornament-cloud.goatcounter.com/count" async src="/vendor/goatcounter/count.js"></script>
+</head>
+<body>
+<a class="sprung" href="#rad">Zum Rad</a>
+<header class="kopf spalte">
+  <a class="marke" href="/">ornament.cloud</a>
+  <h1>Prozesse</h1>
+  <p class="lead">Neue Verfahren entstehen hier aus drei Zügen: einer Bewegung von ornament.world, einem Zettel der Kunsttheorie und einer Schwelle, an der ein Körper gesellschaftlich ankommt oder nicht. Ein Prozess gilt erst als neu, wenn er ausgeführt und dokumentiert ist.</p>
+  <nav class="inhalt" aria-label="Inhalt"><a href="#rad">Rad</a><a href="#prozesse">Sieben Prozesse</a><a href="#karte">Karte</a></nav>
+</header>
+
+<main>
+  <section id="rad" class="spalte abschnitt" aria-labelledby="rad-titel">
+    <h2 id="rad-titel">Das Dreifachrad</h2>
+    <p class="hinweis" id="anzahl">Aussen die Bewegungen, in der Mitte die Zettel, innen die Schwellen. Jeder Zug ist gleich wahrscheinlich.</p>
+    <div class="rad-zeile">
+      <figure class="rad">
+        <svg id="radbild" viewBox="0 0 400 400" role="img" aria-label="Drei Ringe: Bewegungen, Zettel, Schwellen"></svg>
+        <button type="button" id="ziehen" class="knopf">Ziehen</button>
+      </figure>
+      <div class="zug" id="zug" aria-live="polite">
+        <p class="leer">Tippe auf «Ziehen».</p>
+      </div>
+    </div>
+    <div class="blatt" id="blatt" hidden></div>
+  </section>
+
+  <section id="prozesse" class="spalte abschnitt" aria-labelledby="pr-titel">
+    <h2 id="pr-titel">Sieben Prozesse</h2>
+    <p class="hinweis">Von Hand gezogen, um die Bandbreite zu zeigen. Jede Zielposition ist eine Hypothese, bis der Prozess ausgeführt ist.</p>
+    <div id="liste"></div>
+  </section>
+
+  <section id="karte" class="spalte abschnitt" aria-labelledby="ka-titel">
+    <h2 id="ka-titel">Karte</h2>
+    <p class="hinweis">Nach rechts: wie bestimmt man an eine Stelle zurückkehren kann. Nach oben: was sich nicht zurückholen lässt. Die Skala ist geordnet, Abstände sagen nichts. Hohle Kreise sind Hypothesen.</p>
+    <svg id="kartenbild" viewBox="0 0 700 470" role="img" aria-label="Karte der sieben Prozesse nach Nebeneinander und Nacheinander"></svg>
+  </section>
+</main>
+
+<footer class="fuss spalte">
+  <p id="stand"></p>
+  <p id="texte"></p>
+</footer>
+<script src="daten.js?v=65dffaca"></script>
+<script src="prozesse.js?v=1a000002"></script>
+</body>
+</html>

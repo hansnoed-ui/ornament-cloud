@@ -1,0 +1,195 @@
+{
+ "stand": "17. Dezember 2026",
+ "schwellen": [
+  {
+   "n": "Auffällig",
+   "f": "Gilt das Ereignis überhaupt als Abweichung?"
+  },
+  {
+   "n": "Artikulierbar",
+   "f": "Gibt es ein Vokabular dafür?"
+  },
+  {
+   "n": "Zugänglich",
+   "f": "Wird die Stelle erreicht, an der gesprochen wird?"
+  },
+  {
+   "n": "Lesbar",
+   "f": "Passt die Äusserung in das Format der Gegenstelle?"
+  },
+  {
+   "n": "Glaubwürdig",
+   "f": "Wird der eigene Körperbericht abgenommen?"
+  },
+  {
+   "n": "Speicherbar",
+   "f": "Wird dokumentiert, und von wem?"
+  },
+  {
+   "n": "Entscheidungsfähig",
+   "f": "Wird daraus eine Massnahme?"
+  }
+ ],
+ "fragen": [
+  "Was wird wiederholbar gemacht: Zeichen, Inhalt, Regel, Handlung, Anordnung oder Situation?",
+  "Welche Stelle lässt sich wieder aufsuchen, durch wen und womit?",
+  "Woran erkennt man gelungene Wiederkehr? Welche Abweichung ist zulässig?",
+  "Was aktualisiert der einzelne Durchgang, und was verändert er für den nächsten?",
+  "Was wird durch Wiederholung, Widerruf oder Rücksetzung nicht aufgehoben?",
+  "Welche Bezugspunkte bleiben stabil, damit Differenz erkennbar wird?",
+  "Worauf stützt sich der Prozess? Welche Voraussetzung bleibt unausgesprochen?",
+  "Welcher Befund würde die Zielposition korrigieren?"
+ ],
+ "verteilung": [
+  "Wessen Körper führt aus, wessen wird erfasst, wessen fehlt?",
+  "Wer leistet die Übersetzungsarbeit?",
+  "Wer kann eine Beschreibung berichtigen oder zurückziehen, und was kostet es?",
+  "Wer trägt die Folgen, mit welcher Verzögerung?"
+ ],
+ "prozesse": [
+  {
+   "nr": 1,
+   "titel": "Zwanzig Durchgänge",
+   "kern": "Ein Körper zeichnet zwanzig Mal auf demselben Blatt; jeder Durchgang setzt an den Resten des vorigen an.",
+   "bewegung": "Roman Opalka",
+   "zettel": "7/2",
+   "schwelle": 5,
+   "ablauf": "Bodenblatt mit festem Raster, Graphit an Händen und Füssen, ein Bewegungsbild von ornament.world als Regel. Pro Durchgang nachzeichnen, teilweise radieren, Reste stehen lassen, ein nummeriertes Foto.",
+   "form": "Ziel X 4 / Y 4. Gegenbefund: Frühere Spuren beeinflussen die nächsten Entscheidungen nicht.",
+   "verteilung": "Die Fotos erfassen den zeichnenden Körper von aussen, das Blatt ist seine Selbstbeschreibung. Beide werden nebeneinander gezeigt.",
+   "neu": "Das Werk ist sein eigenes Prüfprotokoll: Ein Modellfall wird zum Beobachtungsbefund.",
+   "x": 4,
+   "y": 4,
+   "kurztext": "Das Prüfraster hat dieses Werk schon entworfen, als Gegenprobe, aber nie ausgeführt. Ausgelöst wird es durch einen Zug des Rads, der eine Spur-Bewegung trifft, oder durch einen festen Termin: zwanzig Tage, ein Durchgang pro Tag.",
+   "lang": {
+    "wieso": "Eine Beschreibung bekommt im Raster keine Koordinate im Vollzug. Solange das wiederholende Zeichnen nur als Modellfall im Raster steht, bleibt offen, ob Wiederholung tatsächlich mit hoher Verzeitlichung vereinbar ist. Der Prozess beantwortet das nicht mit einem Argument, sondern mit einem Blatt.",
+    "ausloeser": "Erstens das Rad: Jede Bewegung aus der Familie Spur, Linie und Akkumulation kann den Prozess starten, Opalka ist nur der erste Fall. Zweitens ein Kalender: zwanzig Durchgänge an zwanzig Tagen, jeder zur selben Stunde, damit die Zeit zwischen den Durchgängen konstant bleibt und nur das Material sich ändert. Drittens ein Abbruch: Verschwinden die alten Spuren vollständig, endet der Prozess vorzeitig, und dieser Befund wird festgehalten.",
+    "verortung": "Theorie: Zettel 7/2, wer herstellt, lässt sich vom Werk zeigen, was geschehen ist; dazu Christians Formel «Zeit entsteht, wenn Wiederholungen ihre Differenzen akkumulieren» (Facebook, 22.9.2026). Fremde Positionen: Roman Opalka zählte von 1965 an Zahlen auf Leinwand, Hanne Darboven schrieb Zeit in Kolonnen aus; William Kentridge zeichnet, wischt und zeichnet weiter, sodass die Reste im Film stehen bleiben. Raster: Vollzugsregister, Ziel X 4 / Y 4; der Verteilapparat prüft die Schwelle Speicherbar: Was behält das Foto, was nur das Blatt?"
+   }
+  },
+  {
+   "nr": 2,
+   "titel": "Schwellenlauf",
+   "kern": "Ein Körperereignis läuft in zwei Bahnen durch sieben Schwellen; an jeder bleibt die alte Form als Rest liegen.",
+   "bewegung": "Judith Butler",
+   "zettel": "7/4",
+   "schwelle": null,
+   "schwelleText": "alle sieben",
+   "ablauf": "Ein konkretes Ereignis, etwa Erschöpfung nach einer Schicht. Bahn A, Selbstbeschreibung: Geste, Wort, Satz, Bild. Bahn B, Fremderfassung: Messwert, Skala, Formular, Akte. Was nicht übersetzt wird, bleibt als Objekt liegen.",
+   "form": "Ziel X 5 / Y 4. Die Stationen sind wiederaufsuchbar, der Verlust akkumuliert.",
+   "verteilung": "Die Übersetzungsarbeit wird als Gewicht und Zeit sichtbar. Am Ende liegen zwei Restspuren nebeneinander.",
+   "neu": "Ein Analyseinstrument wird zur Choreografie; das Protokoll der Reste ergibt einen Text.",
+   "x": 5,
+   "y": 4,
+   "kurztext": "Der Verteilapparat beschreibt, dass an jeder Schwelle eine neue Form entsteht und die alte zurückbleibt. Ausgelöst wird der Lauf durch einen konkreten Fall aus Politik oder Medien, an dem ein Körperereignis verhandelt wird.",
+   "lang": {
+    "wieso": "Das Papier zum Verteilapparat ist ein Analyseinstrument: Es zerlegt den Weg vom Körperereignis zur Entscheidung in sieben prüfbare Schwellen. Was es behauptet, bleibt aber unsichtbar, weil die Arbeit der Übersetzung unsichtbar ist. Der Lauf macht sie zu Gewicht, Strecke und Dauer.",
+    "ausloeser": "Ein Fallblatt: Wird ein Fall mit dem Verteilapparat analysiert, liefert die Analyse die Partitur, also an welcher Schwelle der Fall passiert, blockiert oder umgeleitet wird. Eine Nachricht: Ein aktueller Fall (Invalidität, Asyl, Pflege, Polizeigewalt) wird am selben Tag gelaufen, nicht als Illustration, sondern als zweite Lesart. Das Rad: Ein Zug, der eine Schwelle trifft, bestimmt die Station, an der der Lauf beginnt.",
+    "verortung": "Theorie: Zettel 7/4, der Verteilapparat entscheidet, wessen Erleben gesellschaftliche Folgen hat. Aus dem Papier: «An jeder Schwelle entsteht eine neue Form, und die alte bleibt zurück.» Fremde Positionen: Judith Butler denkt Geschlecht als Wiederholung, die nie ganz gelingt; Miranda Fricker unterscheidet Zeugnis- und hermeneutische Ungerechtigkeit, was den Schwellen Glaubwürdig und Artikulierbar entspricht. Raster: Ziel X 5 / Y 4; Doppelspalt und Verteilapparat greifen hier ineinander, Form und Ökonomie der Übersetzung in einem Raum."
+   }
+  },
+  {
+   "nr": 3,
+   "titel": "Das Gerät steht im Raum",
+   "kern": "Besucher:innen hinterlassen Spuren; steht ein Messgerät an einem von zwei Eingängen, zerfällt das gemeinsame Muster in zwei Haufen.",
+   "bewegung": "Karen Barad",
+   "zettel": "5/3",
+   "schwelle": 3,
+   "ablauf": "Zwei Eingänge, eine Fläche aus Sand, Kreide oder Lichtspur. Ohne Gerät überlagern sich die Wege. Mit Gerät wird jeder Weg seinem Eingang zugeordnet und getrennt gezählt. Wer will, deckt das Gerät ab.",
+   "form": "Ziel X 3 / Y 4. Die Spur wächst über den Tag; eine gespeicherte Zuordnung ist nicht rückholbar.",
+   "verteilung": "Abdecken heisst widersprechen, und es hat einen Preis: Die eigene Spur zählt dann nicht.",
+   "neu": "Das Gleichnis vom Doppelspalt wird als soziale Regel gespielt, und es bleibt als Gleichnis ausgewiesen.",
+   "x": 3,
+   "y": 4,
+   "kurztext": "Barads Lesart des Doppelspalts sagt, dass das Messgerät zum Gemessenen gehört. Ausgelöst wird der Prozess durch Besuch: Jede Person, die den Raum betritt, setzt eine Spur, und jede kann das Gerät abdecken.",
+   "lang": {
+    "wieso": "Im Netz ist jede Bewegung zugleich Selbstbeschreibung und Datensatz. Das Papier zum Verteilapparat nennt das die historisch neue Lage. Der Raum zeigt den Unterschied zwischen einem Muster, das entsteht, weil niemand zuordnet, und zwei Haufen, die entstehen, weil zugeordnet wird.",
+    "ausloeser": "Der Eintritt: Jede Besucherin startet einen Durchgang. Ein Zeitplan: Das Gerät steht zu festen Zeiten am Eingang und zu anderen nicht, damit beide Muster vergleichbar werden. Der Widerspruch: Wer das Gerät abdeckt, löst die Gegenregel aus, die eigene Spur wird nicht gezählt. Jede Abdeckung wird gezählt, ohne zu speichern, wer es war.",
+    "verortung": "Theorie: Zettel 5/3, es wird nur übersetzt, nie übertragen. Fremde Positionen: Karen Barad, Meeting the Universe Halfway (2007), mit den Begriffen Intra-Aktion und agentieller Schnitt; Thomas Youngs Versuch um 1801; Dan Graham baute Räume, in denen man sich beim Sehen zusieht. Einwand, der stehen bleibt: Der Schritt von Elektronen zu Besucher:innen ist ein Gleichnis, kein Beweis. Raster: Ziel X 3 / Y 4; Verteilapparat Schwelle Lesbar und Querkriterium Revidierbarkeit."
+   }
+  },
+  {
+   "nr": 4,
+   "titel": "Feed mit Stelle",
+   "kern": "Eine Seite läuft wie ein Feed, führt aber immer an feste Adressen zurück und wird langsamer, je mehr man liest.",
+   "bewegung": "Wendy Hui Kyong Chun",
+   "zettel": "3/6",
+   "schwelle": null,
+   "schwelleText": "Verzögerung",
+   "ablauf": "Jeder Beitrag hat eine feste Adresse. Das Lesen verlängert die Wartezeit bis zum nächsten Beitrag. Manche Querverweise erscheinen erst beim zweiten Besuch.",
+   "form": "Ziel X 5 / Y 4: wie ein rückgekoppelter Feed, nur mit umgekehrter Richtung.",
+   "verteilung": "Verspätung kann eine Verweigerung sein. Darum bestimmt die Leserin die Verzögerung mit und kann sie aufheben.",
+   "neu": "Der Feed bekommt eine Stelle zurück: «Der Feed ist Ornament ohne Stelle», als Gegenprobe gebaut.",
+   "x": 5,
+   "y": 4,
+   "kurztext": "Die Theorie sagt, der Feed sei Ornament ohne Stelle. Ausgelöst wird der Prozess durch Lesen: Jeder gelesene Beitrag verlängert die Wartezeit bis zum nächsten.",
+   "lang": {
+    "wieso": "Ein Feed bindet, aber er führt nicht zurück. Christian hat das so gefasst: «Indem er alles sofort relevant macht, macht er nichts später relevant» (Facebook, 24.8.2026). Der Prozess baut die Gegenprobe: dieselbe Form des endlosen Weiterlesens, aber mit festen Adressen und mit Verzögerung statt Beschleunigung.",
+    "ausloeser": "Die Leserin selbst: Jeder gelesene Beitrag schreibt sich in den Zustand zurück und verschiebt den nächsten nach hinten. Der zweite Besuch: Manche Querverweise erscheinen nur, wer zurückkehrt. Ein Datum: Beiträge können auf einen späteren Tag gelegt werden und warten dort, ohne Erinnerung und ohne Benachrichtigung. Die Leserin kann die Verzögerung jederzeit aufheben, verliert dann aber die verborgenen Verweise.",
+    "verortung": "Theorie: Zettel 3/6, der Feed als Ornament der Masse von heute, und 4/4, die Antwort kommt, wenn keine erwartet wird (Ribordo). Fremde Positionen: Siegfried Kracauer, Das Ornament der Masse (1927); Wendy Chun, Updating to Remain the Same (2016), über Gewohnheit als Medium; Freud und Benjamin zur Nachträglichkeit. Raster: Gegenprobe A, Variante B, mit umgekehrter Richtung; Ziel X 5 / Y 4. Verteilapparat: Querkriterium Latenz, denn Verspätung kann eine Form der Verweigerung sein."
+   }
+  },
+  {
+   "nr": 5,
+   "titel": "Zwei Leserichtungen",
+   "kern": "Zwei Performer:innen führen dieselbe Bewegung aus, die eine von der Wiederholung zur Form, die andere von der Form zu ihrem Verbrauch.",
+   "bewegung": "George Spencer-Brown",
+   "zettel": "5/4",
+   "schwelle": 4,
+   "ablauf": "Person A wiederholt, bis eine Form entsteht. Person B beginnt mit der fertigen Form und lässt sie sich verbrauchen. Am Ende sagt das Publikum in einem Satz, was die eine sichtbar macht und die andere offenlässt.",
+   "form": "Beide im selben Bereich, hoch auf beiden Achsen. Der Ertrag liegt ausserhalb der Koordinate.",
+   "verteilung": "Das Publikum beschreibt, die Performer:innen werden beschrieben. Sie dürfen eine Beschreibung zurückweisen.",
+   "neu": "Jede der 326 Konstellationen von ORNA kann so zum Duett werden.",
+   "x": 4.5,
+   "y": 4.5,
+   "bereich": true,
+   "kurztext": "Das Prüfraster verlangt bei jedem Vergleich, die Leserichtung zu nennen. Ausgelöst wird das Duett durch einen Zug des ORNA-Rads: Die gezogene Konstellation liefert das Paar, das Dreifachrad die Bewegung.",
+   "lang": {
+    "wieso": "Am 5. Oktober 2026 fielen Luhmann und Baecker im Raster in denselben Bereich, und der Ertrag des Vergleichs lag ausserhalb der Koordinate. Daraus entstand die Regel: Gleiche Lage heisst nicht gleiche Theorie. Das Duett zeigt das am Körper, denn zwei Menschen tun dasselbe und tun doch Verschiedenes.",
+    "ausloeser": "Das ORNA-Rad: Jede der 326 Konstellationen kann ein Duett werden, Künstler:in und Theoretiker:in werden zu Person A und Person B. Die Vergleichsfrage: Erst wenn das Publikum in einem Satz sagen kann, was die eine Richtung sichtbar macht und die andere offenlässt, gilt der Durchgang als geführt. Sonst wird er wiederholt.",
+    "verortung": "Theorie: Zettel 5/4, Konstellation statt Vergleich: Theorie und Praxis als zwei Fassungen desselben Problems. Fremde Positionen: Walter Benjamins Konstellation, Aby Warburgs Bildertafeln, George Spencer-Brown mit der Unterscheidung, die sich wiederholt; Trisha Brown liess Bewegungen von Körper zu Körper weitergeben. Raster: beide im gemeinsamen Bereich 4 bis 5, ohne erfundene Einzelwerte; Verteilapparat Schwelle Glaubwürdig: Wessen Beschreibung des Duetts gilt?"
+   }
+  },
+  {
+   "nr": 6,
+   "titel": "Zwölf Takte, die nicht aufgehen",
+   "kern": "Zwölf Personen sprechen kurze Körperberichte erst nacheinander, dann alle zugleich; zwei Takte, die nie aufgehen, verschieben jede Runde.",
+   "bewegung": "Susanne K. Langer",
+   "zettel": "1/1",
+   "schwelle": 1,
+   "ablauf": "Zeile: Ein Licht wandert von Person zu Person, nur wer im Licht steht, spricht. Ring: Alle sprechen zugleich, der einzelne Bericht wird unhörbar, das Ganze hörbar. Jede Person wählt vorher, was sie nur im Chor sagt.",
+   "form": "Ziel X 5 / Y 2: ein gewollter Ordnungsprozess. Die Kontrollfrage prüft, ob sich die Berichte über die Runden doch verändern.",
+   "verteilung": "Im Ring wird niemand einzeln erfasst, im Licht jede einzeln gehört: das Recht auf Undurchsichtigkeit als Spielregel.",
+   "neu": "Der Umschlag vom Nacheinander ins Zugleich wird mit echten Körperberichten vollzogen.",
+   "x": 5,
+   "y": 2,
+   "kurztext": "Susanne Langer unterscheidet Zeichen, die nacheinander sagen, von solchen, die auf einmal zeigen. Ausgelöst wird der Chor durch zwei Takte, die nie aufgehen: Jede Runde beginnt an einer anderen Stelle.",
+   "lang": {
+    "wieso": "Das Bewegungsbild zu Langer zeigt den Umschlag vom Lesen ins Sehen mit zwölf Kieseln. Mit Menschen wird daraus eine Frage des Verteilapparats: Wer im Licht steht, wird einzeln gehört und einzeln erfasst; im Ring hört man das Ganze und niemanden allein. Der Prozess macht diese Wahl zur Spielregel.",
+    "ausloeser": "Zwei Takte: Ein Licht wandert in 33 Sekunden durch die Reihe, der Wechsel zwischen Reihe und Ring dauert 29 Sekunden, wie im Code des Bewegungsbilds. Weil die Takte nicht aufgehen, verschiebt sich jede Runde. Die Teilnehmenden: Jede Person entscheidet vorher, welchen Teil ihres Berichts sie nur im Chor sagt. Ein Ende: Der Chor endet, wenn jeder Bericht einmal vollständig im Licht stand oder wenn jemand aussteigt.",
+    "verortung": "Theorie: Zettel 1/1, Kunst als Sprache ohne Sprache. Fremde Positionen: Susanne K. Langer, Philosophy in a New Key (1942), diskursive und präsentative Symbole; Édouard Glissant, das Recht auf Undurchsichtigkeit; Pauline Oliveros und das tiefe Zuhören. Raster: Ziel X 5 / Y 2, ein gewollter Ordnungsprozess; die Kontrollfrage prüft, ob sich die Berichte über die Runden doch verändern. Verteilapparat: Schwelle Artikulierbar."
+   }
+  },
+  {
+   "nr": 7,
+   "titel": "Der Stapel, der auswählt",
+   "kern": "Ein Stapel mit den Leitsätzen der Theorie; nachgedruckt wird nur, was mit einer Antwort zurückkommt.",
+   "bewegung": "Felix Gonzalez-Torres",
+   "zettel": "6/2",
+   "schwelle": 6,
+   "ablauf": "Besucher:innen nehmen Zettel mit. Eine Antwort per Post, Mail oder Foto bringt den Leitsatz zurück in den Druck. Was nicht zurückkommt, wird dünner und verschwindet. Antworten dürfen spät kommen.",
+   "form": "Ziel X 4 / Y 5. Die Zusammensetzung des Stapels ist seine Geschichte.",
+   "verteilung": "Das Publikum entscheidet, was bleibt. Der Stapel zeigt auch, wer antworten kann; die Wege bleiben darum niederschwellig.",
+   "neu": "Die Theorie wird von ihren Leser:innen ausgewählt, nicht von ihrem Autor.",
+   "x": 4,
+   "y": 5,
+   "kurztext": "Die Theorie sagt, ein Werk sei, was sich jemandem zurechnen lässt. Ausgelöst wird der Prozess durch Antworten: Nur ein Leitsatz, zu dem jemand zurückschreibt, wird nachgedruckt.",
+   "lang": {
+    "wieso": "Christian hält fest: «Auch Differenz ist nicht einfach da. Sie muss unterschieden werden» (Facebook, 18.9.2026). Bisher trifft der Autor die Auswahl der Zettel. Der Stapel gibt die Selektion an die Leser:innen weiter und macht sichtbar, welche Sätze Antwort finden und welche nicht.",
+    "ausloeser": "Das Mitnehmen: Jeder genommene Zettel verkleinert den Stapel. Die Antwort: Post, Mail oder ein Foto bringt den Satz zurück in den Druck, auch Monate später. Ein Stichtag: Einmal im Monat wird nachgedruckt, und nur dann; was bis dahin keine Antwort hat, wird dünner.",
+    "verortung": "Theorie: Zettel 6/2, das Werk als Zurechnung, und 9/3, Differenz muss unterschieden werden; dazu Christians Satz «Der Rest ist Material – und wartet auf eine Adresse» (Facebook, 6.8.2026). Fremde Positionen: Felix Gonzalez-Torres und die Bonbonhaufen, von denen man nehmen soll; Marcel Mauss zur Gabe, die zur Erwiderung verpflichtet. Raster: Ziel X 4 / Y 5. Verteilapparat: Schwelle Entscheidungsfähig, dazu Zugänglich, denn nicht alle können gleich leicht antworten."
+   }
+  }
+ ],
+ "texte": "Kurz- und Langtexte: Vorschlag von Claude, 17.12.2026, noch nicht von Christian freigegeben. Zitate von Christian wörtlich aus dem Gerüst der Kunsttheorie."
+}
