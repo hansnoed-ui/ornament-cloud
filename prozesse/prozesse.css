@@ -1,0 +1,122 @@
+/* Prozesse (17.12.2026): Lichtbühne nach der Musterseite (muster/index.html auf origin/main). Farben des Neubaus, dunkel
+   (Nachtblau, wie die Musterseite seit Christians «Bitte zurzeit nur die dunkle Version»), Instrument Sans und Newsreader. */
+:root { color-scheme: dark; --grund: #121b30; --licht: #eeeae2; --leise: #a7abb5; --linie: #323d58; --akzent: #9fb8ff;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --serif: "Newsreader", "Iowan Old Style", Georgia, serif; --rand: 22px; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--grund); -webkit-text-size-adjust: 100%; }
+body { background: var(--grund); color: var(--licht); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-color: var(--linie); text-underline-offset: 0.18em; }
+a:hover { text-decoration-color: var(--akzent); }
+:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; }
+.sprung { position: absolute; left: -999px; }
+.sprung:focus { left: var(--rand); top: 12px; background: var(--grund); padding: 6px 10px; z-index: 9; }
+
+/* Die Seite scrollt als Dokument (CLAUDE.md, 13.12.2026). Die Bühne liegt fest über der oberen Hälfte, ohne Berührung;
+   der Text läuft darunter durch und verschwindet weich hinter ihr. */
+#buehne { position: fixed; top: 0; left: 0; right: 0; height: 52vh; z-index: 2; pointer-events: none; background: var(--grund);
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 80%, transparent 100%); }
+#licht { width: 100%; height: 100%; display: block; }
+.schleier { display: none; }
+main { position: relative; z-index: 1; overflow-x: hidden; }
+.erste { min-height: 100vh; min-height: 100svh; padding-top: 50vh; }
+.station { padding-top: 52vh; }
+.text { padding: 1.2rem var(--rand) 2.6rem; }
+.text > * { max-width: 33rem; }
+p + p { margin-top: 0.95em; }
+
+/* Tafel */
+.marke, .art, summary, .zahl span, .zuege dt, .ort b, .schiene button { font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--leise); }
+a.marke { text-decoration: none; }
+h1, h2 { font-weight: 500; letter-spacing: -0.03em; line-height: 0.98; }
+h1 { font-size: min(21vw, 10rem); margin: 0.6rem 0 0 -0.04em; }
+h2 { font-size: min(12.5vw, 4rem); margin: 0.7rem 0 0 -0.03em; text-wrap: balance; }
+h3 { font-size: 1.15rem; font-weight: 500; line-height: 1.3; }
+.gloss { font-family: var(--serif); font-style: italic; font-size: min(8vw, 2.4rem); line-height: 1.12; color: var(--akzent); margin-top: 0.3rem; }
+h2 + .gloss { font-size: min(6vw, 1.65rem); margin-top: 0.5rem; text-wrap: pretty; }
+.tafel { padding-bottom: 1.4rem; }
+.leit { font-family: var(--serif); font-style: italic; font-size: 1.45rem; line-height: 1.3; margin-bottom: 1rem; text-wrap: pretty; }
+.zahl { margin: 2rem 0 0.4rem; }
+.zahl b { display: block; font-weight: 500; letter-spacing: -0.04em; font-size: min(15vw, 4.6rem); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.zahl span { display: block; margin-top: 0.5rem; }
+
+/* Knöpfe: eckig, Haarlinie */
+.knoepfe { display: flex; flex-wrap: wrap; gap: 0.6rem 0.8rem; margin-top: 1.2rem; }
+.knoepfe button, button.still { font: inherit; font-size: 0.86rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--licht); background: transparent;
+  border: 1px solid var(--linie); border-radius: 0; padding: 0.75rem 1.2rem 0.7rem; cursor: pointer; }
+.knoepfe button:hover, button.still:hover { border-color: var(--akzent); }
+#ziehen { border-color: var(--akzent); min-width: 10rem; }
+
+/* Gezogener Zug: drei Zeilen */
+.zug { margin-top: 1.6rem; }
+.zug .z { padding: 1rem 0 1.1rem; border-top: 1px solid var(--linie); }
+.zug .titel { font-size: 1.35rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; margin-top: 0.35rem; }
+.zug p { font-size: 0.98rem; color: var(--leise); margin-top: 0.35rem; }
+.zug .bild { margin-top: 0.8rem; height: 560px; min-height: 480px; border: 1px solid var(--linie); overflow: hidden; }
+.zug iframe { width: 100%; height: 100%; border: 0; display: block; }
+.zug .z.an .art { color: var(--akzent); }
+
+details { margin-top: 1.2rem; border-top: 1px solid var(--linie); }
+summary { cursor: pointer; padding: 0.9rem 0; width: fit-content; }
+details[open] summary { color: var(--licht); }
+dl { display: grid; gap: 0.25rem; padding-bottom: 0.6rem; }
+dt { font-weight: 500; margin-top: 0.8rem; }
+dd { margin: 0; color: var(--leise); }
+.blatt .satz { font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.35; margin-bottom: 0.6rem; }
+.feld { padding: 0.8rem 0; border-top: 1px solid var(--linie); }
+.feld b { font-weight: 500; }
+.feld p, .feld li { color: var(--leise); font-size: 0.96rem; }
+.feld ol, .feld ul { padding-left: 1.2rem; margin-top: 0.3rem; }
+.verweis { font-size: 0.82rem; color: var(--leise); word-break: break-all; padding: 0.6rem 0 1rem; }
+
+/* Stationen der sieben Prozesse */
+.kern { font-size: 1.12rem; margin-top: 0.2rem; }
+.kurz { color: var(--leise); }
+.zuege { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0.45rem 0.9rem; margin: 1.6rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--linie); font-size: 0.96rem; }
+.zuege dt { margin: 0.18rem 0 0; }
+.zuege dd { color: var(--licht); }
+.ort { margin-top: 1.4rem; padding-left: 1rem; border-left: 1px solid var(--akzent); }
+.ort b { display: block; color: var(--akzent); margin-bottom: 0.25rem; }
+button.still { margin-top: 1.4rem; }
+
+/* Wie die Theorie wächst */
+.wege { list-style: none; padding: 0; margin-top: 1.4rem; counter-reset: weg; }
+.wege li { padding: 1rem 0 1.1rem 2.6rem; border-top: 1px solid var(--linie); position: relative; counter-increment: weg; }
+.wege li::before { content: counter(weg); position: absolute; left: 0; top: 0.75rem; font-size: 1.7rem; font-weight: 500; color: var(--akzent); line-height: 1; }
+.wege p { color: var(--leise); margin-top: 0.3rem; }
+
+/* Karte */
+#karte .text { padding-bottom: 1rem; }
+.kartenbox { overflow-x: auto; margin-top: 1.2rem; max-width: 40rem !important; }
+#kartenbild { width: 100%; min-width: 560px; height: auto; display: block; font-family: var(--sans); }
+#kartenbild .rahmen { fill: none; stroke: var(--linie); }
+#kartenbild .gitter { stroke: var(--linie); stroke-dasharray: 3 4; }
+#kartenbild text { fill: var(--licht); }
+#kartenbild .leise { fill: var(--leise); }
+#kartenbild .punkt { fill: none; stroke: var(--akzent); stroke-width: 1.6; }
+#kartenbild .bereich { fill: none; stroke: var(--akzent); stroke-dasharray: 4 4; }
+
+.fuss { position: relative; z-index: 1; padding-top: 2rem; padding-bottom: 3rem; border-top: 1px solid var(--linie); font-size: 0.86rem; color: var(--leise); }
+
+/* Schiene: wo man steht */
+.schiene { position: fixed; z-index: 3; right: 4px; top: 3%; display: flex; flex-direction: column; }
+.schiene button { border: 0; background: none; height: min(27px, 3.6vh); line-height: min(27px, 3.6vh); padding: 0 8px; min-width: 34px; font-size: 0.72rem; letter-spacing: 0.06em; text-align: right; cursor: pointer; }
+.schiene button::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 7px; border-radius: 50%; background: var(--linie); vertical-align: 0.14em; }
+.schiene button[aria-current="true"] { color: var(--licht); }
+.schiene button[aria-current="true"]::after { background: var(--akzent); box-shadow: 0 0 8px var(--akzent); }
+
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  :root { --rand: 6vw; }
+  #buehne { height: 100vh; z-index: 0; -webkit-mask-image: none; mask-image: none; }
+  main { z-index: 2; }
+  .schleier { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--grund) 92%, transparent) 0, color-mix(in srgb, var(--grund) 92%, transparent) calc(6vw + 30rem), color-mix(in srgb, var(--grund) 0%, transparent) calc(6vw + 40rem)); }
+  .text > * { max-width: 31rem; }
+  .erste { padding-top: 14vh; }
+  .station { padding-top: 22vh; min-height: 100vh; }
+  h1 { font-size: min(11vw, 9.5rem); }
+  h2 { font-size: 3.6rem; }
+  .fuss { z-index: 2; }
+  .schiene { top: 50%; right: 14px; transform: translateY(-50%); }
+  .schiene button { height: 30px; line-height: 30px; font-size: 0.78rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
