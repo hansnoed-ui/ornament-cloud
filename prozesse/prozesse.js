@@ -10,12 +10,14 @@
     return e;
   }
   var B = P.bewegungen, Z = P.zettel, S = P.schwellen;
+  /* Mittlerer Ring: Zettel, dann Gäste (neue Konzepte, noch keine Zettel), dann ein offener Platz (17.12.2026, Christian: «Ja») */
+  var ZR = Z.concat((P.gaeste || []).map(function (g, i) { return { id: 'gast-' + (i + 1), t: g.t, s: g.s, b: 0, gast: true }; }), [{ id: 'offen', offen: true }]);
   var nachName = {}; B.forEach(function (b, i) { nachName[b.n] = i; });
-  var nachId = {}; Z.forEach(function (z, i) { nachId[z.id] = i; });
+  var nachId = {}; ZR.forEach(function (z, i) { nachId[z.id] = i; });
 
   /* ---------- Rad ---------- */
   var svg = $('radbild'), ringe = [], dreh = [0, 0, 0], wahl = [null, null, null];
-  var MASS = [{ n: B.length, r0: 168, r1: 192 }, { n: Z.length, r0: 124, r1: 152 }, { n: S.length, r0: 74, r1: 108 }];
+  var MASS = [{ n: B.length, r0: 168, r1: 192 }, { n: ZR.length, r0: 124, r1: 152 }, { n: S.length, r0: 74, r1: 108 }];
   function ring(k) {
     var g = el('svg:g', { 'class': 'ring r' + (k + 1) }), m = MASS[k];
     g.appendChild(el('svg:circle', { cx: 200, cy: 200, r: (m.r0 + m.r1) / 2, fill: 'none', stroke: 'var(--linie)', 'stroke-width': m.r1 - m.r0, opacity: '.35' }));
@@ -23,6 +25,9 @@
       var a = (i / m.n) * 2 * Math.PI - Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
       g.appendChild(el('svg:line', { x1: 200 + c * m.r0, y1: 200 + s * m.r0, x2: 200 + c * m.r1, y2: 200 + s * m.r1,
         stroke: 'var(--grau)', 'stroke-width': k === 2 ? 2 : 1, 'data-i': i, opacity: k === 2 ? '.8' : '.55' }));
+      if (k === 1 && ZR[i].offen) {
+        g.appendChild(el('svg:circle', { cx: 200 + c * 138, cy: 200 + s * 138, r: 5, fill: 'none', stroke: 'var(--faden)', 'stroke-width': 1.5, 'stroke-dasharray': '2 2' }));
+      }
       if (k === 2) {
         var am = ((i + 0.5) / m.n) * 2 * Math.PI - Math.PI / 2, rr = 91;
         var t = el('svg:text', { x: 200 + Math.cos(am) * rr, y: 200 + Math.sin(am) * rr + 3, 'text-anchor': 'middle', 'font-size': 9, fill: 'var(--grau)' }, String(i + 1));
@@ -65,7 +70,7 @@
     if (si != null) drehe(2, si, schwung);
     var h = [];
     if (bi != null) h.push('b=' + B[bi].nr);
-    if (zi != null) h.push('z=' + Z[zi].id);
+    if (zi != null) h.push('z=' + ZR[zi].id);
     if (si != null) h.push('s=' + (si + 1));
     try { history.replaceState(null, '', '#' + h.join('&')); } catch (e) {}
     setTimeout(zeigeZug, schwung ? 1200 : 0);
@@ -84,10 +89,16 @@
       box.appendChild(k);
     }
     if (zi != null) {
-      var z = Z[zi], k2 = el('div', { 'class': 'karte3' });
-      k2.appendChild(el('div', { 'class': 'art' }, 'Zettel ' + z.id + ' · ' + P.bereiche[z.b - 1]));
-      k2.appendChild(el('div', { 'class': 'titel' }, z.t));
-      k2.appendChild(el('p', null, z.s));
+      var z = ZR[zi], k2 = el('div', { 'class': 'karte3' });
+      if (z.offen) {
+        k2.appendChild(el('div', { 'class': 'art' }, 'Offener Platz'));
+        k2.appendChild(el('div', { 'class': 'titel' }, 'Ein neues Konzept'));
+        k2.appendChild(el('p', null, 'Hier steht ein Begriff, der noch kein Zettel ist: deiner, einer aus einem Gespräch, einer aus einem Buch. Er kommt als Gast ins Rad und wird erst Zettel, wenn er in einem ausgeführten Prozess getragen hat.'));
+      } else {
+        k2.appendChild(el('div', { 'class': 'art' }, z.gast ? 'Gast, noch kein Zettel' : 'Zettel ' + z.id + ' · ' + P.bereiche[z.b - 1]));
+        k2.appendChild(el('div', { 'class': 'titel' }, z.t));
+        k2.appendChild(el('p', null, z.s));
+      }
       box.appendChild(k2);
     }
     if (si != null) {
@@ -106,7 +117,7 @@
     if (bi == null || zi == null) { d.hidden = true; return; }
     d.textContent = ''; d.hidden = false;
     d.appendChild(el('h3', null, 'Prozessblatt'));
-    var satz = '«' + B[bi].v + '» trifft «' + Z[zi].t + '»' + (si != null ? ', an der Schwelle ' + S[si].n + '.' : '.');
+    var satz = '«' + B[bi].v + '» trifft ' + (ZR[zi].offen ? 'ein neues Konzept' : '«' + ZR[zi].t + '»') + (si != null ? ', an der Schwelle ' + S[si].n + '.' : '.');
     d.appendChild(el('p', { 'class': 'satz' }, satz));
     d.appendChild(feld('1 Übersetzen', 'In einem Satz: Wer tut was mit welchem Material, wie oft, und was bleibt?'));
     d.appendChild(feld('2 Partitur', 'Einheit, Zeitraum, Anzahl Durchgänge, was als Folge zählt, wie jeder Durchgang dokumentiert wird.'));
@@ -116,9 +127,9 @@
     d.appendChild(feld('6 Ausführen und Gegenprobe', 'Spur pro Durchgang festhalten. Passt der Befund in kein bekanntes Muster, wird er ein neuer Zettel.'));
     d.appendChild(el('p', { 'class': 'verweis' }, 'Adresse dieses Zugs: ' + location.href));
   }
-  $('ziehen').addEventListener('click', function () { setze(zufall(B.length), zufall(Z.length), zufall(S.length), true); });
-  $('anzahl').textContent = 'Aussen ' + B.length + ' Bewegungen, in der Mitte ' + Z.length + ' Zettel, innen ' + S.length +
-    ' Schwellen: ' + (B.length * Z.length * S.length).toLocaleString('de-CH') + ' mögliche Züge, jeder gleich wahrscheinlich.';
+  $('ziehen').addEventListener('click', function () { setze(zufall(B.length), zufall(ZR.length), zufall(S.length), true); });
+  $('anzahl').textContent = 'Aussen ' + B.length + ' Bewegungen, in der Mitte ' + Z.length + ' Zettel' + (ZR.length - Z.length > 1 ? ', ' + (ZR.length - Z.length - 1) + ' Gäste' : '') +
+    ' und ein offener Platz, innen ' + S.length + ' Schwellen: ' + (B.length * ZR.length * S.length).toLocaleString('de-CH') + ' mögliche Züge, jeder gleich wahrscheinlich.';
 
   function ausHash() {
     var q = {}; location.hash.slice(1).split('&').forEach(function (t) { var p = t.split('='); if (p[1]) q[p[0]] = decodeURIComponent(p[1]); });
@@ -139,6 +150,7 @@
     var b = B[nachName[pr.bewegung]], z = Z[nachId[pr.zettel]];
     var sw = pr.schwelle != null ? 'Schwelle ' + S[pr.schwelle].n : pr.schwelleText;
     a.appendChild(el('p', { 'class': 'quelle' }, 'Bewegung ' + b.nr + ' ' + b.n + ', «' + b.v + '» · Zettel ' + z.id + ' «' + z.t + '» · ' + sw));
+    var ort = el('p', { 'class': 'ort' }); ort.appendChild(el('b', null, pr.ort.art.charAt(0).toUpperCase() + pr.ort.art.slice(1) + '. ')); ort.appendChild(document.createTextNode(pr.ort.text)); a.appendChild(ort);
     var d1 = el('details'); d1.appendChild(el('summary', null, 'Wieso, Auslöser, Verortung'));
     var dl = el('dl');
     [['Wieso', pr.lang.wieso], ['Wodurch ausgelöst', pr.lang.ausloeser], ['Theoretisch verortet', pr.lang.verortung]].forEach(function (x) { dl.appendChild(el('dt', null, x[0])); dl.appendChild(el('dd', null, x[1])); });
@@ -151,6 +163,15 @@
     k.addEventListener('click', function () { setze(nachName[pr.bewegung], nachId[pr.zettel], pr.schwelle, true); $('rad').scrollIntoView({ behavior: 'smooth' }); });
     a.appendChild(k);
     L.appendChild(a);
+  });
+
+  /* ---------- Wie die Theorie wächst ---------- */
+  var WW = $('wege');
+  (P.wachstum || []).forEach(function (w, i) {
+    var a = el('div', { 'class': 'weg' });
+    a.appendChild(el('div', { 'class': 'nr' }, String(i + 1)));
+    var t = el('div'); t.appendChild(el('h3', null, w.t)); t.appendChild(el('p', null, w.s)); a.appendChild(t);
+    WW.appendChild(a);
   });
 
   /* ---------- Karte ---------- */

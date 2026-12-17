@@ -49,7 +49,7 @@ h3 { font-size: 19px; font-weight: 600; margin: 0; line-height: 1.3; }
 .karte3 .art { font-size: 13px; color: var(--grau); letter-spacing: .04em; text-transform: uppercase; }
 .karte3 .titel { font-family: var(--serif); font-size: 22px; line-height: 1.25; margin: 4px 0; }
 .karte3 p { margin: 4px 0 0; font-size: 15.5px; }
-.bild { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 70vh; border: 1px solid var(--linie); border-radius: 8px; overflow: hidden; background: var(--flaeche); margin-top: 12px; }
+.bild { position: relative; width: 100%; height: 560px; max-height: 80vh; min-height: 480px; border: 1px solid var(--linie); border-radius: 8px; overflow: hidden; background: var(--flaeche); margin-top: 12px; }
 .bild iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 .blatt { margin-top: 32px; border: 1px solid var(--linie); border-radius: 8px; padding: 20px; background: var(--flaeche); }
@@ -74,6 +74,12 @@ h3 { font-size: 19px; font-weight: 600; margin: 0; line-height: 1.3; }
 .prozess dt { font-size: 13px; color: var(--grau); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; margin-top: 14px; }
 .prozess dd { margin: 2px 0 0; }
 .prozess .knopf { justify-self: start; margin-top: 4px; }
+
+.prozess .ort { margin: 0; font-size: 15px; max-width: 42em; }
+.prozess .ort b { color: var(--faden); font-weight: 600; }
+.weg { display: grid; grid-template-columns: 48px 1fr; gap: 12px; border-top: 1px solid var(--linie); padding: 20px 0; max-width: 52em; }
+.weg .nr { font-family: var(--serif); font-size: 32px; line-height: 1; color: var(--faden); }
+.weg p { margin: 6px 0 0; }
 
 /* Karte */
 #karte { overflow-x: auto; }

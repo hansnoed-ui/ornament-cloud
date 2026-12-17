@@ -42,7 +42,8 @@ export function daten() {
     if (!ids.has(pr.zettel)) throw new Error(`Prozess ${pr.nr}: Zettel ${pr.zettel} fehlt`);
   }
   return { stand: inhalt.stand, texte: inhalt.texte, bereiche, bewegungen, zettel, schwellen: inhalt.schwellen,
-    fragen: inhalt.fragen, verteilung: inhalt.verteilung, prozesse: inhalt.prozesse };
+    fragen: inhalt.fragen, verteilung: inhalt.verteilung, prozesse: inhalt.prozesse,
+    gaeste: inhalt.gaeste || [], wachstum: inhalt.wachstum || [] };
 }
 
 export function build() {
