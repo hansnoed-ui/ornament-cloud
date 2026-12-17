@@ -125,7 +125,7 @@
     box.textContent = '';
     if (bi != null) {
       var b = B[bi], d = zeile(box, 'Bewegung ' + b.nr + ' · ' + P.bereiche[b.b - 1], b.v, b.n + ': ' + b.s), f = el('div', { 'class': 'bild' });
-      f.appendChild(el('iframe', { src: b.pfad, title: 'Bewegungsbild: ' + b.v, loading: 'lazy' })); d.appendChild(f);
+      f.appendChild(el('iframe', { src: b.pfad, title: 'Bewegungsbild: ' + b.v, loading: 'lazy' })); d.appendChild(f); d.appendChild(el('a', { 'class': 'welt', href: b.pfad, target: '_blank', rel: 'noopener' }, 'Bild auf ornament.world öffnen ›'));
     }
     if (zi != null) {
       var z = ZR[zi];

@@ -147,6 +147,8 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - Nie die ganze Seite in einen eigenen festen Rollbereich legen (`position: fixed; overflow-y: auto` mit gesperrtem `html`/`body`):
   In der Claude-App am Handy liess sich die Musterseite-Probe so nicht scrollen, im Testbrowser mit Berührung aber schon (13.12.2026).
   Die Seite scrollt als Dokument; was fest stehen soll (Bühne, Bild), liegt als `position: fixed` mit `pointer-events: none` darüber.
+- Eingebettete Seiten (`iframe`, etwa ein Bild von ornament.world) fangen am Handy das Wischen ab, die Seite scrollt dann nicht weiter
+  (`/prozesse/`, 17.12.2026). Zum Anschauen `pointer-events: none` und einen Link zur Seite darunter; prüfen mit Berührung (CDP `Input.dispatchTouchEvent`).
 - Bilder mit `loading="lazy"` brauchen Breite und Höhe (oder `aspect-ratio`): Sonst wächst die Seite beim Laden, und ein Sprung zu einem
   Anker landet daneben (Musterseite-Probe, 13.12.2026: Das Werkzeug lag nach dem Sprung 400 px unter dem Bildschirm).
 - Keine deckenden festen Elemente über WebGL-Leinwand oder Bühne legen
