@@ -1,95 +1,122 @@
-/* Prozesse (17.12.2026): Farben und Schriften wie der Neubau (b/b.css auf origin/main: Flieder und Nachtblau). */
-:root {
-  --papier: #e9e2f7; --tinte: #121b30; --grau: #575571; --linie: #cdc2e4; --flaeche: #ddd4f1;
-  --faden: #3a3fc8; --faden-hell: rgba(58, 63, 200, 0.16);
-  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --rand: 20px;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --papier: #121b30; --tinte: #eeeae2; --grau: #a7abb5; --linie: #323d58; --flaeche: #1b2640; --faden: #9fb8ff; --faden-hell: rgba(159, 184, 255, 0.22); }
-}
-@media (min-width: 760px) { :root { --rand: 32px; } }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--papier); color: var(--tinte); font-family: var(--sans); font-size: 17px; line-height: 1.55; }
-a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--linie); }
-a:hover { color: var(--faden); }
-:focus-visible { outline: 2px solid var(--faden); outline-offset: 3px; }
+/* Prozesse (17.12.2026): Lichtbühne nach der Musterseite (muster/index.html auf origin/main). Farben des Neubaus, dunkel
+   (Nachtblau, wie die Musterseite seit Christians «Bitte zurzeit nur die dunkle Version»), Instrument Sans und Newsreader. */
+:root { color-scheme: dark; --grund: #121b30; --licht: #eeeae2; --leise: #a7abb5; --linie: #323d58; --akzent: #9fb8ff;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --serif: "Newsreader", "Iowan Old Style", Georgia, serif; --rand: 22px; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--grund); -webkit-text-size-adjust: 100%; }
+body { background: var(--grund); color: var(--licht); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-color: var(--linie); text-underline-offset: 0.18em; }
+a:hover { text-decoration-color: var(--akzent); }
+:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; }
 .sprung { position: absolute; left: -999px; }
-.sprung:focus { left: var(--rand); top: 12px; background: var(--papier); padding: 6px 10px; z-index: 5; }
-.spalte { max-width: 1120px; margin: 0 auto; padding: 0 var(--rand); }
+.sprung:focus { left: var(--rand); top: 12px; background: var(--grund); padding: 6px 10px; z-index: 9; }
 
-.kopf { padding-top: 28px; padding-bottom: 8px; }
-.marke { font-size: 14px; color: var(--grau); text-decoration: none; letter-spacing: .02em; }
-h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 9vw, 84px); line-height: 1; margin: 28px 0 16px; letter-spacing: -.01em; }
-h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 5vw, 40px); line-height: 1.1; margin: 0 0 8px; }
-h3 { font-size: 19px; font-weight: 600; margin: 0; line-height: 1.3; }
-.lead { font-family: var(--serif); font-size: clamp(19px, 2.6vw, 23px); line-height: 1.45; max-width: 40em; margin: 0 0 20px; }
-.inhalt { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; padding: 12px 0; border-top: 1px solid var(--linie); }
-.hinweis { color: var(--grau); font-size: 15px; max-width: 44em; margin: 0 0 24px; }
-.abschnitt { padding-top: 48px; padding-bottom: 24px; }
+/* Die Seite scrollt als Dokument (CLAUDE.md, 13.12.2026). Die Bühne liegt fest über der oberen Hälfte, ohne Berührung;
+   der Text läuft darunter durch und verschwindet weich hinter ihr. */
+#buehne { position: fixed; top: 0; left: 0; right: 0; height: 52vh; z-index: 2; pointer-events: none; background: var(--grund);
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 80%, transparent 100%); }
+#licht { width: 100%; height: 100%; display: block; }
+.schleier { display: none; }
+main { position: relative; z-index: 1; overflow-x: hidden; }
+.erste { min-height: 100vh; min-height: 100svh; padding-top: 50vh; }
+.station { padding-top: 52vh; }
+.text { padding: 1.2rem var(--rand) 2.6rem; }
+.text > * { max-width: 33rem; }
+p + p { margin-top: 0.95em; }
 
-/* Rad */
-.rad-zeile { display: grid; gap: 24px; align-items: start; }
-@media (min-width: 860px) { .rad-zeile { grid-template-columns: minmax(320px, 440px) 1fr; gap: 48px; } }
-.rad { margin: 0; position: relative; max-width: 440px; }
-.rad svg { width: 100%; height: auto; display: block; }
-.rad .ring { transition: transform 2s cubic-bezier(.16, .84, .24, 1); transform-origin: 200px 200px; }
-.rad .r1 { transition-duration: 1.6s; } .rad .r3 { transition-duration: 2.4s; }
-@media (prefers-reduced-motion: reduce) { .rad .ring { transition: none; } }
-.knopf { font: inherit; font-size: 16px; font-weight: 600; color: var(--papier); background: var(--tinte); border: 0; border-radius: 999px; padding: 12px 28px; cursor: pointer; min-height: 44px; }
-.rad .knopf { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-.knopf:hover { background: var(--faden); }
-.knopf.still { background: transparent; color: var(--tinte); border: 1px solid var(--linie); font-weight: 500; padding: 8px 16px; font-size: 15px; }
-.knopf.still:hover { border-color: var(--faden); color: var(--faden); }
+/* Tafel */
+.marke, .art, summary, .zahl span, .zuege dt, .ort b, .schiene button { font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--leise); }
+a.marke { text-decoration: none; }
+h1, h2 { font-weight: 500; letter-spacing: -0.03em; line-height: 0.98; }
+h1 { font-size: min(21vw, 10rem); margin: 0.6rem 0 0 -0.04em; }
+h2 { font-size: min(12.5vw, 4rem); margin: 0.7rem 0 0 -0.03em; text-wrap: balance; }
+h3 { font-size: 1.15rem; font-weight: 500; line-height: 1.3; }
+.gloss { font-family: var(--serif); font-style: italic; font-size: min(8vw, 2.4rem); line-height: 1.12; color: var(--akzent); margin-top: 0.3rem; }
+h2 + .gloss { font-size: min(6vw, 1.65rem); margin-top: 0.5rem; text-wrap: pretty; }
+.tafel { padding-bottom: 1.4rem; }
+.leit { font-family: var(--serif); font-style: italic; font-size: 1.45rem; line-height: 1.3; margin-bottom: 1rem; text-wrap: pretty; }
+.zahl { margin: 2rem 0 0.4rem; }
+.zahl b { display: block; font-weight: 500; letter-spacing: -0.04em; font-size: min(15vw, 4.6rem); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.zahl span { display: block; margin-top: 0.5rem; }
 
-.zug .leer { color: var(--grau); }
-.karte3 { border-top: 1px solid var(--linie); padding: 14px 0 16px; }
-.karte3 .art { font-size: 13px; color: var(--grau); letter-spacing: .04em; text-transform: uppercase; }
-.karte3 .titel { font-family: var(--serif); font-size: 22px; line-height: 1.25; margin: 4px 0; }
-.karte3 p { margin: 4px 0 0; font-size: 15.5px; }
-.bild { position: relative; width: 100%; height: 560px; max-height: 80vh; min-height: 480px; border: 1px solid var(--linie); border-radius: 8px; overflow: hidden; background: var(--flaeche); margin-top: 12px; }
-.bild iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Knöpfe: eckig, Haarlinie */
+.knoepfe { display: flex; flex-wrap: wrap; gap: 0.6rem 0.8rem; margin-top: 1.2rem; }
+.knoepfe button, button.still { font: inherit; font-size: 0.86rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--licht); background: transparent;
+  border: 1px solid var(--linie); border-radius: 0; padding: 0.75rem 1.2rem 0.7rem; cursor: pointer; }
+.knoepfe button:hover, button.still:hover { border-color: var(--akzent); }
+#ziehen { border-color: var(--akzent); min-width: 10rem; }
 
-.blatt { margin-top: 32px; border: 1px solid var(--linie); border-radius: 8px; padding: 20px; background: var(--flaeche); }
-.blatt h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin-bottom: 8px; }
-.blatt .satz { font-family: var(--serif); font-size: 20px; line-height: 1.4; margin: 0 0 16px; }
-.blatt ol, .blatt ul { padding-left: 1.3em; margin: 8px 0 0; font-size: 15.5px; }
-.blatt li { margin: 4px 0; }
-.blatt .feld { margin: 16px 0 0; }
-.blatt .feld b { display: block; font-size: 13px; color: var(--grau); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; }
-.verweis { font-size: 14px; color: var(--grau); margin-top: 16px; word-break: break-all; }
+/* Gezogener Zug: drei Zeilen */
+.zug { margin-top: 1.6rem; }
+.zug .z { padding: 1rem 0 1.1rem; border-top: 1px solid var(--linie); }
+.zug .titel { font-size: 1.35rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; margin-top: 0.35rem; }
+.zug p { font-size: 0.98rem; color: var(--leise); margin-top: 0.35rem; }
+.zug .bild { margin-top: 0.8rem; height: 560px; min-height: 480px; border: 1px solid var(--linie); overflow: hidden; }
+.zug iframe { width: 100%; height: 100%; border: 0; display: block; }
+.zug .z.an .art { color: var(--akzent); }
 
-/* Prozesse */
-.prozess { border-top: 1px solid var(--linie); padding: 24px 0; display: grid; gap: 8px; }
-@media (min-width: 860px) { .prozess { grid-template-columns: 220px 1fr; column-gap: 48px; } .prozess > :not(.kopfz) { grid-column: 2; } .prozess .kopfz { grid-row: 1 / span 6; } }
-.prozess .nr { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--faden); }
-.prozess .kern { font-family: var(--serif); font-size: 21px; line-height: 1.4; margin: 0; }
-.prozess .kurz { margin: 0; max-width: 42em; }
-.quelle { font-size: 14.5px; color: var(--grau); margin: 0; }
-.prozess details { border-top: 1px solid var(--linie); padding-top: 8px; margin-top: 4px; }
-.prozess summary { cursor: pointer; font-weight: 600; font-size: 15.5px; padding: 6px 0; min-height: 32px; }
-.prozess dl { margin: 8px 0 0; max-width: 42em; }
-.prozess dt { font-size: 13px; color: var(--grau); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; margin-top: 14px; }
-.prozess dd { margin: 2px 0 0; }
-.prozess .knopf { justify-self: start; margin-top: 4px; }
+details { margin-top: 1.2rem; border-top: 1px solid var(--linie); }
+summary { cursor: pointer; padding: 0.9rem 0; width: fit-content; }
+details[open] summary { color: var(--licht); }
+dl { display: grid; gap: 0.25rem; padding-bottom: 0.6rem; }
+dt { font-weight: 500; margin-top: 0.8rem; }
+dd { margin: 0; color: var(--leise); }
+.blatt .satz { font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.35; margin-bottom: 0.6rem; }
+.feld { padding: 0.8rem 0; border-top: 1px solid var(--linie); }
+.feld b { font-weight: 500; }
+.feld p, .feld li { color: var(--leise); font-size: 0.96rem; }
+.feld ol, .feld ul { padding-left: 1.2rem; margin-top: 0.3rem; }
+.verweis { font-size: 0.82rem; color: var(--leise); word-break: break-all; padding: 0.6rem 0 1rem; }
 
-.prozess .ort { margin: 0; font-size: 15px; max-width: 42em; }
-.prozess .ort b { color: var(--faden); font-weight: 600; }
-.weg { display: grid; grid-template-columns: 48px 1fr; gap: 12px; border-top: 1px solid var(--linie); padding: 20px 0; max-width: 52em; }
-.weg .nr { font-family: var(--serif); font-size: 32px; line-height: 1; color: var(--faden); }
-.weg p { margin: 6px 0 0; }
+/* Stationen der sieben Prozesse */
+.kern { font-size: 1.12rem; margin-top: 0.2rem; }
+.kurz { color: var(--leise); }
+.zuege { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0.45rem 0.9rem; margin: 1.6rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--linie); font-size: 0.96rem; }
+.zuege dt { margin: 0.18rem 0 0; }
+.zuege dd { color: var(--licht); }
+.ort { margin-top: 1.4rem; padding-left: 1rem; border-left: 1px solid var(--akzent); }
+.ort b { display: block; color: var(--akzent); margin-bottom: 0.25rem; }
+button.still { margin-top: 1.4rem; }
+
+/* Wie die Theorie wächst */
+.wege { list-style: none; padding: 0; margin-top: 1.4rem; counter-reset: weg; }
+.wege li { padding: 1rem 0 1.1rem 2.6rem; border-top: 1px solid var(--linie); position: relative; counter-increment: weg; }
+.wege li::before { content: counter(weg); position: absolute; left: 0; top: 0.75rem; font-size: 1.7rem; font-weight: 500; color: var(--akzent); line-height: 1; }
+.wege p { color: var(--leise); margin-top: 0.3rem; }
 
 /* Karte */
-#karte { overflow-x: auto; }
-#kartenbild { width: 100%; min-width: 600px; max-width: 760px; height: auto; display: block; }
-#kartenbild text { fill: var(--tinte); font-family: var(--sans); }
-#kartenbild .leise { fill: var(--grau); }
-#kartenbild .rahmen { fill: none; stroke: var(--grau); stroke-width: 1; }
-#kartenbild .gitter { stroke: var(--linie); stroke-width: 1; }
-#kartenbild .punkt { fill: var(--papier); stroke: var(--faden); stroke-width: 2; }
-#kartenbild .bereich { fill: var(--faden-hell); stroke: var(--faden); stroke-dasharray: 4 4; }
+#karte .text { padding-bottom: 1rem; }
+.kartenbox { overflow-x: auto; margin-top: 1.2rem; max-width: 40rem !important; }
+#kartenbild { width: 100%; min-width: 560px; height: auto; display: block; font-family: var(--sans); }
+#kartenbild .rahmen { fill: none; stroke: var(--linie); }
+#kartenbild .gitter { stroke: var(--linie); stroke-dasharray: 3 4; }
+#kartenbild text { fill: var(--licht); }
+#kartenbild .leise { fill: var(--leise); }
+#kartenbild .punkt { fill: none; stroke: var(--akzent); stroke-width: 1.6; }
+#kartenbild .bereich { fill: none; stroke: var(--akzent); stroke-dasharray: 4 4; }
 
-.fuss { border-top: 1px solid var(--linie); margin-top: 48px; padding-top: 16px; padding-bottom: 48px; font-size: 14px; color: var(--grau); }
-.fuss p { margin: 4px 0; max-width: 48em; }
+.fuss { position: relative; z-index: 1; padding-top: 2rem; padding-bottom: 3rem; border-top: 1px solid var(--linie); font-size: 0.86rem; color: var(--leise); }
+
+/* Schiene: wo man steht */
+.schiene { position: fixed; z-index: 3; right: 4px; top: 3%; display: flex; flex-direction: column; }
+.schiene button { border: 0; background: none; height: min(27px, 3.6vh); line-height: min(27px, 3.6vh); padding: 0 8px; min-width: 34px; font-size: 0.72rem; letter-spacing: 0.06em; text-align: right; cursor: pointer; }
+.schiene button::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 7px; border-radius: 50%; background: var(--linie); vertical-align: 0.14em; }
+.schiene button[aria-current="true"] { color: var(--licht); }
+.schiene button[aria-current="true"]::after { background: var(--akzent); box-shadow: 0 0 8px var(--akzent); }
+
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  :root { --rand: 6vw; }
+  #buehne { height: 100vh; z-index: 0; -webkit-mask-image: none; mask-image: none; }
+  main { z-index: 2; }
+  .schleier { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--grund) 92%, transparent) 0, color-mix(in srgb, var(--grund) 92%, transparent) calc(6vw + 30rem), color-mix(in srgb, var(--grund) 0%, transparent) calc(6vw + 40rem)); }
+  .text > * { max-width: 31rem; }
+  .erste { padding-top: 14vh; }
+  .station { padding-top: 22vh; min-height: 100vh; }
+  h1 { font-size: min(11vw, 9.5rem); }
+  h2 { font-size: 3.6rem; }
+  .fuss { z-index: 2; }
+  .schiene { top: 50%; right: 14px; transform: translateY(-50%); }
+  .schiene button { height: 30px; line-height: 30px; font-size: 0.78rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

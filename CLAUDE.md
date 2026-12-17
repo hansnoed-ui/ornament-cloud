@@ -89,7 +89,7 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
   Cookie 30 Tage. Was privat ist, nie als Datei ins öffentliche Repo, sondern aus ornament-studio (Artefakt) nach `~/ornament-geheim/`;
   Seiten im öffentlichen Repo nur über `privat/tor.php` sperren (`.htaccess`, z. B. der Hypertext `alpha/kunst/`). Test: `tests/privat-php.test.mjs`.
 - **Musterseite (seit 13.12.2026):** `muster/index.html` ist die Quelle und wird von Hand gepflegt (kein Erzeuger); Lichtbild in `muster/licht.js`, Szenen und
-  Werkzeuge in `muster/szenen.js` (bei Änderung `?v=` erhöhen). Zitate nur, wenn die Stelle gelesen ist; Christians Sätze, fremde Quellen und Claudes
+  Werkzeuge in `muster/szenen.js` (bei Änderung `?v=` erhöhen). `muster/licht.js` bindet auch `/prozesse/` ein (17.12.2026): dort die Marke mitziehen. Zitate nur, wenn die Stelle gelesen ist; Christians Sätze, fremde Quellen und Claudes
   Texte getrennt (`docs/muster.md`, Protokoll `docs/muster/probe/LIESMICH.md`). Test: `tests/muster.test.mjs`; Browser-Prüfungen in `docs/muster/probe/*.js`.
 - Vorschaukarten gezielt rechnen (`tools/b-kacheln.mjs de hoeren`), nie alle: ein Lauf ohne
   Namen ändert rund 250 PNG ohne sichtbaren Unterschied (13.11.2026).
