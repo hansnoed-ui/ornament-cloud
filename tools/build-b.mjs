@@ -551,7 +551,8 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
      Seit 10. Dezember 2026 auch ornament.world, Reihenfolge Zettelkasten, Theorie der Kunst, ornament.world (Christian: «Bitte die Theorie weg von den Werkzeugen,
      auf die Theorie seite. Dort: zuerst Zettelkasten, dann Theorie der Kunst, dann ornament.world»); eine Stunde später ornament.world zuerst
      (Christian: «Als erster eintrag beim menupunkt Theorie»). Seit 13. Dezember 2026 zuunterst die Musterseite (Christian: «gerne dann noch auf der
-     ornament.cloud seite bei der theorie zuunterst linken»). ---------- */
+     ornament.cloud seite bei der theorie zuunterst linken»). Seit 18. Dezember 2026 wieder Zettelkasten, Theorie der Kunst, ornament.world, Muster
+     (Christian: «Ich möchte hier die Reihenfolge: Zettelkasten, Theorie der Kunst, ornament.world, Muster»). ---------- */
   if (T.theorie) {
     const body = `
 <section class="stueck-kopf"><div class="spalte">
@@ -560,7 +561,7 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
 <section class="abschnitt" aria-labelledby="kern-titel"><div class="spalte">
   <div class="abschnitt-kopf"><h2 id="kern-titel">${zeichen("zettel")}${esc(T.theorie.kern)}</h2></div>
   <figure class="start-these"><blockquote><p>${esc(T.start.these)}</p></blockquote><figcaption>${esc(T.start.theseQuelle)}</figcaption></figure>
-  <div class="schau">${[WELT, DENKEN.find((d) => d.slug === "zettelkasten"), THEORIE, MUSTER].map(mitZeichen).map(schauStueck).join("")}</div>
+  <div class="schau">${[DENKEN.find((d) => d.slug === "zettelkasten"), THEORIE, WELT, MUSTER].map(mitZeichen).map(schauStueck).join("")}</div>
 </div></section>
 <section class="spalte">${teilen({ pfad: "theorie/", titel: T.theorie.teilenTitel, text: T.theorie.teilenText })}</section>`;
     veroeffentliche({ pfad: "theorie/", aktiv: "theorie/", titel: T.theorie.seitenTitel, beschreibung: T.theorie.beschreibung, body, bildAlt: T.theorie.bildAlt, module: ["tafeln-leben.js"] });
