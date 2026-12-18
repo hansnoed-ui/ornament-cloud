@@ -112,9 +112,9 @@ test("b/: die Startseite ohne Dialog und ohne Feld (seit 8. Dezember 2026 fünf 
     const t = lies(datei);
     assert.ok(t.includes(`class="schau-stueck" href="${alpha}"`) && t.includes(`href="${B}zettel/"`), `${datei}: Theorie der Kunst und Zettelkasten`);
     // seit 10. Dezember 2026 (Christian: «Dort: zuerst Zettelkasten, dann Theorie der Kunst, dann ornament.world», eine Stunde später: ornament.world
-    // «Als erster eintrag beim menupunkt Theorie»)
+    // «Als erster eintrag beim menupunkt Theorie»), seit 18. Dezember 2026 wieder Zettelkasten zuerst
     const schau = t.match(/<div class="schau">[\s\S]*?<\/div>\n<\/div><\/section>/)?.[0] || "";
-    assert.deepEqual([...schau.matchAll(/<a class="schau-stueck" href="([^"]+)"/g)].map((m) => m[1]), [`/world/${B === "/" ? "" : "en/"}`, `${B}zettel/`, alpha, "/muster/"], `${datei}: ornament.world, Zettelkasten, Theorie der Kunst, zuunterst die Musterseite (13. Dezember 2026, Christian: «bei der theorie zuunterst linken»)`);
+    assert.deepEqual([...schau.matchAll(/<a class="schau-stueck" href="([^"]+)"/g)].map((m) => m[1]), [`${B}zettel/`, alpha, `/world/${B === "/" ? "" : "en/"}`, "/muster/"], `${datei}: Zettelkasten, Theorie der Kunst, ornament.world, zuunterst die Musterseite (18. Dezember 2026, Christian: «Ich möchte hier die Reihenfolge: Zettelkasten, Theorie der Kunst, ornament.world, Muster»)`);
     assert.ok(!t.includes('href="/alpha/kunst/"') && !t.includes('id="material-titel"'), `${datei}: ohne Hypertext und ohne Zwischentitel (Christian, 8. Dezember 2026)`);
     assert.ok(!/eigene[nr]? Theorie|meine Theorie|my theory|own theory/i.test(t), `${datei}: nie «eigene Theorie» (Christian, 8. Dezember 2026)`);
   }
