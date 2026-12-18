@@ -39,7 +39,9 @@ body.flach.nach-intro #welt, body.ohne-3d #welt { visibility: hidden; }
 .kopf { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 20; height: 48px; display: flex; align-items: center; gap: 14px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: rgba(0, 0, 0, .99); color: #fff; font-size: 13px; }
 .kopf .marke { display: flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
-.kopf .marke img { width: 24px; height: 24px; display: block; }
+.kopf .marke .signet { width: 24px; height: 24px; display: block; flex: none; overflow: visible; }
+.kopf .marke .signet path { fill: none; stroke: rgba(255, 255, 255, .88); stroke-width: 1.3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.kopf .marke .signet circle { fill: #f08a5d; }
 .kopf .ausgabe { color: rgba(255, 255, 255, .55); font-weight: 400; }
 .kopf .ausgabe i { font-style: normal; padding: 0 .42em; }
 .kopf .ausgabe i:first-child { padding-left: 0; }
@@ -52,7 +54,7 @@ body.flach.nach-intro #welt, body.ohne-3d #welt { visibility: hidden; }
 /* Am Handy steht die Ausgabe klein unter dem Namen */
 @media (max-width: 420px) {
   .kopf .marke { display: grid; grid-template-columns: 24px auto; gap: 2px 9px; align-items: center; line-height: 1.15; }
-  .kopf .marke img { grid-row: span 2; }
+  .kopf .marke .signet { grid-row: span 2; }
   .kopf .ausgabe { font-size: 10px; letter-spacing: .01em; }
   .kopf .ausgabe i:first-child { display: none; }
 }
@@ -360,7 +362,11 @@ body.ohne-3d .steuer { display: none; }
 .acht { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; filter: drop-shadow(0 3px 10px rgba(0, 0, 0, .28)); }
 .acht-grund { fill: rgba(16, 13, 11, .56); }
 .acht-feld { fill: #fff; opacity: 0; transition: opacity .5s; }
-.steuer[data-ansicht="raum"] .acht-raum, .steuer[data-ansicht="flaeche"] .acht-flaeche { opacity: .13; }
+/* Die gewählte Hälfte deutlich heller (8. Dezember 2026: vorher .13, man sah kaum, wo man ist); beim ersten Erscheinen leuchtet die andere zweimal kurz auf */
+.steuer[data-ansicht="raum"] .acht-raum, .steuer[data-ansicht="flaeche"] .acht-flaeche { opacity: .26; }
+.steuer.erst[data-ansicht="raum"] .acht-flaeche, .steuer.erst[data-ansicht="flaeche"] .acht-raum { animation: winken 1.5s ease-in-out .5s 2; }
+@keyframes winken { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .steuer.erst .acht-feld { animation: none; } }
 .steuer[data-ansicht="flaeche"]:has(#zum-raum:hover) .acht-raum, .steuer[data-ansicht="raum"]:has(#zur-flaeche:hover) .acht-flaeche { opacity: .06; }
 /* Rand: ein breiter Reif aus Silber, Gelb- und Rotgold, deren Glanz langsam umläuft (Christian: «in rot- und gelbgold schimmernd», für die Sichtbarkeit);
    darauf eine feine Glaskante, oben heller als unten, innen eine feine dunkle Linie, die ihn fasst */
@@ -372,31 +378,48 @@ body.ohne-3d .steuer { display: none; }
 .acht-spur use:last-child { stroke: #fff; }
 @media (prefers-reduced-motion: reduce) { .acht-spur { display: none; } }
 .steuer button { position: absolute; top: 0; bottom: 0; width: 50%; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; background: none;
-  font: 500 10px/1 var(--sans); letter-spacing: .13em; text-transform: uppercase; text-indent: .13em; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color: rgba(255, 255, 255, .66); cursor: pointer; transition: color .4s; -webkit-tap-highlight-color: transparent; }
+  font: 500 10px/1 var(--sans); letter-spacing: .13em; text-transform: uppercase; text-indent: .13em; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color: rgba(255, 255, 255, .5); cursor: pointer; transition: color .4s; -webkit-tap-highlight-color: transparent; }
 .steuer button:hover { color: rgba(255, 255, 255, .85); }
 .steuer button[aria-pressed="true"] { color: #fff; cursor: default; }
 .steuer button:focus-visible { outline: 1px solid #fff; outline-offset: -12px; border-radius: 99px; }
 /* Wörter in Grossbuchstaben, leicht gesperrt, in der Mitte des freien Streifens ihrer Schlaufe auf Schrifthöhe (x 36.5 und 111.5: zwischen der Kreuzung und dem Rand,
    so hat «Fläche» links und rechts gleich viel Luft); text-indent gleicht die Sperrung nach dem letzten Buchstaben aus */
 #zum-raum { left: 0; padding-right: 1px; } #zur-flaeche { right: 0; padding-left: 1px; }
+.hinweis { position: fixed; inset: 0; z-index: 14; pointer-events: none; opacity: 0; transition: opacity .9s; font: 500 10px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; text-indent: .14em; }
+.hinweis.da { opacity: 1; transition-duration: 1.6s; }
+.hinweis .h-auf, .hinweis .h-ab { position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+.hinweis .h-auf { top: calc(env(safe-area-inset-top, 0px) + 66px); color: rgba(255, 255, 255, .36); }
+.hinweis .h-auf::before { content: ""; width: 1px; height: 18px; margin-bottom: 8px; background: linear-gradient(rgba(255, 255, 255, .45), transparent); }
+.hinweis .h-ab { bottom: calc(env(safe-area-inset-bottom, 0px) + 15vh); bottom: calc(env(safe-area-inset-bottom, 0px) + 15svh); color: rgba(255, 255, 255, .62); gap: 12px; text-shadow: 0 0 10px rgba(0, 0, 0, .85); }
+@media (min-aspect-ratio: 1/1) { .hinweis .h-ab { bottom: calc(env(safe-area-inset-bottom, 0px) + 9svh); } }   /* quer steht der Schriftzug tiefer */
+.hinweis .h-ab i { position: relative; width: 1px; height: 46px; overflow: hidden; background: rgba(255, 255, 255, .14); }
+.hinweis .h-ab i::after { content: ""; position: absolute; left: 0; top: -45%; width: 1px; height: 45%; background: linear-gradient(transparent, #fff); animation: rinnen 2.4s cubic-bezier(.55, 0, .3, 1) infinite; }
+@keyframes rinnen { to { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hinweis .h-ab i::after { animation: none; top: 55%; } }
 .zeiger { position: fixed; z-index: 15; left: max(16px, calc(env(safe-area-inset-left, 0px) + 12px)); top: 50%; transform: translateY(-50%); list-style: none; margin: 0; padding: 0;
-  font-family: var(--mono); font-size: 11px; line-height: 1.9; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  font-family: var(--mono); font-size: 12.5px; line-height: 2; opacity: 0; pointer-events: none; transition: opacity .3s; }
 .zeiger.da { opacity: 1; pointer-events: auto; }
-.zeiger a { text-decoration: none; color: rgba(255, 255, 255, .6); display: flex; align-items: center; gap: 8px; }
+.zeiger a { text-decoration: none; color: rgba(255, 255, 255, .5); display: flex; align-items: center; gap: 9px; transition: color .3s; }
 /* Kästchen in der Farbe ihrer Seite (Christian, 30. Oktober 2026), mit feinem Rand, damit auch Tinte und dunkle Farben auf Schwarz zu sehen sind; das aktive mit vollem Rand und etwas grösser */
-.zeiger a::before { content: ""; width: 7px; height: 7px; background: var(--kf, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); transition: box-shadow .3s, transform .3s; }
+.zeiger a::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--kf, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); transition: box-shadow .3s, transform .3s; }
 .zeiger a.aktiv { color: #fff; }
 .zeiger a.aktiv::before { box-shadow: 0 0 0 1px currentColor; transform: scale(1.2); }
 body.flach .zeiger a { color: var(--leise); } body.flach .zeiger a.aktiv { color: var(--text); }
-@media (max-width: 1100px) { .zeiger { display: none; } }
+/* Schmal (Handy, Tablet): nur die sechs Kästchen am rechten Rand, das aktive leuchtet; antippen springt zum Bereich (8. Dezember 2026, vorher ganz aus) */
+@media (max-width: 1100px) {
+  .zeiger { left: auto; right: max(2px, env(safe-area-inset-right, 0px)); font-size: 0; line-height: 0; }
+  .zeiger a { padding: 7px 6px; }
+  .zeiger a::before { width: 6px; height: 6px; opacity: .55; transition: box-shadow .3s, transform .3s, opacity .3s; }
+  .zeiger a.aktiv::before { opacity: 1; transform: scale(1.5); }
+}
 
 /* Schluss */
 .schluss { position: relative; z-index: 2; background: var(--nacht); padding-block: 90px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .schluss .innen { max-width: 1100px; margin: 0 auto; }
 .schluss h2 { margin: 0 0 26px; font-size: clamp(36px, 6vw, 80px); font-weight: 500; letter-spacing: -.04em; line-height: .95; text-wrap: balance; }
 .schluss ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 0; border-top: 1px solid var(--strich); }
-.schluss li a { display: flex; justify-content: space-between; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--fein); text-decoration: none; font-size: 19px; font-weight: 500; }
-.schluss li a i { width: 12px; height: 12px; background: var(--k); border: 1px solid var(--strich); }
+.schluss li a { display: flex; justify-content: flex-start; gap: 12px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--fein); text-decoration: none; font-size: 19px; font-weight: 500; }
+.schluss li a i { order: -1; flex: none; width: 12px; height: 12px; background: var(--k); border: 1px solid var(--strich); }
 .schluss p { margin: 34px 0 0; font-family: var(--mono); font-size: 11px; color: var(--leise); letter-spacing: .04em; }
 </style>
 <script type="importmap">
@@ -405,7 +428,8 @@ body.flach .zeiger a { color: var(--leise); } body.flach .zeiger a.aktiv { color
 
 <canvas id="welt" aria-label="Raum mit dem Netz der Strophen und der Bahn der Bereiche"></canvas>
 <header class="kopf">
-  <a class="marke" href="{{LINK}}"><img src="{{BILD}}b/bilder/signet/signet-dunkel.svg" alt="">ornament.cloud <span class="ausgabe"><i>·</i>Gamma Version<i>·</i>Winter 2026</span></a>
+  <!-- Signet als feine helle Linie mit dem Punkt im Rot-Orange: das dunkle Bild war auf Schwarz kaum zu sehen (8. Dezember 2026) -->
+  <a class="marke" href="{{LINK}}"><svg class="signet" viewBox="160 200 800 800" aria-hidden="true"><path d="M894 600 892 633 888 666 881 699 871 731 859 761 844 791 827 819 807 845 786 870 762 892 737 912 711 930 683 945 654 958 625 968 595 976 565 980 535 983 505 982 476 979 447 974 420 966 393 956 369 944 345 930 324 915 304 897 286 879 270 859 257 839 245 818 236 796 229 774 224 753 222 731 221 710 222 690 225 670 230 652 237 634 245 618 254 604 264 591 275 580 287 570 299 562 312 556 324 551 336 548 348 547 360 547 371 549 381 552 390 557 397 562 404 569 409 576 413 584 415 592 416 600 415 608 413 616 409 624 404 631 397 638 390 643 381 648 371 651 360 653 348 653 336 652 324 649 312 644 299 638 287 630 275 620 264 609 254 596 245 582 237 566 230 548 225 530 222 510 221 490 222 469 224 447 229 426 236 404 245 382 257 361 270 341 286 321 304 303 324 285 345 270 369 256 393 244 420 234 447 226 476 221 505 218 535 217 565 220 595 224 625 232 654 242 683 255 711 270 737 288 762 308 786 330 807 355 827 381 844 409 859 439 871 469 881 501 888 534 892 567 894 600Z"/><circle cx="406" cy="239" r="46"/></svg>ornament.cloud <span class="ausgabe"><i>·</i>Gamma Version<i>·</i>Winter 2026</span></a>
   <nav aria-label="Bereiche">
     <a href="#k-web">Websites</a><a href="#k-experimente">Vermittlung</a><a href="#k-social">Kuration</a><a href="#k-apps">Werkzeuge</a><a href="#k-zettel">Theorie</a><a href="#k-kunst">Werke</a>
   </nav>
@@ -635,6 +659,8 @@ body.flach .zeiger a { color: var(--leise); } body.flach .zeiger a.aktiv { color
   <button type="button" id="zum-raum" aria-pressed="true">Raum</button><button type="button" id="zur-flaeche" aria-pressed="false">Fläche</button>
 </div>
 <ol class="zeiger" id="zeiger"></ol>
+<!-- Beim Start ein stiller Hinweis, wie man sich bewegt: hinunter zu den Bereichen, hinauf ins Netz. Er geht bei der ersten Bewegung und kommt nicht wieder -->
+<div class="hinweis" id="hinweis" aria-hidden="true"><span class="h-auf">Netz</span><span class="h-ab"><i></i>Sechs Bereiche</span></div>
 
 <script>
 // Rückfall: Lädt der Raum nicht (Bibliothek gesperrt, kein Modul-Support), zeigt die Seite nach 9 s die flache Fassung.
@@ -1950,7 +1976,8 @@ void main() {
    darunter wird «ornament.cloud» aus Kästchen zu Buchstaben. Es dreht sich einmal und steht dann (Formen und Ablauf aus dem Logo-Thread, glas-logo/intro.js).
    Hinunter kommt das Band, und das Signet wird kleiner und dreht sich über dem Band, wo vorher der Planet stand.
    Hinauf bleibt es in der Mitte, wird wieder zur Lichtkugel, und deren Punkte fliegen ins Zettelkasten-Netz */
-const LOGO_DAUER = 10.5, LOGO_N = 520, ROHR = .03;
+// Rohr fein wie ein gezogener Draht (8. Dezember 2026, Christian: Logo «zu grob/plump», gewählt Fassung C mit noch kleinerem Punkt; vorher .03)
+const LOGO_DAUER = 10.5, LOGO_N = 520, ROHR = .017;
 const logo = { hof: 0, beginn: null, ein: 0, dreh: 0, drehGezeigt: 0, umgebung: null, stellen: null };
 function logoBauen() {
   const an = (x, a, b) => klemm((x - a) / (b - a)), gl = x => x * x * (3 - 2 * x), io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -1967,7 +1994,7 @@ function logoBauen() {
   // Stoffe: die Schlaufe dunkel und glänzend wie im Logo-Thread, die Lichtpunkte hell metallen, der Punkt im Rot-Orange des Signets.
   // Sie zeichnen nach dem schwarzen Schleier, der das Band beim Einblenden deckt
   const stoff = (m, reihe) => { m.envMap = logo.umgebung; m.fog = false; m.transparent = true; m.userData.reihe = reihe; return m; };
-  const sRohr = stoff(new THREE.MeshPhysicalMaterial({ color: "#2f4236", metalness: 1, roughness: .15, clearcoat: 1, clearcoatRoughness: .05, iridescence: .35, iridescenceIOR: 1.3, envMapIntensity: .9 }), 2);
+  const sRohr = stoff(new THREE.MeshPhysicalMaterial({ color: "#3d5446", metalness: 1, roughness: .08, clearcoat: 1, clearcoatRoughness: .05, iridescence: .35, iridescenceIOR: 1.3, envMapIntensity: .9 }), 2);
   const sPunkte = stoff(new THREE.MeshPhysicalMaterial({ color: "#d9d6c6", metalness: 1, roughness: .32, emissive: "#34322d", envMapIntensity: .38 }), 1);   // gedämpft: hellere Punkte legen einen Hof um die Kugel (Christian)
   const sRot = stoff(new THREE.MeshPhysicalMaterial({ color: "#f08a5d", roughness: .15, clearcoat: 1, emissive: "#c2410c", emissiveIntensity: .35, envMapIntensity: 1 }), 3);
   const SEG = 400, RAD = 16, rohrGeo = new THREE.TubeGeometry(kurve, SEG, ROHR, RAD, true), rohr = new THREE.Mesh(rohrGeo, sRohr);
@@ -1988,7 +2015,8 @@ function logoBauen() {
   };
   sRohr.customProgramCacheKey = () => "signetrohr";
   const schlaufe = new THREE.Group(); schlaufe.add(rohr);
-  const punkt = new THREE.Mesh(new THREE.SphereGeometry(ROHR * 1.5, 32, 24), sRot); schlaufe.add(punkt);
+  // Der Punkt nur wenig dicker als das Rohr: ein Akzent, der im Schriftzug als Punkt wiederkehrt (vorher anderthalb Rohre der dicken Fassung)
+  const punkt = new THREE.Mesh(new THREE.SphereGeometry(.0235, 32, 24), sRot); schlaufe.add(punkt);
   const traeger = new THREE.Group(); traeger.add(schlaufe); traeger.position.y = .32; traeger.scale.setScalar(.72);
   const ganzes = new THREE.Group(); ganzes.add(traeger);
   // Die Lichtkugel: Punkte gleichmässig auf der Kugel, jeder hat seinen Platz auf der Schlaufe (nach dem Winkel um die Mitte geordnet)
@@ -1999,16 +2027,17 @@ function logoBauen() {
   const ziele = []; reihe.forEach((ki, j) => { ziele[ki] = { p: bahnP[j], u: j / LOGO_N }; });
   const punkte = new THREE.InstancedMesh(new THREE.SphereGeometry(.022, 14, 10), sPunkte, LOGO_N); punkte.frustumCulled = false; schlaufe.add(punkte);
   // Der Schriftzug wie im Signet der Website: Kästchen werden zu Buchstaben, auf einer Tafel, die sich mit dem Signet dreht
-  const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 200;
+  // Doppelte Auflösung (2160 × 400), damit der Schriftzug auch am Handy scharf steht; gezeichnet wird weiter in Einheiten von 1080 × 200
+  const cv = document.createElement("canvas"); cv.width = 2160; cv.height = 400;
   const cx = cv.getContext("2d"), schriftTex = new THREE.CanvasTexture(cv); schriftTex.colorSpace = THREE.SRGBColorSpace; schriftTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const B = 2 * 4.6 * Math.tan(15 * Math.PI / 180), sSchrift = new THREE.MeshBasicMaterial({ map: schriftTex, transparent: true, side: THREE.DoubleSide, toneMapped: false, depthWrite: false, fog: false });
   sSchrift.userData.reihe = 4;
-  const tafelM = new THREE.Mesh(new THREE.PlaneGeometry(B, B * 200 / 1080), sSchrift); tafelM.position.y = -.66; ganzes.add(tafelM);
-  let fAlt = null;
+  const tafelM = new THREE.Mesh(new THREE.PlaneGeometry(B, B * 200 / 1080), sSchrift); tafelM.position.y = -.5; ganzes.add(tafelM);
+  let fAlt = null, schriftFertig = false;
   function schrift(f) {
     f = Math.round(f * 2) / 2; if (f === fAlt || (f > 150 && fAlt > 150) || (f < 55 && fAlt !== null && fAlt < 55)) return; fAlt = f;
-    const NAME = "ornament.cloud", KASTEN = 46, ABSTAND = 4, GR = 44, SPERR = .14 * GR, TINTE = "#e6e4dc", PUNKT = "#f08a5d";
-    cx.clearRect(0, 0, 1080, 200); cx.font = `400 ${GR}px "Instrument Sans", system-ui, sans-serif`;
+    const NAME = "ornament.cloud", KASTEN = 46, ABSTAND = 4, GR = 44, SPERR = .03 * GR, TINTE = "#e6e4dc", PUNKT = "#f08a5d";
+    cx.setTransform(2, 0, 0, 2, 0, 0); cx.clearRect(0, 0, 1080, 200); cx.font = `400 ${GR}px "Instrument Sans", system-ui, sans-serif`;
     const zus = io(an(f, 128, 146)), br = [...NAME].map(z => misch(KASTEN, cx.measureText(z).width, zus)), ab = misch(ABSTAND, SPERR, zus);
     const ges = br.reduce((p, q) => p + q, 0) + (NAME.length - 1) * ab, m = cx.measureText("o"), auf = m.fontBoundingBoxAscent || GR * .9, unt = m.fontBoundingBoxDescent || GR * .25;
     const H = KASTEN * 1.3; let x = (1080 - ges) / 2;
@@ -2060,8 +2089,12 @@ function logoBauen() {
     rohr.visible = zeichnen > 0; rohrU.vorn.value = rohrVorn; rohrU.anfang.value = 1 - weich(.85, 1, zeichnen);
     const pS = gl(an(s, 4.6, 5.1)); punkt.visible = pS > 0; punkt.scale.setScalar(Math.max(pS, 1e-4));
     punkt.position.copy(kurve.getPoint((Math.max(0, sek - 4.6) / 3.2) % 1));
-    tafelM.visible = s * 30 - 92 > 57; if (tafelM.visible) schrift(s * 30 - 92);
+    // Die Kästchen werden nur beim ersten Erscheinen zu Buchstaben. Wer danach hinaufscrollt, sieht den fertigen Schriftzug ruhig ausblenden:
+    // rückwärts liefen die Buchstaben einzeln in Kästchen zurück, mit Lücken dazwischen, das sah nach einem Fehler aus (Christian, 8. Dezember 2026)
+    const fS = s * 30 - 92; if (fS >= 150) schriftFertig = true;
+    tafelM.visible = fS > (schriftFertig ? 60 : 57); if (tafelM.visible) schrift(schriftFertig ? 160 : fS);
     stoffe.forEach(m => { m.opacity = 1; }); sPunkte.opacity = 1 - weich(.75, 1, flug);
+    if (schriftFertig) sSchrift.opacity = weich(60, 140, fS);
   }
   // Über dem Band: dort, wo vorher der Planet stand, über dem Anfang der Bahn, die Vorderseite zur Kamera.
   // Am Handy etwas zur Seite gerückt, sonst stünde es rechts der Mitte
@@ -2109,6 +2142,21 @@ function logoBauen() {
 // Kapitel zeichnen, Laptop und Telefone bauen hielt sonst die Animation an. Sofort, wer vorher scrollt, in die Fläche wechselt,
 // mit einer Adresse wie #k-kunst kommt oder weniger Bewegung wünscht
 const BAND_AB = 9.8;
+
+// Der stille Hinweis beim Start (8. Dezember 2026, Christian: «so, dass die Scrollweise möglichst schnell verstanden wird»):
+// sobald das Signet steht, unten «Sechs Bereiche» mit einer Linie, die nach unten rinnt, oben leise «Netz», und das Band scheint unten
+// schwach durch den Schleier (ritz). Bei der ersten Bewegung geht beides und kommt nicht wieder. Wer schon vorher scrollt, sieht ihn nie
+const hinweis = document.getElementById("hinweis");
+let hinweisY = null, hinweisWeg = ruhig, startY = null, ritz = 0;
+function hinweisPruefen(dt) {
+  if (startY === null) startY = scrollY;
+  if (!hinweisWeg) {
+    const lauf = logo.beginn === null ? 0 : performance.now() / 1000 - logo.beginn, bewegt = Math.abs(scrollY - (hinweisY ?? startY)) > 30;
+    if (bewegt || flach || (location.hash && !/^#zettel-/.test(location.hash))) { hinweisWeg = true; hinweis.classList.remove("da"); }
+    else if (hinweisY === null && lauf > BAND_AB && bahn.bereit) { hinweisY = scrollY; hinweis.classList.add("da"); }
+  }
+  ritz = misch(ritz, hinweis.classList.contains("da") ? 1 : 0, 1 - Math.exp(-(dt || .016) * 1.4));
+}
 function bandBauenSpaeter() {
   const y0 = scrollY;
   return new Promise(fertig => {
@@ -2297,6 +2345,8 @@ function bild(zeit) {
   document.body.classList.toggle("nach-intro", intro.getBoundingClientRect().bottom <= innerHeight * .2);
   const r = abschnitt.getBoundingClientRect(), drin = r.top < innerHeight * .3 && r.bottom > innerHeight * .5;
   steuer.classList.toggle("da", drin || (!flach && zustand.t > .97 && logo.ein > .5 && r.bottom > innerHeight * .5));
+  if (!steuer.dataset.gezeigt && steuer.classList.contains("da")) { steuer.dataset.gezeigt = "1"; steuer.classList.add("erst"); setTimeout(() => steuer.classList.remove("erst"), 4000); }
+  hinweisPruefen(dt);
   // Im Netz und beim Zettel oben braucht es das Menü auch nicht (Christian, 31. Oktober 2026): es geht weg, sobald die Punkte ins Netz fliegen
   const imNetz = !ruhig && zustand.u < U_LOGO + .4 * (U_START - U_LOGO);
   zeiger.classList.toggle("da", drin); kopfLeiste.classList.toggle("ohne-nav", drin || imNetz);
@@ -2343,13 +2393,15 @@ function bild(zeit) {
       const sicht = ruhig ? 1 : weich(.935, .99, t), auf = sicht * logo.ein, umher = ruhig ? 1 : weich(.955, 1, t) * logo.ein;
       // Ganz hinter dem schwarzen Schleier (am Anfang beim Signet) wird das Band nicht gezeichnet: das kostete jedes Bild der Anfangsanimation Zeit.
       // Beim Wechsel in die Fläche und zurück bleibt es da
-      bahn.gruppe.visible = sicht > 0 && (auf > 0 || kipp.wert > 0 || wechselt);
+      bahn.gruppe.visible = sicht > 0 && (auf > 0 || ritz > .003 || kipp.wert > 0 || wechselt);
       if (!bahn.gruppe.visible && bahn.hochladen && bahn.hochladen.length && renderer.initTexture) renderer.initTexture(bahn.hochladen.shift());
       // Flach folgt auf das Intro die Seite selbst: im Raum darüber bleibt dann nur das Signet (es hängt nicht an der Bahn), sonst stünde das Band ein zweites Mal über der Seite
       const nurSignet = flach && kipp.wert === 0 && !document.body.classList.contains("wechsel");
       if (bahn.nurSignet !== nurSignet) { bahn.nurSignet = nurSignet; bahn.gruppe.children.forEach(o => { if (!o.userData.immer) o.visible = !nurSignet; }); }
-      bahn.materialien.forEach(m => { m.opacity = (m.userData.frueh ? 1 : umher) * (m.userData.a ?? 1); });
-      schleier.visible = bahn.gruppe.visible && auf < 1; schleier.material.uniforms.a.value = 1 - auf;
+      // Am Handy stehen die Figuren neben dem Band halb ausserhalb des Bildes: dort treten sie zurück (8. Dezember 2026)
+      const umherHier = umher * (schmal() ? .55 : 1);
+      bahn.materialien.forEach(m => { m.opacity = (m.userData.frueh ? 1 : umherHier) * (m.userData.a ?? 1); });
+      schleier.visible = bahn.gruppe.visible && auf < 1; schleier.material.uniforms.a.value = 1 - auf; schleier.material.uniforms.ritz.value = ritz;
       // Titel liegen flacher, solange sie nah sind, und richten sich auf, während sie davonziehen
       const fuss = zustand.s + (schmal() ? 2.4 : 1.7);
       // Beim Kippen in die flache Seite legen sie sich auf das Band, genau dorthin, wo der Titel auf der Seite steht
@@ -2366,7 +2418,7 @@ function bild(zeit) {
           l.attr.setXYZ(0, misch(P[i * 3], P[i * 3 + 3], u), misch(P[i * 3 + 1], P[i * 3 + 4], u), misch(P[i * 3 + 2], P[i * 3 + 5], u)); l.attr.needsUpdate = true; });
       }
     }
-    bloom.strength = .38 * (1 - .8 * logo.hof);
+    bloom.strength = .38 * (1 - .92 * logo.hof);   // am feinen Rohr wirkte der Schein oben am Ring wie ein Fleck (8. Dezember 2026; vorher .8)
     composer.render(); gerendert = true;
   }
   requestAnimationFrame(bild);
@@ -3967,8 +4019,10 @@ if (ok3d) {
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (!ruhig && (!location.hash || /^#(zettel-|k-)/.test(location.hash))) scrollTo(0, intro.offsetTop + U_START * (intro.offsetHeight - hoeheStabil));
   welt = new THREE.Scene(); welt.background = new THREE.Color(0); welt.fog = new THREE.FogExp2(0x000000, .02);
-  schleier = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { a: { value: 1 } }, transparent: true, depthTest: false, depthWrite: false,
-    vertexShader: "void main() { gl_Position = vec4(position.xy, 0., 1.); }", fragmentShader: "uniform float a; void main() { gl_FragColor = vec4(0., 0., 0., a); }" }));
+  schleier = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { a: { value: 1 }, ritz: { value: 0 } }, transparent: true, depthTest: false, depthWrite: false,
+    // ritz: beim Hinweis am Start lässt der Schleier im unteren Viertel das Band schwach durchscheinen
+    vertexShader: "varying float hy; void main() { hy = position.y; gl_Position = vec4(position.xy, 0., 1.); }",
+    fragmentShader: "uniform float a, ritz; varying float hy; void main() { gl_FragColor = vec4(0., 0., 0., a * (1. - ritz * .5 * (1. - smoothstep(-1., -.7, hy)))); }" }));
   schleier.frustumCulled = false; schleier.renderOrder = 1e6; schleier.visible = false; welt.add(schleier);
   kamera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, .05, 400);
   // Ohne eigenes Zwischenbild mit Mehrfachabtastung wären die Ränder des Bandes treppig
