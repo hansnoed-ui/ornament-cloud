@@ -3,7 +3,7 @@
    Instrument Sans für Oberfläche und Titel, Newsreader für die Texte des Zettelkastens. Dünne Linien statt Kästen. */
 
 /* Hell ist seit 8. Dezember 2026 Flieder mit nachtblauer Schrift (Christian: «Flieder, live»), vorher Weiss und Schwarz. Kontrast Schrift 13,6:1,
-   Grau 5,7:1, Faden 6,1:1. Dieselben Werte in src/b/tafeln.mjs. Gezeigt wird hell nur mit data-theme="light" (Schalter im Kopf, src/b/thema.js). */
+   Grau 5,7:1, Faden 6,1:1. Dieselben Werte in src/b/tafeln.mjs. Gezeigt wird hell mit data-theme="light"; seit 10. Dezember 2026 kommen die Seiten so aus dem Bau (hell ist Standard, Schalter im Kopf, src/b/thema.js). */
 :root {
   --papier: #e9e2f7;
   --tinte: #121b30;
@@ -20,7 +20,8 @@
   --takt: 8px;
   color-scheme: light dark;
 }
-/* Dunkel ist der Standard, unabhängig vom Gerät (27. Oktober 2026); data-theme="light" auf <html> holt Papier und Tinte hell zurück.
+/* Dunkel war vom 27. Oktober bis 10. Dezember 2026 der Standard; die Werte stehen weiter hier und gelten, sobald <html> kein data-theme="light" trägt
+   (gespeicherte Wahl «dunkel» im Schalter, src/b/thema.js). Seiten ohne thema.js bleiben so dunkel wie bisher.
    Seit 8. Dezember 2026 Nachtblau statt Schwarz (Christian: «wären eine helle und eine dunkle Farbe nicht auch toll statt schwarz/weiss als hintergrund?»,
    dann «Ich würde richtung nachtblau gehen, die helle farbe ist noch unsicher»). Kontrast Schrift 14:1, Grau 7:1, Faden 8,8:1. Dieselben Werte in src/b/tafeln.mjs. */
 :root:not([data-theme="light"]) {
