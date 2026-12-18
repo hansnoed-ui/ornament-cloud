@@ -96,6 +96,75 @@ Seit 28. November 2026. Christian: «Ok lass uns mal etwas GPU mieten für diese
   Gerechnet in rund 80 Minuten (112 Proben, 1.50 Dollar samt Proben). Schwach: um Sekunde 34 ist das Bild fast leer (Platte und Wand).
   Christian zur dritten Fassung: «Sehr schön, danke» (29.11.2026).
 
+## Aus Christians Bild (16. Dezember 2026)
+
+Christians Ölbild (grüner Grund, Gefäss in Rot und Blau, weisse Blüte) als Vorlage. Das Foto liegt nicht im Repo; die Skripte
+erwarten es als `/w/quelle.jpg` auf dem Pod (`--quelle`). Gemeinsame Grundlage:
+
+- `pinsel.py`: die Pinselsimulation, 4913 Striche in fünf Lagen, Reihenfolge `FOLGE`, `setzen()` malt in `FARBE`/`HOEHE`.
+- `koerper.py`: jeder Strich als geschlossener Körper aus Ölfarbe (Bandquerschnitt, auf die schon gesetzte Farbe gelegt), reines numpy;
+  rund 1,7 Millionen Punkte.
+- `einrichten-malen.sh` (Blender 4.2.3, ffmpeg, scipy und Pillow für Blenders Python; Blender notfalls von einem Spiegel) und
+  `neupod.py` (mietet, richtet ein, prüft OptiX, lädt hoch, löscht unbrauchbare Pods).
+
+Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik dazu, ruhig und tragend»), −14 LUFS:
+
+- `farbgebirge.py`: das Bild wächst Strich um Strich als Relief, eine einzige Kamerafahrt in der Spirale hinab zur Blüte und senkrecht
+  hinauf, bis das ganze Bild daliegt. 46 s. Christian: «Mit Runpod feiner, ohne Himmel. Ab Sekunde 30 sinnvoll, vorher ein
+  unübersichtliches Rumkurven. Bitte keine Schnitte, sondern Kamerafahrt», danach «Am Schluss höher aufsteigen, ganzes Bild zeigen»:
+  Bilder 1051–1380 neu gerechnet und an die alten Bilder 1–1050 gesetzt (RTX 4090, rund 0.30 Dollar).
+- `strichkoerper.py`: «Striche als Körper», 46 s. Das Bild hebt sich als Säule, die Kamera fliegt hindurch, die Striche sinken zurück.
+  RTX 3090, 96 Proben, rund 0.27 Dollar. Christian: «Gefällt mir, aber ich finde erneut nur die letzten 15 Sekunden interessant.»
+- `farbregen.py`: «Farbregen», 16 s. Die Striche fallen in der Reihenfolge des Malens auf die Leinwand und federn nach.
+  Christian: «15 sekunden reichen wenn immer nur der selbe effekt läuft». RTX 3090, rund 25 Minuten, 0.09 Dollar;
+  Schlussbild 3240 × 4050 mit 1024 Proben dazu 0.10 Dollar.
+- `kirchenfenster.py`: das Schlussbild als Kirchenfenster (Christian: «Oder grad als Kirchenfenster?»), drei Ansichten 2160 × 2700,
+  512 Proben. Das Bild liegt gemalt auf der Scheibe, die Striche sind fast klares Glas darauf; Sonne durch Dunst, Abbild auf dem
+  Steinboden. Rund 0.40 Dollar samt zwei unbrauchbaren Pods.
+- `kirchenfilm.py`: zwei Filme durchs Kirchenfenster, je 16 s, 64 Proben. «Dem Licht nach» (`--modus licht`): von ganz nah im
+  Glasrelief rückwärts durch die Lichtbahnen bis zum Bild am Boden, 6 bis 42 s je Bild (die Nahaufnahme am Glas ist teuer).
+  «Sonne wandert» (`--modus sonne --belichtung 1.1`): die Kamera fast still, die Sonne zieht weiter, rund 3,5 s je Bild.
+  Zwei RTX 4090 parallel, rund 1.10 Dollar samt zwei unbrauchbaren Pods. Christian: «Schöne Filme, die sind wirklich toll!»
+- `kathedrale.py`: «Kathedrale», 20 s (Christian: «Wir können gerne noch ein spektakuläreres Versuchen, mit mehr Raum und Licht»).
+  Kirchenschiff 14 × 40 m mit Tonnengewölbe, zehn Fenster mit den Ständen des Bildes (12 bis 92 Prozent der Striche) als Textur mit
+  Farbhöhe als Beule, im Chor das fertige Bild 6,6 × 9,2 m mit den Strichkörpern als Glasrelief. Sonne von Süden, Dunst 0.018.
+  64 Proben, rund 3 s je Bild auf einer RTX 4090 SECURE (0.89 Dollar pro Stunde; im Community-Bereich startete am Abend keine
+  brauchbare Karte). Rund 1.50 Dollar, davon gut 0.60 für unbrauchbare Pods.
+- `bleiglas.py` und `gotik.py`: «Gotische Halle», 20 s (Christian: «Toll wäre, die Kathedrale noch realistischer darzustellen und das Bild
+  ähnlicher an echte Kirchenfenster anzupassen», gewählt «Blei + Schwarzlot»). `bleiglas.py` rechnet ohne Blender die Fenster: Glasstücke
+  (felzenszwalb, grosse Flächen per Voronoi geteilt), Farben zu mittelalterlichen Glasfarben gezogen, Bleiruten, Schwarzlot auf den
+  Strichkanten, Schlieren und Blasen, Rand und Rosette im Spitzbogen. `gotik.py` baut eine Hallenkirche mit Bündelpfeilern und
+  Kreuzrippengewölbe, Steine von Poly Haven (CC0, im Pod geholt: sandstone_blocks_04, monastery_stone_floor). 64 Proben, rund 3 s je Bild,
+  RTX 4090 SECURE, rund 50 Minuten samt Proben: rund 0.80 Dollar.
+  Schlussbild 3240 × 4050 mit 768 Proben (`--zeiten 20 --png`, rund 3 Minuten): rund 0.35 Dollar, fast alles Einrichten
+  (Blender-Download am Morgen gut 15 Minuten).
+
+Lehren:
+
+- Glas aus vielen Lagen wird schwarz: 15 getönte Schichten übereinander schlucken fast alles Licht. Die Farbe gehört auf eine Fläche
+  (Glasmalerei), die Körper darüber bleiben fast klar. Damit die Sonne farbig durchscheint statt als Kaustik, sehen Schattenstrahlen das
+  Glas als getönte Durchsicht (Light Path «Is Shadow Ray» mischt Transparent BSDF hinein).
+- Derselbe Film auf zwei Karten: Der OptiX-Entrauscher rechnet je nach Treiber leicht anders (Dunst 2 Stufen heller). Teile, die
+  aneinanderstossen, auf einer Karte rechnen, oder an der Naht 30 Bilder auf beiden rechnen und eine Sekunde überblenden.
+- Nach dem Einrichten prüfen, ob Blender OptiX sieht (`neupod.py`): Bei «CUDA cuInit: Unknown error» fehlt `OPTIX` als Entrauscher.
+- `exec-pod` erlaubt höchstens 25 s: lange Läufe mit `nohup … &` starten und abfragen.
+- Wieder passiert: `pkill -f kirchenfilm` über `exec-pod` beendete den eigenen Befehl. Muster nehmen, das nur im Zielprozess steht
+  (`pkill -f "blender -b"`), oder per PID.
+- Erste Probe der Kathedrale: Wer gegen die Sonne in den Dunst schaut, sieht nur Weiss (Vorwärtsstreuung): Anisotropie 0.35 statt 0.6,
+  die Kamera schaut dann zur Schattenseite. Fast unbemalte Stände (unter 10 Prozent) lassen weisse Lichtbahnen durch.
+- Ziegeltextur mit Objektkoordinaten x, y läuft auf senkrechten Wänden als Streifen: dort x + y waagrecht und z senkrecht nehmen.
+- apt im Pod kann unvollständig bleiben («Some index files failed to download»), dann fehlen wget und Blender: `einrichten-malen.sh`
+  versucht es bis zu fünfmal. Bei `neupod.py` wählt `CLOUD=SECURE` den teureren, verlässlicheren Bereich.
+- Halbe Probenzahl (64 statt 128) ist nach der Entrauschung kaum zu sehen und halbiert die Zeit; erst ein Einzelbild vergleichen.
+- Kirchenfenster wirken von innen blass, wenn der Himmel dahinter so hell ist, wie es der Raum als Licht braucht (AgX entsättigt
+  Überstrahltes). Abhilfe in `gotik.py`: die Brechung (der Durchblick) bekommt die Glasfarbe satter und gedämpft (`--sicht`), der
+  Schattenstrahl (das Licht in den Raum) die volle Farbe. Den Himmel über Light Path zu dämpfen half nicht: durchs Glas gebrochene
+  Strahlen sind keine Kamerastrahlen mehr, und «Is Shadow Ray» gilt beim Auswerten des Lichts nicht.
+- Kamera mit Ziel zwischen zwei Seiten (links Fenster, dann rechts Fenster) dreht beim Interpolieren nach oben: einen Zwischenschritt
+  mit Blick nach vorn setzen. Sichtlinien zu den Fenstern zwischen den Pfeilern prüfen.
+- Poly Haven: `api.polyhaven.com` ist aus dem Container gesperrt, im Pod erreichbar (ohne curl: wget). Manche Farbtexturen heissen
+  `_diff_png_`; die Dateinamen aus `api.polyhaven.com/files/<name>` lesen.
+
 ## Lehren (28. November 2026)
 
 - Ein Block unter einer gravierten Platte darf nicht bis knapp unter die Oberfläche reichen: seine Deckfläche füllt jede Kerbe wie

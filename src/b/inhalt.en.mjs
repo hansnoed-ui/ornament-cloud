@@ -13,7 +13,7 @@ export const SEITE = {
   lead: "Christian Strickler designs websites, works in art education and curates exhibitions. Alongside: tools, works and a theory of art.",
   claimAlt: "Theory you can touch.",
   beschreibung: "Christian Strickler: web design, art education and curating between Zurich, Basel and Aarau. Plus a theory of art, tools in the browser and works.",
-  person: { name: "Christian Strickler", ort: "between Zurich, Basel and Aarau", strasse: "Rheingasse 8b", plz: "CH-5466 Kaiserstuhl", mail: "hansnoed@gmail.com", telefon: "+41 79 666 42 15", instagram: "stricklerchristian" },   // Telefon und Instagram seit 8.12.2026 (Christian: «Bei kontakt füge ich dann auch noch Telefon und insta dazu»); leer = keine Zeile
+  person: { name: "Christian Strickler", ort: "between Zurich, Basel and Aarau", strasse: "Rheingasse 8b", plz: "CH-5466 Kaiserstuhl", mail: "info@ornament.cloud", telefon: "+41 79 666 42 15", instagram: "stricklerchristian" },   // Telefon und Instagram seit 8.12.2026 (Christian: «Bei kontakt füge ich dann auch noch Telefon und insta dazu»); leer = keine Zeile
   sprache: "en",
 };
 
@@ -38,6 +38,9 @@ export const DENKEN = [   // der Hypertext ist seit 8. Dezember 2026 privat (pri
 // ornament.world comes first among the tools (9 December 2026); the English version lives at /world/en/.
 export const WELT = { slug: "world", name: "ornament.world", kurz: "A lexicon in motion: 162 names in nine areas, and every entry begins with a moving image.",
   ziel: "/world/en/", neuesFenster: true, bild: "world/en/og-world.jpg", mass: [1200, 630], ganz: true, bildAlt: "ornament.world: the title on the left, on the right a fan of nine coloured leaves with 162 points", weiter: "Open" };
+// The page on «Muster» (pattern) comes last on the Theory page (13 December 2026); it exists in German only.
+export const MUSTER = { slug: "muster", name: "Muster", kurz: "The German word for pattern first meant: to show. A walk in nine stations from the merchant's sample to the police dragnet, with six tools for drawing, weaving and disturbing. In German.",
+  ziel: "/muster/", neuesFenster: true, bild: "muster/og-muster.jpg", mass: [1200, 630], ganz: true, bildAlt: "Muster, le motif: the title on the left, on the right a field of diamonds, stars and circles in points of light on night blue", weiter: "Open (in German)" };
 // The tools on the start page (8 December 2026): Animations as a film (ZEIGEN_FILM), these three as stills.
 export const WERKZEUGE = [
   { slug: "deleuze-start", name: "The Deleuzian Scheme", kurz: "Eight concepts of Deleuze as procedures: a crystal whose facets show your own image through one concept each.",
@@ -262,7 +265,7 @@ export const UEBER = {
       "Curatorial work most recently: a year of clients' works at the Behmen in Aarau, for the BKS Aargau and the FARO Foundation (2024), and «Supervisionen» in the Oberer Turm in Kaiserstuhl, six months, nine artists, for Pro Kaiserstuhl and the municipality of Zurzach (2026).",
     ],
   },
-  liste: { titel: "When something is finished, I write", text: "No rhythm and no announcements. A short email when an app, a work or a text is ready to work with.", mailto: "mailto:hansnoed@gmail.com?subject=List&body=Please%20add%20me%20to%20the%20list." },
+  liste: { titel: "When something is finished, I write", text: "No rhythm and no announcements. A short email when an app, a work or a text is ready to work with.", mailto: "mailto:info@ornament.cloud?subject=List&body=Please%20add%20me%20to%20the%20list." },
 };
 
 export const SEO = {

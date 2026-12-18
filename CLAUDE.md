@@ -25,6 +25,12 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
   Neue Werkzeug- oder Doku-Dateien ausserhalb dieser Ordner dort eintragen.
 - ornament.cloud ist aus der Cloud-Sitzung nicht erreichbar; live prüfen heisst
   den Workflow-Lauf ansehen.
+- Farben, Schriften oder Texte der Website nie aus dem Arbeitszweig abschreiben, sondern aus `origin/main` (`git fetch origin main`, dann
+  `git show origin/main:b/b.css`): Am 13.12.2026 baute eine Probe den Neubau mit Weiss und Schwarz nach, obwohl live seit 8.12. Flieder und
+  Nachtblau gelten; der Zweig war fünf Tage alt.
+- Die Adresse einer neuen Seite erst nennen, wenn der Hostpoint-Lauf durch ist. Am 13.12.2026 zeigte Facebook für `/muster/` zuerst keine Karte,
+  obwohl Karte und Angaben stimmten: vermutlich las Facebook die Adresse in der Minute zwischen Merge und Hochladen und merkte sich das leere Ergebnis.
+  Abhilfe: im Sharing Debugger (`developers.facebook.com/tools/debug/?q=<Adresse>`) «Erneut scrapen»; danach erschien die Karte.
 - Vor jeder Meldung «bereit» den Merge-Status des PRs prüfen (`mergeable_state`).
   Mehrere Threads arbeiten parallel; Christian mergt teils selbst sofort, also
   vor neuen Commits nachsehen, ob der PR schon gemergt ist.
@@ -60,6 +66,8 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
   Bühne mit Text (10.12.2026): am Handy legt die Navigation ihre Zeile «‹ n / 18 › Eintrag lesen» genau über die Blätterzeile der Bilderseite und blendet deren
   `nav` aus (Klasse `ow-b`), damit das Bild keine Höhe verliert; am Laptop steht der Eintrag neben dem Bild. Wer in den Bilderseiten `nav`, `.fuss`, die ids
   `zurueck`/`weiter` oder `LX.szenen` ändert, führt `.bleiste` in `tools/world/vorlage.html` nach (`tests/world.test.mjs` wacht darüber).
+  Teilen (10.12.2026): je Person `world/p/<kurz>/` und `world/en/p/<kurz>/` (aus `bau.py`) mit Karte `world/karten/<kurz>.jpg` aus `tools/world/karten.mjs`;
+  ein neues oder geändertes Bild braucht eine neue Karte (`node tools/world/karten.mjs <kurz>`, dann `bau.py`). Facebook merkt sich Karten je Adresse.
 - **Startseite:** `/` ist der Neubau. Vom 21. bis 22.11.2026 stand dort die Brillant-Seite und der Neubau-Start hiess `/start/`;
   `/start/` leitet seither per 301 auf `/`, die Brillant-Seite liegt wieder unter `/alpha/brillant/` (noindex, erste Webdesign-Referenz).
 - SEO: Gibt es eine Seite im Neubau und ältere Fassungen, zeigt das canonical der alten auf
@@ -80,6 +88,9 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - **Privater Bereich (seit 8.12.2026):** `/privat/` (Seite aus `tools/build-b.mjs`, PHP in `privat/`) mit dem Passwort der Stimme,
   Cookie 30 Tage. Was privat ist, nie als Datei ins öffentliche Repo, sondern aus ornament-studio (Artefakt) nach `~/ornament-geheim/`;
   Seiten im öffentlichen Repo nur über `privat/tor.php` sperren (`.htaccess`, z. B. der Hypertext `alpha/kunst/`). Test: `tests/privat-php.test.mjs`.
+- **Musterseite (seit 13.12.2026):** `muster/index.html` ist die Quelle und wird von Hand gepflegt (kein Erzeuger); Lichtbild in `muster/licht.js`, Szenen und
+  Werkzeuge in `muster/szenen.js` (bei Änderung `?v=` erhöhen). `muster/licht.js` bindet auch `/prozesse/` ein (17.12.2026): dort die Marke mitziehen. Zitate nur, wenn die Stelle gelesen ist; Christians Sätze, fremde Quellen und Claudes
+  Texte getrennt (`docs/muster.md`, Protokoll `docs/muster/probe/LIESMICH.md`). Test: `tests/muster.test.mjs`; Browser-Prüfungen in `docs/muster/probe/*.js`.
 - Vorschaukarten gezielt rechnen (`tools/b-kacheln.mjs de hoeren`), nie alle: ein Lauf ohne
   Namen ändert rund 250 PNG ohne sichtbaren Unterschied (13.11.2026).
 
@@ -91,6 +102,11 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - Wöchentlicher Rundgang → Skill `wochenpflege` (findet und berichtet, merged nie).
 - Film auf gemieteter Grafikkarte (Runpod, Blender) → Skill `gpu-film`: nur mit Christians OK für diesen Lauf, Pod danach sofort löschen, Kosten notieren.
 - Reel von Anfang bis Ende (Text, Stimme, Bild) in einem Thread → Skill `reel`: zwei Haltepunkte (Text ok, Stimme ok). Die Tonspur kommt vom Workflow «Stimme» (Runpod, mit Höhen); in der Sitzung rechnen nur für Proben. Das Bild folgt dem Skill `reel-aus-eigener-stimme` (Canvas, roter Faden, 4:5).
+- Reel-Bilder stilvoll, kein Cartoon (10.12.2026): Personen-Szenen aus den Bildern von ornament.world (`world/bilder/`), eingebunden über `welt.js` im Skill `reel-aus-eigener-stimme`; keine Piktogramme.
+- Reel-Untertitel vor der Prüfseite mit lokaler Spracherkennung gegen die Stimme prüfen (11.12.2026: in Reel 22 lief das Bild 40 s lang einen Satz zu früh,
+  weil eine lange Pause nach einem fremdsprachigen Wort als Absatzwechsel galt). Werkzeug im Skill `reel-aus-eigener-stimme`.
+- Sprechtexte: Titel und Absätze enden immer mit Punkt, danach braucht es eine Pause, mindestens wie an einem Satzende
+  (8.12.2026: ohne Punkt hing die Stimme in allen sechs Reels 16–21 den Titel ohne Pause an den ersten Satz).
 - Text für die geklonte Stimme → Skill `stimme` (Aussprache, `[en: …]`, Standard-Mix); den Lauf startet Christian, Vorlagen und Aufnahmen nie in dieses Repo.
 - Begriffe, Thesen, Theorietexte → Skill `begriffsarbeit`: echte Alternativen statt Umformulierungen; Christians Sätze, fremde Quellen und Claudes Vorschläge getrennt.
 - Jeder PR läuft durch den Workflow «Tests» (`npm test`). Rot heisst: nicht mergen.
@@ -128,6 +144,13 @@ Sitzung wissen muss, damit dieselben Fehler nicht zweimal passieren.
 - WebGL kann am Handy jederzeit verloren gehen (Speicher, Tab im Hintergrund): Chrome zeigt dann eine weisse Fläche mit
   traurigem Symbol. Liegt Schrift mit `mix-blend-mode: difference` darüber, wird sie unlesbar (Theorie-Probeseite, 26.11.2026).
   Auf `webglcontextlost` reagieren: `preventDefault()` und auf eine 2D-Fassung wechseln oder die Leinwand ausblenden.
+- Nie die ganze Seite in einen eigenen festen Rollbereich legen (`position: fixed; overflow-y: auto` mit gesperrtem `html`/`body`):
+  In der Claude-App am Handy liess sich die Musterseite-Probe so nicht scrollen, im Testbrowser mit Berührung aber schon (13.12.2026).
+  Die Seite scrollt als Dokument; was fest stehen soll (Bühne, Bild), liegt als `position: fixed` mit `pointer-events: none` darüber.
+- Eingebettete Seiten (`iframe`, etwa ein Bild von ornament.world) fangen am Handy das Wischen ab, die Seite scrollt dann nicht weiter
+  (`/prozesse/`, 17.12.2026). Zum Anschauen `pointer-events: none` und einen Link zur Seite darunter; prüfen mit Berührung (CDP `Input.dispatchTouchEvent`).
+- Bilder mit `loading="lazy"` brauchen Breite und Höhe (oder `aspect-ratio`): Sonst wächst die Seite beim Laden, und ein Sprung zu einem
+  Anker landet daneben (Musterseite-Probe, 13.12.2026: Das Werkzeug lag nach dem Sprung 400 px unter dem Bildschirm).
 - Keine deckenden festen Elemente über WebGL-Leinwand oder Bühne legen
   (Edge unter Windows schnitt sonst unten einen Streifen in Kopfhöhe ab; Kopf
   darum `rgba(0,0,0,.99)` statt `#000`).

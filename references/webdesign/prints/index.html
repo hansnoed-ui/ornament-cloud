@@ -141,7 +141,7 @@ button{font:inherit;color:inherit}
   <section class="text">
     <h1>Prints<span>.</span></h1>
     <p>Acht Motive. Format, Papier und Preis auf Anfrage.</p>
-    <div class="wege"><a href="#motive">Alle Prints</a><a class="still" href="mailto:hansnoed@gmail.com?subject=Prints">Anfragen</a><a class="still" id="briefing" href="/angebot/produkte/" hidden>Briefing</a></div>
+    <div class="wege"><a href="#motive">Alle Prints</a><a class="still" href="mailto:info@ornament.cloud?subject=Prints">Anfragen</a><a class="still" id="briefing" href="/angebot/produkte/" hidden>Briefing</a></div>
   </section>
 </header>
 
@@ -149,10 +149,10 @@ button{font:inherit;color:inherit}
   <div class="motive-kopf"><h2>Acht Motive</h2><span>Antippen für Lupe und Wand</span></div>
   <ol class="raster-feld" id="feld"></ol>
 </main>
-<footer class="fuss innen"><a href="/">ornament.cloud</a><a href="mailto:hansnoed@gmail.com?subject=Prints">Prints anfragen</a></footer>
+<footer class="fuss innen"><a href="/">ornament.cloud</a><a href="mailto:info@ornament.cloud?subject=Prints">Prints anfragen</a></footer>
 
 <div class="ansicht" id="ansicht" role="dialog" aria-modal="true" aria-labelledby="a-zahl" aria-hidden="true">
-  <div class="a-kopf innen"><span class="a-zahl" id="a-zahl">01 / 08</span><div class="rechts"><a id="a-anfrage" href="mailto:hansnoed@gmail.com?subject=Prints">Anfragen</a><button type="button" class="rund" id="a-zu" aria-label="Schliessen">×</button></div></div>
+  <div class="a-kopf innen"><span class="a-zahl" id="a-zahl">01 / 08</span><div class="rechts"><a id="a-anfrage" href="mailto:info@ornament.cloud?subject=Prints">Anfragen</a><button type="button" class="rund" id="a-zu" aria-label="Schliessen">×</button></div></div>
   <div class="a-buehne" id="buehne">
     <div class="ebene an" id="e-lupe">
       <div class="tisch" id="tisch"><img id="l-bild" alt=""><div class="schein" aria-hidden="true"></div><div class="lupe" id="lupe" aria-hidden="true"></div><span class="lupe-mass" aria-hidden="true">× 2</span></div>
@@ -378,7 +378,7 @@ async function oeffnen(i, ohneVerlauf) {
   A.i = (i + PRINTS.length) % PRINTS.length;
   const p = PRINTS[A.i];
   $("a-zahl").textContent = `${p.nr} / ${String(PRINTS.length).padStart(2, "0")}`;
-  $("a-anfrage").href = `mailto:hansnoed@gmail.com?subject=${encodeURIComponent("Prints – Motiv " + p.nr)}`;
+  $("a-anfrage").href = `mailto:info@ornament.cloud?subject=${encodeURIComponent("Prints – Motiv " + p.nr)}`;
   lBild.alt = p.alt; wBild.alt = p.alt;
   if (!ansicht.classList.contains("offen")) {
     ansicht.classList.add("offen"); ansicht.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";

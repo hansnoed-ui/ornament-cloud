@@ -114,7 +114,7 @@ test("b/: die Startseite ohne Dialog und ohne Feld (seit 8. Dezember 2026 fünf 
     // seit 10. Dezember 2026 (Christian: «Dort: zuerst Zettelkasten, dann Theorie der Kunst, dann ornament.world», eine Stunde später: ornament.world
     // «Als erster eintrag beim menupunkt Theorie»)
     const schau = t.match(/<div class="schau">[\s\S]*?<\/div>\n<\/div><\/section>/)?.[0] || "";
-    assert.deepEqual([...schau.matchAll(/<a class="schau-stueck" href="([^"]+)"/g)].map((m) => m[1]), [`/world/${B === "/" ? "" : "en/"}`, `${B}zettel/`, alpha], `${datei}: ornament.world, Zettelkasten, Theorie der Kunst`);
+    assert.deepEqual([...schau.matchAll(/<a class="schau-stueck" href="([^"]+)"/g)].map((m) => m[1]), [`${B}zettel/`, alpha, `/world/${B === "/" ? "" : "en/"}`, "/muster/"], `${datei}: Zettelkasten, Theorie der Kunst, ornament.world, Muster (18. Dezember 2026, Christian: «Ich möchte hier die Reihenfolge: Zettelkasten, Theorie der Kunst, ornament.world, Muster»)`);
     assert.ok(!t.includes('href="/alpha/kunst/"') && !t.includes('id="material-titel"'), `${datei}: ohne Hypertext und ohne Zwischentitel (Christian, 8. Dezember 2026)`);
     assert.ok(!/eigene[nr]? Theorie|meine Theorie|my theory|own theory/i.test(t), `${datei}: nie «eigene Theorie» (Christian, 8. Dezember 2026)`);
   }
@@ -398,7 +398,7 @@ test("Startseite nach Entwurf A (8. Dezember 2026, Christians Wahl): Titel und e
     const held = html.slice(html.indexOf('class="a-held"'), html.indexOf('id="beauftragen"'));
     assert.ok(held.includes('<p class="a-kontakt"><a href="#kontakt">') && !held.includes("knopf voll"), `${datei}: kein gefüllter Knopf im Einstieg, «Kontakt» führt zum Schluss`);
     const kanaele = html.match(/<ul class="a-kanaele">[\s\S]*?<\/ul>/)?.[0] || "";
-    assert.deepEqual([...kanaele.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]), ["mailto:hansnoed@gmail.com", "tel:+41796664215", "https://www.instagram.com/stricklerchristian/"], `${datei}: Mail, Telefon, Instagram («Bei kontakt füge ich dann auch noch Telefon und insta dazu»)`);
+    assert.deepEqual([...kanaele.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]), ["mailto:info@ornament.cloud", "tel:+41796664215", "https://www.instagram.com/stricklerchristian/"], `${datei}: Mail, Telefon, Instagram («Bei kontakt füge ich dann auch noch Telefon und insta dazu»)`);
   }
   assert.ok(lies("b/index.html").includes("<h1 class=\"a-titel\" id=\"einstieg-titel\">Design, Vermittlung, Kuration."), "der Titel");
 });

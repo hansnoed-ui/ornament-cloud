@@ -21,7 +21,7 @@ export const SEITE = {
   lead: "Christian Strickler gestaltet Websites, vermittelt Kunst und kuratiert Ausstellungen. Daneben entstehen Werkzeuge, Werke und eine Theorie der Kunst.",
   claimAlt: "Theorie, die man anfassen kann.",
   beschreibung: "Christian Strickler: Webdesign, Kunstvermittlung und Kuration zwischen Zürich, Basel und Aarau. Dazu eine Theorie der Kunst, Werkzeuge im Browser und Werke.",
-  person: { name: "Christian Strickler", ort: "zwischen Zürich, Basel und Aarau", strasse: "Rheingasse 8b", plz: "CH-5466 Kaiserstuhl", mail: "hansnoed@gmail.com", telefon: "+41 79 666 42 15", instagram: "stricklerchristian" },   // Telefon und Instagram seit 8.12.2026 (Christian: «Bei kontakt füge ich dann auch noch Telefon und insta dazu»); leer = keine Zeile
+  person: { name: "Christian Strickler", ort: "zwischen Zürich, Basel und Aarau", strasse: "Rheingasse 8b", plz: "CH-5466 Kaiserstuhl", mail: "info@ornament.cloud", telefon: "+41 79 666 42 15", instagram: "stricklerchristian" },   // Telefon und Instagram seit 8.12.2026 (Christian: «Bei kontakt füge ich dann auch noch Telefon und insta dazu»); leer = keine Zeile
   sprache: "de-CH",
 };
 
@@ -54,6 +54,10 @@ export const DENKEN = [   // der Hypertext ist seit 8. Dezember 2026 privat (pri
 // Die Seite selbst bleibt noindex und ausserhalb der Sitemap (Register: verlinkt).
 export const WELT = { slug: "world", name: "ornament.world", kurz: "Ein Lexikon in Bewegung: 162 Namen in neun Bereichen, jeder Eintrag beginnt mit einem bewegten Bild.",
   ziel: "/world/", neuesFenster: true, bild: "world/og-world.jpg", mass: [1200, 630], ganz: true, bildAlt: "ornament.world: links der Titel, rechts ein Fächer aus neun farbigen Blättern mit 162 Punkten", weiter: "Öffnen" };
+// Die Musterseite steht zuunterst auf der Seite «Theorie» (13. Dezember 2026, Christian: «gerne dann noch auf der ornament.cloud seite bei der theorie
+// zuunterst linken»). Die Seite selbst bleibt noindex und ausserhalb der Sitemap (Register: verlinkt); ihre Texte sind noch nicht abgenommen.
+export const MUSTER = { slug: "muster", name: "Muster", kurz: "Das Wort heisst: zeigen. Eine Wanderung in neun Stationen vom Probestück des Händlers bis zur Rasterfahndung, mit sechs Werkzeugen zum Zeichnen, Weben und Stören.",
+  ziel: "/muster/", neuesFenster: true, bild: "muster/og-muster.jpg", mass: [1200, 630], ganz: true, bildAlt: "Muster, le motif: links der Titel, rechts eine Fläche aus Rauten, Sternen und Kreisen in Lichtpunkten auf Nachtblau", weiter: "Öffnen" };
 // Die Werkzeuge (8. Dezember 2026, Christian: «von den Anwendungen finde ich die Animations, The Deleuzian Scheme, den Composer, das Dritte Rad … sehr wichtig
 // (in der Präsentation und zum Weiterentwickeln)»): Animations steht als Film davor (ZEIGEN_FILM), die anderen als Standbilder (tools/b-schaubilder.mjs).
 export const WERKZEUGE = [
@@ -328,7 +332,7 @@ export const UEBER = {
       "Kuratorisch zuletzt: ein Jahr lang Werke von Klient:innen im Behmen in Aarau, für das BKS Aargau und die Stiftung FARO (2024), und «Supervisionen» im Oberen Turm Kaiserstuhl, sechs Monate, neun Künstler:innen, für Pro Kaiserstuhl und die Gemeinde Zurzach (2026).",
     ],
   },
-  liste: { titel: "Wenn etwas fertig ist, schreibe ich", text: "Kein Rhythmus und keine Ankündigungen. Eine kurze Mail, wenn eine App, ein Werk oder ein Text so weit ist, dass man damit arbeiten kann.", mailto: "mailto:hansnoed@gmail.com?subject=Liste&body=Bitte%20nimm%20mich%20in%20die%20Liste%20auf." },
+  liste: { titel: "Wenn etwas fertig ist, schreibe ich", text: "Kein Rhythmus und keine Ankündigungen. Eine kurze Mail, wenn eine App, ein Werk oder ein Text so weit ist, dass man damit arbeiten kann.", mailto: "mailto:info@ornament.cloud?subject=Liste&body=Bitte%20nimm%20mich%20in%20die%20Liste%20auf." },
 };
 
 /** Stichworte für Suchmaschinen je Seite (Deutschschweiz zuerst). */

@@ -130,6 +130,16 @@
    "kurz": "Englische Fassung von ornament.world (9.12.2026): Oberfläche, Kurzsätze, lange Einträge und Bildtexte der 162 Personen übersetzt, gleiche Gestaltung, dieselben Bilder; seit 10.12.2026 von der englischen Seite «Theory» aus verlinkt (vom 9. bis 10.12. bei den Werkzeugen), sonst über die Sprachwahl DE · EN."
   },
   {
+   "id": "muster",
+   "name": "Muster",
+   "tuer": "spielen-denken",
+   "art": "Theorie",
+   "status": "verlinkt",
+   "adresse": "muster/",
+   "kurz": "Das Wort Muster heisst: zeigen. Eine Wanderung in neun Stationen (Hand, Markt, Heer, Webstuhl, Lehre, Roman, Maschine, Raster, Welt) mit 31 Sammlungsstücken aus offenen Museen, sechs Werkzeugen und drei Lesarten (Geste, Code, Form).",
+   "wartet": "Live seit 13.12.2026, auf der Seite «Theorie» zuunterst verlinkt (auch auf der englischen), noindex. Texte von Christian geprüft («Texte sind soweit geprüft», 13.12.2026); offen ist, ob die Seite öffentlich wird (Sitemap, ohne noindex)."
+  },
+  {
    "id": "kunst-hypertext",
    "name": "Hypertext",
    "tuer": "spielen-denken",
@@ -703,6 +713,16 @@
    "adresse": "references/webdesign/prints/",
    "kurz": "Einstiegsseite für Prints als Referenz: ein Motiv als Vierfarbenraster auf dem Druckbogen, darunter die acht Motive mit Lupe und Wand.",
    "wartet": "Prints: Titel, Format, Papier, Auflage und Preis der acht Motive."
+  },
+  {
+   "id": "prozesse",
+   "name": "Prozesse (Dreifachrad)",
+   "tuer": "spielen-denken",
+   "art": "Werkzeug",
+   "status": "direktlink",
+   "adresse": "prozesse/",
+   "kurz": "Neue Verfahren aus Bewegung (ornament.world), Zettel (Kunsttheorie) und Schwelle (Verteilapparat): Dreifachrad mit Zufallszug und Prozessblatt, sieben ausgearbeitete Prozesse mit Kurz- und Langtext, Karte nach Nebeneinander und Nacheinander.",
+   "wartet": "Christian prüft die Kurz- und Langtexte (Vorschlag von Claude, 17.12.2026) und entscheidet, ob der Bereich verlinkt wird; die Prüfraster sind seit 13.11.2026 nicht öffentlich."
   }
  ]
 }

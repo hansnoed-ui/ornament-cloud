@@ -107,7 +107,7 @@ ${inhalt}
   </main>
   <footer class="fuss">
     <a class="feldchen-link" href="/zettel/" aria-label="Zum Zettelkasten" title="Zum Zettelkasten">${FELDCHEN()}</a>
-    <p class="zeile"><span>Christian Strickler, zwischen Zürich, Basel und Aarau</span><a href="mailto:hansnoed@gmail.com">hansnoed@gmail.com</a></p>
+    <p class="zeile"><span>Christian Strickler, zwischen Zürich, Basel und Aarau</span><a href="mailto:info@ornament.cloud">info@ornament.cloud</a></p>
     <p class="zeile"><a href="/">ornament.cloud</a><a href="/alpha/lab/">ORNAMENT LAB</a><a href="/impressum/">Impressum und Datenschutz</a></p>
     <p class="zeile"><span>Diese Seite lädt nichts von aussen: keine Cookies, keine Werbung, keine Tracker.</span></p>
   </footer>

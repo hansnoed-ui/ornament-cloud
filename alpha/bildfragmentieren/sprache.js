@@ -35,7 +35,7 @@
     "hinweis.2": "Format: portrait 4 : 5 (1080 × 1350, for the feed), or 9 : 16 (1080 × 1920, for reels and stories); the photo is cropped centrally if needed.",
     "hinweis.3": "The still image takes the position of the timeline, at full size; without a choice the finished coloured mosaic (otherwise the middle of the second phase).",
     "hinweis.4": "Video: MP4 (H.264), 30 frames per second, without sound.",
-    "fuss.fragen": "Questions and comments about the website: <a href=\"mailto:hansnoed@gmail.com\">hansnoed@gmail.com</a>", "fuss.impressum": "Imprint",
+    "fuss.fragen": "Questions and comments about the website: <a href=\"mailto:info@ornament.cloud\">info@ornament.cloud</a>", "fuss.impressum": "Imprint",
     // app.js
     "Das ist kein Bild. Bitte ein Foto (JPG, PNG, HEIC je nach Browser) verwenden.": "That is not an image. Please use a photo (JPG, PNG, HEIC depending on the browser).",
     "Foto wird gelesen …": "Reading the photo …", "Dieses Foto kann der Browser nicht öffnen. Versuche es als JPG oder PNG.": "The browser cannot open this photo. Try it as JPG or PNG.",

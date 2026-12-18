@@ -40,6 +40,8 @@ export const DENKEN = [
 
 // ornament.world 排在工具之首（2026 年 12 月 9 日）；页面为英语和德语。
 export const WELT = { ...EN.WELT, kurz: "一部运动中的词典：九个领域，162 个名字，每个条目都以一幅动态图像开始。页面为英语和德语。", bildAlt: "ornament.world：左侧为标题，右侧是由九片彩色叶子和 162 个点组成的扇形" };
+// «Muster»（图案）页面排在理论页面的最后（2026 年 12 月 13 日）；页面只有德语。中文没有理论页面，这一条目前不显示。
+export const MUSTER = { ...EN.MUSTER, kurz: "德语“Muster”（图案、样品）一词最初的意思是：展示。九个站点的漫步，从商人的样品到警方的数据筛查，附六件用于绘制、编织和干扰的工具。页面为德语。", bildAlt: "Muster，le motif：左侧为标题，右侧是在夜蓝底色上由光点组成的菱形、星形和圆形", weiter: "打开（德语）" };
 export const WERKZEUGE = [
   { ...EN.WERKZEUGE[0], kurz: "把德勒兹的八个概念当作方法：一颗晶体，每个切面通过一个概念呈现你自己的图像。", bildAlt: "The Deleuzian Scheme：左侧是由八个图像切面组成的八边形，右侧是大字排列的八个概念", weiter: "打开（英语）" },
   { ...EN.WERKZEUGE[1], kurz: "生成、剪切并混合音轨：合成器、打击乐、自然声音和自制插件。", bildAlt: "ORNAMENT COMPOSER：带速度与循环的工具条，下面是生成音轨的栏目", weiter: "打开（英语）" },
@@ -155,7 +157,7 @@ export const UEBER = {
       "最近的策展工作：在阿劳 Behmen 为期一年的服务对象作品展，为阿尔高 BKS 与 FARO 基金会（2024）；以及在凯泽斯图尔上塔的《Supervisionen》，六个月，九位艺术家，为 Pro Kaiserstuhl 与楚尔察赫市镇（2026）。",
     ],
   },
-  liste: { titel: "有新作品完成时，我会写信", text: "没有固定节奏，也没有预告。当一个应用、一件作品或一篇文字可以使用时，发一封简短的邮件。邮件为英语或德语。", mailto: "mailto:hansnoed@gmail.com?subject=List&body=Please%20add%20me%20to%20the%20list." },
+  liste: { titel: "有新作品完成时，我会写信", text: "没有固定节奏，也没有预告。当一个应用、一件作品或一篇文字可以使用时，发一封简短的邮件。邮件为英语或德语。", mailto: "mailto:info@ornament.cloud?subject=List&body=Please%20add%20me%20to%20the%20list." },
 };
 
 export const SEO = {

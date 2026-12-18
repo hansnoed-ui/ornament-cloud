@@ -1,0 +1,47 @@
+{
+ "hand": {
+  "geste": "Hier ist die Geste zu Hause. Die Kerbe braucht niemanden, der sie liest. Sie braucht eine Hand, die es noch einmal tut.",
+  "code": "Sobald jemand die Kerben zählt, sind sie ein Zeichen. Das Mustertuch zeigt den Übergang: Was die Hand geübt hat, dient der nächsten als Vorlage.",
+  "form": "Semper und Riegl fragen nach der Form: Kommt sie aus dem Stoff oder aus dem Wollen? Nach der Hand, die wiederholt, fragt keiner der Sätze, die hier stehen."
+ },
+ "markt": {
+  "geste": "Die Geste ist das Abschneiden und Vorzeigen: ein Stück vom Ballen, über den Tisch gereicht.",
+  "code": "Im Musterbuch trägt jede Probe die Nummer des Herstellers. Das Stück steht nicht mehr nur für sich. Es ist ein Zeichen für eine Ware, die anderswo liegt.",
+  "form": "Die Zeichnung auf dem Stoff heisst erst später Muster. Im Rezeptbuch des Färbers ist sie schon da: dieselbe Form, fünfmal anders gefärbt."
+ },
+ "heer": {
+  "geste": "Antreten, sich aufstellen, sich besehen lassen: Die Musterung ist eine Geste, die befohlen wird.",
+  "code": "Geprüft werden Vollzähligkeit und Ausrüstung. Wer besteht, wird ein Eintrag in der Musterrolle.",
+  "form": "Die Reihe ist die Form. Abweichung ist hier keine Spielart, sie ist ein Mangel: Wer abweicht, wird gerügt oder ausgesondert."
+ },
+ "webstuhl": {
+  "geste": "Der Zugjunge hebt die Fäden mit der Hand, Schuss um Schuss. Mit der Karte verschwindet seine Geste aus dem Muster.",
+  "code": "Hier wird das Muster buchstäblich zum Code: ein Kästchen, eine Farbe; ein Loch, ein Faden. Lesen muss ihn kein Mensch mehr. Die Maschine liest.",
+  "form": "Der Rapport ist reine Form: die regelmässige Wiederkehr, gleichgültig gegen das, was wiederkehrt."
+ },
+ "lehre": {
+  "geste": "Die Lehre will ohne Geste auskommen: Wer die Regel kennt, braucht kein Vorbild und keine geübte Hand. Bei Turing zeichnet niemand mehr.",
+  "code": "Jones nennt sein Buch eine Grammatik, als wäre das Ornament eine Sprache. Die beiden Sätze, die hier stehen, regeln den Bau, nicht die Bedeutung.",
+  "form": "Hier herrscht die Form. Luhmanns Wort dafür ist Redundanz, die Wiederkehr einer Welle. Dazu gehört die Abweichung, sonst bleibt es Tapete."
+ },
+ "roman": {
+  "geste": "Der Roman erzählt Handlungen und lehrt, sie nicht für sich zu nehmen: Hinter jeder soll ein Motiv stehen.",
+  "code": "Das Motiv wird zum Schlüssel, mit dem man Menschen liest. Luhmann nennt die Folge beim Namen: Motivverdacht.",
+  "form": "Bei Luhmann entsteht das Ornament im Inneren der Erzählung neu: Dieselbe Handlung charakterisiert den Handelnden und treibt die Geschichte voran. Gefragt ist, wie eines ans andere anschliesst."
+ },
+ "maschine": {
+  "geste": "Die Maschine hat keine Hand. Die Geste liegt bei denen, die ihr die Beispiele zeigen und sagen, was richtig war.",
+  "code": "Erkennen heisst hier: in Daten eine Regel finden, die niemand hineingeschrieben hat. Dass man sie auch im Zufall findet, nennt Steyerl Apophänie.",
+  "form": "Der Papagei von Bender und ihren Mitautorinnen fügt Formen aneinander, ohne Bezug zur Bedeutung: Form ohne Geste und ohne Code. Das ist eine Stimme in einem offenen Streit."
+ },
+ "raster": {
+  "geste": "Bei Kracauer bilden Beine und Hände das Ornament. Die Gesten sind da, aber die sie ausführen, sehen die Figur nicht.",
+  "code": "Fünf Merkmale, über fünf Millionen Datensätze: Das Raster ist ein Code, den eine Behörde an Menschen anlegt. Gelesen wird er von denen, die ihn anlegen, nicht von denen, die er trifft.",
+  "form": "Das Gericht trennt 2023 die Muster, die ein Mensch anlegt, von denen, die in der Maschine entstehen. Die zweiten sind Form ohne Verfasser."
+ },
+ "welt": {
+  "geste": "In Indien mit der Nadel, in Paisley am Webstuhl: Das Motiv bleibt, die Geste wechselt.",
+  "code": "Unter jedem Stück steht, was das Museum weiss. Was das Muster denen sagte, die es gemacht haben, steht dort nicht.",
+  "form": "Jones legt Ornamente aus aller Welt nebeneinander und sucht Gesetze über allen Stilen. Als Form lässt sich vergleichen, was sonst nichts voneinander weiss."
+ }
+}

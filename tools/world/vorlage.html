@@ -35,7 +35,7 @@
    COLOUR and TYPE: #070708, Elfenbein, Gold, ein Rot nur für den Faden, Blau für Glossen; Bodoni Moda, Barlow Condensed, Plex Mono.
    LAYOUT: Kopf mit drei Wegen, Bühne über den ganzen Schirm, Blatt unten als dunkle Lage mit Haarlinie. */
 :root{color-scheme:dark;--bg:#070708;--ink:#f1e8d6;--mut:#8f887c;--gold:#deb268;--rot:#d8261c;--blau:#9fb4ff;--linie:rgba(222,178,104,.22);--lage:rgba(9,9,10,.97);--bg0:rgba(7,7,8,0)}
-:root.hell{color-scheme:light;--bg:#f2ede3;--ink:#1c1a17;--mut:#776f62;--gold:#9a7432;--rot:#c21f16;--blau:#3b55b8;--linie:rgba(154,116,50,.3);--lage:rgba(246,242,234,.97);--bg0:rgba(242,237,227,0)}
+:root.hell{color-scheme:light;--bg:#ffffff;--ink:#1c1a17;--mut:#776f62;--gold:#9a7432;--rot:#c21f16;--blau:#3b55b8;--linie:rgba(154,116,50,.3);--lage:rgba(255,255,255,.97);--bg0:rgba(255,255,255,0)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{overflow-x:clip}
@@ -56,9 +56,13 @@ nav{display:flex;gap:2px;margin-inline-start:auto;align-items:center}
 /* schmal: Sprachwahl rechts neben dem Titel, die Wege in der Zeile darunter; breit: alles in einer Zeile, Sprachwahl ganz rechts */
 @media(max-width:759px){nav{flex-basis:100%;justify-content:flex-end}}
 @media(min-width:760px){.sprache{order:1;margin:0 -8px 0 10px}#hinweis,#index{order:2}}
-#thema{font:400 16px "Hanken Grotesk",sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);background:none;border:1px solid var(--gold);border-radius:999px;padding:8px 16px 8px 14px;min-height:44px;margin-left:8px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-#thema::before{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
-@media(max-width:420px){nav button{padding:10px 6px;letter-spacing:.1em}#thema{padding:8px 12px 8px 10px}}
+/* Hell/dunkel: nur ein feines Zeichen, halb gefüllter Kreis in Tintenfarbe, Tippfläche 44 px (12.12.2026, Christian: «schöner und einfacher», «es braucht auch kein text») */
+#thema{width:44px;height:44px;min-height:44px;padding:0;margin:0 -10px 0 4px;background:none;border:0;border-radius:50%;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+#thema::before{content:"";width:15px;height:15px;box-sizing:border-box;border-radius:50%;border:1px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+:root:not(.hell) #thema::before{transform:rotate(180deg)}
+#thema:hover::before{opacity:.7}
+#thema:focus-visible{outline:1px solid var(--gold);outline-offset:-4px}
+@media(max-width:420px){nav button{padding:10px 6px;letter-spacing:.1em}#thema{padding:0}}
 nav button{font:500 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);background:none;border:0;padding:10px 8px;min-height:44px;cursor:pointer;position:relative}
 nav button[aria-current=true]{color:var(--ink)}
 nav button[aria-current=true]::after{content:'';position:absolute;left:8px;right:calc(8px + .14em);bottom:6px;height:1px;background:var(--rot)}
@@ -158,6 +162,13 @@ body.bo .blatt .bild,body.bo .blatt .zu{display:none}
 .blatt.ueber[data-p],body.rap .blatt.ueber.weit[data-p]{z-index:6}
 .blatt .zu.zb{width:auto;height:44px;padding:0 12px;font:500 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--ink)}
 .blatt .zu.zb b{font:300 17px/1 "IBM Plex Mono",monospace;color:var(--gold);margin-left:8px}
+/* Teilen (10.12.2026): neben × bzw. «Bild ↓»; ohne Teilen-Menü wird der Link kopiert, sonst steht er darunter zum Markieren */
+.leiste .knoepfe{display:flex;align-items:center;flex:none}
+.blatt .teilen{height:44px;margin:-12px 0 -14px;padding:0 10px;background:none;border:0;cursor:pointer;font:500 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--mut);white-space:nowrap}
+.blatt .teilen b{font:300 15px/1 "IBM Plex Mono",monospace;color:var(--gold);margin-left:6px}
+.blatt .teilen:focus-visible{outline:1px solid var(--gold);outline-offset:-6px}
+.blatt.weit[data-p] .leiste .teilen{margin:-6px 0;color:var(--ink)}
+.teillink{margin:4px 0 8px!important;font:400 14px "IBM Plex Mono",monospace!important;color:var(--ink);word-break:break-all;user-select:all;-webkit-user-select:all}
 .klein{font:400 14px "Barlow Condensed",sans-serif!important;letter-spacing:.04em;color:var(--mut)}
 .etikett{margin:0 0 6px!important;font:500 12px "Barlow Condensed",sans-serif!important;text-transform:uppercase;letter-spacing:.18em;color:var(--mut)}
 /* Rollbalken: feine Goldlinie ohne Spur, passend zu hell und dunkel */
@@ -177,7 +188,7 @@ html,.blatt{scrollbar-width:thin;scrollbar-color:var(--linie) transparent}
     <button type="button" data-w="faecher">⟦Fächer¦Fan⟧</button>
     <button type="button" data-w="rapport">⟦Rapport¦Repeat⟧</button>
     <button type="button" data-w="flechtband">⟦Flechtband¦Braid⟧</button>
-    <button type="button" id="thema" aria-label="⟦Hell oder dunkel¦Light or dark⟧">⟦hell¦light⟧</button>
+    <button type="button" id="thema" aria-label="⟦Dunkel darstellen¦Switch to dark⟧" title="⟦Hell oder dunkel¦Light or dark⟧"></button>
   </nav>
   <p id="hinweis"></p>
   <div id="index" aria-label="⟦Bereiche¦Areas⟧"></div>
@@ -203,18 +214,18 @@ function ladeEintraege(b) {
 }
 const GLOSSE = ['', 'percevoir · communiquer', 'la forme · l’ordre', 'l’ornement', 'le temps', 'la double fente', 'l’œuvre · l’adresse', 'la matière · le corps', 'le retrait', 'le tiers'];
 const ROEMISCH = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
-// Zwei Fassungen: dunkel (Kino-Schwarz) und hell (Papier). Ohne Orange (Christian, 9.12.2026). Rot nur für den Faden.
+// Zwei Fassungen: dunkel (Kino-Schwarz) und hell (reines Weiss seit 10.12.2026, Christian: «ich möchte gerne weiss als hintergrund der hellen version»; vorher ein warmer Papierton, darum ohne Vignette). Ohne Orange (Christian, 9.12.2026). Rot nur für den Faden.
 const THEMA = {
   dunkel: { FARBE: ['', '#f1e8d6', '#deb268', '#8fb39a', '#9fb4ff', '#6fa3b8', '#b9b2a4', '#a58cc9', '#cf9aa0', '#b8b678'], GOLD: '#deb268', ROT: '#d8261c', ELF: '#f1e8d6', MUT: '#8f887c', GRUND: '#070708', BLAU: '#9fb4ff',
     KANTE: 'rgba(255,248,232,.7)', DREH: 'rgba(7,7,8,.7)', LICHT: '#ffe9c4', SCHILD: 'rgba(7,7,8,.9)', MISCH: 'lighter', VIG: ['rgba(70,52,30,.22)', 'rgba(20,15,10,.08)', 'rgba(0,0,0,.6)'], KORN: .05 },
-  hell: { FARBE: ['', '#4a443a', '#9a7432', '#4f7d63', '#3b55b8', '#2f6f86', '#6f685c', '#6b4fa0', '#a35a66', '#6c6a2c'], GOLD: '#9a7432', ROT: '#c21f16', ELF: '#1c1a17', MUT: '#776f62', GRUND: '#f2ede3', BLAU: '#3b55b8',
-    KANTE: 'rgba(255,255,255,.75)', DREH: 'rgba(242,237,227,.85)', LICHT: '#ffffff', SCHILD: 'rgba(246,242,234,.95)', MISCH: 'multiply', VIG: ['rgba(255,252,244,.5)', 'rgba(250,245,235,.1)', 'rgba(120,100,70,.18)'], KORN: .07 }
+  hell: { FARBE: ['', '#4a443a', '#9a7432', '#4f7d63', '#3b55b8', '#2f6f86', '#6f685c', '#6b4fa0', '#a35a66', '#6c6a2c'], GOLD: '#9a7432', ROT: '#c21f16', ELF: '#1c1a17', MUT: '#776f62', GRUND: '#ffffff', BLAU: '#3b55b8',
+    KANTE: 'rgba(255,255,255,.75)', DREH: 'rgba(255,255,255,.85)', LICHT: '#ffffff', SCHILD: 'rgba(255,255,255,.95)', MISCH: 'multiply', VIG: ['rgba(255,255,255,0)', 'rgba(255,255,255,0)', 'rgba(255,255,255,0)'], KORN: .07 }
 };
 let FARBE, GOLD, ROT, ELF, MUT, GRUND, BLAU, T;
 function setzeThema(hell, frueh) {
   T = THEMA[hell ? 'hell' : 'dunkel']; ({ FARBE, GOLD, ROT, ELF, MUT, GRUND, BLAU } = T);
   document.documentElement.classList.toggle('hell', hell);
-  const k = document.getElementById('thema'); if (k) k.textContent = hell ? '⟦dunkel¦dark⟧' : '⟦hell¦light⟧';
+  const k = document.getElementById('thema'); if (k) k.setAttribute('aria-label', hell ? '⟦Dunkel darstellen¦Switch to dark⟧' : '⟦Hell darstellen¦Switch to light⟧');
   if (!frueh && W) licht();
 }
 let hellWahl = null; try { hellWahl = localStorage.getItem('ow-farbe'); } catch (e) {}
@@ -233,6 +244,11 @@ const S = { weg: 'faecher', sel: -1, ber: 0, t: 0 };
 let gelesen = new Set(); try { gelesen = new Set(JSON.parse(localStorage.getItem('lexikon-gelesen') || '[]')); } catch (e) {}
 // Kennung einer Person: der deutsche Name (in der englischen Fassung trägt ihn d, wenn der Name dort anders geschrieben wird)
 const kennung = p => p.d || p.n;
+// Teilen (Christian 10.12.2026, Wahl «Eigene Adresse und Karte je Person»): jede Person hat eine kleine Seite p/<kurz>/ mit eigener
+// Vorschaukarte (world/karten/<kurz>.jpg); sie führt mit ?p=<kurz> hierher, und die Seite öffnet gleich das Bild dieser Person.
+// <kurz> ist die Kennung der Szene in der Bilderseite, in beiden Sprachen gleich.
+const kurz = p => { const b = BILDER[p.n]; return b ? b.pfad.split('#')[1] : ''; };
+let geteilt = null;
 // Der Zufallsanfang (start, erster Aufruf) zählt nicht zur Lesespur: Die Leserin hat die Person nicht gewählt. Sie kommt dazu, sobald sie
 // den Eintrag aufklappt oder das Bild öffnet.
 let zufallsStart = null;
@@ -325,8 +341,9 @@ function restHtml(p, e) {
 }
 function zeigePerson(p, richtung) {
   merke(p);
+  if (geteilt && p !== geteilt) { geteilt = null; try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
   const auf = blatt.classList.contains('weit');
-  blatt.innerHTML = `<div class="leiste"><p class="kopfzeile">${ROEMISCH[p.b]} · ${esc(B[p.b - 1])}${p.j ? ` · <span>${esc(p.j)}</span>` : ''}</p>${blatt.classList.contains('ueber') ? '<button class="zu zb" type="button">⟦Bild¦Image⟧<b aria-hidden="true">↓</b></button>' : '<button class="zu" type="button" aria-label="⟦Schliessen¦Close⟧">×</button>'}</div>
+  blatt.innerHTML = `<div class="leiste"><p class="kopfzeile">${ROEMISCH[p.b]} · ${esc(B[p.b - 1])}${p.j ? ` · <span>${esc(p.j)}</span>` : ''}</p><span class="knoepfe">${kurz(p) ? '<button class="teilen" type="button">⟦Teilen¦Share⟧<b aria-hidden="true">↗</b></button>' : ''}${blatt.classList.contains('ueber') ? '<button class="zu zb" type="button">⟦Bild¦Image⟧<b aria-hidden="true">↓</b></button>' : '<button class="zu" type="button" aria-label="⟦Schliessen¦Close⟧">×</button>'}</span></div>
   <h2>${esc(p.n)}</h2>${p.r ? `<p class="meta">${esc(p.r)}</p>` : ''}
   ${BILDER[p.n] ? `<button type="button" class="bild" data-bild="${esc(p.n)}" style="--bf:${bildFarbe(p.b)}"><span>⟦Zentrales Verfahren¦Central procedure⟧</span>${esc(BILDER[p.n].titel)}<b aria-hidden="true">→</b></button>` : ''}
   <button type="button" class="weiter" aria-expanded="${auf}">${auf ? '⟦Weniger¦Less⟧' : '⟦Eintrag lesen¦Read entry⟧'}</button>
@@ -338,6 +355,18 @@ function zeigePerson(p, richtung) {
     const r = blatt.querySelector('.rest');
     if (EINTRAG[p.n] && r && +blatt.dataset.p === p.i && blatt.scrollTop < 40) r.innerHTML = restHtml(p, EINTRAG[p.n]);
   });
+}
+// Teilen: am Handy das Teilen-Menü des Systems (WhatsApp, Facebook, Mail …), sonst den Link kopieren; geht auch das nicht, steht er zum Markieren da
+async function teile(p, knopf) {
+  const url = new URL('p/' + kurz(p) + '/', location.href).href, titel = BILDER[p.n] ? BILDER[p.n].titel : '';
+  if (navigator.share) {
+    try { await navigator.share({ title: p.n + ' · ornament.world', text: titel ? p.n + ': ' + titel : p.n, url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  let kopiert = false; try { await navigator.clipboard.writeText(url); kopiert = true; } catch (e) {}
+  if (kopiert) { const alt = knopf.innerHTML; knopf.textContent = '⟦Link kopiert¦Link copied⟧'; setTimeout(() => { if (knopf.isConnected) knopf.innerHTML = alt; }, 2400); return; }
+  const l = blatt.querySelector('.leiste'); if (!l || blatt.querySelector('.teillink')) return;
+  l.insertAdjacentHTML('afterend', `<p class="teillink">${esc(url)}</p>`);
 }
 function einfahren(richtung) {
   if (!richtung || still || !blatt.animate) return;
@@ -402,6 +431,7 @@ function zeigeStart() {
 blatt.addEventListener('click', e => {
   wahlZeit = S.t;
   const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('teilen')) { if (blatt.dataset.p) teile(P[+blatt.dataset.p], b); return; }
   // Eintrag über der Bühne: «Bild» und der Knopf zum Verfahren lassen den Text sinken, das Bild steht noch da
   if (blatt.classList.contains('ueber') && (b.classList.contains('zu') || b.dataset.bild)) { zurueckZumBild(); return; }
   if ((b.dataset.bild || b.classList.contains('weiter')) && blatt.dataset.p && zufallsStart === P[+blatt.dataset.p]) { zufallsStart = null; merke(P[+blatt.dataset.p]); }
@@ -495,13 +525,13 @@ const bZahl = document.getElementById('bn');
 const bildKnopf = id => { try { rahmen.contentDocument.getElementById(id).click(); } catch (e) {} };
 document.getElementById('bz').addEventListener('click', () => bildKnopf('zurueck'));
 document.getElementById('bw').addEventListener('click', () => bildKnopf('weiter'));
-function zeigeBild(name) {
+function zeigeBild(name, ohneFokus) {
   const b = BILDER[name]; if (!b) return;
   rahmen.src = b.pfad; buehne.hidden = false; document.body.classList.add('bo'); bZahl.textContent = '';
   bp = P.find(p => p.n === name) || null; erwartet = bp && { p: bp, bis: performance.now() + 4000 };
   clearInterval(folgeUhr); folgeUhr = setInterval(folge, 160);
   if (!still && buehne.animate) buehne.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
-  document.getElementById('weg').focus();
+  if (!ohneFokus) document.getElementById('weg').focus(); // beim Ankommen über einen geteilten Link kein Fokusrahmen um ×
 }
 // Die Bilderseite blättert selbst (Wischen) und führt die Szene im Anker: so weiss die Navigation, wer gerade auf der Bühne steht.
 const BILD_ZU = {}; for (const [n, b] of Object.entries(BILDER)) { const m = b.pfad.match(/(bilder\/[^/]+)\/.*#(.+)$/); if (m) BILD_ZU[m[1] + '#' + m[2]] = n; }
@@ -914,10 +944,14 @@ if (andere) andere.addEventListener('click', () => {
 });
 let stelle = null; try { stelle = JSON.parse(sessionStorage.getItem('ow-stelle') || 'null'); sessionStorage.removeItem('ow-stelle'); } catch (e) {}
 if (stelle && stelle.n) { const q = P.find(p => kennung(p) === stelle.n); if (q) { S.sel = q.i; if (stelle.weit) blatt.classList.add('weit'); } }
+// geteilter Link (p/<kurz>/ führt mit ?p=<kurz> hierher): diese Person statt Zufallsanfang, ihr Bild gleich offen
+try { const k = new URLSearchParams(location.search).get('p'); if (k && !stelle) geteilt = P.find(q => kurz(q) === k) || null; } catch (e) {}
+if (geteilt) { S.sel = geteilt.i; S.ber = geteilt.b; }
 groesse();
 const ersterWeg = location.hash.slice(1) || 'faecher';
-if (!stelle && (['faecher', 'rosette'].includes(ersterWeg) || !HINWEIS[ersterWeg])) zufallsAnfang();
+if (!stelle && !geteilt && (['faecher', 'rosette'].includes(ersterWeg) || !HINWEIS[ersterWeg])) zufallsAnfang();
 weg(ersterWeg, true);
+if (geteilt) zeigeBild(geteilt.n, true);
 if (stelle && stelle.ber && S.weg === 'faecher' && S.sel < 0) { S.ber = stelle.ber; zeigeBereich(stelle.ber); }
 requestAnimationFrame(bild);
 }
