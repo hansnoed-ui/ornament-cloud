@@ -144,6 +144,11 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   Tiefe Morgensonne (22°) legt die Bilder durch den Dunst auf den Boden; Lichtschlitz in der Ostwand. Beton von Poly Haven
   (concrete_wall_008, concrete_slab_wall, concrete_floor_worn_001). 64 Proben, rund 2 s je Bild, RTX 4090 SECURE; dazu ein Standbild
   3240 × 4050 mit 512 Proben (`--zeiten 11.8 --png`). Rund 35 Minuten samt Proben: rund 0.52 Dollar.
+  Christian zur ersten Fassung: «Der Lichtschein ist viel zu hell, man sieht kein einziges Bild.» Zweite Fassung: Dunst 0.007 statt
+  0.02 (Anisotropie 0.2), Sonne 26 statt 40, Durchblick durchs Glas 0.2, Fenster 1,6-mal grösser in zwei Reihen, Kamera nah an
+  Fenstern und Bildern am Boden, Boden matter (Rauheit 0.6). Standbild `--zeiten 5.5`. Rund 40 Minuten: rund 0.60 Dollar
+  (zusammen rund 1.10 Dollar). Lehre: Dichter Dunst im Gegenlicht macht Lichtschächte, aber er überstrahlt die Bilder; wer die Bilder
+  zeigen will, nimmt wenig Dunst und grosse Fenster.
   Lehren: Bänke im Bereich, wo die Bilder hinfallen, verdecken sie (Bilder landen um 2,5 × Fensterhöhe vom Fenster weg und bei
   Sonne aus Südosten rund 3 m westlich): Bänke nur im Osten. Staubkörner nahe der Linse werden bei Blende 8 zu grossen Flecken:
   im Umkreis von 1,5 m um die Kamera weggenommen.

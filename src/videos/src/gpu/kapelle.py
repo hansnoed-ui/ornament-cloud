@@ -21,11 +21,11 @@ ap.add_argument('--png', action='store_true')
 ap.add_argument('--proben', type=int, default=64)
 ap.add_argument('--b', type=int, default=1080)
 ap.add_argument('--h', type=int, default=1350)
-ap.add_argument('--dunst', type=float, default=0.02)
-ap.add_argument('--sonne', type=float, default=40.0)
+ap.add_argument('--dunst', type=float, default=0.007)
+ap.add_argument('--sonne', type=float, default=26.0)
 ap.add_argument('--himmel', type=float, default=8.0)
 ap.add_argument('--belichtung', type=float, default=2.2)
-ap.add_argument('--sicht', type=float, default=0.3)       # Durchblick durchs Glas gedämpft (Licht in den Raum bleibt voll), wie gotik.py
+ap.add_argument('--sicht', type=float, default=0.2)       # Durchblick durchs Glas gedämpft (Licht in den Raum bleibt voll), wie gotik.py
 ap.add_argument('--prints', default='/w/prints')
 ap.add_argument('--stein', default='')
 ap.add_argument('--aus', default='/w/kapelle/f')
@@ -51,8 +51,9 @@ T = 1.8                               # Stärke der Südwand
 HS, HN = 7.5, 9.8                     # Höhe an der Süd- und an der Nordwand (Dach steigt nach Norden)
 SPREIZ = .6                           # Abschrägung der Laibung je Seite (innen breiter)
 # Fenster: Print, Mitte x, Unterkante z, Breite (Höhe aus dem Seitenverhältnis des Prints)
-FENSTER = [('kueste', -9.4, 2.0, 1.7), ('linien', -7.0, 4.3, 0.95), ('kopf-blau', -5.0, 1.1, 1.25), ('fragmente', -2.6, 3.4, 1.6),
-           ('gruen', -0.3, 0.9, 0.85), ('kopf-pink', 1.7, 4.8, 1.15), ('schwarzweiss', 3.9, 2.4, 0.95), ('raster', 6.3, 1.4, 1.35)]
+# Zweite Fassung (Christian: «Der Lichtschein ist viel zu hell, man sieht kein einziges Bild»): Fenster 1,6-mal grösser, in zwei lockeren Reihen.
+FENSTER = [('linien', -10.0, 4.3, 1.4), ('kopf-blau', -9.0, 1.0, 1.9), ('kueste', -5.6, 3.0, 2.4), ('gruen', -2.4, 0.9, 1.3),
+           ('fragmente', -1.0, 3.9, 2.2), ('schwarzweiss', 1.0, 1.1, 1.5), ('kopf-pink', 2.7, 4.3, 1.7), ('raster', 5.8, 1.0, 2.0)]
 
 # ---------- Materialien ----------
 def steinmaterial(name, farbe, skala, rau=.8, datei=None, normal=.6):
@@ -77,7 +78,7 @@ def steinmaterial(name, farbe, skala, rau=.8, datei=None, normal=.6):
     return m
 BETON = steinmaterial('beton', (0.84, 0.85, 0.88, 1), 3.0, .85, 'wand')
 DECKE = steinmaterial('decke', (0.70, 0.69, 0.67, 1), 3.0, .9, 'decke' if ARGS.stein and os.path.exists(os.path.join(ARGS.stein, 'decke_diff.jpg')) else 'wand')
-BODEN = steinmaterial('boden', (0.62, 0.61, 0.59, 1), 4.0, .38, 'boden', .35)
+BODEN = steinmaterial('boden', (0.62, 0.61, 0.59, 1), 4.0, .6, 'boden', .35)
 HOLZ = bpy.data.materials.new('holz'); HOLZ.use_nodes = True; nh_ = HOLZ.node_tree; bh = nh_.nodes['Principled BSDF']
 bh.inputs['Roughness'].default_value = .6
 wv = nh_.nodes.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 3.0; wv.inputs['Distortion'].default_value = 6.0; wv.inputs['Detail'].default_value = 3
@@ -193,7 +194,7 @@ def sonne_setzen(t):                       # Morgensonne von Südosten, rund 22�
 bpy.ops.mesh.primitive_cube_add(size=1, location=(0, (YS + YN) / 2 - .4, 5.5)); du = bpy.context.object; du.scale = (XR - XL - .05, YN - YS + 1.0, 11)
 md_ = bpy.data.materials.new('dunst'); md_.use_nodes = True; nd_ = md_.node_tree.nodes
 for x in list(nd_): nd_.remove(x)
-pv = nd_.new('ShaderNodeVolumePrincipled'); pv.inputs['Density'].default_value = ARGS.dunst; pv.inputs['Anisotropy'].default_value = .35
+pv = nd_.new('ShaderNodeVolumePrincipled'); pv.inputs['Density'].default_value = ARGS.dunst; pv.inputs['Anisotropy'].default_value = .2
 od = nd_.new('ShaderNodeOutputMaterial'); md_.node_tree.links.new(pv.outputs['Volume'], od.inputs['Volume']); du.data.materials.append(md_)
 rs = np.random.default_rng(7); NS = 5000
 STAUB = np.stack([rs.uniform(-11, 8, NS), rs.uniform(-1.5, 9.5, NS), rs.uniform(.3, 7, NS)], 1); PHS = rs.uniform(0, 2 * np.pi, (NS, 3))
@@ -208,14 +209,13 @@ def staub_setzen(t, kamera):
     nah = np.linalg.norm(P - np.array(kamera), axis=1) < 1.5; P[nah, 2] += 60                       # keine unscharfen Flecken vor der Linse
     stm.vertices.foreach_set('co', (P[:, None, :] + ico[None]).reshape(-1).astype(np.float32)); stm.update()
 
-# ---------- Kamera: Fensterwand, Blick nach Osten, zurück zu den Fenstern, dann hinab zu den Bildern am Boden ----------
+# ---------- Kamera: der Fensterwand entlang nah an den Bildern, dann hinab zu den Bildern am Boden ----------
 #        t      Ort                     Ziel                    Brennweite  Blende
-KEYS = [(0.0,  (-11.0, 8.5, 1.3),    (-3.0, 0.0, 3.0),       20,  8.0),
-        (4.5,  (-7.5, 6.5, 1.5),     (-1.0, 0.0, 3.2),       21,  8.0),
-        (8.5,  (-3.5, 5.0, 1.7),     (12.0, 5.0, 3.0),       22,  8.0),     # nach Osten: Lichtschlitz, Altar
-        (11.5, (-1.5, 5.5, 1.8),     (0.5, -2.0, 3.0),       22,  8.0),     # zurück zu den Fenstern
-        (15.5, (0.5, 7.5, 2.2),      (-3.5, 3.8, 0.2),       22,  8.0),     # hinab zu den Bildern am Boden
-        (20.0, (-1.0, 8.3, 2.6),     (-4.0, 4.2, 0.2),       24,  8.0)]
+KEYS = [(0.0,  (-9.5, 7.5, 1.5),     (-6.5, 0.0, 3.0),       20,  8.0),     # Fensterwand West: Linien, Kopf in Blau, Küste
+        (5.0,  (-5.0, 5.0, 1.6),     (-3.0, 0.0, 2.8),       21,  8.0),     # nah: Küste, Grün, Fragmente
+        (10.0, (-0.5, 4.2, 1.7),     (1.5, 0.0, 2.9),        21,  8.0),     # Schwarz und Weiss, Kopf in Pink, Raster
+        (14.5, (1.0, 6.5, 2.3),      (-2.0, 4.0, 0.1),       22,  8.0),     # hinab zu den Bildern am Boden
+        (20.0, (-1.0, 8.2, 3.0),     (-4.0, 4.8, 0.1),       22,  8.0)]
 KT = np.array([k_[0] for k_ in KEYS]); KV = np.array([[*k_[1], *k_[2], k_[3], k_[4]] for k_ in KEYS], float)
 SPL = PchipInterpolator(KT, KV, axis=0)
 cd = bpy.data.cameras.new('kamera'); cd.sensor_width = 36; cd.sensor_fit = 'AUTO'; cd.clip_start = 0.05; cd.clip_end = 200; cd.dof.use_dof = True
