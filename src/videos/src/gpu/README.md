@@ -138,6 +138,15 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   RTX 4090 SECURE, rund 50 Minuten samt Proben: rund 0.80 Dollar.
   Schlussbild 3240 × 4050 mit 768 Proben (`--zeiten 20 --png`, rund 3 Minuten): rund 0.35 Dollar, fast alles Einrichten
   (Blender-Download am Morgen gut 15 Minuten).
+- `kapelle.py`: «Betonkapelle», 20 s (Christian: «etwas ähnliches machen mit diesen Glas/Lichteffekten aber mit anderen bildern und in
+  einer andere Szenerie», gewählt «Betonkapelle» und «Deine Prints»). Halle aus Sichtbeton, Südwand 1,8 m dick mit acht Fenstern
+  verschiedener Grösse, nach innen weit abgeschrägt; in jedem ein Print aus `b/bilder/fotografie/print-*-1600.jpg` als bemaltes Glas.
+  Tiefe Morgensonne (22°) legt die Bilder durch den Dunst auf den Boden; Lichtschlitz in der Ostwand. Beton von Poly Haven
+  (concrete_wall_008, concrete_slab_wall, concrete_floor_worn_001). 64 Proben, rund 2 s je Bild, RTX 4090 SECURE; dazu ein Standbild
+  3240 × 4050 mit 512 Proben (`--zeiten 11.8 --png`). Rund 35 Minuten samt Proben: rund 0.52 Dollar.
+  Lehren: Bänke im Bereich, wo die Bilder hinfallen, verdecken sie (Bilder landen um 2,5 × Fensterhöhe vom Fenster weg und bei
+  Sonne aus Südosten rund 3 m westlich): Bänke nur im Osten. Staubkörner nahe der Linse werden bei Blende 8 zu grossen Flecken:
+  im Umkreis von 1,5 m um die Kamera weggenommen.
 
 Lehren:
 
