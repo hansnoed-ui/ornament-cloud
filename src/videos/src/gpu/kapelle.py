@@ -21,11 +21,11 @@ ap.add_argument('--png', action='store_true')
 ap.add_argument('--proben', type=int, default=64)
 ap.add_argument('--b', type=int, default=1080)
 ap.add_argument('--h', type=int, default=1350)
-ap.add_argument('--dunst', type=float, default=0.007)
+ap.add_argument('--dunst', type=float, default=0.006)
 ap.add_argument('--sonne', type=float, default=26.0)
 ap.add_argument('--himmel', type=float, default=8.0)
-ap.add_argument('--belichtung', type=float, default=2.2)
-ap.add_argument('--sicht', type=float, default=0.2)       # Durchblick durchs Glas gedämpft (Licht in den Raum bleibt voll), wie gotik.py
+ap.add_argument('--belichtung', type=float, default=1.5)
+ap.add_argument('--sicht', type=float, default=0.15)       # Durchblick durchs Glas gedämpft (Licht in den Raum bleibt voll), wie gotik.py
 ap.add_argument('--prints', default='/w/prints')
 ap.add_argument('--stein', default='')
 ap.add_argument('--aus', default='/w/kapelle/f')
@@ -95,7 +95,7 @@ def glasbild(name):
     out = n.new('ShaderNodeOutputMaterial'); uv = n.new('ShaderNodeUVMap')
     tf = n.new('ShaderNodeTexImage'); tf.image = img; tf.interpolation = 'Cubic'; tf.extension = 'EXTEND'; L.new(uv.outputs['UV'], tf.inputs['Vector'])
     licht = n.new('ShaderNodeGamma'); licht.inputs['Gamma'].default_value = .6; L.new(tf.outputs['Color'], licht.inputs['Color'])   # zwei Flächen
-    sicht = n.new('ShaderNodeGamma'); sicht.inputs['Gamma'].default_value = .8; L.new(tf.outputs['Color'], sicht.inputs['Color'])
+    sicht = n.new('ShaderNodeGamma'); sicht.inputs['Gamma'].default_value = 1.3; L.new(tf.outputs['Color'], sicht.inputs['Color'])
     kd = n.new('ShaderNodeMixRGB'); kd.blend_type = 'MULTIPLY'; kd.inputs['Fac'].default_value = 1.0
     kd.inputs['Color2'].default_value = (math.sqrt(ARGS.sicht),) * 3 + (1,); L.new(sicht.outputs['Color'], kd.inputs['Color1'])
     g = n.new('ShaderNodeBsdfPrincipled'); g.inputs['Transmission Weight'].default_value = 1.0; g.inputs['Roughness'].default_value = .05
@@ -185,6 +185,7 @@ himmel('himmel_sued', (0, YS - T - 12, 8), (math.radians(90), 0, 0), (80, 40, 1)
 himmel('himmel_ost', (XR + 12, 5, 8), (0, math.radians(90), 0), (40, 60, 1), (0.95, 0.96, 1.0, 1), ARGS.himmel)
 li = bpy.data.lights.new('sonne', 'SUN'); li.energy = ARGS.sonne; li.color = (1.0, 0.86, 0.70); li.angle = math.radians(0.6)
 so = bpy.data.objects.new('sonne', li); sc.collection.objects.link(so)
+so.visible_transmission = False; so.visible_glossy = False     # die Sonnenscheibe nicht durchs Glas sehen (sonst brennen helle Prints aus)
 def sonne_setzen(t):                       # Morgensonne von Südosten, rund 22° hoch; wandert in 20 s um gut 2°
     az = math.radians(20 - .11 * t); el = math.radians(22 + .04 * t)                 # Lichtrichtung: nach Westen (-x), Norden (+y), unten
     d = Vector((-math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), -math.sin(el)))
@@ -211,11 +212,16 @@ def staub_setzen(t, kamera):
 
 # ---------- Kamera: der Fensterwand entlang nah an den Bildern, dann hinab zu den Bildern am Boden ----------
 #        t      Ort                     Ziel                    Brennweite  Blende
-KEYS = [(0.0,  (-9.5, 7.5, 1.5),     (-6.5, 0.0, 3.0),       20,  8.0),     # Fensterwand West: Linien, Kopf in Blau, Küste
-        (5.0,  (-5.0, 5.0, 1.6),     (-3.0, 0.0, 2.8),       21,  8.0),     # nah: Küste, Grün, Fragmente
-        (10.0, (-0.5, 4.2, 1.7),     (1.5, 0.0, 2.9),        21,  8.0),     # Schwarz und Weiss, Kopf in Pink, Raster
-        (14.5, (1.0, 6.5, 2.3),      (-2.0, 4.0, 0.1),       22,  8.0),     # hinab zu den Bildern am Boden
-        (20.0, (-1.0, 8.2, 3.0),     (-4.0, 4.8, 0.1),       22,  8.0)]
+# Dritte Fassung (Christian: «immer noch zu hell. und gerne würde ich einzelne bilder etwas besser sehen (das gründe, die gesichter)»):
+# die Kamera hält frontal vor Kopf in Blau, Grün und Kopf in Pink, dann hinab zu den Bildern am Boden.
+KEYS = [(0.0,  (-9.6, 4.2, 1.9),     (-9.0, -1.7, 1.95),     40,  8.0),     # Kopf in Blau
+        (3.0,  (-8.6, 4.0, 1.9),     (-8.9, -1.7, 1.95),     40,  8.0),
+        (5.2,  (-5.9, 4.2, 2.2),     (-5.6, -1.7, 4.4),      36,  8.0),     # Küste
+        (7.2,  (-2.9, 3.6, 1.7),     (-2.4, -1.7, 1.7),      40,  8.0),     # Grün
+        (9.5,  (-2.0, 3.6, 1.8),     (-2.4, -1.7, 1.7),      40,  8.0),
+        (13.0, (2.0, 3.8, 2.6),      (2.7, -1.7, 5.1),       38,  8.0),     # Kopf in Pink, Blick hinauf
+        (16.5, (0.8, 6.5, 2.6),      (-2.5, 4.0, 0.1),       26,  8.0),     # hinab zu den Bildern am Boden
+        (20.0, (-1.2, 8.2, 3.0),     (-4.2, 4.8, 0.1),       24,  8.0)]
 KT = np.array([k_[0] for k_ in KEYS]); KV = np.array([[*k_[1], *k_[2], k_[3], k_[4]] for k_ in KEYS], float)
 SPL = PchipInterpolator(KT, KV, axis=0)
 cd = bpy.data.cameras.new('kamera'); cd.sensor_width = 36; cd.sensor_fit = 'AUTO'; cd.clip_start = 0.05; cd.clip_end = 200; cd.dof.use_dof = True

@@ -149,6 +149,11 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   Fenstern und Bildern am Boden, Boden matter (Rauheit 0.6). Standbild `--zeiten 5.5`. Rund 40 Minuten: rund 0.60 Dollar
   (zusammen rund 1.10 Dollar). Lehre: Dichter Dunst im Gegenlicht macht Lichtschächte, aber er überstrahlt die Bilder; wer die Bilder
   zeigen will, nimmt wenig Dunst und grosse Fenster.
+  Christian zur zweiten Fassung: «die zweite fassung ist besser. immer noch zu hell. und gerne würde ich einzelne bilder etwas
+  besser sehen (das gründe, die gesichter)». Dritte Fassung: Belichtung 1.5 statt 2.2, Dunst 0.006, Durchblick 0.15, Gamma der
+  Durchsicht 1.3; die Kamera steht frontal vor Kopf in Blau, Küste, Grün und Kopf in Pink. Die Sonnenscheibe ist durchs Glas
+  unsichtbar (`visible_transmission = False`). Standbild `--zeiten 13` (Kopf in Pink). Rund 45 Minuten: rund 0.67 Dollar (zusammen rund 1.80 Dollar). Lehre: Sieht die Kamera die Sonne durch
+  einen hellen Print, brennt er aus; die Sonne nur fürs Licht zeigen. Probe ohne `--prints` und `--stein` gibt weisse Wände.
   Lehren: Bänke im Bereich, wo die Bilder hinfallen, verdecken sie (Bilder landen um 2,5 × Fensterhöhe vom Fenster weg und bei
   Sonne aus Südosten rund 3 m westlich): Bänke nur im Osten. Staubkörner nahe der Linse werden bei Blende 8 zu grossen Flecken:
   im Umkreis von 1,5 m um die Kamera weggenommen.
