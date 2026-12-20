@@ -2,11 +2,14 @@
 # Christian nach «Das Gesicht fügt sich»: «Ich möchte drei gleich grosse Scheiben mit verschiedenen Farbschichten des Bildes»,
 # gewählt der Vorschlag Farbauszug («Ja»).
 # Die Scheiben hängen hintereinander. Jede lässt nur einen Kanal des Bildes gefiltert durch: die cyane Scheibe (R,1,1), die magenta
-# (1,G,1), die gelbe (1,1,B). Licht durch alle drei ergibt genau (R,G,B): das ganze Bild. Ein paralleles Licht (Sonne hinter einer
-# Blende) wirft die drei Auszüge an die Rückwand; solange es schräg einfällt, liegen sie versetzt wie ein schlecht registrierter Druck,
-# wo zwei sich decken rot, grün oder blau. Das Licht kreist langsam auf die Achse zu, bis die drei Schatten sich decken.
+# (1,G,1), die gelbe (1,1,B). Licht durch alle drei ergibt genau (R,G,B): das ganze Bild.
+# Zweite Fassung (Christian: «am Ende gerne durch die drei Schichten sehen und nicht nur die Projektion. Und zuvor mehr
+# überlagerungsspiel», gewählt «Gleiten ok»): Die Bilder sitzen so gross auf dem Glas, dass sie sich von einem Punkt V aus decken
+# (die Scheiben bleiben gleich gross, vorne mehr klares Glas). Zuerst gleiten die Scheiben gegeneinander wie verrutschte Druckplatten,
+# ein Scheinwerfer wandert in Bögen; dann rasten die Scheiben ein, Licht und Kamera kommen in V an: das Gesicht deckt sich durch die
+# drei Schichten und an der Wand dahinter.
 #   blender -b -P farbauszug.py -- --prints /w/prints --stein /w/stein --bilder 1-600 --proben 64 --aus /w/farbe/f
-#   blender -b -P farbauszug.py -- --prints /w/prints --stein /w/stein --zeiten 0,5,9.5,14,20 --proben 32 --b 540 --h 675 --aus /w/probe/f
+#   blender -b -P farbauszug.py -- --prints /w/prints --stein /w/stein --zeiten 0,4.5,6.5,9.5,12.5,20 --proben 32 --b 540 --h 675 --aus /w/probe/f
 import argparse, math, os, sys
 import bpy, bmesh
 import numpy as np
@@ -22,12 +25,12 @@ ap.add_argument('--proben', type=int, default=64)
 ap.add_argument('--b', type=int, default=1080)
 ap.add_argument('--h', type=int, default=1350)
 ap.add_argument('--print', default='kopf-pink')
-ap.add_argument('--sonne', type=float, default=3.0)          # Stärke des parallelen Lichts (W/m²)
-ap.add_argument('--grund', type=float, default=80.0)         # Watt der Deckenfläche (Grundlicht der Galerie)
-ap.add_argument('--dunst', type=float, default=0.002)
-ap.add_argument('--schraeg', type=float, default=0.45)       # Anfangswinkel des Lichts gegen die Achse (rad)
+ap.add_argument('--licht', type=float, default=2500.0)       # Watt des wandernden Scheinwerfers (am Schluss in V)
+ap.add_argument('--grund', type=float, default=60.0)         # Watt der Deckenfläche (Grundlicht der Galerie)
+ap.add_argument('--dunst', type=float, default=0.0008)
+ap.add_argument('--gleiten', type=float, default=1.0)        # Mass, wie weit die Scheiben vorher gegeneinander gleiten
 ap.add_argument('--belichtung', type=float, default=0.0)
-ap.add_argument('--matt', type=float, default=0.12)          # Anteil, mit dem die Scheibe ihren Auszug selbst zeigt
+ap.add_argument('--matt', type=float, default=0.07)          # Anteil, mit dem die Scheibe ihre Farbschicht selbst zeigt
 ap.add_argument('--linse', type=float, default=0)
 ap.add_argument('--ohne', default='')
 ap.add_argument('--prints', default='/w/prints')
@@ -51,9 +54,10 @@ w = bpy.data.worlds.new('aussen'); sc.world = w; w.use_nodes = True; w.node_tree
 # ---------- Masse ----------
 XL, XR, YS, YN, H = -6.0, 6.0, -1.5, 12.0, 5.5   # Galerie innen
 S = 2.0                                           # Kantenlänge jeder Scheibe
-C = Vector((0.0, 5.2, 2.3))                       # Mitte der mittleren Scheibe; die Achse läuft nach Norden (+y) zur Rückwand
-ABSTAND = 1.6                                     # zwischen den Scheiben
-SCHICHTEN = ['cyan', 'magenta', 'gelb']           # von Süden nach Norden; der Kanal, den die Scheibe filtert: 0 = R, 1 = G, 2 = B
+V = Vector((0.0, -1.0, 2.3))                      # von hier decken sich die drei Bilder (Licht und Kamera am Schluss)
+YSCH = [4.0, 5.2, 6.4]                            # Scheiben von Süden nach Norden
+BILD = 1.9                                        # Bildgrösse auf der hintersten Scheibe; vorne kleiner, im Verhältnis der Abstände von V
+SCHICHTEN = ['cyan', 'magenta', 'gelb']           # der Kanal, den die Scheibe filtert: 0 = R, 1 = G, 2 = B
 
 # ---------- Materialien ----------
 def stein(name, farbe, skala, rau, datei, normal=.4):
@@ -88,8 +92,10 @@ def glas(name, kanal):
     m = bpy.data.materials.new(f'{name}-{SCHICHTEN[kanal]}'); m.use_nodes = True; nt = m.node_tree; n = nt.nodes; L = nt.links
     for x in list(n): n.remove(x)
     out = n.new('ShaderNodeOutputMaterial'); uv = n.new('ShaderNodeUVMap')
-    tf = n.new('ShaderNodeTexImage'); tf.image = img; tf.interpolation = 'Cubic'; tf.extension = 'EXTEND'; L.new(uv.outputs['UV'], tf.inputs['Vector'])
-    licht0 = n.new('ShaderNodeGamma'); licht0.inputs['Gamma'].default_value = .6; L.new(tf.outputs['Color'], licht0.inputs['Color'])
+    tf = n.new('ShaderNodeTexImage'); tf.image = img; tf.interpolation = 'Cubic'; tf.extension = 'CLIP'; L.new(uv.outputs['UV'], tf.inputs['Vector'])
+    rand = n.new('ShaderNodeMixRGB'); rand.inputs['Color1'].default_value = (1, 1, 1, 1)          # ausserhalb des Bildes klares Glas
+    L.new(tf.outputs['Alpha'], rand.inputs['Fac']); L.new(tf.outputs['Color'], rand.inputs['Color2'])
+    licht0 = n.new('ShaderNodeGamma'); licht0.inputs['Gamma'].default_value = .6; L.new(rand.outputs['Color'], licht0.inputs['Color'])
     sp = n.new('ShaderNodeSeparateColor'); L.new(licht0.outputs['Color'], sp.inputs['Color'])
     licht = n.new('ShaderNodeCombineColor')
     for c in range(3):
@@ -97,12 +103,19 @@ def glas(name, kanal):
         else: licht.inputs[c].default_value = 1.0
     g = n.new('ShaderNodeBsdfPrincipled'); g.inputs['Transmission Weight'].default_value = 1.0; g.inputs['Roughness'].default_value = 0.0
     g.inputs['IOR'].default_value = 1.5; L.new(licht.outputs['Color'], g.inputs['Base Color'])
-    df = n.new('ShaderNodeBsdfDiffuse'); L.new(licht.outputs['Color'], df.inputs['Color'])
+    # Matter Anteil wie Druckfarbe auf Folie: zeigt die Farbe der Schicht nur, wo Farbe liegt (cyan = 0, 1−R, 1−R); klares Glas
+    # wirft nichts zurück. Weiss als Grund machte die Scheiben im Scheinwerfer milchig.
+    tinte = n.new('ShaderNodeMath'); tinte.operation = 'SUBTRACT'; tinte.inputs[0].default_value = 1.0; L.new(sp.outputs[kanal], tinte.inputs[1])
+    farbe = n.new('ShaderNodeCombineColor')
+    for c in range(3):
+        if c == kanal: farbe.inputs[c].default_value = 0.0
+        else: L.new(tinte.outputs['Value'], farbe.inputs[c])
+    df = n.new('ShaderNodeBsdfDiffuse'); L.new(farbe.outputs['Color'], df.inputs['Color'])
     mi = n.new('ShaderNodeMixShader'); mi.inputs['Fac'].default_value = ARGS.matt; L.new(g.outputs['BSDF'], mi.inputs[1]); L.new(df.outputs['BSDF'], mi.inputs[2])
     tr = n.new('ShaderNodeBsdfTransparent'); L.new(licht.outputs['Color'], tr.inputs['Color'])
     lp = n.new('ShaderNodeLightPath'); mx = n.new('ShaderNodeMixShader')
     L.new(lp.outputs['Is Shadow Ray'], mx.inputs['Fac']); L.new(mi.outputs['Shader'], mx.inputs[1]); L.new(tr.outputs['BSDF'], mx.inputs[2])
-    L.new(mx.outputs['Shader'], out.inputs['Surface']); return m
+    L.new(mx.outputs['Shader'], out.inputs['Surface']); m['matt'] = mi.name; return m
 
 # ---------- Bauteile ----------
 def quader(name, x0, x1, y0, y1, z0, z1, mat):
@@ -118,38 +131,49 @@ quader('wand_west', XL - .4, XL, YS - .4, YN + .4, -.1, H + .3, WAND)
 quader('wand_ost', XR, XR + .4, YS - .4, YN + .4, -.1, H + .3, WAND)
 quader('decke', XL - 1, XR + 1, YS - 1, YN + 1, H, H + .3, DECKE)
 
-for o in bpy.data.objects:                       # die Sonne kommt von aussen: Wände und Decke werfen keinen Schatten,
-    if o.name.startswith(('wand', 'decke')): o.visible_shadow = False   # nur die Blende begrenzt das Licht
-
-# Drei gleich grosse Scheiben auf der Achse, je ein Auszug
+# Drei gleich grosse Scheiben auf der Achse, je ein Auszug; das Bild so gross, dass es von V aus genau hinter den anderen liegt
+SCHEIBEN, MATS = [], []
 for i, schicht in enumerate(SCHICHTEN):
-    m = C + Vector((0, (i - 1) * ABSTAND, 0)); x0, x1, z0, z1 = m.x - S / 2, m.x + S / 2, m.z - S / 2, m.z + S / 2
-    o = netz(f'scheibe_{schicht}', [(x0, m.y, z0), (x1, m.y, z0), (x1, m.y, z1), (x0, m.y, z1)], [(0, 1, 2, 3)])
+    y = YSCH[i]; b = BILD * (y - V.y) / (YSCH[-1] - V.y); x0, x1, z0, z1 = -S / 2, S / 2, V.z - S / 2, V.z + S / 2
+    o = netz(f'scheibe_{schicht}', [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], [(0, 1, 2, 3)])
     uvl = o.data.uv_layers.new(name='UVMap')
-    for j, uv_ in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]): uvl.data[j].uv = uv_
-    so = o.modifiers.new('dicke', 'SOLIDIFY'); so.thickness = .012; so.offset = 0; o.data.materials.append(glas(ARGS.print, i))
-    for xs in (x0 + .06, x1 - .06):                                   # zwei dünne Seile an die Decke
-        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=.0025, depth=H - z1, location=(xs, m.y, (z1 + H) / 2))
-        c = bpy.context.object; c.name = f'seil{i}'; c.data.materials.append(SEIL)
+    for j, (x, z) in enumerate([(x0, z0), (x1, z0), (x1, z1), (x0, z1)]): uvl.data[j].uv = (.5 + x / b, .5 + (z - V.z) / b)
+    m = glas(ARGS.print, i); MATS.append(m)
+    so = o.modifiers.new('dicke', 'SOLIDIFY'); so.thickness = .012; so.offset = 0; o.data.materials.append(m)
+    for xs in (x0 + .06, x1 - .06):                                   # zwei dünne Seile an die Decke, gleiten mit
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=.0025, depth=H - z1, location=(xs, y, (z1 + H) / 2))
+        c = bpy.context.object; c.name = f'seil{i}'; c.data.materials.append(SEIL); c.parent = o
+    SCHEIBEN.append(o)
+def glatt(a): a = min(max(a, 0), 1); return a * a * (3 - 2 * a)
+#          Weg x (m), Weg z (m), Tempo x, Tempo z, Phase  – jede Platte anders, die vordere gegen die hintere
+GLEIT = [(.70, .30, .50, .37, 0.4), (-.45, -.38, .41, .55, 2.1), (.55, -.25, .62, .44, 4.0)]
+def scheiben_setzen(t):                     # die Platten gleiten gegeneinander und rasten bis 16 s ein
+    a = ARGS.gleiten * (1 - glatt((t - 2.0) / 14.0))
+    for o, (ax, az, wx, wz, ph) in zip(SCHEIBEN, GLEIT):
+        o.location = (a * ax * math.sin(wx * t + ph), 0, a * az * math.sin(wz * t + ph + 1))
+    k = glatt((t - 14.5) / 3.0)             # das Glas wird klar: der matte Anteil machte den Durchblick milchig
+    for m in MATS: m.node_tree.nodes[m['matt']].inputs['Fac'].default_value = ARGS.matt * (1 - k)
 
 # ---------- Licht ----------
-# Paralleles Licht: Sonne mit kleinem Winkel; eine grosse Blende senkrecht zum Licht, 6 m vor der mittleren Scheibe, lässt nur ein
-# quadratisches Bündel durch (für die Kamera unsichtbar, sie wirft nur Schatten). Blende und Sonne drehen sich zusammen.
-sd = bpy.data.lights.new('sonne', 'SUN'); sd.energy = ARGS.sonne; sd.angle = math.radians(.25); sd.color = (1, 1, 1)
-sonne = bpy.data.objects.new('sonne', sd); sc.collection.objects.link(sonne)
-hb, gr = S / 2 + .55, 30.0
-ra = [(-gr, -gr), (gr, -gr), (gr, gr), (-gr, gr)]; ri = [(-hb, -hb), (hb, -hb), (hb, hb), (-hb, hb)]
-bl = netz('blende', [(x, 0, z) for x, z in ra + ri], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+# Ein Scheinwerfer wandert in Bögen und kommt in V zur Ruhe; eine mitgeführte Blende lässt nur ein quadratisches Bündel um die Scheiben
+# durch (für die Kamera unsichtbar) und zieht sich am Schluss auf das Bildfeld zusammen.
+ld = bpy.data.lights.new('licht', 'SPOT'); ld.energy = ARGS.licht; ld.shadow_soft_size = .01; ld.color = (1, 1, 1)
+ld.spot_size = math.radians(60); ld.spot_blend = .05
+licht = bpy.data.objects.new('licht', ld); sc.collection.objects.link(licht)
+licht.visible_camera = False; licht.visible_glossy = False; licht.visible_transmission = False
+DB = .3
+bl = netz('blende', [(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)] * 2, [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
 bm_ = bpy.data.materials.new('blende'); bm_.use_nodes = True; bm_.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0, 0, 0, 1)
 bl.data.materials.append(bm_); bl.visible_camera = False; bl.visible_glossy = False; bl.visible_transmission = False; bl.visible_diffuse = False
-if hasattr(bl, 'visible_volume_scatter'): bl.visible_volume_scatter = False
-def glatt(a): a = min(max(a, 0), 1); return a * a * (3 - 2 * a)
-def licht_setzen(t):                        # das Licht kreist um die Achse und kommt auf ihr zur Ruhe: die Auszüge decken sich
-    A = ARGS.schraeg * (1 - glatt((t - 1.0) / 15.5)); w = 2 * math.pi * t / 16 + .6
-    gi, ne = A * math.cos(w), .4 * A * math.sin(w)
-    d = Vector((math.sin(gi) * math.cos(ne), math.cos(gi) * math.cos(ne), -math.sin(ne))).normalized()
-    sonne.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
-    q = d.to_track_quat('Y', 'Z'); bl.matrix_world = Matrix.Translation(C - 6.0 * d) @ q.to_matrix().to_4x4()
+MITTE = Vector((0.0, YSCH[1], V.z))
+def licht_setzen(t):
+    a = 1 - glatt((t - 1.0) / 15.5); w = 2 * math.pi * t / 11 + 1.0
+    P = V + Vector((a * 2.6 * math.cos(w), a * 1.2 * (1 + math.sin(.7 * w)), a * 1.3 * math.sin(w)))
+    d = (MITTE - P).normalized(); q = d.to_track_quat('-Z', 'Y'); licht.location = P; licht.rotation_euler = q.to_euler()
+    D = (MITTE - P).length; e = (1 - a) * BILD / 2 * 1.04 * D / (YSCH[-1] - V.y) + a * 1.9   # halbe Öffnung in der Mitte der Scheiben
+    h, r = e * DB / D, 3.0
+    bl.data.vertices.foreach_set('co', [c_ for x, z in [(-r, -r), (r, -r), (r, r), (-r, r), (-h, -h), (h, -h), (h, h), (-h, h)] for c_ in (x, 0, z)])
+    bl.data.update(); qb = d.to_track_quat('Y', 'Z'); bl.matrix_world = Matrix.Translation(P + DB * d) @ qb.to_matrix().to_4x4()
 bpy.ops.object.light_add(type='AREA', location=(0, (YS + YN) / 2, H - .05)); gl = bpy.context.object; gl.name = 'grundlicht'
 gl.data.shape = 'RECTANGLE'; gl.data.size = 8; gl.data.size_y = 11; gl.data.energy = ARGS.grund; gl.data.color = (1, .98, .95)
 gl.visible_camera = False
@@ -176,12 +200,13 @@ def staub_setzen(t, kamera):
 
 # ---------- Kamera: Gier (180° = nach Norden zur Rückwand, 270° = Westen) und Neigung ----------
 #        t      Ort                  Gier    Neigung  Brennweite  Schärfe (m)
-KEYS = [(0.0,  (4.6, -0.6, 2.5),    208.0,  -3.0,    24,  7.0),     # weit: drei Scheiben, das Lichtbündel, versetzte Auszüge an der Wand
-        (5.0,  (3.4, 3.2, 1.8),     250.0,  2.0,     28,  3.5),     # neben den Scheiben, schräg durch alle drei
-        (9.5,  (-2.8, 3.0, 2.6),    145.0,  -4.0,    28,  6.0),     # von der anderen Seite
-        (14.0, (-1.8, 8.6, 1.9),    160.0,  3.0,     30,  4.0),     # hinter den Scheiben, zur Wand
-        (17.5, (0.0, 7.6, 2.2),     180.0,  1.0,     42,  4.4),     # gerade vor dem Bild an der Wand: die Auszüge decken sich
-        (20.0, (0.0, 7.6, 2.2),     180.0,  1.0,     42,  4.4)]
+KEYS = [(0.0,  (3.6, 1.0, 2.6),     205.0,  -3.0,    26,  6.0),     # weit: drei Platten in Bewegung, die Auszüge an der Wand
+        (4.5,  (2.6, 4.4, 1.9),     245.0,  2.0,     30,  3.0),     # neben den Scheiben, schräg durch alle drei
+        (6.5,  (0.3, 1.8, 2.0),     185.0,  1.0,     28,  3.0),     # vor der Installation: die Platten gleiten übereinander
+        (9.5,  (-2.6, 3.0, 2.6),    125.0,  -4.0,    28,  3.5),     # von der anderen Seite
+        (12.5, (-1.4, 0.2, 1.9),    165.0,  2.0,     36,  5.0),     # zurück zur Achse
+        (16.5, tuple(V),            180.0,  0.0,     70,  7.0),     # in V: durch die drei Schichten, das Gesicht deckt sich
+        (20.0, tuple(V),            180.0,  0.0,     70,  7.0)]
 KT = np.array([k_[0] for k_ in KEYS]); KV = np.array([[*k_[1], *k_[2:]] for k_ in KEYS], float)
 SPL = PchipInterpolator(KT, KV, axis=0)
 cd = bpy.data.cameras.new('kamera'); cd.sensor_width = 36; cd.sensor_fit = 'AUTO'; cd.clip_start = 0.05; cd.clip_end = 200; cd.dof.use_dof = True
@@ -202,5 +227,5 @@ if ARGS.ohne:
     for o in bpy.data.objects:
         if any(o.name.startswith(p_) for p_ in ARGS.ohne.split(',')): o.hide_render = True
 for t, datei in liste:
-    ort = kamera_setzen(t); licht_setzen(t); staub_setzen(t, ort); sc.render.filepath = datei; bpy.ops.render.render(write_still=True); print('bild', datei, round(t, 2), flush=True)
+    ort = kamera_setzen(t); scheiben_setzen(t); licht_setzen(t); staub_setzen(t, ort); sc.render.filepath = datei; bpy.ops.render.render(write_still=True); print('bild', datei, round(t, 2), flush=True)
 print('FERTIG', flush=True)

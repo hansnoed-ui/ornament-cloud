@@ -188,8 +188,17 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   Wände und Decke werfen keinen Schatten, damit die Sonne von aussen hereinkommt. Das Licht kreist um die Achse und kommt auf ihr zur
   Ruhe: die versetzten Auszüge an der Wand (rot, grün, blau, wo zwei sich decken) decken sich zum Bild. Weil das Licht parallel ist,
   passen gleich grosse Scheiben genau aufeinander. Grundlicht 80 W, sonst bleibt die Galerie schwarz.
-  Film 600 Bilder mit 64 Proben, rund 2,4 s je Bild, dazu zwei Standbilder (`--zeiten 9.5,20 --png`); samt zwei Proben rund 46 Minuten:
+  Erste Fassung: Film 600 Bilder mit 64 Proben, rund 2,4 s je Bild, dazu zwei Standbilder (`--zeiten 9.5,20 --png`); samt zwei Proben rund 46 Minuten:
   rund 0.68 Dollar.
+  Zweite Fassung (Christian: «am Ende gerne durch die drei Schichten sehen und nicht nur die Projektion. Und zuvor mehr
+  überlagerungsspiel», gewählt «Gleiten ok»): Die Bilder sind so gross, dass sie sich von V aus decken (vorne 1,28 m, hinten 1,9 m auf
+  gleich grossen Scheiben; ausserhalb klares Glas, Bild mit `CLIP` und Alpha). Die Scheiben gleiten bis 16 s gegeneinander, ein
+  Scheinwerfer mit mitgeführter Blende wandert in Bögen und kommt in V an, wie die Kamera. Statt der Sonne also ein Punktlicht: nur so
+  decken sich Durchblick und Wandbild vom selben Punkt aus.
+  Lehren: Ein weisser matter Anteil (Diffuse in der Farbe des Auszugs) macht die Scheiben im Scheinwerfer milchig. Besser wie Druckfarbe:
+  matt nur, wo Farbe liegt (cyan = 0, 1−R, 1−R), sonst nichts; dazu klein halten (0.07), sonst brennt AgX die Farbe weiss aus.
+  Am Schluss sinkt der matte Anteil auf 0, damit der Durchblick klar ist. Dunst 0.0008: der Scheinwerfer in V hellt sonst den Blick grau auf.
+  Film 600 Bilder mit 64 Proben, rund 3 s je Bild, Standbilder `--zeiten 6.5,20 --png`; samt vier Proben rund 65 Minuten: rund 0.96 Dollar.
 
 Lehren:
 
