@@ -169,6 +169,9 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   Material, Glas und Dunst aus `kapelle.py` (vierte Fassung); Sonnenscheibe 0.3° für ein schärferes Abbild, weniger Staub (1000).
   Film 540 Bilder mit 64 Proben, rund 1,6 s je Bild, dazu acht Standbilder mit 512 Proben; Probe, Film und Serie rund 46 Minuten
   (RTX 4090 SECURE): rund 0.69 Dollar.
+  Lehren: Bänke im Bereich, wo die Bilder hinfallen, verdecken sie (Bilder landen um 2,5 × Fensterhöhe vom Fenster weg und bei
+  Sonne aus Südosten rund 3 m westlich): Bänke nur im Osten. Staubkörner nahe der Linse werden bei Blende 8 zu grossen Flecken:
+  im Umkreis von 1,5 m um die Kamera weggenommen.
 - `galerie.py`: «Das Gesicht fügt sich», 20 s (Christian zu «Ein Bild, ein Raum»: «Sehr schöner Film. Nun gerne das gleiche Motive
   ausgeteilt auf 3-4 Glasscheiben in einer Galerie-Installation inklusive lichteffekte im Raum», gewählt «Das Gesicht fügt sich, ok»).
   Kopf in Pink in vier senkrechten Streifen auf vier frei gehängten Scheiben in verschiedener Tiefe, so gross, dass sie sich nur vom
@@ -178,9 +181,15 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   darum klar (`--matt` sinkt auf 0), dann fügt sich das Gesicht nahtlos. Dunst nur 0.0015: mehr macht das gefügte Gesicht grau.
   Film 600 Bilder mit 64 Proben, rund 2,4 s je Bild, dazu zwei Standbilder (`--zeiten 12.5,20 --png`); samt Proben rund 54 Minuten:
   rund 0.80 Dollar.
-  Lehren: Bänke im Bereich, wo die Bilder hinfallen, verdecken sie (Bilder landen um 2,5 × Fensterhöhe vom Fenster weg und bei
-  Sonne aus Südosten rund 3 m westlich): Bänke nur im Osten. Staubkörner nahe der Linse werden bei Blende 8 zu grossen Flecken:
-  im Umkreis von 1,5 m um die Kamera weggenommen.
+- `farbauszug.py`: «Drei Farbauszüge», 20 s (Christian nach «Das Gesicht fügt sich»: «Ich möchte drei gleich grosse Scheiben mit
+  verschiedenen Farbschichten des Bildes», gewählt der Vorschlag Farbauszug). Drei gleich grosse Scheiben (2 × 2 m) hintereinander
+  auf einer Achse, je ein Auszug von Kopf in Pink: cyan (R,1,1), magenta (1,G,1), gelb (1,1,B); Licht durch alle drei ergibt genau das
+  Bild. Paralleles Licht: Sonne mit 0.25° hinter einer grossen Blende mit quadratischem Loch (nur Schatten, für die Kamera unsichtbar);
+  Wände und Decke werfen keinen Schatten, damit die Sonne von aussen hereinkommt. Das Licht kreist um die Achse und kommt auf ihr zur
+  Ruhe: die versetzten Auszüge an der Wand (rot, grün, blau, wo zwei sich decken) decken sich zum Bild. Weil das Licht parallel ist,
+  passen gleich grosse Scheiben genau aufeinander. Grundlicht 80 W, sonst bleibt die Galerie schwarz.
+  Film 600 Bilder mit 64 Proben, rund 2,4 s je Bild, dazu zwei Standbilder (`--zeiten 9.5,20 --png`); samt zwei Proben rund 46 Minuten:
+  rund 0.68 Dollar.
 
 Lehren:
 
