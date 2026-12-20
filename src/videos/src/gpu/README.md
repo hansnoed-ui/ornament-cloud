@@ -160,6 +160,15 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   Gefunden mit `--ohne <Namensanfang>` (blendet Objekte aus). Bei rauem Glas (0.05) sieht die Kamera den Himmel über die Lichtabtastung
   mit voller Farbe, die Dämpfung des Durchblicks greift kaum; erst glattes Glas und ein Durchblick um 0.01 machen weisse Prints dunkel.
   Rund 80 Minuten samt Fehlersuche: rund 1.20 Dollar (Kapelle zusammen rund 3.00 Dollar).
+- `zelle.py`: «Ein Bild, ein Raum», 18 s (Christian zur Betonkapelle: «Diese Richtung gefällt mir ausnehmend gut. Wir können wir
+  weitergehen, mit einzelnen Bildern?», gewählt «Ein Bild ein Raum, Kopf in Pink», dazu «Und dann auch noch die Standbild Serie»).
+  Zelle aus Sichtbeton 7 × 9 m mit einem Fenster (Fläche 2,4 × 2,4 m, Seiten nach dem Print), Bank steil abfallend. Die Sonne steigt
+  von 5° auf 30°: das Bild gleitet die Rückwand hinunter und über den Boden zum Fenster. Kamera frontal vor dem Glas, dreht sich zum
+  Bild an der Rückwand, folgt ihm über den Boden, am Schluss Glas und Abbild zugleich (Gier und Neigung statt Zielpunkt, damit die
+  Drehung um 180° nicht durch die Kamera springt). Standbild-Serie: alle acht Prints bei `--zeiten 18 --linse 22`, 3240 × 4050.
+  Material, Glas und Dunst aus `kapelle.py` (vierte Fassung); Sonnenscheibe 0.3° für ein schärferes Abbild, weniger Staub (1000).
+  Film 540 Bilder mit 64 Proben, rund 1,6 s je Bild, dazu acht Standbilder mit 512 Proben; Probe, Film und Serie rund 46 Minuten
+  (RTX 4090 SECURE): rund 0.69 Dollar.
   Lehren: Bänke im Bereich, wo die Bilder hinfallen, verdecken sie (Bilder landen um 2,5 × Fensterhöhe vom Fenster weg und bei
   Sonne aus Südosten rund 3 m westlich): Bänke nur im Osten. Staubkörner nahe der Linse werden bei Blende 8 zu grossen Flecken:
   im Umkreis von 1,5 m um die Kamera weggenommen.
