@@ -169,6 +169,15 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   Material, Glas und Dunst aus `kapelle.py` (vierte Fassung); Sonnenscheibe 0.3° für ein schärferes Abbild, weniger Staub (1000).
   Film 540 Bilder mit 64 Proben, rund 1,6 s je Bild, dazu acht Standbilder mit 512 Proben; Probe, Film und Serie rund 46 Minuten
   (RTX 4090 SECURE): rund 0.69 Dollar.
+- `galerie.py`: «Das Gesicht fügt sich», 20 s (Christian zu «Ein Bild, ein Raum»: «Sehr schöner Film. Nun gerne das gleiche Motive
+  ausgeteilt auf 3-4 Glasscheiben in einer Galerie-Installation inklusive lichteffekte im Raum», gewählt «Das Gesicht fügt sich, ok»).
+  Kopf in Pink in vier senkrechten Streifen auf vier frei gehängten Scheiben in verschiedener Tiefe, so gross, dass sie sich nur vom
+  Punkt V aus zum ganzen Kopf fügen. Ein Projektor genau in V (mit unsichtbarer Blende) wirft das Gesicht schon ganz an die Rückwand;
+  ein flacher Scheinwerfer von links wandert und blendet vor dem Schluss aus. Die Kamera geht um die Installation und endet in V.
+  Lehren: Ein matter Anteil im Glas (bemaltes Glas, Diffuse) macht die Streifen je nach Tiefe ungleich hell; am Schluss wird das Glas
+  darum klar (`--matt` sinkt auf 0), dann fügt sich das Gesicht nahtlos. Dunst nur 0.0015: mehr macht das gefügte Gesicht grau.
+  Film 600 Bilder mit 64 Proben, rund 2,4 s je Bild, dazu zwei Standbilder (`--zeiten 12.5,20 --png`); samt Proben rund 54 Minuten:
+  rund 0.80 Dollar.
   Lehren: Bänke im Bereich, wo die Bilder hinfallen, verdecken sie (Bilder landen um 2,5 × Fensterhöhe vom Fenster weg und bei
   Sonne aus Südosten rund 3 m westlich): Bänke nur im Osten. Staubkörner nahe der Linse werden bei Blende 8 zu grossen Flecken:
   im Umkreis von 1,5 m um die Kamera weggenommen.
