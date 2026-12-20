@@ -172,6 +172,33 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   Lehren: Bänke im Bereich, wo die Bilder hinfallen, verdecken sie (Bilder landen um 2,5 × Fensterhöhe vom Fenster weg und bei
   Sonne aus Südosten rund 3 m westlich): Bänke nur im Osten. Staubkörner nahe der Linse werden bei Blende 8 zu grossen Flecken:
   im Umkreis von 1,5 m um die Kamera weggenommen.
+- `galerie.py`: «Das Gesicht fügt sich», 20 s (Christian zu «Ein Bild, ein Raum»: «Sehr schöner Film. Nun gerne das gleiche Motive
+  ausgeteilt auf 3-4 Glasscheiben in einer Galerie-Installation inklusive lichteffekte im Raum», gewählt «Das Gesicht fügt sich, ok»).
+  Kopf in Pink in vier senkrechten Streifen auf vier frei gehängten Scheiben in verschiedener Tiefe, so gross, dass sie sich nur vom
+  Punkt V aus zum ganzen Kopf fügen. Ein Projektor genau in V (mit unsichtbarer Blende) wirft das Gesicht schon ganz an die Rückwand;
+  ein flacher Scheinwerfer von links wandert und blendet vor dem Schluss aus. Die Kamera geht um die Installation und endet in V.
+  Lehren: Ein matter Anteil im Glas (bemaltes Glas, Diffuse) macht die Streifen je nach Tiefe ungleich hell; am Schluss wird das Glas
+  darum klar (`--matt` sinkt auf 0), dann fügt sich das Gesicht nahtlos. Dunst nur 0.0015: mehr macht das gefügte Gesicht grau.
+  Film 600 Bilder mit 64 Proben, rund 2,4 s je Bild, dazu zwei Standbilder (`--zeiten 12.5,20 --png`); samt Proben rund 54 Minuten:
+  rund 0.80 Dollar.
+- `farbauszug.py`: «Drei Farbauszüge», 20 s (Christian nach «Das Gesicht fügt sich»: «Ich möchte drei gleich grosse Scheiben mit
+  verschiedenen Farbschichten des Bildes», gewählt der Vorschlag Farbauszug). Drei gleich grosse Scheiben (2 × 2 m) hintereinander
+  auf einer Achse, je ein Auszug von Kopf in Pink: cyan (R,1,1), magenta (1,G,1), gelb (1,1,B); Licht durch alle drei ergibt genau das
+  Bild. Paralleles Licht: Sonne mit 0.25° hinter einer grossen Blende mit quadratischem Loch (nur Schatten, für die Kamera unsichtbar);
+  Wände und Decke werfen keinen Schatten, damit die Sonne von aussen hereinkommt. Das Licht kreist um die Achse und kommt auf ihr zur
+  Ruhe: die versetzten Auszüge an der Wand (rot, grün, blau, wo zwei sich decken) decken sich zum Bild. Weil das Licht parallel ist,
+  passen gleich grosse Scheiben genau aufeinander. Grundlicht 80 W, sonst bleibt die Galerie schwarz.
+  Erste Fassung: Film 600 Bilder mit 64 Proben, rund 2,4 s je Bild, dazu zwei Standbilder (`--zeiten 9.5,20 --png`); samt zwei Proben rund 46 Minuten:
+  rund 0.68 Dollar.
+  Zweite Fassung (Christian: «am Ende gerne durch die drei Schichten sehen und nicht nur die Projektion. Und zuvor mehr
+  überlagerungsspiel», gewählt «Gleiten ok»): Die Bilder sind so gross, dass sie sich von V aus decken (vorne 1,28 m, hinten 1,9 m auf
+  gleich grossen Scheiben; ausserhalb klares Glas, Bild mit `CLIP` und Alpha). Die Scheiben gleiten bis 16 s gegeneinander, ein
+  Scheinwerfer mit mitgeführter Blende wandert in Bögen und kommt in V an, wie die Kamera. Statt der Sonne also ein Punktlicht: nur so
+  decken sich Durchblick und Wandbild vom selben Punkt aus.
+  Lehren: Ein weisser matter Anteil (Diffuse in der Farbe des Auszugs) macht die Scheiben im Scheinwerfer milchig. Besser wie Druckfarbe:
+  matt nur, wo Farbe liegt (cyan = 0, 1−R, 1−R), sonst nichts; dazu klein halten (0.07), sonst brennt AgX die Farbe weiss aus.
+  Am Schluss sinkt der matte Anteil auf 0, damit der Durchblick klar ist. Dunst 0.0008: der Scheinwerfer in V hellt sonst den Blick grau auf.
+  Film 600 Bilder mit 64 Proben, rund 3 s je Bild, Standbilder `--zeiten 6.5,20 --png`; samt vier Proben rund 65 Minuten: rund 0.96 Dollar.
 
 Lehren:
 
