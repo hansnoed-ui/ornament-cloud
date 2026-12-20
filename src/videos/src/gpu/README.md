@@ -138,6 +138,31 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   RTX 4090 SECURE, rund 50 Minuten samt Proben: rund 0.80 Dollar.
   Schlussbild 3240 × 4050 mit 768 Proben (`--zeiten 20 --png`, rund 3 Minuten): rund 0.35 Dollar, fast alles Einrichten
   (Blender-Download am Morgen gut 15 Minuten).
+- `kapelle.py`: «Betonkapelle», 20 s (Christian: «etwas ähnliches machen mit diesen Glas/Lichteffekten aber mit anderen bildern und in
+  einer andere Szenerie», gewählt «Betonkapelle» und «Deine Prints»). Halle aus Sichtbeton, Südwand 1,8 m dick mit acht Fenstern
+  verschiedener Grösse, nach innen weit abgeschrägt; in jedem ein Print aus `b/bilder/fotografie/print-*-1600.jpg` als bemaltes Glas.
+  Tiefe Morgensonne (22°) legt die Bilder durch den Dunst auf den Boden; Lichtschlitz in der Ostwand. Beton von Poly Haven
+  (concrete_wall_008, concrete_slab_wall, concrete_floor_worn_001). 64 Proben, rund 2 s je Bild, RTX 4090 SECURE; dazu ein Standbild
+  3240 × 4050 mit 512 Proben (`--zeiten 11.8 --png`). Rund 35 Minuten samt Proben: rund 0.52 Dollar.
+  Christian zur ersten Fassung: «Der Lichtschein ist viel zu hell, man sieht kein einziges Bild.» Zweite Fassung: Dunst 0.007 statt
+  0.02 (Anisotropie 0.2), Sonne 26 statt 40, Durchblick durchs Glas 0.2, Fenster 1,6-mal grösser in zwei Reihen, Kamera nah an
+  Fenstern und Bildern am Boden, Boden matter (Rauheit 0.6). Standbild `--zeiten 5.5`. Rund 40 Minuten: rund 0.60 Dollar
+  (zusammen rund 1.10 Dollar). Lehre: Dichter Dunst im Gegenlicht macht Lichtschächte, aber er überstrahlt die Bilder; wer die Bilder
+  zeigen will, nimmt wenig Dunst und grosse Fenster.
+  Christian zur zweiten Fassung: «die zweite fassung ist besser. immer noch zu hell. und gerne würde ich einzelne bilder etwas
+  besser sehen (das gründe, die gesichter)». Dritte Fassung: Belichtung 1.5 statt 2.2, Dunst 0.006, Durchblick 0.15, Gamma der
+  Durchsicht 1.3; die Kamera steht frontal vor Kopf in Blau, Küste, Grün und Kopf in Pink. Die Sonnenscheibe ist durchs Glas
+  unsichtbar (`visible_transmission = False`). Standbild `--zeiten 13` (Kopf in Pink). Rund 45 Minuten: rund 0.67 Dollar (zusammen rund 1.80 Dollar). Lehre: Sieht die Kamera die Sonne durch
+  einen hellen Print, brennt er aus; die Sonne nur fürs Licht zeigen. Probe ohne `--prints` und `--stein` gibt weisse Wände.
+  Christian zur dritten Fassung: «Ich hatte die Bilder gerne noch etwas dunkler, va das erste. Was ist das für ein grosser eckiger
+  schatten am Boden?» Vierte Fassung: Durchblick 0.03 und je Fenster gedämpft (`DAEMPF`, Kopf in Blau 0.05), Glas glatt (Rauheit 0).
+  Lehren: Der dunkle Keil am Boden kam vom Dunstwürfel, dessen Unterseite genau auf dem Boden lag (z = 0); jetzt reicht er darunter.
+  Gefunden mit `--ohne <Namensanfang>` (blendet Objekte aus). Bei rauem Glas (0.05) sieht die Kamera den Himmel über die Lichtabtastung
+  mit voller Farbe, die Dämpfung des Durchblicks greift kaum; erst glattes Glas und ein Durchblick um 0.01 machen weisse Prints dunkel.
+  Rund 80 Minuten samt Fehlersuche: rund 1.20 Dollar (Kapelle zusammen rund 3.00 Dollar).
+  Lehren: Bänke im Bereich, wo die Bilder hinfallen, verdecken sie (Bilder landen um 2,5 × Fensterhöhe vom Fenster weg und bei
+  Sonne aus Südosten rund 3 m westlich): Bänke nur im Osten. Staubkörner nahe der Linse werden bei Blende 8 zu grossen Flecken:
+  im Umkreis von 1,5 m um die Kamera weggenommen.
 
 Lehren:
 
