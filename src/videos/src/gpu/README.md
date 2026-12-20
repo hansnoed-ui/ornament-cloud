@@ -154,6 +154,12 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   Durchsicht 1.3; die Kamera steht frontal vor Kopf in Blau, Küste, Grün und Kopf in Pink. Die Sonnenscheibe ist durchs Glas
   unsichtbar (`visible_transmission = False`). Standbild `--zeiten 13` (Kopf in Pink). Rund 45 Minuten: rund 0.67 Dollar (zusammen rund 1.80 Dollar). Lehre: Sieht die Kamera die Sonne durch
   einen hellen Print, brennt er aus; die Sonne nur fürs Licht zeigen. Probe ohne `--prints` und `--stein` gibt weisse Wände.
+  Christian zur dritten Fassung: «Ich hatte die Bilder gerne noch etwas dunkler, va das erste. Was ist das für ein grosser eckiger
+  schatten am Boden?» Vierte Fassung: Durchblick 0.03 und je Fenster gedämpft (`DAEMPF`, Kopf in Blau 0.05), Glas glatt (Rauheit 0).
+  Lehren: Der dunkle Keil am Boden kam vom Dunstwürfel, dessen Unterseite genau auf dem Boden lag (z = 0); jetzt reicht er darunter.
+  Gefunden mit `--ohne <Namensanfang>` (blendet Objekte aus). Bei rauem Glas (0.05) sieht die Kamera den Himmel über die Lichtabtastung
+  mit voller Farbe, die Dämpfung des Durchblicks greift kaum; erst glattes Glas und ein Durchblick um 0.01 machen weisse Prints dunkel.
+  Rund 80 Minuten samt Fehlersuche: rund 1.20 Dollar (Kapelle zusammen rund 3.00 Dollar).
   Lehren: Bänke im Bereich, wo die Bilder hinfallen, verdecken sie (Bilder landen um 2,5 × Fensterhöhe vom Fenster weg und bei
   Sonne aus Südosten rund 3 m westlich): Bänke nur im Osten. Staubkörner nahe der Linse werden bei Blende 8 zu grossen Flecken:
   im Umkreis von 1,5 m um die Kamera weggenommen.

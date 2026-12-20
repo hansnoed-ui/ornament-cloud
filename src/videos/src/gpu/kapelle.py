@@ -25,7 +25,9 @@ ap.add_argument('--dunst', type=float, default=0.006)
 ap.add_argument('--sonne', type=float, default=26.0)
 ap.add_argument('--himmel', type=float, default=8.0)
 ap.add_argument('--belichtung', type=float, default=1.5)
-ap.add_argument('--sicht', type=float, default=0.15)       # Durchblick durchs Glas gedämpft (Licht in den Raum bleibt voll), wie gotik.py
+ap.add_argument('--sicht', type=float, default=0.03)       # Durchblick durchs Glas gedämpft (Licht in den Raum bleibt voll), wie gotik.py
+ap.add_argument('--ohne', default='')
+ap.add_argument('--bodenrau', type=float, default=0.6)
 ap.add_argument('--prints', default='/w/prints')
 ap.add_argument('--stein', default='')
 ap.add_argument('--aus', default='/w/kapelle/f')
@@ -78,7 +80,7 @@ def steinmaterial(name, farbe, skala, rau=.8, datei=None, normal=.6):
     return m
 BETON = steinmaterial('beton', (0.84, 0.85, 0.88, 1), 3.0, .85, 'wand')
 DECKE = steinmaterial('decke', (0.70, 0.69, 0.67, 1), 3.0, .9, 'decke' if ARGS.stein and os.path.exists(os.path.join(ARGS.stein, 'decke_diff.jpg')) else 'wand')
-BODEN = steinmaterial('boden', (0.62, 0.61, 0.59, 1), 4.0, .6, 'boden', .35)
+BODEN = steinmaterial('boden', (0.62, 0.61, 0.59, 1), 4.0, ARGS.bodenrau, 'boden', .35)
 HOLZ = bpy.data.materials.new('holz'); HOLZ.use_nodes = True; nh_ = HOLZ.node_tree; bh = nh_.nodes['Principled BSDF']
 bh.inputs['Roughness'].default_value = .6
 wv = nh_.nodes.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 3.0; wv.inputs['Distortion'].default_value = 6.0; wv.inputs['Detail'].default_value = 3
@@ -87,6 +89,9 @@ nh_.links.new(wv.outputs['Fac'], rh.inputs['Fac']); nh_.links.new(rh.outputs['Co
 STAHL = bpy.data.materials.new('stahl'); STAHL.use_nodes = True; bst = STAHL.node_tree.nodes['Principled BSDF']
 bst.inputs['Base Color'].default_value = (0.03, 0.03, 0.03, 1); bst.inputs['Metallic'].default_value = .8; bst.inputs['Roughness'].default_value = .45
 
+# Vierte Fassung (Christian: «Ich hatte die Bilder gerne noch etwas dunkler, va das erste»): Durchblick je Fenster gedämpft,
+# die Prints mit viel Weiss am stärksten. Das Licht in den Raum bleibt voll.
+DAEMPF = {'kopf-blau': .05, 'schwarzweiss': .2, 'gruen': .25, 'raster': .25}
 def glasbild(name):
     """Bemaltes Glas: Brechung (Durchblick) satter und gedämpft, Schattenstrahl (Licht in den Raum) mit voller Farbe."""
     img = bpy.data.images.load(os.path.join(ARGS.prints, f'print-{name}-1600.jpg'))
@@ -97,8 +102,8 @@ def glasbild(name):
     licht = n.new('ShaderNodeGamma'); licht.inputs['Gamma'].default_value = .6; L.new(tf.outputs['Color'], licht.inputs['Color'])   # zwei Flächen
     sicht = n.new('ShaderNodeGamma'); sicht.inputs['Gamma'].default_value = 1.3; L.new(tf.outputs['Color'], sicht.inputs['Color'])
     kd = n.new('ShaderNodeMixRGB'); kd.blend_type = 'MULTIPLY'; kd.inputs['Fac'].default_value = 1.0
-    kd.inputs['Color2'].default_value = (math.sqrt(ARGS.sicht),) * 3 + (1,); L.new(sicht.outputs['Color'], kd.inputs['Color1'])
-    g = n.new('ShaderNodeBsdfPrincipled'); g.inputs['Transmission Weight'].default_value = 1.0; g.inputs['Roughness'].default_value = .05
+    kd.inputs['Color2'].default_value = (math.sqrt(ARGS.sicht * DAEMPF.get(name, .35)),) * 3 + (1,); L.new(sicht.outputs['Color'], kd.inputs['Color1'])
+    g = n.new('ShaderNodeBsdfPrincipled'); g.inputs['Transmission Weight'].default_value = 1.0; g.inputs['Roughness'].default_value = 0.0   # glatt: sonst sieht die Kamera den Himmel per Lichtabtastung ungedämpft
     g.inputs['IOR'].default_value = 1.5; L.new(kd.outputs['Color'], g.inputs['Base Color'])
     tx = n.new('ShaderNodeTexCoord'); nz = n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9.0; nz.inputs['Detail'].default_value = 4
     L.new(tx.outputs['Object'], nz.inputs['Vector'])
@@ -192,7 +197,8 @@ def sonne_setzen(t):                       # Morgensonne von Südosten, rund 22�
     so.rotation_euler = d.normalized().to_track_quat('-Z', 'Y').to_euler()
 
 # ---------- Dunst und Staub ----------
-bpy.ops.mesh.primitive_cube_add(size=1, location=(0, (YS + YN) / 2 - .4, 5.5)); du = bpy.context.object; du.scale = (XR - XL - .05, YN - YS + 1.0, 11)
+# Unterseite unter dem Boden: lag sie genau auf dem Boden (z = 0), warf sie einen scharfen dunklen Keil (vierte Fassung)
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0, (YS + YN) / 2 - .4, 5.4)); du = bpy.context.object; du.name = 'dunst'; du.scale = (XR - XL - .05, YN - YS + 1.0, 11.2)
 md_ = bpy.data.materials.new('dunst'); md_.use_nodes = True; nd_ = md_.node_tree.nodes
 for x in list(nd_): nd_.remove(x)
 pv = nd_.new('ShaderNodeVolumePrincipled'); pv.inputs['Density'].default_value = ARGS.dunst; pv.inputs['Anisotropy'].default_value = .2
@@ -237,6 +243,9 @@ if ARGS.zeiten: liste = [(float(x), f'{ARGS.aus}{float(x):05.1f}.{endung}') for 
 else:
     b0, b1 = (int(x) for x in ARGS.bilder.split('-')); liste = [((i - 1) / FPS, f'{ARGS.aus}{i:04d}.{endung}') for i in range(b0, b1 + 1)]
 os.makedirs(os.path.dirname(ARGS.aus), exist_ok=True)
+if ARGS.ohne:                                    # Prüfhilfe: Objekte ausblenden, deren Name so beginnt
+    for o in bpy.data.objects:
+        if any(o.name.startswith(p_) for p_ in ARGS.ohne.split(',')): o.hide_render = True
 for t, datei in liste:
     ort = kamera_setzen(t); sonne_setzen(t); staub_setzen(t, ort); sc.render.filepath = datei; bpy.ops.render.render(write_still=True); print('bild', datei, round(t, 2), flush=True)
 print('FERTIG', flush=True)
