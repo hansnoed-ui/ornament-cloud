@@ -199,6 +199,9 @@ Werke, alle 1080 × 1350, 30 Bilder/s, mit ruhiger Musik (Christian: «Musik daz
   matt nur, wo Farbe liegt (cyan = 0, 1−R, 1−R), sonst nichts; dazu klein halten (0.07), sonst brennt AgX die Farbe weiss aus.
   Am Schluss sinkt der matte Anteil auf 0, damit der Durchblick klar ist. Dunst 0.0008: der Scheinwerfer in V hellt sonst den Blick grau auf.
   Film 600 Bilder mit 64 Proben, rund 3 s je Bild, Standbilder `--zeiten 6.5,20 --png`; samt vier Proben rund 65 Minuten: rund 0.96 Dollar.
+  Dritte Fassung (Christian: «Jetzt noch ohne dunst und ein kontrastreicheres schlussbild, sonst top»): kein Dunst (der Würfel fällt
+  weg), das Grundlicht dimmt ab 13 s auf einen Fünftel, die Blende sitzt enger ums Bild. Ohne Dunst rund 2 s je Bild; samt einer Probe
+  rund 31 Minuten: rund 0.46 Dollar (Farbauszüge zusammen rund 2.10 Dollar).
 
 Lehren:
 
