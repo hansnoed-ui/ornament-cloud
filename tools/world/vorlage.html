@@ -5,8 +5,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ornament.world</title>
-<meta name="description" content="⟦ornament.world: ein Lexikon der Kunsttheorie mit 162 Personen in neun Bereichen, je mit einem bewegten Bild zum zentralen Verfahren. Entwurf.¦ornament.world: a lexicon of art theory with 162 people in nine areas, each with a moving image of their central procedure. Draft.⟧">
+<title>ornament.cloud/world</title>
+<meta name="description" content="⟦ornament.cloud/world: ein Lexikon der Kunsttheorie mit 162 Personen in neun Bereichen, je mit einem bewegten Bild zum zentralen Verfahren. Entwurf.¦ornament.cloud/world: a lexicon of art theory with 162 people in nine areas, each with a moving image of their central procedure. Draft.⟧">
 <meta name="robots" content="noindex">
 <!-- Vorschaukarte: dieselben Angaben wie auf den übrigen Seiten von ornament.cloud (Art, Adresse, Sprache, Bild mit Typ, Mass und Bildtext).
      Facebook merkt sich das Bild unter seiner Adresse: eine neue Karte bekommt einen neuen Dateinamen, die alte Datei bleibt liegen (og-world.png). -->
@@ -15,16 +15,16 @@
 <meta property="og:locale" content="⟦de_CH¦en_GB⟧">
 <meta property="og:locale:alternate" content="⟦en_GB¦de_CH⟧">
 <meta property="og:url" content="https://ornament.cloud/world/⟦¦en/⟧">
-<meta property="og:title" content="ornament.world">
+<meta property="og:title" content="ornament.cloud/world">
 <meta property="og:description" content="⟦Ein Lexikon der Kunsttheorie mit 162 Personen in neun Bereichen, je mit einem bewegten Bild zum zentralen Verfahren.¦A lexicon of art theory with 162 people in nine areas, each with a moving image of their central procedure.⟧">
 <meta property="og:image" content="https://ornament.cloud/world/⟦¦en/⟧og-world.jpg">
 <meta property="og:image:secure_url" content="https://ornament.cloud/world/⟦¦en/⟧og-world.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="⟦ornament.world, ein Lexikon in Bewegung: links der Titel, rechts ein Fächer aus neun farbigen Blättern mit 162 Punkten¦ornament.world, a lexicon in motion: the title on the left, on the right a fan of nine coloured leaves with 162 points⟧">
+<meta property="og:image:alt" content="⟦ornament.cloud/world, ein Lexikon in Bewegung: links der Titel, rechts ein Fächer aus neun farbigen Blättern mit 162 Punkten¦ornament.cloud/world, a lexicon in motion: the title on the left, on the right a fan of nine coloured leaves with 162 points⟧">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ornament.world">
+<meta name="twitter:title" content="ornament.cloud/world">
 <meta name="twitter:description" content="⟦Ein Lexikon der Kunsttheorie mit 162 Personen in neun Bereichen, je mit einem bewegten Bild zum zentralen Verfahren.¦A lexicon of art theory with 162 people in nine areas, each with a moving image of their central procedure.⟧">
 <meta name="twitter:image" content="https://ornament.cloud/world/⟦¦en/⟧og-world.jpg">
 <link rel="stylesheet" href="__WURZEL__schrift/schriften.css?v=1">
@@ -75,7 +75,12 @@ body.lauf #index{display:flex}
 .blatt{touch-action:pan-y;position:fixed;left:0;right:0;bottom:0;z-index:3;max-height:42vh;overflow:auto;padding:20px max(4vw,18px) calc(18px + env(safe-area-inset-bottom));background:none;border:0}
 body.rap .blatt{max-height:34vh}
 @media(max-width:600px){header{padding-top:10px}header h1{font-size:21px}#hinweis{display:none}}
-@media(max-height:700px){header h1 i{display:none}}
+/* Weg zur Hauptseite (21.12.2026, Christian: «Unbedingt» auf die Frage nach einem Link zu ornament.cloud): unter dem Titel, absolute Adresse,
+   weil die Welt eine eigene Adresse bekommen soll; bei wenig Höhe fällt nur «Lexikon · Entwurf» weg, der Link bleibt */
+header h1 i a.dach{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--linie)}
+header h1 i a.dach::after{inset:-8px -8px}
+header h1 i a.dach:hover{text-decoration-color:currentColor}
+@media(max-height:700px){header h1 i span{display:none}}
 @media(min-width:900px){.blatt,body.rap .blatt{left:auto;top:calc(var(--kopf,110px) + 2px);bottom:auto;width:430px;right:28px;padding:20px 24px 22px;border:0;max-height:calc(100vh - var(--kopf,110px) - 40px)}}
 .blatt .zu{float:right;font:300 26px/1 "IBM Plex Mono",monospace;color:var(--mut);background:none;border:0;width:44px;height:44px;margin:-12px -12px 0 0;cursor:pointer}
 .tafel{margin:0 0 10px}
@@ -182,7 +187,7 @@ html,.blatt{scrollbar-width:thin;scrollbar-color:var(--linie) transparent}
 </head>
 <body>
 <header>
-  <h1><a href="#faecher" id="heim" aria-label="⟦ornament.world, zurück zum Start¦ornament.world, back to the start⟧">ornament.world</a><i>⟦Lexikon · Entwurf¦Lexicon · Draft⟧</i></h1>
+  <h1><a href="#faecher" id="heim" aria-label="⟦ornament.cloud/world, zurück zum Start¦ornament.cloud/world, back to the start⟧">ornament.cloud/world</a><i><span>⟦Lexikon · Entwurf¦Lexicon · Draft⟧ · </span><a href="https://ornament.cloud/⟦¦en/⟧" class="dach" lang="⟦de¦en⟧">ornament.cloud</a></i></h1>
   <p class="sprache" id="sprache" aria-label="⟦Sprache¦Language⟧">⟦<span aria-current="true">DE</span><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a>¦<a href="../" lang="de" hreflang="de" aria-label="Deutsch">DE</a><span aria-current="true">EN</span>⟧</p>
   <nav aria-label="⟦Darstellung¦View⟧">
     <button type="button" data-w="faecher">⟦Fächer¦Fan⟧</button>
@@ -360,7 +365,7 @@ function zeigePerson(p, richtung) {
 async function teile(p, knopf) {
   const url = new URL('p/' + kurz(p) + '/', location.href).href, titel = BILDER[p.n] ? BILDER[p.n].titel : '';
   if (navigator.share) {
-    try { await navigator.share({ title: p.n + ' · ornament.world', text: titel ? p.n + ': ' + titel : p.n, url }); return; }
+    try { await navigator.share({ title: p.n + ' · ornament.cloud/world', text: titel ? p.n + ': ' + titel : p.n, url }); return; }
     catch (e) { if (e && e.name === 'AbortError') return; }
   }
   let kopiert = false; try { await navigator.clipboard.writeText(url); kopiert = true; } catch (e) {}

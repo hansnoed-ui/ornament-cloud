@@ -223,12 +223,12 @@ def teilseiten(P, B, sprache):
 <head>
 <meta charset="utf-8">
 <!-- Erzeugt von tools/world/bau.py: Teilen-Seite für {e(q['n'])}. Nur der Kopf für die Vorschau; führt in die Navigation. -->
-<title>{e(titel)} · ornament.world</title>
+<title>{e(titel)} · ornament.cloud/world</title>
 <meta name="description" content="{e(satz)}">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="ornament.world">
+<meta property="og:site_name" content="ornament.cloud">
 <meta property="og:locale" content="{'de_CH' if de else 'en_GB'}">
 <meta property="og:url" content="{adresse}p/{k}/">
 <meta property="og:title" content="{e(titel)}">
@@ -247,7 +247,7 @@ def teilseiten(P, B, sprache):
 <script>location.replace({json.dumps(weiter)})</script>
 </head>
 <body>
-<p><a href="{weiter}">ornament.world · {e(titel)}</a></p>
+<p><a href="{weiter}">ornament.cloud/world · {e(titel)}</a></p>
 </body>
 </html>
 '''

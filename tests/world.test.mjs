@@ -68,7 +68,7 @@ test("ornament.world: der Fächer bleibt samt äusserem Kreis im Bild, auch am s
 test("ornament.world: der Titel führt zurück zum Start; der Start ist der Fächer mit einem Zufallsanfang", () => {
   // Christian 10.12.2026: «Ornament.world soll wieder mit dem Fächer beginnen, und darin mit einem Zufallsanfang, nicht immer gleich» (vorher Rapport mit Ruth Asawa)
   for (const html of [seite, lies("world/en/index.html")]) {
-    assert.match(html, /<h1><a href="#faecher" id="heim"[^>]*>ornament\.world<\/a>/);
+    assert.match(html, /<h1><a href="#faecher" id="heim"[^>]*>ornament\.cloud\/world<\/a>/);
     assert.match(html, /getElementById\('heim'\)\.addEventListener\('click'/);
     assert.match(html, /<nav aria-label="[^"]+">\s*<button type="button" data-w="faecher">/, "der Fächer steht in der Wahl zuerst");
     assert.ok(html.includes("const S = { weg: 'faecher'") && html.includes("const ersterWeg = location.hash.slice(1) || 'faecher';") && html.includes("if (!HINWEIS[w]) w = 'faecher';"), "ohne Adresse beginnt der Fächer");
