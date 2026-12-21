@@ -107,6 +107,7 @@ a { color: inherit; }
 /* ---------- Knöpfe: Pillen, grosse Touch-Flächen ---------- */
 .orma-actions { display: flex; flex-direction: column; gap: 10px; margin: 1.6rem 0; max-width: 26rem; }
 .orma-actions--row { flex-direction: row; flex-wrap: wrap; }
+.orma-actions--mitte { margin-left: auto; margin-right: auto; }   /* unter dem Rad: mittig wie Rad, Hinweis und Paar (10. Dezember 2026) */
 .orma-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: var(--touch); padding: 12px 22px;
