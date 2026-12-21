@@ -21,6 +21,10 @@ Deutsch ist die Quelle. Eine Änderung ist erst fertig, wenn jede Sprache, die e
 
 `ZH_SEITEN` steht in `tools/build-b.mjs`: Start, Über, Angebot (mit Unterseiten), Sehen, Werke, Zettel (mit Unterseiten). Alle anderen Links führen auf `/zh/` nach `/en/`. Eine neue chinesische Seite ist Christians Entscheid, nicht nebenbei anlegen.
 
+- **Chinesisch (seit 7.12.2026):** `/zh/` (Dateien `b/zh/`) nur für Start, Über, Angebot, Sehen, Werke, Zettelkasten (`ZH_SEITEN` in
+  `tools/build-b.mjs`); andere Links führen dort auf `/en/`. Texte in `src/b/inhalt.zh.mjs`, `UI.zh` in `src/b/ui.mjs`, Zettel in
+  `src/data/zu-seiner-zeit.zh.json`, Fotos in `src/b/fotos.mjs` (ZH). Wer Zettel oder Leistungen ändert, zieht zh nach. Karten: `CJK_SCHRIFT=<Ordner> … b-kacheln.mjs zh`.
+
 ## Welche Dateien zusammengehören
 
 | Was | Deutsch | Englisch | Chinesisch |
