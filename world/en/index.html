@@ -75,7 +75,12 @@ body.lauf #index{display:flex}
 .blatt{touch-action:pan-y;position:fixed;left:0;right:0;bottom:0;z-index:3;max-height:42vh;overflow:auto;padding:20px max(4vw,18px) calc(18px + env(safe-area-inset-bottom));background:none;border:0}
 body.rap .blatt{max-height:34vh}
 @media(max-width:600px){header{padding-top:10px}header h1{font-size:21px}#hinweis{display:none}}
-@media(max-height:700px){header h1 i{display:none}}
+/* Weg zur Hauptseite (21.12.2026, Christian: «Unbedingt» auf die Frage nach einem Link zu ornament.cloud): unter dem Titel, absolute Adresse,
+   weil die Welt eine eigene Adresse bekommen soll; bei wenig Höhe fällt nur «Lexikon · Entwurf» weg, der Link bleibt */
+header h1 i a.dach{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--linie)}
+header h1 i a.dach::after{inset:-8px -8px}
+header h1 i a.dach:hover{text-decoration-color:currentColor}
+@media(max-height:700px){header h1 i span{display:none}}
 @media(min-width:900px){.blatt,body.rap .blatt{left:auto;top:calc(var(--kopf,110px) + 2px);bottom:auto;width:430px;right:28px;padding:20px 24px 22px;border:0;max-height:calc(100vh - var(--kopf,110px) - 40px)}}
 .blatt .zu{float:right;font:300 26px/1 "IBM Plex Mono",monospace;color:var(--mut);background:none;border:0;width:44px;height:44px;margin:-12px -12px 0 0;cursor:pointer}
 .tafel{margin:0 0 10px}
@@ -182,7 +187,7 @@ html,.blatt{scrollbar-width:thin;scrollbar-color:var(--linie) transparent}
 </head>
 <body>
 <header>
-  <h1><a href="#faecher" id="heim" aria-label="ornament.world, back to the start">ornament.world</a><i>Lexicon · Draft</i></h1>
+  <h1><a href="#faecher" id="heim" aria-label="ornament.world, back to the start">ornament.world</a><i><span>Lexicon · Draft · </span><a href="https://ornament.cloud/en/" class="dach" lang="en">ornament.cloud</a></i></h1>
   <p class="sprache" id="sprache" aria-label="Language"><a href="../" lang="de" hreflang="de" aria-label="Deutsch">DE</a><span aria-current="true">EN</span></p>
   <nav aria-label="View">
     <button type="button" data-w="faecher">Fan</button>
