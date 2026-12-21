@@ -119,6 +119,12 @@ Was sich ändert, wenn Text und Stimme im selben Thread entstanden sind:
 
 Format: **4:5** (1080 × 1350) ist der Standard, 9:16 nur auf Wunsch.
 
+Lehren aus früheren Reels:
+
+- Reel-Bilder stilvoll, kein Cartoon (10.12.2026): Personen-Szenen aus den Bildern von ornament.world (`world/bilder/`), eingebunden über `welt.js` im Skill `reel-aus-eigener-stimme`; keine Piktogramme.
+- Reel-Untertitel vor der Prüfseite mit lokaler Spracherkennung gegen die Stimme prüfen (11.12.2026: in Reel 22 lief das Bild 40 s lang einen Satz zu früh,
+  weil eine lange Pause nach einem fremdsprachigen Wort als Absatzwechsel galt). Werkzeug im Skill `reel-aus-eigener-stimme`.
+
 Andere Wege nur, wenn Christian sie nennt: Remotion (`ornament-video`, gesprochene Zettel aus «Zu seiner Zeit»), ein bestehendes
 Werkzeug aufnehmen (`alpha/deleuze/`, Animations, Composer; nur lesen, nie ändern), `threejs-spektakel`, `gpu-film` (nur mit OK für den Lauf).
 

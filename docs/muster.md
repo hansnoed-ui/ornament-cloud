@@ -4,6 +4,14 @@ Aus der Arbeit an Reel 23 «Was ein Muster festhält» (Spektakel-Fassung). Noch
 Ziel: eine «Musterseite» für ornament.cloud, inhaltlich und visuell Schritt für Schritt vertieft.
 Getrennt nach Stimmen (Skill `begriffsarbeit`): **Christian** wörtlich, **Quellen** mit Stelle oder «prüfen», **Claude** als Vorschlag.
 
+## Regeln für die Arbeit an der Seite
+
+Bis 21.12.2026 in der `CLAUDE.md` an der Wurzel; Text unverändert.
+
+- **Musterseite (seit 13.12.2026):** `muster/index.html` ist die Quelle und wird von Hand gepflegt (kein Erzeuger); Lichtbild in `muster/licht.js`, Szenen und
+  Werkzeuge in `muster/szenen.js` (bei Änderung `?v=` erhöhen). `muster/licht.js` bindet auch `/prozesse/` ein (17.12.2026): dort die Marke mitziehen. Zitate nur, wenn die Stelle gelesen ist; Christians Sätze, fremde Quellen und Claudes
+  Texte getrennt (`docs/muster.md`, Protokoll `docs/muster/probe/LIESMICH.md`). Test: `tests/muster.test.mjs`; Browser-Prüfungen in `docs/muster/probe/*.js`.
+
 ## 1. Christian (wörtlich, 13.12.2026)
 
 > «mir gefällt dieses reel ausnehmend gut. […] was mir auch ausnehmend gut gefällt ist die animation. daran sollten wir arbeiten,
