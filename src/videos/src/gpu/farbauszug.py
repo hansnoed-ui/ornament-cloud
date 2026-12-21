@@ -27,7 +27,7 @@ ap.add_argument('--h', type=int, default=1350)
 ap.add_argument('--print', default='kopf-pink')
 ap.add_argument('--licht', type=float, default=2500.0)       # Watt des wandernden Scheinwerfers (am Schluss in V)
 ap.add_argument('--grund', type=float, default=60.0)         # Watt der Deckenfläche (Grundlicht der Galerie)
-ap.add_argument('--dunst', type=float, default=0.0008)
+ap.add_argument('--dunst', type=float, default=0.0)           # dritte Fassung ohne Dunst (Christian: «ohne dunst»)
 ap.add_argument('--gleiten', type=float, default=1.0)        # Mass, wie weit die Scheiben vorher gegeneinander gleiten
 ap.add_argument('--belichtung', type=float, default=0.0)
 ap.add_argument('--matt', type=float, default=0.07)          # Anteil, mit dem die Scheibe ihre Farbschicht selbst zeigt
@@ -153,6 +153,7 @@ def scheiben_setzen(t):                     # die Platten gleiten gegeneinander 
         o.location = (a * ax * math.sin(wx * t + ph), 0, a * az * math.sin(wz * t + ph + 1))
     k = glatt((t - 14.5) / 3.0)             # das Glas wird klar: der matte Anteil machte den Durchblick milchig
     for m in MATS: m.node_tree.nodes[m['matt']].inputs['Fac'].default_value = ARGS.matt * (1 - k)
+    gl.data.energy = ARGS.grund * (1 - .8 * glatt((t - 13.0) / 4.5))   # Grundlicht dimmt zum Schluss: mehr Kontrast im Durchblick
 
 # ---------- Licht ----------
 # Ein Scheinwerfer wandert in Bögen und kommt in V zur Ruhe; eine mitgeführte Blende lässt nur ein quadratisches Bündel um die Scheiben
@@ -170,7 +171,7 @@ def licht_setzen(t):
     a = 1 - glatt((t - 1.0) / 15.5); w = 2 * math.pi * t / 11 + 1.0
     P = V + Vector((a * 2.6 * math.cos(w), a * 1.2 * (1 + math.sin(.7 * w)), a * 1.3 * math.sin(w)))
     d = (MITTE - P).normalized(); q = d.to_track_quat('-Z', 'Y'); licht.location = P; licht.rotation_euler = q.to_euler()
-    D = (MITTE - P).length; e = (1 - a) * BILD / 2 * 1.04 * D / (YSCH[-1] - V.y) + a * 1.9   # halbe Öffnung in der Mitte der Scheiben
+    D = (MITTE - P).length; e = (1 - a) * BILD / 2 * 1.015 * D / (YSCH[-1] - V.y) + a * 1.9   # halbe Öffnung in der Mitte der Scheiben
     h, r = e * DB / D, 3.0
     bl.data.vertices.foreach_set('co', [c_ for x, z in [(-r, -r), (r, -r), (r, r), (-r, r), (-h, -h), (h, -h), (h, h), (-h, h)] for c_ in (x, 0, z)])
     bl.data.update(); qb = d.to_track_quat('Y', 'Z'); bl.matrix_world = Matrix.Translation(P + DB * d) @ qb.to_matrix().to_4x4()
@@ -179,12 +180,13 @@ gl.data.shape = 'RECTANGLE'; gl.data.size = 8; gl.data.size_y = 11; gl.data.ener
 gl.visible_camera = False
 
 # ---------- Dunst und Staub ----------
-bpy.ops.mesh.primitive_cube_add(size=1, location=(0, (YS + YN) / 2, H / 2 - .1)); du = bpy.context.object; du.name = 'dunst'
-du.scale = (XR - XL - .05, YN - YS - .05, H + .1)          # Unterseite unter dem Boden (sonst dunkler Keil, siehe kapelle.py)
-md_ = bpy.data.materials.new('dunst'); md_.use_nodes = True; nd_ = md_.node_tree.nodes
-for x in list(nd_): nd_.remove(x)
-pv = nd_.new('ShaderNodeVolumePrincipled'); pv.inputs['Density'].default_value = ARGS.dunst; pv.inputs['Anisotropy'].default_value = .25
-od = nd_.new('ShaderNodeOutputMaterial'); md_.node_tree.links.new(pv.outputs['Volume'], od.inputs['Volume']); du.data.materials.append(md_)
+if ARGS.dunst > 0:
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, (YS + YN) / 2, H / 2 - .1)); du = bpy.context.object; du.name = 'dunst'
+    du.scale = (XR - XL - .05, YN - YS - .05, H + .1)          # Unterseite unter dem Boden (sonst dunkler Keil, siehe kapelle.py)
+    md_ = bpy.data.materials.new('dunst'); md_.use_nodes = True; nd_ = md_.node_tree.nodes
+    for x in list(nd_): nd_.remove(x)
+    pv = nd_.new('ShaderNodeVolumePrincipled'); pv.inputs['Density'].default_value = ARGS.dunst; pv.inputs['Anisotropy'].default_value = .25
+    od = nd_.new('ShaderNodeOutputMaterial'); md_.node_tree.links.new(pv.outputs['Volume'], od.inputs['Volume']); du.data.materials.append(md_)
 rs = np.random.default_rng(7); NS = 900
 STAUB = np.stack([rs.uniform(XL + .3, XR - .3, NS), rs.uniform(YS + .3, YN - .3, NS), rs.uniform(.3, H - .3, NS)], 1); PHS = rs.uniform(0, 2 * np.pi, (NS, 3))
 bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=.006); ico = np.array([v.co[:] for v in bm.verts]); itri = [[v.index for v in f.verts] for f in bm.faces]; bm.free()
