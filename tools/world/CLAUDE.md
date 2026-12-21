@@ -14,4 +14,5 @@ Gilt für `world/`, `src/world/` und `tools/world/`. Bis 21.12.2026 in der `CLAU
   `nav` aus (Klasse `ow-b`), damit das Bild keine Höhe verliert; am Laptop steht der Eintrag neben dem Bild. Wer in den Bilderseiten `nav`, `.fuss`, die ids
   `zurueck`/`weiter` oder `LX.szenen` ändert, führt `.bleiste` in `tools/world/vorlage.html` nach (`tests/world.test.mjs` wacht darüber).
   Teilen (10.12.2026): je Person `world/p/<kurz>/` und `world/en/p/<kurz>/` (aus `bau.py`) mit Karte `world/karten/<kurz>.jpg` aus `tools/world/karten.mjs`;
-  ein neues oder geändertes Bild braucht eine neue Karte (`node tools/world/karten.mjs <kurz>`, dann `bau.py`). Facebook merkt sich Karten je Adresse.
+  ein neues oder geändertes Bild braucht eine neue Karte (`node tools/world/karten.mjs <kurz>`, dann `bau.py`). Ändern sich Name oder Jahre, zuerst
+  `bau.py`, dann Karte, dann noch einmal `bau.py`: Die Karte liest beides aus der gebauten Seite (21.12.2026, Kusama stand sonst weiter als lebend da). Facebook merkt sich Karten je Adresse.
