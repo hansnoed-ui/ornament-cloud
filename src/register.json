@@ -36,6 +36,16 @@
    "wartet": "Video ansehen; entscheiden, ob es öffentlich wird."
   },
   {
+   "id": "365",
+   "name": "365 Interventionen",
+   "tuer": "spielen-denken",
+   "art": "Übungssammlung (Kunst- und Gestaltungstherapie)",
+   "status": "direktlink",
+   "adresse": "365/",
+   "kurz": "365 Übungen und rund 7900 weitere aus Büchern, mit Suche, Filtern und einem eigenen Zeichen im Sand.",
+   "wartet": "Sammlung durchsehen; danach entscheiden, ob die Seite verlinkt und für Google geöffnet wird."
+  },
+  {
    "id": "lab-works",
    "name": "ornament.lab · Works",
    "tuer": "hoeren-sehen",

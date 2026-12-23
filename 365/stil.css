@@ -1,0 +1,179 @@
+/* Flieder und Nachtblau von ornament.cloud, dazu die Farbfelder des Teppichs. Instrument Sans für die Oberfläche, Newsreader zum Lesen. */
+:root {
+  color-scheme: light dark;
+  --papier: light-dark(#e9e2f7, #121b30); --flaeche: light-dark(#ddd4f1, #1b2640); --hell: light-dark(#f6f2fd, #202c4a);
+  --tinte: light-dark(#121b30, #eeeae2); --grau: light-dark(#575571, #a7abb5); --linie: light-dark(#c3b6de, #35415e);
+  --faden: light-dark(#3a3fc8, #9fb8ff); --auf-faden: light-dark(#fff, #121b30);
+  --achtung: light-dark(#8f2039, #ffb3c4); --achtung-grund: light-dark(#f5cfdb, #43203a);
+  --sans: "Instrument Sans", system-ui, -apple-system, Roboto, sans-serif; --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+}
+:root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--papier); color: var(--tinte); font: 17px/1.55 var(--sans); overflow-x: clip }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0 }
+ul, ol { list-style: none }
+h1, .titelfeld h2, .riese { font: 300 clamp(2.5rem, 11vw, 6rem)/1.02 var(--serif); font-size: min(clamp(2.5rem, 11vw, 6rem), 100cqw / var(--wort, 1)); letter-spacing: -.022em; text-wrap: balance; overflow-wrap: break-word }
+.spalte { container-type: inline-size } h2.spalte { container-type: normal; font-size: min(clamp(2.5rem, 11vw, 6rem), (100vw - 36px) / var(--wort, 1)) }
+.links { display: inline-block; font-style: normal; transform: scaleX(-1) }
+h2 { font: 300 clamp(1.95rem, 7vw, 3rem)/1.06 var(--serif); letter-spacing: -.015em; text-wrap: balance }
+h3 { font: 500 1.0625rem/1.35 var(--sans) }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em }
+a:hover { color: var(--faden) }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer }
+:focus-visible { outline: 3px solid var(--faden); outline-offset: 2px }
+main:focus { outline: 0 }
+img, canvas { display: block; max-width: 100% }
+.spalte { max-width: 1160px; margin-inline: auto; padding-inline: 18px }
+.lesen { max-width: 40rem } .lesen p + p { margin-top: .8em }
+.serif { font: 400 1.22rem/1.5 var(--serif) }
+.klein { font-size: .9rem; color: var(--grau) }
+.nurlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.sprung { position: absolute; left: -9999px } .sprung:focus { left: 12px; top: 8px; z-index: 9; background: var(--hell); padding: 10px }
+.laedt { padding-block: 40vh; color: var(--grau) }
+
+.kopf { position: sticky; top: 0; z-index: 5; background: var(--papier); display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; padding: 6px max(18px, calc((100vw - 1124px) / 2)) }
+.kopf a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px }
+.marke { font: 400 1.5rem/1 var(--serif); gap: .3em }
+.kopf nav { display: flex; gap: 18px }
+.kopf nav a[aria-current] { color: var(--faden); box-shadow: inset 0 -2px var(--faden) }
+html { scroll-padding-top: 64px }
+@media (max-width: 480px) { .marke span { display: none } .kopf { gap: 10px; padding-block: 4px } .kopf nav { flex: 1; justify-content: space-between; gap: 4px; max-width: 292px } }
+
+.knopf, .chip { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: 1px solid var(--tinte); background: none; text-decoration: none; line-height: 1.2; text-align: center }
+.knopf:hover { background: var(--flaeche); color: var(--tinte) }
+.knopf.voll { background: var(--faden); border-color: var(--faden); color: var(--auf-faden) } .knopf.voll:hover { filter: brightness(1.1) }
+.knopf[aria-pressed=true] { background: var(--tinte); color: var(--papier) }
+.chip { padding: 6px 14px; border-color: transparent; background: var(--hell); font-size: .95rem }
+.chip:hover { border-color: var(--tinte); color: inherit }
+.chip[aria-pressed=true], .chip[aria-expanded=true] { background: var(--tinte); border-color: var(--tinte); color: var(--papier) }
+.chip small { opacity: .7; font-size: .8rem; font-variant-numeric: tabular-nums } .chip:disabled { opacity: .4; cursor: default }
+.reihe { display: flex; flex-wrap: wrap; gap: 8px }
+.wischen { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 3px 18px; margin-inline: -18px } .wischen > * { flex: none }
+
+/* Farbfeld mit Bildtafel: Abteilungen, Bögen, Umformen, Haltung */
+.titelfeld { display: grid; grid-template-columns: minmax(0, 1fr) } .titelfeld .spalte { width: 100%; padding-block: 26px 28px } .titelfeld .serif { margin-top: 18px; max-width: 34rem }
+.titelfeld img { width: 100%; height: clamp(230px, 46svh, 420px); object-fit: cover; object-position: 50% 38% }
+.nachweis { font-size: .82rem; line-height: 1.4; padding: 8px 18px 10px }
+@media (min-width: 860px) { .titelfeld { grid-template-columns: minmax(0, 1fr) 42vw; grid-template-rows: 1fr auto } .titelfeld .spalte { padding: 48px 48px 30px max(18px, calc((100vw - 1124px) / 2)); max-width: none } .titelfeld img { grid-area: 1 / 2 / 3 / 3; height: 100%; min-height: 440px; max-height: 560px } .titelfeld .nachweis { grid-area: 2 / 1; padding-left: max(18px, calc((100vw - 1124px) / 2)) } }
+.nummer { display: flex; align-items: flex-end; font: 300 1.9rem/1 var(--serif); letter-spacing: -.03em; padding: 8px 7px; min-height: 74px }
+.leise { font: 500 1.0625rem/1.35 var(--sans); letter-spacing: 0 }
+
+/* Start */
+.stoff { display: block; width: 100%; background: #cbb391 } .start .stoff { transition: transform .5s ease; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+.fuehrt .kopf nav, body:not(.fuehrt) :is(.allezu, #tonknopf) { display: none } .fuehrt .marke { margin-right: auto } #tonknopf { border: 0; background: none; min-height: 44px; padding: 0 6px; color: var(--grau) }
+/* Der Sand füllt den Bildschirm. Alles andere liegt unten darauf und kommt erst, wenn es dran ist. */
+.sand { position: relative; overflow: hidden } .start .stoff { height: max(360px, calc(100svh - 56px)) } @media (max-width: 480px) { .start .stoff { height: max(360px, calc(100svh - 52px)) } }
+.druck { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .35s } .druck.da { opacity: 1; pointer-events: auto }
+.sand h1 { position: absolute; inset: 22px 18px auto; max-width: 7em; pointer-events: none; color: light-dark(#21182b, #f6f0ff); font-weight: 400; font-size: clamp(3.1rem, 15vw, 7rem); transition: opacity .6s } .sand.muster h1 { opacity: 0 }
+@media (min-width: 1160px) { .sand h1 { left: calc((100vw - 1124px) / 2); top: 34px } }
+/* Nicht ganz deckend: Eine deckende Fläche über der WebGL-Leinwand liess am anderen Rand einen schwarzen Streifen stehen */
+#weg { opacity: .99; position: absolute; inset: auto 0 0; pointer-events: none; display: flex; flex-direction: column; align-items: flex-start } #weg > * { pointer-events: auto; width: 100% } #weg > .taten { padding: 0 18px 24px; width: auto; transition: opacity .8s } #weg .spaeter:not(:focus-within) { opacity: 0; pointer-events: none }
+#weg > .taten .knopf { background: #16213d; border-color: #16213d; color: #f3eefd }
+#weg .zurueck { width: auto; border: 0; background: #16213d; color: #f3eefd; min-height: 44px; padding: 0 18px }
+.tafel { background: #16213d; color: #f3eefd; padding: 16px 18px 20px } .tafel h2 { font-size: clamp(1.9rem, 8vw, 3rem) } .tafel h2:focus { outline: 0 } .tafel > p { font: 400 1.16rem/1.38 var(--serif); margin-top: 6px } .tafel .taten { margin-top: 16px }
+.tafel .knopf { border-color: currentColor; min-height: 52px; background: none; color: inherit } .tafel .voll { background: #e6c795; border-color: #e6c795; color: #21182b; margin-left: auto; padding-inline: 28px; font-weight: 500 } .tafel .knopf[aria-pressed=true] { background: #f3eefd; color: #16213d } .tafel :focus-visible { outline-color: currentColor }
+.tafel.zeichnen h2 { font: 400 1.4rem/1.24 var(--serif); letter-spacing: 0 } .tafel.zeichnen .taten { flex-wrap: nowrap; gap: 6px; margin-top: 12px } .tafel.zeichnen .knopf { padding-inline: 8px; font-size: .94rem; white-space: nowrap } .tafel.zeichnen .voll { padding-inline: 14px }
+/* Solange der Finger zeichnet, gehört ihm der ganze Sand */
+.sand.malt #weg { opacity: 0; pointer-events: none } #weg { transition: opacity .25s }
+.tafel.uebung > p:first-child { font: 400 1rem/1.35 var(--sans); margin: 0 0 6px; text-wrap: balance } .tafel.uebung .knopf { padding-inline: 16px } .tafel.uebung .voll { background: #16213d; border-color: #16213d; color: #f3eefd }
+.uebung h2 { font-size: clamp(2.2rem, 9.6vw, 3.6rem); line-height: 1 }
+@media (min-width: 860px) { #weg { left: max(18px, calc((100vw - 1124px) / 2)); right: auto; width: 460px; bottom: 28px } }
+.taten { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px }
+.schalter { display: flex; gap: 22px } .schalter button { border: 0; background: none; padding: 0; min-height: 44px; display: inline-flex; align-items: center; gap: 9px } .schalter button::before { content: ""; width: 36px; height: 20px; border-radius: 20px; background: radial-gradient(circle at 10px 50%, var(--papier) 6.5px, transparent 7px) var(--grau) } .schalter [aria-checked=true]::before { background: radial-gradient(circle at 26px 50%, var(--papier) 6.5px, transparent 7px) var(--faden) }
+.tore { display: grid; grid-template-columns: 1fr 1fr }
+.tor { position: relative; overflow: hidden; border: 0; text-align: left; padding: 14px 18px 15px; min-height: clamp(150px, 27svh, 220px); display: flex; align-items: flex-end } .tor:focus-visible { outline-offset: -5px; outline-color: currentColor }
+.tor svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .85 } .tor .knaeuel { height: 68% } .tor .faeden { height: 62%; stroke-width: 2 }
+.tor strong { position: relative; font: 300 clamp(2.5rem, 11vw, 3.6rem)/.98 var(--serif); letter-spacing: -.02em } .tor.loesen { background: #343ab8; color: #f3eefd } .tor.halten { background: #e4bb48; color: #1a2442 }
+.heute { display: grid; grid-template-columns: minmax(0, 1fr) } .heute img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 35% } .heute .nachweis { color: inherit; margin: 0 }
+.heute > div { padding: 14px 18px 40px; max-width: 44rem } .heute h2 { font: 500 1.0625rem/1.35 var(--sans); letter-spacing: 0; margin-bottom: 10px } .heute h3 { font: 300 clamp(2.5rem, 11vw, 5rem)/.98 var(--serif); letter-spacing: -.025em; margin-bottom: 20px; text-wrap: balance } .heute h3 a { text-decoration-thickness: 1px; text-underline-offset: .12em } .heute a:hover { color: inherit } .heute p + p { margin-top: 14px }
+@media (min-width: 760px) { .heute { grid-template-columns: 44vw minmax(0, 1fr) } .heute figure { display: flex; flex-direction: column } .heute img { flex: 1; aspect-ratio: auto; height: 0; min-height: 520px } .heute > div { padding: 40px 40px 48px } }
+.schnell { padding-block: 56px 60px } .schnell ul { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 0 1.1rem } .schnell a { display: inline-flex; align-items: center; min-height: 48px; font: 300 clamp(1.75rem, 7.6vw, 2.9rem)/1.15 var(--serif); letter-spacing: -.015em; text-decoration-color: var(--linie); text-underline-offset: .16em } .schnell a:hover { text-decoration-color: currentColor }
+h2.riese { padding-bottom: 22px }
+/* Flickenteppich: Bild und Farbfeld wechseln den Platz wie in einem Quilt */
+.mosaik { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) } .mosaik a { display: flex; flex-direction: column; text-decoration: none; aspect-ratio: 1 / 1.62 } .mosaik img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 40% }
+.mosaik span { padding: 11px 12px 13px; min-height: 104px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px } .mosaik strong { font: 400 1.36rem/1.08 var(--serif); letter-spacing: -.01em; hyphens: auto } .mosaik small { font-size: .84rem } .mosaik a:hover { color: inherit } .mosaik a:hover strong { text-decoration: underline; text-decoration-thickness: 1px } .mosaik a:focus-visible { outline-offset: -4px }
+@media (max-width: 619px) { .mosaik a:nth-child(4n+2), .mosaik a:nth-child(4n+3) { flex-direction: column-reverse } .mosaik a:last-child { grid-column: 1 / -1; aspect-ratio: 1.1 } }
+@media (min-width: 620px) { .mosaik { grid-template-columns: repeat(3, minmax(0, 1fr)) } .mosaik a:nth-child(even) { flex-direction: column-reverse } } @media (min-width: 1000px) { .mosaik { grid-template-columns: repeat(7, minmax(0, 1fr)) } .mosaik a { aspect-ratio: 1 / 1.9 } }
+
+/* Finden */
+.finden h1 { padding-block: 22px 8px }
+.suche { display: flex; gap: 8px; margin-block: 14px 10px }
+.suche input { flex: 1; min-height: 48px; padding: 8px 16px; border: 0; border-bottom: 1px solid var(--tinte); padding-inline: 0; background: none; border-radius: 0; font: 300 1.5rem/1.2 var(--serif) }
+.feld { background: var(--flaeche); margin-top: 10px; padding: 16px 16px 20px } .feld h3 { margin: 14px 0 8px } .feld h3:first-child { margin-top: 0 } .feld p { margin-bottom: 10px }
+.stand { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding-block: 16px 10px }
+.stand strong { font: 300 2.1rem/1.1 var(--serif); letter-spacing: -.02em }
+.liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 0 36px }
+.eintrag { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 16px; text-decoration: none; border-top: 1px solid var(--linie) } .eintrag > div { padding-block: 13px 18px }
+.eintrag:hover { color: inherit } .eintrag:hover h3 { color: var(--faden) }
+.eintrag h3 { font: 400 1.5rem/1.12 var(--serif); letter-spacing: -.01em } .eintrag p { font-size: .97rem; line-height: 1.45; margin-top: 4px }
+.eintrag .klein { font-size: .88rem } .stufe { color: var(--achtung) }
+[hidden] { display: none !important }
+.leer { padding-block: 30px }
+.teppich { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); margin-inline: -18px }
+.teppich a { position: relative; aspect-ratio: 1; background: var(--flaeche); transition: opacity .5s } .teppich canvas { width: 100%; height: 100% }
+.teppich a.aus { opacity: .1 } .teppich a:hover, .teppich a:focus-visible { z-index: 2; outline: 3px solid var(--tinte); outline-offset: 0 }
+@media (min-width: 1160px) { .teppich { margin-inline: 0 } }
+
+/* Intervention: Farbraum der Abteilung */
+.band { height: clamp(150px, 27svh, 260px); touch-action: manipulation; cursor: pointer }
+.kopffeld { background: var(--ab); color: var(--ab-tinte); padding-block: 16px 32px } .kopffeld a:hover { color: inherit } .kopffeld .knopf { border-color: currentColor } .kopffeld .knopf:hover { background: none; color: inherit; text-decoration: underline } .kopffeld :focus-visible { outline-color: currentColor }
+.kopffeld h1 { padding-block: 16px 16px; font-size: min(clamp(2.3rem, 10vw, 5.2rem), 100cqw / var(--wort, 1)); line-height: 1.05 } .kopffeld h1.lang { font-size: min(clamp(2rem, 8.6vw, 4.6rem), 100cqw / var(--wort, 1)) } .kopffeld .serif { max-width: 40rem; font-size: 1.3rem; line-height: 1.42 }
+.pfad { display: flex; justify-content: space-between; align-items: center; gap: 12px } .pfad > a { font-size: .95rem; line-height: 1.35 } .pfad a { min-height: 44px; display: inline-flex; align-items: center }
+.blaettern { display: flex; align-items: center; flex: none } .blaettern a { width: 44px; justify-content: center; text-decoration: none; font-size: 1.4rem } .blaettern b { font: 300 1.6rem/1 var(--serif) }
+.blatt .taten { margin-block: 24px } .zwei { padding-top: 4px }
+.angaben { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 18px; margin-top: 20px; font-size: .95rem; line-height: 1.45 } .angaben dt { color: var(--grau) }
+.nurfach { background: var(--achtung-grund); color: var(--achtung); padding: 14px 16px; margin-top: 16px; font-weight: 500 }
+.vorsicht { background: var(--flaeche); padding: 18px } .vorsicht h2 { font: 500 1.0625rem/1.35 var(--sans); color: var(--tinte); margin-bottom: 6px }
+.zwei { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px } 
+@media (min-width: 860px) { .zwei { grid-template-columns: minmax(0, 40rem) minmax(230px, 1fr); gap: clamp(32px, 5vw, 56px) } .seite { padding-top: 0 } }
+.abschnitt { margin-top: 52px } .abschnitt > h2 { margin-bottom: 12px }
+.kurz p { font: 300 clamp(1.6rem, 6.6vw, 2.1rem)/1.24 var(--serif); letter-spacing: -.01em } .kurz h2 { font: 500 1.0625rem/1.35 var(--sans); letter-spacing: 0 }
+.schritte { counter-reset: s } .schritte li { counter-increment: s; position: relative; padding: 16px 0 18px 66px; min-height: 84px; font: 400 1.2rem/1.45 var(--serif) } .schritte li + li { border-top: 1px solid var(--linie) }
+.schritte li::before { content: counter(s); position: absolute; left: 0; top: 9px; font: 300 3.7rem/1 var(--serif); letter-spacing: -.04em; color: var(--faden) }
+.weiter { display: grid; grid-template-columns: minmax(0, 1fr) } .weiter > div { padding: 20px 18px } .weiter h3 { margin-bottom: 6px }
+.weiter > :first-child { background: var(--flaeche) } .weiter > :last-child { background: #343ab8; color: #f6f2fd } 
+@media (max-width: 859px) { .weiter, .abschnitt .werke figure:first-child:not(.breit) img { margin-inline: -18px; width: calc(100% + 36px); max-width: none } }
+@media (min-width: 560px) { .weiter { grid-template-columns: 2fr 3fr } }
+.werke { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 22px; margin-top: 18px; align-items: start } .werke .breit { grid-column: 1 / -1; overflow-x: auto } .werke .breit img { max-width: none; height: 90px; width: auto }
+.abschnitt .werke figure:first-child:not(.breit) { grid-column: 1 / -1 } .werke img { width: 100%; height: auto; background: var(--flaeche) } figcaption { font-size: .88rem; line-height: 1.42; margin-top: 7px; color: var(--grau) } figcaption b { color: var(--tinte); font-weight: 500 }
+details { border-top: 1px solid var(--linie) } details:last-child { border-bottom: 1px solid var(--linie) } summary { min-height: 48px; padding-block: 12px; cursor: pointer; font-weight: 500 } details > div { padding-bottom: 20px } details > div > * + * { margin-top: 10px } details ol { list-style: decimal; padding-left: 1.4em }
+.quellen li { padding-block: 9px; font-size: .95rem; line-height: 1.45; overflow-wrap: anywhere } .quellen span { display: block; color: var(--grau); font-size: .88rem }
+.folgen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 } .danach { margin-top: 64px } .folgen a { text-decoration: none; padding: 20px 18px 22px; min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px } .folgen a p { font-size: .92rem } .folgen h3 { font: 300 clamp(2rem, 8.4vw, 2.6rem)/1.02 var(--serif); letter-spacing: -.02em } .folgen a:hover { color: inherit; text-decoration: underline }
+
+.zeichenzeile { display: flex; align-items: center; justify-content: space-between; gap: 18px; font-size: .9rem; line-height: 1.4; padding-bottom: 16px; margin-bottom: 10px; border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent) } .zeichenzeile p { max-width: 40rem }
+.feld .fertig { width: 100%; margin-top: 20px }
+.verben canvas { width: 180px; height: 180px }
+
+/* Bögen, Umformen */
+.boegen a { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 8px; padding-block: 18px; border-top: 1px solid var(--linie); text-decoration: none } .boegen b { font: 300 2.6rem/.95 var(--serif); letter-spacing: -.04em; color: var(--faden) } .boegen h2 { font-size: 1.8rem; margin-bottom: 6px } .boegen .spur { grid-column: 2 } .boegen a:hover h2 { color: var(--faden) }
+.boegen .spur { display: flex; margin-top: 10px } .boegen .farbe { width: 28px; height: 28px }
+@media (min-width: 760px) { .boegen a { grid-template-columns: 72px minmax(0, 1fr) auto; align-items: start } .boegen .spur { grid-column: auto } }
+.bogen > li { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 16px; padding-block: 12px } .bogen h3 { font: 400 1.35rem/1.2 var(--serif) }
+.bogen details, .bogen details:last-child { border: 0 } .bogen summary { padding-block: 8px; min-height: 44px }
+.karten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 16px } @media (min-width: 720px) { .karten { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+.karten { margin-inline: -18px } .karten button { border: 0; border-radius: 0; text-align: left; padding: 14px 14px 16px; min-height: 172px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; font: 300 1.62rem/1.08 var(--serif); letter-spacing: -.01em; hyphens: auto } .karten small { font: 400 .88rem/1.2 var(--sans) } .karten button:focus-visible { z-index: 1; outline-offset: -4px }
+.verben { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 32px; align-items: start } .verben summary { font: 300 2rem/1.15 var(--serif); letter-spacing: -.015em } .verben details:last-child { border-bottom: 0 }
+.listeninhalt li { padding-block: 5px; padding-left: 1.1em; text-indent: -1.1em } .listeninhalt li::before { content: "– " }
+
+dialog { border: 0; padding: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: var(--papier); color: var(--tinte) } dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto }
+dialog canvas { width: 100%; height: 24svh } .gross { padding: 24px 22px; overflow-y: auto; max-width: 44rem; width: 100%; margin: auto } .gross p { font: 300 clamp(1.8rem, 7.4vw, 3rem)/1.18 var(--serif); letter-spacing: -.012em } .gross .klein { font: 400 .95rem/1.4 var(--sans); margin-bottom: 12px }
+.unten { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 18px 20px; max-width: 44rem; width: 100%; margin: auto }
+
+.teil { padding-top: 60px } .teil > h2 { margin-bottom: 18px }
+.fuss { margin-top: 72px; background: light-dark(#16213d, #0c1324); color: #eeeae2; padding-block: 34px 44px; font-size: .97rem } .fuss .spalte { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px 60px } .fuss h2 { font-size: 1.4rem; margin-bottom: 8px } .fuss a:hover { color: #cbb9f2 }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+
+h3, dd, strong, p, li { overflow-wrap: break-word } h3, dd, strong { overflow-wrap: break-word; hyphens: auto } .folgen a { container-type: inline-size } .folgen h3 { hyphens: manual; font-size: min(clamp(2rem, 8.4vw, 2.6rem), 100cqw / var(--wort, 1)) }
+@media (max-width: 480px) { .angaben { grid-template-columns: minmax(0, auto) minmax(0, 1fr) } }
+.instrumente { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: -8px 0 10px } .instrumente[hidden] { display: none } .instrumente button { border: 0; background: none; color: inherit; font: inherit; font-size: .95rem; min-height: 44px; padding: 0; opacity: .75 } .instrumente [aria-pressed=true] { opacity: 1; text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px }
+
+/* Wo klemmt es gerade? */
+.klemmt { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 0 1.2rem } .klemmt a { display: inline-flex; align-items: center; min-height: 48px; font: 400 1.3rem/1.3 var(--serif) }
+.orte a { min-height: 170px } .orte h2 { font: 300 clamp(1.8rem, 7.6vw, 2.3rem)/1.1 var(--serif); letter-spacing: -.015em }
+.weitere { padding-block: 44px 14px }
+
+#verstanden { margin-block: 0 12px } #verstanden:empty { display: none }
+#verstanden button { border: 0; background: none; padding: 8px 2px; font: inherit; color: var(--tinte); text-decoration: underline; text-underline-offset: 3px }
+.eintrag mark { background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px } .eintrag .fund { font-size: .95rem; color: var(--grau) }
