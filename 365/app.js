@@ -24,7 +24,7 @@ function maleOrn(cv, x) {
   if (Math.abs(b - h) < 2) return kachel(cv, planVon(x));
   /* breites Feld: Stoff ohne Bewegung */
   const p = planVon(x), d = Math.min(devicePixelRatio || 1, 2), g = cv.getContext("2d"), z = 3, s = h / z, sp = Math.ceil(b / s);
-  cv.width = b * d; cv.height = h * d; g.scale(d, d); maleGrund(g, b, h, s, p, z, sp);
+  cv.width = b * d; cv.height = h * d; g.scale(d, d); maleGrund(g, b, h, p);
   for (let r = 0; r < z; r++) for (let c = 0; c < sp; c++) { g.save(); if (p.zuege.includes("Lösen")) { g.beginPath(); g.rect(c * s, r * s, s, s); g.clip(); } maleZelle(g, c * s, r * s, s, zelle(p, r, c, z, sp), p); g.restore(); }
 }
 const ornamente = (w = blick) => $$("canvas[data-orn]", w).forEach(c => seher.observe(c));
@@ -253,7 +253,7 @@ async function intervention(x) {
     ${d.varianten.map(v => `<details><summary>Variante: ${esc(v.titel)}</summary><div>${v.eignung && v.eignung !== "alltagstauglich" ? `<p class="stufe">${esc(EIG[v.eignung] || v.eignung)}</p>` : ""}<p>${esc(v.kurzbeschreibung)}</p>${v.vorsicht ? `<p class="vorsicht"><b>Vorsicht:</b> ${esc(v.vorsicht)}</p>` : ""}${liste(v.ablauf || [])}<p class="klein">${esc(typeof v.dauer === "string" ? v.dauer : v.dauer?.text || "")}. Material: ${esc((v.material || []).join(", "))}</p>${v.darueber_hinaus ? `<p><b>Darüber hinaus:</b> ${esc(v.darueber_hinaus)}</p>` : ""}${v.kunst_und_wahrnehmungsbezug ? `<p><b>Kunst:</b> ${esc(v.kunst_und_wahrnehmungsbezug)}</p>` : ""}</div></details>`).join("")}
     ${d.pruefstand ? `<details><summary>Prüfstand dieser neuen Übung</summary><div>${[["Annahme", "annahme"], ["Einwand", "einwand"], ["Merkzeichen", "merkzeichen"], ["Abbrechen, wenn", "abbruch"]].map(([n, k]) => d.pruefstand[k] ? `<p><b>${n}:</b> ${esc(d.pruefstand[k])}</p>` : "").join("")}</div></details>` : ""}</div></section></div></div></div>
   <section class="danach"><h2 class="spalte riese">Was kann hier noch folgen?</h2><div class="folgen">${folgen(x, d).map(([y, w]) => `<a href="#${y.k}" ${grund(y.a)}><p>${esc(w)}</p><h3>${esc(y.t)}</h3></a>`).join("")}</div></section></article>`;
-  const band = stoffNeu($(".band"), { ...planVon(x), allein: !RUHIG.matches }, { zelle: 88 }), bt = $("#bandton"); let laeuft = false;
+  const band = stoffNeu($(".band"), { ...planVon(x), allein: !RUHIG.matches }, { zelle: x.z.includes("Weitergeben") ? 88 : 150 }), bt = $("#bandton"); let laeuft = false;
   setTimeout(() => band.fort || band.setzeZug(x.z), 700);
   const vorspielen = () => { $("#instrumente").hidden = false; laeuft = Klang.lied(x.z, band, () => { laeuft = false; if (bt.isConnected) bt.textContent = "Hören"; }); bt.textContent = laeuft ? "Still" : "Ton geht hier nicht"; };
   bt.onclick = () => laeuft ? Klang.halt() : vorspielen();
