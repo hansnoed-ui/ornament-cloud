@@ -98,6 +98,48 @@ function formen() {
   return vorrat;
 }
 
+/* ---------- Feines Ornament ---------- */
+/* Das Zeichen steht als schlanke, an- und abschwellende Linie da. Haarlinien führen es weiter: Jede ist dasselbe Zeichen, ein kleines Stück verwandelt.
+   Fünf Bewegungen gibt es (schwung); welche eine Übung bekommt, steht in ihrem Plan. */
+function gleich(s, a) {
+  const r = [s[0]]; let rest = a;
+  for (let i = 1; i < s.length; i++) { let [x, y] = s[i - 1]; const [X, Y] = s[i]; let l = Math.hypot(X - x, Y - y); while (l >= rest) { x += (X - x) * rest / l; y += (Y - y) * rest / l; r.push([x, y]); l -= rest; rest = a; } rest -= l; }
+  if (r.length < 2) r.push(s.length > 1 ? s[s.length - 1] : [s[0][0] + .02, s[0][1]]); else if (rest < a * .7) r.push(s[s.length - 1]); return r;
+}
+function weichen(r, k) { for (; k && r.length > 2; k--) r = [r[0], ...r.slice(1).flatMap((p, i) => { const a = r[i]; return [[a[0] * .75 + p[0] * .25, a[1] * .75 + p[1] * .25], [a[0] * .25 + p[0] * .75, a[1] * .25 + p[1] * .75]]; }), r[r.length - 1]]; return r; }
+const geglaettet = striche => striche.map(s => gleich(weichen(gleich(Zeichen.eigen ? s : weichen(s, 3), .085), 4), .018));
+/* Umriss einer Linie, die wie mit der Feder gezogen quer breit und längs fein ist und spitz ausläuft */
+function federzug(linien, breite) {
+  const f = new Path2D();
+  for (const r of linien) {
+    const n = r.length, roh = r.map((_, i) => { const a = r[Math.max(0, i - 1)], b = r[Math.min(n - 1, i + 1)], x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return [-y / l, x / l, Math.abs(x * .57 + y * .82) / l]; });
+    const w = roh.map((q, i) => { let m = 0, g = 0; for (let k = Math.max(0, i - 5); k <= Math.min(n - 1, i + 5); k++) { m += roh[k][2]; g++; } const e = Math.min(1, Math.min(i, n - 1 - i) / Math.min(14, n / 2)); return breite * (.16 + .84 * (m / g) ** 1.6) * (.1 + .9 * e * (2 - e)); });
+    r.forEach(([x, y], i) => f[i ? "lineTo" : "moveTo"](x + roh[i][0] * w[i], y + roh[i][1] * w[i]));
+    for (let i = n - 1; i >= 0; i--) f.lineTo(r[i][0] - roh[i][0] * w[i], r[i][1] - roh[i][1] * w[i]);
+    f.closePath();
+  }
+  return f;
+}
+/* Wohin ein Punkt der u-ten Haarlinie wandert (u von 0 bis 1), m = wie weit die Bewegung geht */
+function wandern([x, y], u, p, m) {
+  const a = x - .5, b = y - .5, dreh = (w, k, mx = 0, my = 0) => { const c = Math.cos(w) * k, s = Math.sin(w) * k; return [.5 + mx + (a - mx) * c - (b - my) * s, .5 + my + (a - mx) * s + (b - my) * c]; }, q = p.eigenart;
+  if (p.schwung === 0) return dreh(u * (1.1 + q) * m, 1 - .74 * u * m);
+  if (p.schwung === 1) { const v = Math.abs(u - .5) * m, ziel = u > .5 ? 2 - 2 * x : -2 * x; /* nach beiden Seiten bis zur Mitte des Nachbarn, so entsteht ein durchgehendes Band */ return [x + ziel * v, y + Math.sin(v * Math.PI) * (q - .5) * .5 * (1 - Math.abs(b))]; }
+  if (p.schwung === 2) return dreh(u * .3 * m, 1 - .93 * u * m, (q - .5) * .56, .3 - q * .3);
+  if (p.schwung === 3) { const w = u * m; const r = dreh(w * (.5 + q * .5), 1 - .3 * w); return [r[0] + w * .52, r[1] - Math.sin(w * 2.6) * .3]; }
+  const w = u * Math.PI * 2 * m, c = Math.cos(w), s = Math.sin(w), A = a * .56 + .16 + q * .12, B = b * .56; return [.5 + A * c - B * s, .5 + A * s + B * c]; /* Rosette um die Mitte */
+}
+const HAARE = [17, 29, 15, 15, 14];
+function feines(p, kopie, klein) {
+  const v = p.feinvorrat.fassung === Zeichen.fassung ? p.feinvorrat : (Object.keys(p.feinvorrat).forEach(k => delete p.feinvorrat[k]), Object.assign(p.feinvorrat, { fassung: Zeichen.fassung })), weiter = p.zuege.includes("Weitergeben"), k = kopie + "|" + (klein ? "k" : "") + p.zuege.join();
+  if (v[k]) return v[k];
+  const linien = geglaettet(kopie ? abschrift(Zeichen.form, kopie) : Zeichen.form), haare = new Path2D(), n = klein ? (p.schwung === 1 ? 9 : 5) : HAARE[p.schwung], m = weiter ? .12 + .88 * kopie / 6 : 1;
+  for (let i = 1; i <= n; i++) for (const r of linien) r.forEach((q, j) => { if (klein && j % 3 && j < r.length - 1) return; const [x, y] = wandern(q, i / (p.schwung === 4 ? n + 1 : n), p, m); haare[j ? "lineTo" : "moveTo"](x, y); });
+  /* Borsten: Haarlinien dicht neben dem Zug, wie von einem trockenen Pinsel */
+  const borsten = new Path2D(); if (p.zuege.includes("Verkörpern") && !klein) for (let i = -5; i <= 5; i++) for (const r of linien) r.forEach(([x, y], j) => { const t = i * .017 * (1 + .5 * Math.sin(j * .1 + i)); borsten[j ? "lineTo" : "moveTo"](x + t, y + t * .8); });
+  return v[k] = { feder: federzug(linien, (klein ? .024 : .0155) * (p.zuege.includes("Lösen") ? .62 : 1)), haare, borsten };
+}
+
 /* ---------- Muster ---------- */
 /* Aus Schlüssel, Zügen und Richtung wird ein Bauplan. Gleicher Schlüssel, gleiches Muster. */
 function plan(schluessel, zuege, richtung, farben) {
@@ -106,17 +148,19 @@ function plan(schluessel, zuege, richtung, farben) {
   if (hat("Wiederholen") || hat("Weitergeben")) n = 3 + Math.floor(w() * 2);
   if (hat("Lösen")) n = 1 + Math.floor(w() * 2);
   if (hat("Rahmen und wiederkehren")) n = 3 + Math.floor(w() * 2);
-  return { n, zuege, richtung, farben, art: Math.floor(w() * 5), dreh: Math.floor(w() * 4), schach: w() < .55, andere: [Math.floor(w() * n), Math.floor(w() * n)], staerke: .055 + w() * .05, voll: w() < .4, blick: [w() - .5, w() - .5] };
+  const z = wuerfel(zahl(schluessel + " fein"));
+  return { schwung: Math.floor(z() * 5), eigenart: z(), feinvorrat: {}, n, zuege, richtung, farben, art: Math.floor(w() * 5), dreh: Math.floor(w() * 4), andere: [Math.floor(w() * n), Math.floor(w() * n)], voll: w() < .4, blick: [w() - .5, w() - .5] };
 }
 /* Zustand einer Zelle als Zahlen, damit zwischen zwei Zügen überblendet werden kann */
 function zelle(p, r, c, zeilen, spalten) {
   const hat = z => p.zuege.includes(z), v = Math.PI / 2;
   const o = { vx: 0, vy: 0, dreh: p.dreh * v, sx: 1, sy: 1, gr: 1, da: 1, x: 0, kopie: 0, stil: 0, akzent: 0 };
-  if (p.art === 1) o.dreh += (r + c) % 4 * v;
-  if (p.art === 2) { o.sx = c % 2 ? -1 : 1; o.sy = r % 2 ? -1 : 1; }
-  if (p.art === 3) o.dreh += (r % 2) * 2 * v;
-  if (p.art === 4) { o.dreh += ((r % 2) * 2 + (r % 2 ? 1 - c % 2 : c % 2)) * v; }
-  if (hat("Lösen")) { o.gr = 1.95; if (p.blick) { o.vx = p.blick[0] * .7; o.vy = p.blick[1] * .7; } }
+  if (p.schwung === 1) { o.dreh = 0; o.sx = c % 2 ? -1 : 1; o.sy = r % 2 ? -1 : 1; }
+  else if (p.art === 1) o.dreh += (r + c) % 4 * v;
+  else if (p.art === 2) { o.sx = c % 2 ? -1 : 1; o.sy = r % 2 ? -1 : 1; }
+  else if (p.art === 3) o.dreh += (r % 2) * 2 * v;
+  else if (p.art === 4) { o.dreh += ((r % 2) * 2 + (r % 2 ? 1 - c % 2 : c % 2)) * v; }
+  if (hat("Lösen")) { o.gr = 1.95; if (p.blick) { o.vx = p.blick[0] * .5; o.vy = p.blick[1] * .3; } }
   if (hat("Weitergeben")) { const k = (r * spalten + c) % 13; o.kopie = k > 6 ? 12 - k : k; o.dreh += o.kopie * .1; }
   if (hat("Verkörpern")) o.stil = 2;
   if (hat("Übersetzen")) o.stil = 1;
@@ -131,26 +175,28 @@ function zelle(p, r, c, zeilen, spalten) {
 }
 function maleZelle(g, x, y, s, o, p, puls = 0) {
   if (o.da < .02) return;
-  const f = formen(), [, , linie, akzent] = p.farben;
+  const [, , linie, akzent] = p.farben;
   g.save();
   g.translate(x + s / 2, y + s / 2); g.rotate(o.dreh); const k = s * o.gr * (1 + puls * .16); g.scale(k * o.sx, k * o.sy); g.translate(-.5 + (o.vx || 0), -.5 + (o.vy || 0));
   g.globalAlpha = o.da; g.lineCap = g.lineJoin = "round";
   g.strokeStyle = g.fillStyle = o.akzent || puls > .5 ? akzent : linie;
-  const pf = o.kopie ? f.kopien[Math.round(o.kopie)] : f.pfad, st = p.staerke / Math.sqrt(o.gr);
-  if (o.stil === 1) f.punkte.forEach(([a, b], i) => { g.beginPath(); g.arc(a, b, st * (.55 + .75 * Math.abs(Math.sin(i * 1.1 + p.dreh))), 0, 7); g.fill(); });
-  else if (o.stil === 2) { g.lineWidth = st * 3.6; g.stroke(pf); g.strokeStyle = p.farben[0]; g.lineWidth = st * 2; g.stroke(pf); g.strokeStyle = o.akzent ? akzent : linie; g.lineWidth = st * .6; g.stroke(pf); }
-  else { g.lineWidth = st * 1.35; g.stroke(pf); }
+  const klein = s * o.gr < 60, f = feines(p, Math.round(o.kopie), klein), px = 1 / k;
+  /* Haarlinien bleiben auf jeder Grösse gleich fein */
+  g.lineWidth = (klein ? .55 : .7) * px; g.globalAlpha = o.da * .8;
+  if (o.stil === 1) { g.lineWidth = (klein ? 1 : 1.5) * px; g.setLineDash([0, (klein ? 3.4 : 4.6) * px]); }
+  g.stroke(f.haare); g.setLineDash([]); g.globalAlpha = o.da;
+  if (o.stil === 2) { g.lineWidth = .8 * px; g.stroke(f.borsten); }
+  g.fill(f.feder);
   g.restore();
 }
-function maleGrund(g, w, h, s, p, zeilen, spalten) {
+function maleGrund(g, w, h, p) {
   g.fillStyle = p.farben[0]; g.fillRect(0, 0, w, h);
-  if (p.schach) { g.fillStyle = p.farben[1]; for (let r = 0; r < zeilen; r++) for (let c = 0; c < spalten; c++) if ((r + c) % 2) g.fillRect(c * s, r * s, s + .5, s + .5); }
 }
 /* Kleines quadratisches Ornament für Liste und Teppich */
 function kachel(cv, p) {
   const b = cv.clientWidth || 72, d = Math.min(devicePixelRatio || 1, 2), g = cv.getContext("2d");
   cv.width = cv.height = Math.round(b * d); g.scale(d, d);
-  const s = b / p.n; maleGrund(g, b, b, s, p, p.n, p.n);
+  const s = b / p.n; maleGrund(g, b, b, p);
   for (let r = 0; r < p.n; r++) for (let c = 0; c < p.n; c++) {
     if (p.zuege.includes("Lösen")) { g.save(); g.beginPath(); g.rect(c * s, r * s, s, s); g.clip(); }
     maleZelle(g, c * s, r * s, s, zelle(p, r, c, p.n, p.n), p);
@@ -177,7 +223,10 @@ class Stoff {
     const rahmen = this.p.zuege.includes("Rahmen und wiederkehren");
     this.zeilen = Math.max(rahmen ? 3 : 1, Math.round(h / this.groesse / (rahmen ? .72 : 1))); this.s = h / this.zeilen;
     this.spalten = rahmen ? Math.max(3, Math.floor(w / this.s)) : Math.ceil(w / this.s);
-    this.w = w; this.h = h; this.rand = (w - this.spalten * this.s) / 2; this.anstossen();
+    this.w = w; this.h = h; this.rand = (w - this.spalten * this.s) / 2;
+    /* Die abweichende Stelle liegt immer im sichtbaren Teil, bis jemand selbst eine wählt */
+    if (!this.p.gewaehlt) { const [r, c] = this.p.andere, m = this.spalten > 2 ? 1 : 0; this.p.andere = [Math.min(r, this.zeilen - 1), Math.max(m, Math.min(c, this.spalten - 1 - m))]; }
+    this.anstossen();
   }
   /* allein: ein einziges grosses Zeichen in der Mitte. Von dort breitet sich das Muster langsam aus. */
   setzeZug(zuege, allein = false) {
@@ -195,10 +244,10 @@ class Stoff {
     if (p.allein) {
       const k = this.h * .8, o = this.einzeln(), pu = this.puls.size ? Math.max(...this.puls.values()) : 0;
       this.puls.forEach((v, id) => v * .93 < .02 ? this.puls.delete(id) : this.puls.set(id, v * .93));
-      maleZelle(g, (this.w - k) / 2, (this.h - k) / 2, k, o, { ...p, staerke: .05 }, pu * .3); if (this.puls.size) this.anstossen(); return;
+      maleZelle(g, (this.w - k) / 2, (this.h - k) / 2, k, o, p, pu * .3); if (this.puls.size) this.anstossen(); return;
     }
     const ausEinem = this.t < 1 && this.alt?.allein;
-    g.translate(this.rand, 0); if (!ausEinem) maleGrund(g, this.spalten * s, this.h, s, p, this.zeilen, this.spalten);
+    g.translate(this.rand, 0); if (!ausEinem) maleGrund(g, this.spalten * s, this.h, p);
     const weich = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x), fern = Math.hypot(this.spalten, this.zeilen);
     for (let r = 0; r < this.zeilen; r++) for (let c = 0; c < this.spalten; c++) {
       let o = zelle(p, r, c, this.zeilen, this.spalten);
@@ -207,7 +256,6 @@ class Stoff {
           /* Zuerst wird das grosse Zeichen klein und findet sein Feld, dann kommt ein Nachbar nach dem anderen dazu */
           const mitte = r === this.ort[0] && c === this.ort[1], ab = Math.max(Math.abs(r - this.ort[0]), Math.abs(c - this.ort[1])), weit = Math.max(this.spalten, this.zeilen) / 2;
           const u = mitte ? weich(this.t / .32) : weich((this.t - .3 - .5 * ab / weit) / .2), k = this.h * .8;
-          if (p.schach && (r + c) % 2) { g.globalAlpha = u; g.fillStyle = p.farben[1]; g.fillRect(c * s, r * s, s + .5, s + .5); g.globalAlpha = 1; }
           if (mitte) { const gross = k + (s - k) * u, x0 = (this.w - k) / 2 - this.rand, y0 = (this.h - k) / 2; if (o.da < .5 && u >= 1) continue; maleZelle(g, x0 + (c * s - x0) * u, y0 + (r * s - y0) * u, gross, { ...o, da: o.da < .5 ? 1 - u : 1, dreh: o.dreh * u, sx: 1 + (o.sx - 1) * u, sy: 1 + (o.sy - 1) * u, gr: 1 + (o.gr - 1) * u }, p); continue; }
           o.da *= u;
         } else {
@@ -218,15 +266,14 @@ class Stoff {
       if (e) { e.ist += (e.soll - e.ist) * (RUHIG.matches ? 1 : .16); if (Math.abs(e.soll - e.ist) > .004) weiter = true; else e.ist = e.soll; o.dreh += e.ist * Math.PI / 2; }
       let pu = this.puls.get(id) || 0; if (pu) { pu *= .93; pu < .02 ? this.puls.delete(id) : this.puls.set(id, pu); weiter = true; }
       if (this.anteil != null && c * this.zeilen + r >= Math.max(1, Math.round(this.anteil * this.zeilen * this.spalten))) continue;
-      const clip = p.zuege.includes("Lösen"); if (clip) { g.save(); g.beginPath(); g.rect(c * s, r * s, s, s); g.clip(); }
-      maleZelle(g, c * s, r * s, s, o, p, pu); if (clip) g.restore();
+      maleZelle(g, c * s, r * s, s, o, p, pu);
     }
     if (weiter) this.anstossen();
   }
   einzeln() { return { vx: 0, vy: 0, dreh: 0, sx: 1, sy: 1, gr: 1, da: 1, kopie: 0, stil: 0, akzent: 0 }; }
   tipp(e) { if (this.p.allein || !this.s) return; const b = this.cv.getBoundingClientRect(); this.tippe(Math.floor((e.clientY - b.top) / this.s), Math.floor((e.clientX - b.left - this.rand) / this.s)); }
   tippe(r, c) {
-    if (this.p.zuege.includes("Abweichen")) { this.p.andere = [r, c]; }
+    if (this.p.zuege.includes("Abweichen")) { this.p.andere = [r, c]; this.p.gewaehlt = true; }
     else { const id = r + "," + c, e = this.extra.get(id) || { ist: 0, soll: 0 }; e.soll++; this.extra.set(id, e); }
     this.puls.set(r + "," + c, 1); Klang.ton(1 - (r + .5) / this.zeilen, c / this.spalten); this.anstossen();
   }
