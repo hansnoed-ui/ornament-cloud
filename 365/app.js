@@ -49,7 +49,7 @@ let F = leer(), offen = null, teppich = false, gezeigt = 30;
 const EIG = { "alltagstauglich": "alltagstauglich", "angeleitet": "mit Anleitung", "nur mit Fachperson": "nur mit Fachperson" };
 const WEG = { "lösen": "löst zu feste Form", "halten": "gibt Form und Halt", "beides": "je nach Dosis" };
 const GRUPPEN = [
-  { id: "zeit", name: "Zeit", teile: () => [["zeit", "Kurze Form", Object.entries(KURZ).map(([k, v]) => [k, v[0]])], ["zeit", "Ganze Übung", Object.entries(T.format)]], hinweis: "Jede Übung gibt es kurz (höchstens 10 Minuten) und ganz." },
+  { id: "zeit", name: "Zeit", teile: () => [["zeit", "Kurze Form", Object.entries(KURZ).map(([k, v]) => [k, v[0]])], ["zeit", "Ganze Übung", Object.entries(T.format)]], hinweis: "Die 365 Übungen gibt es kurz (höchstens 10 Minuten) und ganz. Bei den weiteren Übungen ist die Zeit geschätzt." },
   { id: "al", name: "Alter", teile: () => [["al", "Alter", Object.entries(T.alter)]] },
   { id: "se", name: "Wo und mit wem", teile: () => [["se", "Ort und Rahmen", Object.entries(T.setting)]] },
   { id: "si", name: "Sinn und Körper", teile: () => { const s = k => k.map(i => [i, T.sinne[i]]); return [["si", "Körper", s(["tasten", "bewegung", "gleichgewicht", "innen", "temperatur"])], ["si", "Weitere Sinne", s(["sehen", "hoeren", "riechen", "schmecken"])], ["si", "Dazwischen", s(["zeit", "raum", "sozial", "sprache"])], ["extra", "Ohne", [["blind", "ohne Sehen"]]]]; }, hinweis: "Mehrere Sinne zusammen: Es bleibt, was alle verbindet." },
@@ -58,7 +58,7 @@ const GRUPPEN = [
   { id: "e", name: "Begleitung und Herkunft", teile: () => [["e", "Begleitung", Object.entries(EIG)], ["h", "Herkunft", Object.keys(T.herkunft).map(k => [k, k])], ...(L.some(x => x.w) ? [["w", "Sammlung", [["kern", "Die 365"], ["weitere", "Weitere Übungen"]]]] : [])], hinweis: "«Belegt» heisst: In einer Quelle beschrieben. Es heisst nicht, dass die Wirkung nachgewiesen ist." }
 ];
 const PRUEF = {
-  zeit: (x, v) => v.some(k => KURZ[k] ? x.m <= KURZ[k][1] : x.f === k), al: (x, v) => v.some(k => x.al.includes(k)), se: (x, v) => v.some(k => x.se.includes(k)),
+  zeit: (x, v) => v.some(k => KURZ[k] ? x.m <= KURZ[k][1] && !(x.w && x.f === "reihe") : x.f === k), al: (x, v) => v.some(k => x.al.includes(k)), se: (x, v) => v.some(k => x.se.includes(k)),
   si: (x, v) => v.every(k => x.si.includes(k)), r: (x, v) => v.includes(x.r), z: (x, v) => v.some(k => x.z.includes(k)), th: (x, v) => v.some(k => x.th.includes(k)),
   a: (x, v) => v.includes(x.a), e: (x, v) => v.includes(x.e), h: (x, v) => v.includes(x.h), w: (x, v) => v.includes(x.w ? "weitere" : "kern"), extra: (x, v) => v.every(k => k === "blind" ? !x.si.includes("sehen") : gemerkt.has(x.k))
 };
@@ -74,7 +74,9 @@ const stufe = x => x.e === "alltagstauglich" ? "" : ` · <span class="stufe">${e
 const knapp = t => { let r = ""; for (const s of t.split(/(?<=[.!?]) /)) { if (r && r.length + s.length > 120) break; r = (r + " " + s).trim(); } return r; };
 // Steht das gesuchte Wort weder im Titel noch im Kurztext, zeigt eine Zeile, wo es vorkommt
 const fundstelle = (x, e) => { const da = t => Suche.markiere(t, e, esc).includes("<mark>"); if (!e?.wort.length || da(x.t) || da(knapp(x.kb))) return ""; const s = [x.kb, x.kf, x.mat || "", x.roh || ""].flatMap(t => t.split(/(?<=[.!?]) /)).find(da); if (!s) return ""; const w = s.split(" "), i = w.findIndex(da), von = Math.max(0, i - 7), bis = Math.min(w.length, i + 9); return `<p class="fund">${von ? "… " : ""}${Suche.markiere(w.slice(von, bis).join(" "), e, esc)}${bis < w.length ? " …" : ""}</p>`; };
-const eintrag = (x, e) => `<a class="eintrag" href="#${x.k}">${nummer(x)}<div><h3>${Suche.markiere(x.t, e, esc)}</h3><p>${Suche.markiere(knapp(x.kb), e, esc)}</p>${fundstelle(x, e)}<p class="klein">kurz ${x.m} Min. · ganz ${esc(x.d)}${stufe(x)}</p></div></a>`;
+/* Bei den weiteren Übungen ist die Dauer geschätzt */
+const zeitVon = x => (x.w && /^\d/.test(x.d) ? "etwa " : "") + x.d;
+const eintrag = (x, e) => `<a class="eintrag" href="#${x.k}">${nummer(x)}<div><h3>${Suche.markiere(x.t, e, esc)}</h3><p>${Suche.markiere(knapp(x.kb), e, esc)}</p>${fundstelle(x, e)}<p class="klein">${x.w ? esc(zeitVon(x)) : `kurz ${x.m} Min. · ganz ${esc(x.d)}`}${stufe(x)}</p></div></a>`;
 
 function finden() {
   blick.innerHTML = `<div id="abteilung"></div><div class="spalte finden"><h1 class="riese">Finden</h1><p class="klemmt"><a href="#klemmt">Wo klemmt es gerade?</a>${L.length > kern.length ? `<a href="#finden" data-setze='{"w":["weitere"]}'>Weitere Übungen</a>` : ""}</p>
@@ -107,7 +109,7 @@ function stand(neu) {
   if (ge) {
     if (ge.statt.length) satz.push(`Gesucht ist ${ge.statt.map(([a, b]) => `«${esc(b)}» statt «${esc(a)}»`).join(" und ")}.`);
     if (ge.teil) satz.push("Keine Übung enthält alle Wörter. Diese kommen deiner Suche am nächsten.");
-    if (ge.min) satz.push(`Nur Übungen mit einer kurzen Form bis ${ge.min} Minuten.`);
+    if (ge.min) satz.push(`Nur Übungen in höchstens ${ge.min} Minuten.`);
     if (ge.ohne.length) satz.push(`Übungen mit ${ge.ohne.map(w => `«${esc((F.q.match(/[\p{L}]+/gu) || []).find(o => Suche.glatt(o).trim() === w) || w)}»`).join(" oder ")} sind weggelassen.`);
   }
   $("#verstanden").innerHTML = F.q.trim() ? satz.join(" ") : `Zum Beispiel ${["Wut", "Ton für Kinder", "5 Minuten ohne Papier"].map(w => `<button data-q="${w}">${w}</button>`).join(", ")}`;
@@ -163,7 +165,7 @@ function start() {
     if (schritt === 1 && da) t = `<div class="tafel zeichnen"><h2 tabindex="-1">${st.modus === "streichen" ? "Streiche mit dem Finger weg, was dir nicht gefällt" : "Zeichne weiter, bis dir dein Zeichen gefällt"}</h2><div class="taten"><button class="knopf" data-tat="glatt" aria-pressed="${st.modus === "streichen"}">${st.modus === "streichen" ? "Weiterzeichnen" : "Glattstreichen"}</button>${knopf("neu", "Neu beginnen")}${knopf("weiter", "Weiter", 1)}</div></div>`;
     if (schritt === 2) t = `<div class="tafel"><h2 tabindex="-1">Wie wirkt dein Zeichen auf dich?</h2><p>Tippe auf das Wort, das besser passt.</p></div><div class="tore"><button class="tor loesen" data-gefuehl="fest">${knaeuel()}<strong>Eher fest</strong></button><button class="tor halten" data-gefuehl="lose">${faeden()}<strong>Eher lose</strong></button></div>`;
     if (schritt === 3) t = `<div class="tafel"><h2 tabindex="-1">${KURZZUG[zugJetzt][0]}</h2><p>${KURZZUG[zugJetzt][1]}</p><div class="taten">${knopf("anders", "Anders verwandeln")}${knopf("weiter", "Weiter", 1)}</div></div>`;
-    if (schritt === 4) { const v = L.length ? vorschlaege() : [], x = v[uebungNr % v.length]; t = x ? `<div class="tafel uebung" ${grund(x.a)}><p>Diese Übung passt dazu. Sie dauert ${x.m} ${x.m === 1 ? "Minute" : "Minuten"}.</p><h2 tabindex="-1">${esc(x.t)}</h2><p class="serif">${esc(x.kf)}</p><div class="taten">${knopf("andere", "Andere Übung")}<a class="knopf voll" href="#${x.k}">Übung öffnen</a></div></div>` : `<div class="tafel"><h2 tabindex="-1">Die Übungen werden geladen …</h2></div>`; }
+    if (schritt === 4) { const v = L.length ? vorschlaege() : [], x = v[uebungNr % v.length]; t = x ? `<div class="tafel uebung" ${grund(x.a)}><p>Diese Übung passt dazu. ${x.w ? `Dauer: ${esc(zeitVon(x).replace(/\.$/, ""))}.` : `Sie dauert ${x.m} ${x.m === 1 ? "Minute" : "Minuten"}.`}</p><h2 tabindex="-1">${esc(x.t)}</h2><p class="serif">${esc(x.kf)}</p><div class="taten">${knopf("andere", "Andere Übung")}<a class="knopf voll" href="#${x.k}">Übung öffnen</a></div></div>` : `<div class="tafel"><h2 tabindex="-1">Die Übungen werden geladen …</h2></div>`; }
     W.innerHTML = (schritt > 1 ? `<button class="zurueck" data-tat="zurueck"><i class="links">→</i> Zurück</button>` : "") + t; W.classList.toggle("offen", schritt > 1 || da);
     $(".sand").classList.toggle("muster", schritt > 1 || da); $("#tonknopf").hidden = schritt === 1 && !da;
   };
@@ -236,17 +238,16 @@ async function intervention(x) {
   const i = L.indexOf(x), vor = L[(i + L.length - 1) % L.length], nach = L[(i + 1) % L.length], ab = T.abteilungen.find(a => a.id === x.a), namen = (f, m) => x[f].map(k => esc(m[k] || k)).join(", ");
   blick.innerHTML = `<canvas class="stoff band" role="img" aria-label="Ornament dieser Übung, antwortet auf Berührung"></canvas>
   <article class="blatt" style="--ab:${FARBEN[x.a][0]};--ab-tinte:${FARBEN[x.a][2]}"><header class="kopffeld"><div class="spalte"><div class="zeichenzeile"><p>Hier siehst du ${Zeichen.eigen ? "dein" : "das"} Zeichen ${x.z.map(z => GETAN[z]).join(", ")}.</p><button class="knopf" id="bandton">Hören</button></div><div class="instrumente" id="instrumente" role="group" aria-label="Instrument wählen" hidden>${Object.entries(INSTRUMENTE).filter((_, i, a) => a.length > 1).map(([k, n]) => `<button data-i="${k}" aria-pressed="${k === Klang.instrument}">${n}</button>`).join("")}</div><div class="pfad"><a href="#finden" data-setze='{"a":["${x.a}"]}'>${esc(ab.name)}</a><span class="blaettern"><a href="#${vor.k}" aria-label="Vorherige: ${esc(vor.t)}"><i class="links">→</i></a><b>${x.w ? "+" : x.nr}</b><a href="#${nach.k}" aria-label="Nächste: ${esc(nach.t)}">→</a></span></div>
-  <h1>${esc(x.t)}</h1><p class="serif">${esc(x.kb)}</p></div></header>
+  <h1>${esc(x.t)}</h1>${x.w ? "" : `<p class="serif">${esc(x.kb)}</p>`}</div></header>
   <div class="spalte"><div class="zwei"><div>
     ${x.e === "nur mit Fachperson" ? `<p class="nurfach">Nur mit ausgebildeter Fachperson. Das gilt auch für die kurze Form.</p>` : x.e === "angeleitet" ? `<p class="nurfach">Braucht eine Leitung mit Erfahrung in diesem Feld.</p>` : ""}
     <div class="taten"><button class="knopf voll" id="begleiten">Schritt für Schritt</button><button class="knopf" id="merken" aria-pressed="${gemerkt.has(x.k)}"></button><button class="knopf" id="kopieren">Text kopieren</button></div>
     ${d.vorsicht ? `<section class="vorsicht"><h2>Vorsicht</h2><p>${esc(d.vorsicht)}</p></section>` : ""}
-    <section class="abschnitt kurz"><h2>In ${x.m} Minuten</h2><p>${esc(x.kf)}</p></section>
-    ${x.w ? absatz(d.theorie, d.quellen.length ? "Erfahrung aus dem Buch" : "Gedanke dahinter") : ""}
-    <section class="abschnitt"><h2>Die ganze Übung</h2><p>${esc(x.d.replace(/\.$/, ""))}. Material: ${d.material.map(esc).join(", ") || "keines"}.</p><ol class="schritte">${d.ablauf.map(s => `<li>${esc(s)}</li>`).join("")}</ol></section>
+    ${/* Weitere Übungen haben nur eine Fassung: Kurztext und Kurzform sind dort wörtlich dieselben Schritte und stehen darum nur einmal da */ x.w ? "" : `<section class="abschnitt kurz"><h2>Kurze Fassung in ${x.m} ${x.m === 1 ? "Minute" : "Minuten"}</h2><p>${esc(x.kf)}</p></section>`}
+    <section class="abschnitt"><h2>${x.w ? "So geht es" : "Die ganze Übung"}</h2><p>${esc((x.w ? "Dauer: " + zeitVon(x) : x.d).replace(/\.$/, ""))}. Material: ${d.material.map(esc).join(", ") || "keines"}.</p><ol class="schritte">${d.ablauf.map(s => `<li>${esc(s)}</li>`).join("")}</ol></section>
     ${d.ueblich || d.hinaus ? `<section class="abschnitt"><h2 class="nurlesen">Üblich und darüber hinaus</h2><div class="weiter">${d.ueblich ? `<div><h3>Fachstandard</h3><p>${esc(d.ueblich)}</p></div>` : ""}${d.hinaus ? `<div><h3>Darüber hinaus</h3><p class="serif">${esc(d.hinaus)}</p></div>` : ""}</div></section>` : ""}
     ${d.kunst || d.kunstoffen || d.werke.length ? `<section class="abschnitt"><h2>Kunst und Wahrnehmung</h2>${d.kunst ? `<p class="serif">${esc(d.kunst)}</p>` : ""}${d.kunstoffen ? `<p class="klein" style="margin-top:8px">Noch nicht geprüft: ${esc(d.kunstoffen)}</p>` : ""}${d.werke.length ? `<div class="werke">${[...d.werke].sort((a, b) => !!b.b - !!a.b).map(werk).join("")}</div>` : ""}</section>` : ""}
-    ${x.w ? "" : absatz(d.theorie, "Gedanke dahinter")}
+    ${absatz(d.theorie, x.w && d.quellen.length ? "Erfahrung aus dem Buch" : "Gedanke dahinter")}
   </div><div class="seite"><dl class="angaben"><dt>Alter</dt><dd>${namen("al", T.alter)}</dd><dt>Rahmen</dt><dd>${namen("se", T.setting)}</dd><dt>Sinne</dt><dd>${namen("si", T.sinne)}</dd><dt>Umformung</dt><dd>${x.z.map(z => esc(ZUEGE[z]?.name || z)).join(", ")}; ${esc(WEG[x.r])}</dd><dt>Begleitung</dt><dd>${esc(EIG[x.e])}</dd></dl>
     <section class="abschnitt"><h2>Herkunft</h2><p><b>${esc(x.h[0].toUpperCase() + x.h.slice(1))}.</b> ${esc(T.herkunft[x.h])}</p>${[d.hinweis, d.evidenz && "Belege: " + d.evidenz, d.quellenhinweis].filter(Boolean).map(t => `<p style="margin-top:8px">${esc(t)}</p>`).join("")}
     <div style="margin-top:16px">${d.quellen.length ? `<details open><summary>${d.quellen.length === 1 ? "1 Quelle" : d.quellen.length + " Quellen"}</summary><div><ul class="quellen">${d.quellen.slice(0, 4).map(quelle).join("")}</ul>${d.quellen.length > 4 ? `<button class="knopf" id="allequellen">Alle ${d.quellen.length} zeigen</button>` : ""}</div></details>` : `<p class="klein">Zu dieser Übung ist keine Quelle erfasst.</p>`}
@@ -260,7 +261,7 @@ async function intervention(x) {
   $("#instrumente").onclick = e => { const k = e.target.dataset.i; if (!k) return; Klang.halt(); Klang.instrument = k; merke("instrument", k); $$("#instrumente button").forEach(b => b.setAttribute("aria-pressed", b.dataset.i === k)); vorspielen(); };
   const m = $("#merken"), zeig = () => { m.textContent = gemerkt.has(x.k) ? "Gemerkt" : "Merken"; m.setAttribute("aria-pressed", gemerkt.has(x.k)); }; zeig();
   m.onclick = () => { gemerkt.has(x.k) ? gemerkt.delete(x.k) : gemerkt.add(x.k); merke("gemerkt", [...gemerkt]); zeig(); };
-  $("#kopieren").onclick = async e => { const t = [x.t, x.e === "alltagstauglich" ? "" : `Begleitung: ${EIG[x.e]}`, x.kb, d.vorsicht && `Vorsicht: ${d.vorsicht}`, `Kurz (${x.m} Min.): ${x.kf}`, `Ganz (${x.d}):`, ...d.ablauf.map((s, j) => `${j + 1}. ${s}`), `Material: ${d.material.join(", ")}`, x.w && d.theorie && `Erfahrung aus dem Buch: ${d.theorie}`, d.hinaus && `Darüber hinaus: ${d.hinaus}`, d.kunst && `Kunst: ${d.kunst}`, `Herkunft: ${x.h}`, d.hinweis].filter(Boolean).join("\n\n"); try { await navigator.clipboard.writeText(t); e.target.textContent = "Kopiert"; } catch (f) { e.target.textContent = "Kopieren geht hier nicht"; } };
+  $("#kopieren").onclick = async e => { const t = [x.t, x.e === "alltagstauglich" ? "" : `Begleitung: ${EIG[x.e]}`, !x.w && x.kb, d.vorsicht && `Vorsicht: ${d.vorsicht}`, !x.w && `Kurz (${x.m} Min.): ${x.kf}`, `${x.w ? "So geht es" : "Ganz"} (${zeitVon(x)}):`, ...d.ablauf.map((s, j) => `${j + 1}. ${s}`), `Material: ${d.material.join(", ")}`, x.w && d.theorie && `Erfahrung aus dem Buch: ${d.theorie}`, d.hinaus && `Darüber hinaus: ${d.hinaus}`, d.kunst && `Kunst: ${d.kunst}`, `Herkunft: ${x.h}`, d.hinweis].filter(Boolean).join("\n\n"); try { await navigator.clipboard.writeText(t); e.target.textContent = "Kopiert"; } catch (f) { e.target.textContent = "Kopieren geht hier nicht"; } };
   $("#allequellen")?.addEventListener("click", e => { $(".quellen").innerHTML = d.quellen.map(quelle).join(""); e.target.remove(); });
   $("#begleiten").onclick = () => begleiten(x, d);
 }
@@ -274,7 +275,7 @@ function begleiten(x, d) {
   const p = { ...planVon(x) }; st = new Stoff($("canvas", D), p, { zelle: 70 });
   const zeig = () => {
     const g = $(".gross", D), u = $(".unten", D); st.anteil = schritte ? (schritte.length === 1 ? 1 : Math.min(1, i / (schritte.length - 1))) : 0; st.anstossen();
-    if (!schritte) { g.innerHTML = `<p class="klein">${esc(x.t)}</p><p>Möchtest du die kurze oder die ganze Übung machen?</p>${d.vorsicht ? `<p class="klein" style="margin-top:18px"><b>Vorsicht:</b> ${esc(d.vorsicht)}</p>` : ""}${x.e !== "alltagstauglich" ? `<p class="klein"><b>Begleitung:</b> ${esc(EIG[x.e])}</p>` : ""}<p class="klein">Material: ${esc(d.material.join(", "))}</p>`; u.innerHTML = `<button class="knopf" data-t="zu">Schliessen</button><span class="reihe"><button class="knopf voll" data-t="kurz">Kurz, ${x.m} Min.</button><button class="knopf voll" data-t="ganz">Ganz</button></span>`; }
+    if (!schritte) { g.innerHTML = `<p class="klein">${esc(x.t)}</p><p>${x.w ? "Die Übung führt dich Schritt für Schritt." : "Möchtest du die kurze oder die ganze Übung machen?"}</p>${d.vorsicht ? `<p class="klein" style="margin-top:18px"><b>Vorsicht:</b> ${esc(d.vorsicht)}</p>` : ""}${x.e !== "alltagstauglich" ? `<p class="klein"><b>Begleitung:</b> ${esc(EIG[x.e])}</p>` : ""}<p class="klein">Material: ${esc(d.material.join(", "))}</p>`; u.innerHTML = `<button class="knopf" data-t="zu">Schliessen</button><span class="reihe">${x.w ? "" : `<button class="knopf voll" data-t="kurz">Kurz, ${x.m} Min.</button>`}<button class="knopf voll" data-t="ganz">${x.w ? "Beginnen" : "Ganz"}</button></span>`; }
     else if (i < schritte.length) { g.innerHTML = `<p class="klein">${schritte.length > 1 ? `Schritt ${i + 1} von ${schritte.length}` : `Kurz, ${x.m} Min.`}</p><p>${esc(schritte[i])}</p>`; u.innerHTML = `<button class="knopf" data-t="zu">Aufhören</button><span class="reihe"><button class="knopf" data-t="zurueck">Zurück</button><button class="knopf voll" data-t="vor">Weiter</button></span>`; }
     else { g.innerHTML = `<p>Möchtest du weitermachen, oder ist es für dich fertig?</p><p class="klein" style="margin-top:16px">Beides ist gut. Du darfst das Blatt auch einfach liegen lassen.</p>`; u.innerHTML = `<button class="knopf voll" data-t="fertig">Fertig</button><button class="knopf voll" data-t="mehr">Weitermachen</button>`; }
     g.focus({ preventScroll: true }); g.scrollTop = 0;
@@ -381,7 +382,7 @@ const passen = () => $$("h1, .riese, .titelfeld h2, .folgen h3", blick).forEach(
 });
 new MutationObserver(passen).observe(blick, { childList: true, subtree: true }); document.fonts.ready.then(passen); document.fonts.addEventListener("loadingdone", passen);
 addEventListener("hashchange", zeige);
-addEventListener("claude:export", e => { if (ich === "finden") e.detail.setRows(".liste, .teppich", treffer().map(x => ({ Nr: x.w ? "weitere" : x.nr, Titel: x.t, Beschreibung: x.kb, Kurz: `${x.kf} (${x.m} Min.)`, Ganz: x.d, Begleitung: EIG[x.e], Herkunft: x.h }))); });
+addEventListener("claude:export", e => { if (ich === "finden") e.detail.setRows(".liste, .teppich", treffer().map(x => ({ Nr: x.w ? "weitere" : x.nr, Titel: x.t, Beschreibung: x.kb, Kurz: x.w ? "" : `${x.kf} (${x.m} Min.)`, Ganz: x.d, Begleitung: EIG[x.e], Herkunft: x.h }))); });
 try { history.scrollRestoration = "manual"; } catch (e) { /* unwichtig */ }
 
 async function los(alt) {

@@ -84,7 +84,7 @@ const Suche = (() => {
     fertigFuer = q; fertig = e; if (e.leer) return e;
     const passt = S => o.wendung.every(w => S.t.includes(" " + w) || S.b.includes(" " + w) || S.m.includes(" " + w) || S.s.includes(" " + w))
       && o.ohne.every(w => S.t.includes(" ohne " + w) || S.b.includes(" ohne " + w) || (w === "sehen" ? !S.g.includes(" sehen ") : !kommtVor(S, w)));
-    const reihe = L.filter(x => (!o.min || x.m <= o.min) && (!o.nr || (x.nr === o.nr)) && (!o.kennung || x.S.i.includes(" " + o.kennung + " ")) && passt(x.S));
+    const reihe = L.filter(x => (!o.min || x.m <= o.min && !(x.w && x.f === "reihe")) && (!o.nr || (x.nr === o.nr)) && (!o.kennung || x.S.i.includes(" " + o.kennung + " ")) && passt(x.S));
     let teile = o.wort.map(v => ({ v, f: formen(v) }));
     const zaehle = () => teile.forEach(t => {
       const weit = teile.length > 1, k = t.v + (weit ? "+" : ""); let c = zwischen.get(k); if (!c) { const w = L.map(x => wert(x.S, t.f, weit)); zwischen.set(k, c = { w, n: w.reduce((s, y) => s + (y > 0), 0) }); if (zwischen.size > 40) zwischen.delete(zwischen.keys().next().value); }
