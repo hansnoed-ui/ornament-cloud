@@ -163,6 +163,7 @@ dialog canvas { width: 100%; height: 24svh } .gross { padding: 24px 22px; overfl
 
 .teil { padding-top: 60px } .teil > h2 { margin-bottom: 18px }
 .fuss { margin-top: 72px; background: light-dark(#16213d, #0c1324); color: #eeeae2; padding-block: 34px 44px; font-size: .97rem } .fuss .spalte { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px 60px } .fuss h2 { font-size: 1.4rem; margin-bottom: 8px } .fuss a:hover { color: #cbb9f2 }
+.fuss .haus { grid-column: 1 / -1; border-top: 1px solid rgb(238 234 226 / .22); padding-top: 12px; font: 400 1.5rem/1 var(--serif) } .fuss .haus a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
 
 h3, dd, strong, p, li { overflow-wrap: break-word } h3, dd, strong { overflow-wrap: break-word; hyphens: auto } .folgen a { container-type: inline-size } .folgen h3 { hyphens: manual; font-size: min(clamp(2rem, 8.4vw, 2.6rem), 100cqw / var(--wort, 1)) }
