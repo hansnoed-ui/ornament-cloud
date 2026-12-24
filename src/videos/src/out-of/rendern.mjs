@@ -19,9 +19,9 @@ const puls = []; for (let i = 0, v = 0; i * 200 + 200 < A.length; i++) { let s =
 
 const br = await chromium.launch();
 // Bilder der echten Seite am Handy
-const auf = async pfad => { const s = await br.newPage({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 2.25 }); await s.goto(URLB + pfad + '#b=7.04&z=7/2&s=2'); await s.waitForTimeout(6000); const b = await s.screenshot({ type: 'png' }); await s.close(); return 'data:image/png;base64,' + b.toString('base64'); };
+const auf = async pfad => { const s = await br.newPage({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 2.25 }); await s.goto(URLB + pfad + '#b=4.06&z=7/2&s=6'); await s.waitForTimeout(6000); const b = await s.screenshot({ type: 'png' }); await s.close(); return 'data:image/png;base64,' + b.toString('base64'); };
 const [de, en] = await Promise.all([auf('/prozesse/'), auf('/prozesse/en/')]);
-const seite = async () => { const s = await br.newPage({ viewport: { width: 1080, height: 1920 } }); s.on('pageerror', e => { console.error(String(e)); process.exit(1); }); await s.goto(URLB + '/src/videos/src/out-of/'); const n = await s.evaluate(([p, a, b]) => window.bereit(p, a, b), [puls, de, en]); return [s, n]; };
+const seite = async () => { const s = await br.newPage({ viewport: { width: 1080, height: 1350 } }); s.on('pageerror', e => { console.error(String(e)); process.exit(1); }); await s.goto(URLB + '/src/videos/src/out-of/'); const n = await s.evaluate(([p, a, b]) => window.bereit(p, a, b), [puls, de, en]); return [s, n]; };
 
 if (stand) { const L = stand.split(',').map(Number).sort((a, b) => a - b), [s] = await seite(); for (const f of L) { await s.evaluate(f => window.gehe(f), f); await writeFile(join(ziel, `bild-${String(f).padStart(4, '0')}.jpg`), Buffer.from(await s.evaluate(() => window.naechstes(.9)), 'base64')); } }
 else {
@@ -32,6 +32,6 @@ else {
     ff.stdin.end(); await new Promise(ok => ff.on('close', ok)); return [datei, n]; }));
   await writeFile(join(ziel, 'teile.txt'), teile.map(t => `file '${t[0].split('/').pop()}'`).join('\n'));
   const dauer = teile[0][1] / FPS;
-  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', join(ziel, 'teile.txt'), '-i', musik, '-t', String(dauer), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', `volume=-3.3dB,afade=t=in:d=0.05,afade=t=out:st=${dauer - 5}:d=5`, '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', join(ziel, 'out-of-erklaervideo.mp4')], { stdio: 'inherit' });
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', join(ziel, 'teile.txt'), '-i', musik, '-t', String(dauer), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', `volume=-3.3dB,afade=t=in:d=0.05,afade=t=out:st=${dauer - 5}:d=5`, '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', join(ziel, 'out-of-erklaervideo-4x5.mp4')], { stdio: 'inherit' });
 }
 await br.close(); srv.close();
