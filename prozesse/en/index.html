@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- ornament.cloud/prozesse/ – Bereich «Prozesse» (17. Dezember 2026). Daten aus tools/build-prozesse.mjs (Quelle src/prozesse/inhalt.json),
+     Seite, Stil und Skript von Hand. Status direktlink: noindex, nicht verlinkt, nicht in der Sitemap, weil die Prüfraster nicht öffentlich sind.
+     Englische Fassung (24.12.2026). Gestaltung nach der Musterseite (Christian, 17.12.2026: «Lichtbühne wie Musterseite»): Lichtbild oben fest (Lichtkern /muster/licht.js,
+     wer ihn ändert, erhöht ?v= auch hier), der Text scrollt als Dokument darunter, die Szenen in szenen.js. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Processes – ornament.cloud</title>
+  <meta name="description" content="New procedures from a movement, a note of the art theory and a threshold: drawn, carried out, tested.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121b30">
+  <meta property="og:title" content="Processes – ornament.cloud">
+  <meta property="og:description" content="New procedures from movement, note and threshold: drawn, carried out, tested.">
+  <meta property="og:image" content="https://ornament.cloud/world/og-world.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/vendor/fonts/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../prozesse.css?v=2a000004">
+  <!-- Besuchsstatistik ohne Cookies: https://ornament-cloud.goatcounter.com (zählt nur Seitenaufrufe, kein Material) -->
+  <script data-goatcounter="https://ornament-cloud.goatcounter.com/count" async src="/vendor/goatcounter/count.js"></script>
+</head>
+<body>
+<a class="sprung" href="#ziehen">To the wheel</a>
+<div id="buehne"><canvas id="licht" aria-hidden="true"></canvas></div>
+<div class="schleier" aria-hidden="true"></div>
+<nav class="schiene" aria-label="Stations" id="schiene"></nav>
+
+<main id="stationen">
+  <section id="rad" class="st erste" data-szene="0" aria-labelledby="titel">
+    <div class="text">
+      <div class="tafel">
+        <p class="marke kopfzeile"><a href="/">ornament.cloud</a><a class="sprache" href="../" hreflang="de" lang="de">Deutsch</a></p>
+        <h1 id="titel">Processes</h1>
+        <p class="gloss">Movement, note, threshold</p>
+      </div>
+      <p class="leit">New procedures arise here from three draws: a movement from ornament.world, a note of the art theory and a threshold at which a body arrives in society or does not.</p>
+      <p>A process counts as new only once it has been carried out and documented. Until then every statement is a hypothesis.</p>
+      <div class="zahl"><b id="zuege">–</b><span id="anzahl">possible draws, each equally likely</span></div>
+      <div class="knoepfe"><button type="button" id="ziehen">Draw</button></div>
+      <div class="zug" id="zug" aria-live="polite"></div>
+      <details class="blatt" id="blatt" hidden><summary>Process sheet</summary><div id="blattinhalt"></div></details>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss text">
+  <p id="stand"></p>
+  <p id="texte"></p>
+</footer>
+<script src="daten.js?v=0ed07d90"></script>
+<script src="/muster/licht.js?v=1"></script>
+<script src="../szenen.js?v=2a000004"></script>
+<script src="../prozesse.js?v=2a000004"></script>
+</body>
+</html>

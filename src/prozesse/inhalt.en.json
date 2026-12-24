@@ -1,0 +1,238 @@
+{
+  "stand": "17 December 2026",
+  "schwellen": [
+    {
+      "n": "Noticeable",
+      "f": "Does the event count as a deviation at all?"
+    },
+    {
+      "n": "Articulable",
+      "f": "Is there a vocabulary for it?"
+    },
+    {
+      "n": "Accessible",
+      "f": "Is the place reached where things are said?"
+    },
+    {
+      "n": "Legible",
+      "f": "Does the statement fit the format of the other side?"
+    },
+    {
+      "n": "Credible",
+      "f": "Is one's own account of the body believed?"
+    },
+    {
+      "n": "Storable",
+      "f": "Is it documented, and by whom?"
+    },
+    {
+      "n": "Decidable",
+      "f": "Does it lead to a measure?"
+    }
+  ],
+  "fragen": [
+    "What is made repeatable: sign, content, rule, action, arrangement or situation?",
+    "Which place can be visited again, by whom and with what?",
+    "How does one recognise a successful return? Which deviation is allowed?",
+    "What does the single pass actualise, and what does it change for the next one?",
+    "What is not undone by repetition, revocation or reset?",
+    "Which points of reference stay stable so that difference becomes visible?",
+    "What does the process rest on? Which premise stays unspoken?",
+    "Which finding would correct the target position?"
+  ],
+  "verteilung": [
+    "Whose body performs, whose is recorded, whose is missing?",
+    "Who does the work of translation?",
+    "Who can correct or withdraw a description, and at what cost?",
+    "Who bears the consequences, and with what delay?"
+  ],
+  "prozesse": [
+    {
+      "nr": 1,
+      "titel": "Twenty Passes",
+      "kern": "A body draws twenty times on the same sheet; each pass starts from the remains of the one before.",
+      "bewegung": "Roman Opalka",
+      "zettel": "7/2",
+      "schwelle": 5,
+      "ablauf": "A floor sheet with a fixed grid, graphite on hands and feet, a movement image from ornament.world as the rule. Each pass: trace, partly erase, leave remains, take one numbered photo.",
+      "form": "Target X 4 / Y 4. Counter-finding: earlier traces do not influence the next decisions.",
+      "verteilung": "The photos record the drawing body from outside, the sheet is its self-description. Both are shown side by side.",
+      "neu": "The work is its own test record: a model case becomes an observed finding.",
+      "x": 4,
+      "y": 4,
+      "kurztext": "The test grid already designed this work, as a counter-test, but it was never carried out. It is triggered by a draw of the wheel that hits a trace movement, or by a fixed date: twenty days, one pass per day.",
+      "lang": {
+        "wieso": "In the grid, a description gets no coordinate in the register of performance. As long as repeated drawing stands in the grid only as a model case, it remains open whether repetition really goes together with a high degree of temporalisation. The process answers this not with an argument but with a sheet.",
+        "ausloeser": "First, the wheel: any movement from the family of trace, line and accumulation can start the process; Opalka is only the first case. Second, a calendar: twenty passes on twenty days, each at the same hour, so that the time between passes stays constant and only the material changes. Third, an abort: if the old traces disappear completely, the process ends early, and this finding is recorded.",
+        "verortung": "Theory: note 7/2, whoever makes something lets the work show them what happened; with Christian's formula «Time arises when repetitions accumulate their differences» (Facebook, 22.9.2026). Other positions: from 1965 Roman Opalka counted numbers onto canvas, Hanne Darboven wrote time out in columns; William Kentridge draws, wipes and keeps drawing, so that the remains stay in the film. Grid: register of performance, target X 4 / Y 4; the distribution apparatus tests the threshold Storable: what does the photo keep, what only the sheet?"
+      },
+      "ort": {
+        "art": "protected",
+        "text": "In the studio. Every day a photo of the pass goes online, so the audience follows the course."
+      }
+    },
+    {
+      "nr": 2,
+      "titel": "Threshold Run",
+      "kern": "A bodily event runs along two tracks through seven thresholds; at each one the old form stays behind as a remainder.",
+      "bewegung": "Judith Butler",
+      "zettel": "7/4",
+      "schwelle": null,
+      "schwelleText": "all seven",
+      "ablauf": "A concrete event, such as exhaustion after a shift. Track A, self-description: gesture, word, sentence, image. Track B, external recording: measurement, scale, form, file. Whatever is not translated stays behind as an object.",
+      "form": "Target X 5 / Y 4. The stations can be revisited, the loss accumulates.",
+      "verteilung": "The work of translation becomes visible as weight and time. At the end two traces of remains lie side by side.",
+      "neu": "An analytical instrument becomes a choreography; the record of the remains becomes a text.",
+      "x": 5,
+      "y": 4,
+      "kurztext": "The distribution apparatus describes how a new form arises at each threshold and the old one stays behind. The run is triggered by a concrete case from politics or the media in which a bodily event is negotiated.",
+      "lang": {
+        "wieso": "The paper on the distribution apparatus is an analytical instrument: it breaks the path from a bodily event to a decision into seven testable thresholds. What it claims stays invisible, though, because the work of translation is invisible. The run turns it into weight, distance and duration.",
+        "ausloeser": "A case sheet: if a case is analysed with the distribution apparatus, the analysis supplies the score, that is, the threshold at which the case passes, is blocked or diverted. A news item: a current case (disability, asylum, care, police violence) is run on the same day, not as an illustration but as a second reading. The wheel: a draw that hits a threshold sets the station where the run begins.",
+        "verortung": "Theory: note 7/4, the distribution apparatus decides whose experience has social consequences. From the paper: «At each threshold a new form arises, and the old one stays behind.» Other positions: Judith Butler thinks gender as a repetition that never quite succeeds; Miranda Fricker distinguishes testimonial and hermeneutical injustice, which correspond to the thresholds Credible and Articulable. Grid: target X 5 / Y 4; double slit and distribution apparatus interlock here, form and economy of translation in one room."
+      },
+      "ort": {
+        "art": "protected",
+        "text": "A real account of the body needs protection. In public only with a self-chosen or acted case, for example in front of an office or a clinic."
+      }
+    },
+    {
+      "nr": 3,
+      "titel": "The Device Stands in the Room",
+      "kern": "Visitors leave traces; if a measuring device stands at one of two entrances, the shared pattern falls apart into two heaps.",
+      "bewegung": "Karen Barad",
+      "zettel": "5/3",
+      "schwelle": 3,
+      "ablauf": "Two entrances, a surface of sand, chalk or light trace. Without the device the paths overlap. With the device each path is assigned to its entrance and counted separately. Anyone who wants can cover the device.",
+      "form": "Target X 3 / Y 4. The trace grows over the day; a stored assignment cannot be taken back.",
+      "verteilung": "Covering means objecting, and it has a price: one's own trace then does not count.",
+      "neu": "The double-slit parable is played as a social rule, and it remains marked as a parable.",
+      "x": 3,
+      "y": 4,
+      "kurztext": "Barad's reading of the double slit says that the measuring device belongs to what is measured. The process is triggered by visits: every person entering the room leaves a trace, and anyone can cover the device.",
+      "lang": {
+        "wieso": "Online, every movement is at once self-description and data record. The paper on the distribution apparatus calls this the historically new situation. The room shows the difference between a pattern that arises because nobody assigns, and two heaps that arise because assignment takes place.",
+        "ausloeser": "Entry: every visitor starts a pass. A schedule: the device stands at the entrance at fixed times and not at others, so both patterns can be compared. Objection: whoever covers the device triggers the counter-rule, their own trace is not counted. Every covering is counted without storing who it was.",
+        "verortung": "Theory: note 5/3, things are only translated, never transmitted. Other positions: Karen Barad, Meeting the Universe Halfway (2007), with the terms intra-action and agential cut; Thomas Young's experiment around 1801; Dan Graham built rooms in which you watch yourself seeing. An objection that stands: the step from electrons to visitors is a parable, not a proof. Grid: target X 3 / Y 4; distribution apparatus threshold Legible and cross-criterion revisability."
+      },
+      "ort": {
+        "art": "public",
+        "text": "Outdoors, in chalk on a square with two entrances. Online as a page where finger traces form a shared pattern as long as nobody switches on «assign»."
+      }
+    },
+    {
+      "nr": 4,
+      "titel": "Feed with a Place",
+      "kern": "A page runs like a feed, but always leads back to fixed addresses and gets slower the more you read.",
+      "bewegung": "Wendy Hui Kyong Chun",
+      "zettel": "3/6",
+      "schwelle": null,
+      "schwelleText": "Delay",
+      "ablauf": "Every post has a fixed address. Reading lengthens the wait until the next post. Some cross-references appear only on the second visit.",
+      "form": "Target X 5 / Y 4: like a feedback feed, only in the opposite direction.",
+      "verteilung": "Delay can be a refusal. That is why the reader co-decides the delay and can lift it.",
+      "neu": "The feed gets a place back: «The feed is ornament without a place», built as a counter-test.",
+      "x": 5,
+      "y": 4,
+      "kurztext": "The theory says the feed is ornament without a place. The process is triggered by reading: every post read lengthens the wait until the next one.",
+      "lang": {
+        "wieso": "A feed binds, but it does not lead back. Christian put it like this: «By making everything relevant at once, it makes nothing relevant later» (Facebook, 24.8.2026). The process builds the counter-test: the same form of endless reading on, but with fixed addresses and with delay instead of acceleration.",
+        "ausloeser": "The reader herself: every post read writes itself back into the state and pushes the next one further back. The second visit: some cross-references appear only when you return. A date: posts can be set to a later day and wait there, without reminder and without notification. The reader can lift the delay at any time, but then loses the hidden references.",
+        "verortung": "Theory: note 3/6, the feed as today's mass ornament, and 4/4, the answer comes when none is expected (Ribordo). Other positions: Siegfried Kracauer, The Mass Ornament (1927); Wendy Chun, Updating to Remain the Same (2016), on habit as a medium; Freud and Benjamin on deferred action. Grid: counter-test A, variant B, in the opposite direction; target X 5 / Y 4. Distribution apparatus: cross-criterion latency, since delay can be a form of refusal."
+      },
+      "ort": {
+        "art": "online",
+        "text": "On ornament.cloud, with no other place."
+      }
+    },
+    {
+      "nr": 5,
+      "titel": "Two Reading Directions",
+      "kern": "Two performers carry out the same movement, one from repetition to form, the other from form to its wearing out.",
+      "bewegung": "George Spencer-Brown",
+      "zettel": "5/4",
+      "schwelle": 4,
+      "ablauf": "Person A repeats until a form arises. Person B starts with the finished form and lets it wear out. At the end the audience says in one sentence what the one makes visible and the other leaves open.",
+      "form": "Both in the same area, high on both axes. The yield lies outside the coordinate.",
+      "verteilung": "The audience describes, the performers are described. They may reject a description.",
+      "neu": "Each of ORNA's 326 constellations can become a duet this way.",
+      "x": 4.5,
+      "y": 4.5,
+      "bereich": true,
+      "kurztext": "For every comparison the test grid asks to name the reading direction. The duet is triggered by a draw of the ORNA wheel: the drawn constellation supplies the pair, the triple wheel the movement.",
+      "lang": {
+        "wieso": "On 5 October 2026 Luhmann and Baecker fell into the same area of the grid, and the yield of the comparison lay outside the coordinate. This gave rise to the rule: the same position does not mean the same theory. The duet shows this in the body, because two people do the same thing and yet do different things.",
+        "ausloeser": "The ORNA wheel: each of the 326 constellations can become a duet, artist and theorist become person A and person B. The comparison question: only when the audience can say in one sentence what the one direction makes visible and the other leaves open does the pass count as done. Otherwise it is repeated.",
+        "verortung": "Theory: note 5/4, constellation instead of comparison: theory and practice as two versions of the same problem. Other positions: Walter Benjamin's constellation, Aby Warburg's picture panels, George Spencer-Brown with the distinction that repeats itself; Trisha Brown had movements passed on from body to body. Grid: both in the shared area 4 to 5, without invented single values; distribution apparatus threshold Credible: whose description of the duet counts?"
+      },
+      "ort": {
+        "art": "public",
+        "text": "As a duet in the city; passers-by answer the comparison question on cards."
+      }
+    },
+    {
+      "nr": 6,
+      "titel": "Twelve Beats That Never Meet",
+      "kern": "Twelve people speak short accounts of the body first one after another, then all at once; two beats that never meet shift every round.",
+      "bewegung": "Susanne K. Langer",
+      "zettel": "1/1",
+      "schwelle": 1,
+      "ablauf": "Row: a light travels from person to person, only the one in the light speaks. Ring: everyone speaks at once, the single account becomes inaudible, the whole audible. Each person chooses beforehand what they say only in the chorus.",
+      "form": "Target X 5 / Y 2: an intended process of order. The control question tests whether the accounts change over the rounds after all.",
+      "verteilung": "In the ring nobody is recorded singly, in the light each is heard singly: the right to opacity as a rule of play.",
+      "neu": "The turn from one-after-another to all-at-once is carried out with real accounts of the body.",
+      "x": 5,
+      "y": 2,
+      "kurztext": "Susanne Langer distinguishes signs that say one after another from those that show all at once. The chorus is triggered by two beats that never meet: every round starts at a different place.",
+      "lang": {
+        "wieso": "The movement image for Langer shows the turn from reading to seeing with twelve pebbles. With people it becomes a question for the distribution apparatus: whoever stands in the light is heard singly and recorded singly; in the ring you hear the whole and nobody alone. The process turns this choice into a rule of play.",
+        "ausloeser": "Two beats: a light travels through the row in 33 seconds, the change between row and ring takes 29 seconds, as in the code of the movement image. Because the beats never meet, every round shifts. The participants: each person decides beforehand which part of their account they say only in the chorus. An end: the chorus ends when every account has stood once completely in the light, or when someone steps out.",
+        "verortung": "Theory: note 1/1, art as language without language. Other positions: Susanne K. Langer, Philosophy in a New Key (1942), discursive and presentational symbols; Édouard Glissant, the right to opacity; Pauline Oliveros and deep listening. Grid: target X 5 / Y 2, an intended process of order; the control question tests whether the accounts change over the rounds after all. Distribution apparatus: threshold Articulable."
+      },
+      "ort": {
+        "art": "public",
+        "text": "As a chorus on a square. Online as a sound piece from twelve voice messages sent in, first one by one, then all at once."
+      }
+    },
+    {
+      "nr": 7,
+      "titel": "The Stack That Selects",
+      "kern": "A stack with the key sentences of the theory; only what comes back with an answer is reprinted.",
+      "bewegung": "Felix Gonzalez-Torres",
+      "zettel": "6/2",
+      "schwelle": 6,
+      "ablauf": "Visitors take sheets with them. An answer by post, mail or photo brings the key sentence back into print. Whatever does not come back gets thinner and disappears. Answers may come late.",
+      "form": "Target X 4 / Y 5. The composition of the stack is its history.",
+      "verteilung": "The audience decides what stays. The stack also shows who is able to answer; that is why the ways of answering stay easy.",
+      "neu": "The theory is selected by its readers, not by its author.",
+      "x": 4,
+      "y": 5,
+      "kurztext": "The theory says a work is what can be attributed to someone. The process is triggered by answers: only a key sentence someone writes back to is reprinted.",
+      "lang": {
+        "wieso": "Christian notes: «Difference is not simply there either. It has to be distinguished» (Facebook, 18.9.2026). So far the author makes the selection of notes. The stack hands the selection to the readers and makes visible which sentences find an answer and which do not.",
+        "ausloeser": "Taking: every sheet taken makes the stack smaller. The answer: post, mail or a photo brings the sentence back into print, even months later. A deadline: reprinting happens once a month, and only then; whatever has no answer by then gets thinner.",
+        "verortung": "Theory: note 6/2, the work as attribution, and 9/3, difference has to be distinguished; with Christian's sentence «The rest is material – and waits for an address» (Facebook, 6.8.2026). Other positions: Felix Gonzalez-Torres and the candy piles one is meant to take from; Marcel Mauss on the gift that obliges a return. Grid: target X 4 / Y 5. Distribution apparatus: threshold Decidable, together with Accessible, because not everyone can answer equally easily."
+      },
+      "ort": {
+        "art": "public",
+        "text": "A stack in a public place (station, library, shop), answers by mail, photo or post. Online: one key sentence per week as a post; only what gets an answer is posted again."
+      }
+    }
+  ],
+  "texte": "Short and long texts, places and the three ways of the theory: proposal by Claude, 17.12.2026, not yet approved by Christian. Christian's quotes from the outline of the art theory, translated by Claude.",
+  "gaeste": [],
+  "wachstum": [
+    {
+      "t": "Return flow from performance",
+      "s": "Every process sheet ends with the question of what the model does not explain here. Whatever turns up there more than once becomes a new note, numbered after Luhmann's principle (4/4 becomes 4/4a), so that nothing has to be rebuilt."
+    },
+    {
+      "t": "An open slot in the wheel",
+      "s": "On the middle ring there is an open slot for new concepts, including those of others. A concept first enters as a guest. It becomes a note only with a key sentence, evidence and reference, and once it has carried weight in at least one process that was carried out."
+    },
+    {
+      "t": "Testing the grids themselves",
+      "s": "If a process fits no cell, the grids change, with a date and a new version number. Answers from the stack and the audience's sentences from the duet count as evidence: the theory also grows from outside."
+    }
+  ]
+}
