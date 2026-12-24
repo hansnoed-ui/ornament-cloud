@@ -14,6 +14,7 @@ import { PublikumVideo, T as TPublikum } from "./publikum/Video";
 import { EigenzeitVideo, HOEHE as HEigenzeit, T as TEigenzeit } from "./eigenzeit/Video";
 import { FormenfahrtVideo, HOEHE as HFormenfahrt, T as TFormenfahrt } from "./formenfahrt/Video";
 import { MitteVideo, HOEHE as HMitte, T as TMitte } from "./mitte/Video";
+import { Stand365Video, MASSE as MStand365, T as TStand365 } from "./stand365/Video";
 // neue Videos: Import
 
 export const RemotionRoot: React.FC = () => (
@@ -62,6 +63,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="FormenfahrtVideo" component={FormenfahrtVideo} durationInFrames={TFormenfahrt.ende} fps={FPS} width={BREITE} height={HFormenfahrt} />
     {/* «Die Mitte»: Wiederholung und Abweichung, zu Christians Text, 4:5, 45 s, ohne Text und Ton (27. November 2026) */}
     <Composition id="MitteVideo" component={MitteVideo} durationInFrames={TMitte.ende} fps={FPS} width={BREITE} height={HMitte} />
+    {/* «Stand 365»: Erklärvideo zum Arbeitsstand von ornament.cloud/365, 4:5 und 9:16, 125 s, mit Musik (24. Dezember 2026) */}
+    <Composition id="Stand365Video" component={Stand365Video} durationInFrames={TStand365.ende} fps={FPS} width={BREITE} height={MStand365.vier.h} />
+    <Composition id="Stand365Hoch" component={Stand365Video} durationInFrames={TStand365.ende} fps={FPS} width={BREITE} height={MStand365.hoch.h} defaultProps={{ format: "hoch" as const }} />
     {/* neue Videos: Composition */}
   </>
 );
