@@ -18,7 +18,7 @@ if (punkte.length !== 77 * 88) throw new Error(`Das Raster 77 × 88 passt nicht 
 mkdirSync(hier("data/"), { recursive: true });
 writeFileSync(hier("data/stand.json"), JSON.stringify({
   punkte, abteilungen,
-  boden: uebung("SKM-M02"),
+  uebung: uebung("KST-BM-10"),   // «Zeichnung auf der Haut» (bis 24.12.2026, 15:43 UTC: SKM-M02; Christian wünschte eine andere Übung)
   neu: uebung("kw-127").schritte[0],
   alt: "Mit den Fingern ein Fenster bilden.",   // kw-127, Schritt 1 in interventionen-365/interventionen.json (22.12.2026)
   buecher: { alle: 382, gelesen: 231 },          // recherche/buecher/grosse-leseliste.md (23.12.2026)

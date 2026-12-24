@@ -46,8 +46,11 @@ neues-video.mjs       Gerüst für ein neues Video
 
 ## Stand 365 – Erklärvideo zum Arbeitsstand
 
-125 s, 9:16, mit Musik (24. Dezember 2026). Zeigt, wo `ornament.cloud/365` steht: Zeichen im Sand, Muster, eine Übung, Zahlen, Suche, Bücher, Neufassung, nächste Schritte.
-Farben und Schrift kommen von der Seite `/365`, Intro und Outro aus der Vorlage. Alle Wechsel liegen auf Takten zu 1,56 s (`PLAN` in `stand365/Video.tsx`).
+125 s, 4:5 (`Stand365Video`) und 9:16 (`Stand365Hoch`), mit Musik (24. Dezember 2026). Zeigt, wo `ornament.cloud/365` steht: Zeichen im Sand, Muster, eine Übung
+(«Zeichnung auf der Haut»), Zahlen, Suche, Bücher, Neufassung, nächste Schritte. Farben und Schrift kommen von der Seite `/365`.
+Anfang und Schluss sind eigene (Christian wünschte sie dem Projekt angepasst): Am Anfang zeichnet sich das erste Vorlagezeichen der Seite, am Schluss liegen 365 davon,
+je Hauptübung eines in der Farbe ihrer Abteilung. Die Vorlage (`Intro`, `Outro`) wird hier nicht gebraucht.
+Alle Wechsel liegen auf Takten zu 1,56 s (`PLAN` in `stand365/Video.tsx`), die Masse je Format stehen in `MASSE`.
 
 1. `cd 365 && python3 -m http.server 8766`, dann in `src/videos`: `NODE_PATH=$(npm root -g) node src/stand365/aufnahmen.mjs` (Bilder der echten Seite nach `public/stand365/`; die gemeldete Zahl der Sandbilder als `SANDBILDER` eintragen).
 2. Musik: «Low Tide Dub V3» mit Demucs `htdemucs_ft` trennen, dann `python src/stand365/remix.py <Spurenordner> public/stand365/musik.wav` (Umgebung von `src/studio/`). Der Remix enthält keine Stimm-Samples. Lied und Remix liegen nicht im Repository.
