@@ -108,7 +108,7 @@ const W = {
     rasterSeite: ["Vier Instrumente", "Prüfraster", "Grundlagenpapiere und Anwendungsprompts zum genaueren Hinsehen."],
     angebotSeite: [", zwischen Zürich, Basel und Aarau", "Angebot", "Webdesign, Vermittlung und Beratung, kuratorische Projekte."],
     werke: ["Werke", "Fotografie, Originale und Prints in kleinen Auflagen."],
-    sehen: ["ornament.cloud", "Sehen", "Filme, Fotografien, Bilder in Bewegung."], hoeren: ["the i", "Hören", "Musik zum Hören im Browser."], atelier: ["ornament.cloud", "Atelier", "Werkzeuge im Bau, Proben und andere Fassungen."],
+    sehen: ["ornament.cloud", "Sehen", "Filme, Fotografien, Bilder in Bewegung."], hoeren: ["the i", "Hören", "Musik zum Hören im Browser."], reels: ["ornament.cloud", "Reels", "Kurze Filme zum Zettelkasten."], atelier: ["ornament.cloud", "Atelier", "Werkzeuge im Bau, Proben und andere Fassungen."],
     zuletzt: ["Aus Social Media", "Zuletzt", "Beiträge, gesichert mit Beleg und Schlagworten."],
     ueber: ["Zwischen Zürich, Basel und Aarau", "Webdesign, Vermittlung und Beratung, kuratorische Projekte."],
     werkstatt: ["Werkstatt", "Print on Demand", "Produkte aus dem Bestand."],
@@ -231,6 +231,7 @@ function karte(pfad, sprache) {
     "angebot/": { kicker: SEITE.person.name + w.angebotSeite[0], titel: w.angebotSeite[1], satz: w.angebotSeite[2], feld: feldSvg() },
     "werke/": { kicker: SEITE.person.name, titel: w.werke[0], satz: w.werke[1], feld: feldSvg() },
     "sehen/": { kicker: w.sehen[0], titel: w.sehen[1], satz: w.sehen[2], feld: feldSvg() },     // seit 13. November 2026
+    ...(w.reels ? { "reels/": { kicker: w.reels[0], titel: w.reels[1], satz: w.reels[2], feld: feldSvg() } } : {}),   // seit 27. Dezember 2026, nur deutsch
     "hoeren/": { kicker: w.hoeren[0], titel: w.hoeren[1], satz: w.hoeren[2], feld: feldSvg() },     // seit 13. November 2026
     "atelier/": { kicker: w.atelier[0], titel: w.atelier[1], satz: w.atelier[2], feld: feldSvg() },
     "zuletzt/": { kicker: w.zuletzt[0], titel: w.zuletzt[1], satz: w.zuletzt[2], feld: feldSvg() },

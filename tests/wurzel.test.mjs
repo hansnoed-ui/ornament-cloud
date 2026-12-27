@@ -48,6 +48,7 @@ test("Wurzel: jede Seite unter /b/ leitet dauerhaft (301) auf dieselbe Seite ohn
 test("Wurzel: die Liste der Bereiche in .htaccess passt zu den Ordnern unter b/ (ein neuer Bereich muss dort eingetragen werden)", () => {
   const liste = block.match(/\(\?:en\/\|zh\/\)\?\(\?:([a-z|-]+)\)/)[1].split("|").sort();
   const bereiche = new Set(seitenUnterB.map((p) => p.replace(/^b\/((en|zh)\/)?/, "").split("/")[0]).filter((n) => n && n !== "en" && n !== "zh" && n !== "werke"));
+  bereiche.add("reels");   // seit 27. Dezember 2026 eingetragen; die Seite entsteht erst mit dem ersten Reel (src/b/reels.json)
   assert.deepEqual(liste, [...bereiche].sort());
 });
 

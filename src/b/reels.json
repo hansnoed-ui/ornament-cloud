@@ -1,0 +1,4 @@
+{
+ "_hinweis": "Die Reels der Serie «Zettelkasten» auf ornament.cloud/reels/ (seit 27. Dezember 2026, vorerst nur deutsch). Ein Eintrag je fertiges Reel; solange die Liste leer ist, gibt es weder Seite noch Menüpunkt. Felder: id (z01a bis z49c), titel, datum (JJJJ-MM-TT), dauer (Sekunden), satz (ein Satz zur Vorschau), text (der gesprochene Text, ein Absatz je Eintrag), bildAlt, fassung (Zahl; hochzählen, wenn der Film ersetzt wird). Titelbild: b/bilder/reels/<id>.jpg (1080 × 1350). Der Film liegt nie im Repository, Christian lädt ihn unter /privat/ hoch (b/reels/filme/<id>.mp4). Anleitung: docs/reels.md.",
+ "reels": []
+}

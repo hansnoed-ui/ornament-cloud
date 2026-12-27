@@ -24,6 +24,7 @@ const hash = ohnePhp ? "" : spawnSync("php", ["-r", `echo password_hash(${JSON.s
 const zugang = () => writeFileSync(join(geheim, "stimme.json"), JSON.stringify({ passwort_hash: hash, github_token: TOKEN, repo: "hansnoed-ui/ornament-studio" }));
 
 // das Artefakt «korpus»: ein ZIP mit korpus.jsonl (erfundene Abschnitte)
+const filme = join(geheim, "website-filme");   // steht für b/reels/filme/
 const zipOrdner = mkdtempSync(join(tmpdir(), "korpus-zip-"));
 const KORPUS = [
   { id: "a#0", datei: "raw/ornament/zettel-anschluss.md", titel: "Der Anschluss", abschnitt: "Der Anschluss", art: "eigen", adresse: "/zettel/3-der-anschluss/", text: "Ein Anschluss entsteht, wenn eine Operation an eine andere anschliesst." },
@@ -52,7 +53,7 @@ test.before(async () => {
   const frei = createServer(), port = await lauscher(frei);
   await new Promise((ok) => frei.close(ok));
   phpServer = spawn("php", ["-S", `127.0.0.1:${port}`, "-t", fileURLToPath(root)], {
-    env: { ...process.env, ORNAMENT_GEHEIM: geheim, ORNAMENT_GITHUB_API: `http://127.0.0.1:${ghPort}`, ORNAMENT_HERKUNFT: HERKUNFT }, stdio: "ignore",
+    env: { ...process.env, ORNAMENT_GEHEIM: geheim, ORNAMENT_GITHUB_API: `http://127.0.0.1:${ghPort}`, ORNAMENT_HERKUNFT: HERKUNFT, ORNAMENT_FILME: filme }, stdio: "ignore",
   });
   basis = `http://127.0.0.1:${port}`;
   for (let i = 0; i < 50; i++) { try { await fetch(basis + "/privat/zugang.php"); return; } catch { await new Promise((r) => setTimeout(r, 100)); } }
@@ -140,6 +141,44 @@ test("suche.php: nur angemeldet; ohne Korpus eine klare Meldung; dann BM25 mit A
   assert.ok(existsSync(join(geheim, "privat", "korpus.index")) && !existsSync(join(geheim, "privat", "korpus.zip")));
 });
 
+test("film.php: nur angemeldet; ein Film kommt in Stücken, lässt sich fortsetzen und liegt erst vollständig auf der Website", ohne, async () => {
+  const film = Buffer.alloc(5 * 1024 * 1024, 7); film.write("ftyp", 4);
+  const wo = (id = "z01a", gesamt = film.length) => `/privat/film.php?id=${id}&gesamt=${gesamt}&marke=0123456789abcdef`;
+  const post = (ab, body, { origin = HERKUNFT, typ = "application/octet-stream", url = wo(), mit = keks } = {}) =>
+    fetch(`${basis}${url}&ab=${ab}`, { method: "POST", headers: { origin, "content-type": typ, cookie: mit }, body }).then(async (r) => ({ status: r.status, json: await r.json() }));
+  assert.equal((await holen("/privat/film.php", "")).status, 401);
+  assert.equal((await post(0, film.subarray(0, 100), { mit: "" })).status, 401);
+  assert.equal((await post(0, film.subarray(0, 100), { origin: "https://fremd.example" })).status, 403);
+  assert.equal((await post(0, film.subarray(0, 100), { typ: "text/plain" })).status, 415);
+  for (const id of ["z00a", "z50a", "z01d", "../z01a", "z01a.php"]) assert.equal((await post(0, film.subarray(0, 100), { url: wo(encodeURIComponent(id)) })).status, 400, id);
+  assert.equal((await post(0, film.subarray(0, 100), { url: wo("z01a", 81 * 1024 * 1024) })).status, 413, "über 80 MB");
+  assert.equal((await post(0, Buffer.from("<?php echo 1; ?>"))).status, 415, "kein MP4");
+  assert.equal((await post(0, Buffer.alloc(2 * 1024 * 1024 + 1, 1))).status, 413, "Stück zu gross");
+
+  const ziel = join(filme, "z01a.mp4");
+  assert.deepEqual((await post(0, film.subarray(0, 2 * 1024 * 1024))).json, { da: 2 * 1024 * 1024, fertig: false });
+  assert.ok(!existsSync(ziel), "halbe Filme sind nie auf der Website");
+  assert.deepEqual(await post(0, film.subarray(0, 100)).then((r) => [r.status, r.json.da]), [409, 2 * 1024 * 1024], "falsche Stelle");
+  const { lade } = await import("../privat/film.js");
+  let bruch = true;
+  const hole = (url, opt = {}) => {
+    if (bruch && opt.method === "POST") { bruch = false; return Promise.reject(new Error("Netz weg")); }
+    return fetch(`${basis}/privat/${url}`, { ...opt, headers: { ...opt.headers, cookie: keks, origin: HERKUNFT } });
+  };
+  const stand = [];
+  await lade(new Blob([film]), "z01a", { marke: "0123456789abcdef", hole, warte: async () => {}, melde: (t) => stand.push(t) });
+  assert.equal(stand[0], 0.4, "macht dort weiter, wo der erste Versuch aufhörte"); assert.equal(stand.at(-1), 1);
+  assert.ok(readFileSync(ziel).equals(film));
+  assert.deepEqual(await holen("/privat/film.php").then((r) => r.json()).then((j) => j.filme.map((f) => [f.id, f.bytes])), [["z01a", film.length]]);
+});
+
+test("film.js: Zettel und Reel aus dem Dateinamen", async () => {
+  const { kennung } = await import("../privat/film.js");
+  assert.deepEqual(kennung("Z01a_der-drachen_reel.mp4"), { zettel: "01", reel: "a" });
+  assert.deepEqual(kennung("reel-z49c.mp4"), { zettel: "49", reel: "c" });
+  for (const n of ["film.mp4", "z50a.mp4", "z01abc.mp4", "xz01a.mp4"]) assert.equal(kennung(n), null, n);
+});
+
 test("stimme.php: wer im privaten Bereich angemeldet ist, ist es auch bei der Stimme; Abmelden dort meldet überall ab", ohne, async () => {
   assert.deepEqual(await holen("/alpha/voice/stimme.php").then((r) => r.json()), { bereit: true, angemeldet: true });
   assert.deepEqual(await holen("/alpha/voice/stimme.php", "").then((r) => r.json()), { bereit: true, angemeldet: false });
@@ -168,7 +207,7 @@ test("Seite und Regeln: privat/ noindex, nicht gezählt, nicht in der Sitemap; .
   const h = lies(".htaccess");
   assert.match(h, /RewriteRule \^alpha\/kunst\/\(\.\*\)\$ \/privat\/tor\.php\?bereich=kunst&datei=\$1 \[L,B\]/);
   for (const a of ["b/atelier/index.html", "b/en/atelier/index.html"]) assert.ok(!lies(a).includes("/alpha/kunst/"), `${a}: ohne Hypertext`);
-  for (const f of ["privat/privat.js", "privat/index.html", "privat/zugang.php", "privat/suche.php", "privat/tor.php", "privat/_zugang.php"]) {
+  for (const f of ["privat/privat.js", "privat/index.html", "privat/zugang.php", "privat/suche.php", "privat/tor.php", "privat/_zugang.php", "privat/film.php", "privat/film.js"]) {
     assert.ok(!/github_pat_|ghp_[A-Za-z0-9]{20}/.test(lies(f)), `${f}: kein Schlüssel`);
   }
 });

@@ -9,7 +9,7 @@ export const UI = {
     lang: "de", locale: "de-CH", ogLocale: "de_CH", inLanguage: "de-CH", praefix: "/", ordner: "b/", andere: "en",
     sprache: { aria: "Sprache", de: "Deutsch", en: "English" }, thema: "Hell oder dunkel",
     sprung: "Zum Inhalt", hauptnav: "Hauptnavigation",
-    nav: { "sehen/": "Sehen", "hoeren/": "Hören", "zettel/": "Zettel", "theorie/": "Theorie", "apps/": "Werkzeuge", "raster/": "Raster", "angebot/": "Angebot", "werke/": "Werke", "zuletzt/": "Zuletzt", "ueber/": "Über", "atelier/": "Atelier" },
+    nav: { "sehen/": "Sehen", "hoeren/": "Hören", "zettel/": "Zettel", "theorie/": "Theorie", "apps/": "Werkzeuge", "raster/": "Raster", "angebot/": "Angebot", "werke/": "Werke", "zuletzt/": "Zuletzt", "ueber/": "Über", "atelier/": "Atelier", "reels/": "Reels" },
     kopfTitelStart: "ornament.cloud – Kunst, Design und Theorie, Christian Strickler", feedTitel: "ornament.cloud – News",
     fuss: { ueber: "Über", hoeren: "Hören", atelier: "Atelier", impressum: "Impressum und Datenschutz", bisher: "Zur bisherigen Website", feed: "Feed", ohne: "Diese Seite lädt nichts von aussen: keine Cookies, keine Werbung, keine Tracker." },
     feldchen: (n) => (n ? `Zum Zettelkasten – Zettel ${n} von 49 im Feld` : "Zum Zettelkasten"),
@@ -70,6 +70,12 @@ export const UI = {
       seitenTitel: "Hören – Musik von the i", beschreibung: "Musik von the i zum Hören im Browser: jede Veröffentlichung mit Cover, Tracks und Dauer, ohne Anmeldung und ohne Dienste von aussen.", bildAlt: "Hören: Musik von the i",
       leer: "Die erste Veröffentlichung ist in Vorbereitung.", cover: (v) => `Cover: ${v.anzeigename} – ${v.titel}`, herunterladen: "Die Tracks lassen sich auf der Hörseite einzeln herunterladen.",
       teilenTitel: "Hören – ornament.cloud", teilenText: "Musik von the i.", art: (v) => v.art || "",
+    },
+    reels: {   // seit 27. Dezember 2026, vorerst nur deutsch
+      titel: "Reels", small: "Kurze Filme zum Zettelkasten. Jeder beginnt bei einem der 49 Zettel und erzählt von dort aus eine Geschichte.",
+      seitenTitel: "Reels – kurze Filme zum Zettelkasten", beschreibung: "Kurze Filme von Christian Strickler zu den 49 Zetteln des Zettelkastens, mit dem gesprochenen Text zum Nachlesen.", bildAlt: "Reels zum Zettelkasten",
+      abspielen: (t) => `«${t}» abspielen`, text: "Text lesen", fehlt: "Der Film lässt sich gerade nicht laden.",
+      teilenTitel: "Reels – ornament.cloud", teilenText: "Kurze Filme zum Zettelkasten.",
     },
     theorie: {
       titel: "Theorie", small: "Eine Theorie der Kunst, die beim Ornament ansetzt. Dazu die Quellen, aus denen sie entsteht. Nichts davon ist abgeschlossen.",

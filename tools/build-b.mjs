@@ -40,6 +40,12 @@ const UNTER_UEBER = ["ueber/"];
 // kein Abschnitt auf der Startseite, kein Verweis auf «Sehen» und auf der Fehlerseite. Die Seiten unter /werke/ bleiben, wie sie sind, und sind über
 // ihre Adresse erreichbar. Wieder sichtbar: WERKE_SICHTBAR = true.
 const WERKE_SICHTBAR = false;
+// Die Reels der Serie «Zettelkasten» (27. Dezember 2026, Christian: «dass die fertigen reels dann jeweils auf eine reel-Seite bei ornament.cloud präsentierst
+// und dazu einen eigenen Menupnkt machst», «vorerst deutsch»): Seite /reels/ und Menüpunkt entstehen erst, wenn src/b/reels.json einen Eintrag hat.
+// REELS_DATEI=… baut eine Vorschau aus einer anderen Liste; so nie committen. Anleitung: docs/reels.md
+const REELS = JSON.parse(readFileSync(process.env.REELS_DATEI || new URL("../src/b/reels.json", import.meta.url), "utf8")).reels
+  .map((r) => { const m = /^z(0[1-9]|[1-4]\d)[abc]$/.exec(r.id); if (!m) throw new Error(`reels.json: Kennung ${r.id}`); return { ...r, zettel: +m[1], film: `/b/reels/filme/${r.id}.mp4?v=${r.fassung || 1}` }; })
+  .sort((a, b) => b.datum.localeCompare(a.datum) || b.id.localeCompare(a.id));
 const HAUPT = ["angebot/", "theorie/", "apps/", ...(WERKE_SICHTBAR ? ["werke/"] : [])];   // seit 8. Dezember 2026: Angebot, Theorie, Werkzeuge (apps/), Werke, Über; Hören und Atelier stehen im Fuss
 // «Hören» steht am Schluss des Menüs, nach «Atelier» (Christian am selben Nachmittag: «Nimm das hören an den schluss»)
 // Menü seit dem Nachmittag des 13. November 2026 (Christian: «Im menu steht immer noch hören als erstes», und genauer: «Das meinte ich nicht wegen
@@ -259,6 +265,7 @@ function bau(sprache) {
   const sprachwahl = (pfad, nurDe = false) => `<nav class="sprache" aria-label="${attr(T.sprache.aria)}"><a href="/${pfad}" lang="de" hreflang="de" title="${T.sprache.de}"${istDe ? ' aria-current="true"' : ""}>d</a>${nurDe ? "" : `<a href="/en/${pfad}" lang="en" hreflang="en" title="${T.sprache.en}"${sprache === "en" ? ' aria-current="true"' : ""}>e</a>`}${nurDe || !hatZh(pfad) ? "" : `<a class="zh" href="/zh/${pfad}" lang="zh-Hans" hreflang="zh-Hans" title="中文"${istZh ? ' aria-current="true"' : ""}>中</a>`}</nav>`;
 
   /** Eine ganze Seite */
+  const mitReels = istDe && REELS.length > 0, haupt = mitReels ? [...HAUPT, "reels/"] : HAUPT;
   function seite({ pfad, titel, beschreibung, body, aktiv, noindex = false, jsonld = [], typ = "website", bild, bildAlt, kopfTitel, module = [], nurDe = false, kopfMehr = "", skripte = [], zaehlen = true }) {
     const url = `${BASIS}${B}${pfad}`;
     const k = `${D}kacheln/${kachelName(pfad)}.png`;
@@ -304,7 +311,7 @@ function bau(sprache) {
   <header class="kopf">
     <div class="spalte">
       <div class="marke"><a class="signet" href="${B}"${pfad === "" ? ' aria-current="page"' : ""}>${SIGNET}<span>ornament.cloud</span></a>${sprachwahl(pfad, nurDe)}${THEMA_KNOPF(T)}</div>
-      <nav class="hauptnav" aria-label="${attr(T.hauptnav)}">${HAUPT.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}${UNTER_UEBER.length > 1 ? `<details class="beta ueber"><summary${UNTER_UEBER.includes(aktiv) ? ' class="aktiv"' : ""}>${T.nav["ueber/"]}</summary><span class="beta-liste">${UNTER_UEBER.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}</span></details>` : `<a href="${B}ueber/"${aktiv === "ueber/" ? ' aria-current="page"' : ""}>${T.nav["ueber/"]}</a>`}</nav>
+      <nav class="hauptnav" aria-label="${attr(T.hauptnav)}"${mitReels ? ' data-punkte="5"' : ""}>${haupt.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}${UNTER_UEBER.length > 1 ? `<details class="beta ueber"><summary${UNTER_UEBER.includes(aktiv) ? ' class="aktiv"' : ""}>${T.nav["ueber/"]}</summary><span class="beta-liste">${UNTER_UEBER.map((p) => `<a href="${B}${p}"${aktiv === p ? ' aria-current="page"' : ""}>${T.nav[p]}</a>`).join("")}</span></details>` : `<a href="${B}ueber/"${aktiv === "ueber/" ? ' aria-current="page"' : ""}>${T.nav["ueber/"]}</a>`}</nav>
     </div>
   </header>
   <main id="inhalt">
@@ -545,6 +552,31 @@ ${faeden([fApp(appVon("phorma-iii")), fZettel(zettel[32]), fZettel(zettel[28])])
     veroeffentliche({ pfad: "hoeren/", aktiv: "hoeren/", titel: T.hoeren.seitenTitel, beschreibung: T.hoeren.beschreibung, body, bildAlt: T.hoeren.bildAlt, noindex: !musik.length,
       jsonld: musik.map((v) => ({ "@context": "https://schema.org", "@type": "MusicAlbum", name: v.titel, byArtist: { "@type": "MusicGroup", name: v.anzeigename }, numTracks: v.tracks.length, url: `${BASIS}/${v.pfad}`, image: `${BASIS}/${v.pfad}${v.cover}`, ...(v.datum ? { datePublished: v.datum } : {}),
         track: v.tracks.map((t, i) => ({ "@type": "MusicRecording", name: t.titel, position: i + 1, duration: `PT${Math.floor(t.samples / v.abtastrate / 60)}M${Math.round((t.samples / v.abtastrate) % 60)}S` })) })) });
+  }
+
+  /* ---------- Reels (27. Dezember 2026, nur deutsch): das neueste gross, darunter die übrigen je Zettel; der Film startet erst auf einen Tipp (reels.js) ---------- */
+  if (mitReels) {
+    const reel = (r, neu = false) => `<article class="reel${neu ? " neuestes" : ""}" id="${r.id}">
+    <a class="reel-bild" href="${attr(r.film)}" aria-label="${attr(T.reels.abspielen(r.titel))}"><img src="${attr(mitMarke(`b/bilder/reels/${r.id}.jpg`))}" alt="${attr(r.bildAlt)}" width="1080" height="1350"${neu ? "" : ' loading="lazy"'}></a>
+    <p class="klein reel-meldung" role="status" hidden>${esc(T.reels.fehlt)}</p>
+    <h${neu ? 2 : 3} class="reel-titel">${esc(r.titel)}</h${neu ? 2 : 3}>
+    <p class="klein">${zeitText(r.dauer)}${neu ? ` · <a href="${B}zettel/${zettel[r.zettel - 1].slug}/">${esc(T.zettelN(r.zettel))}, ${esc(zettel[r.zettel - 1].title)}</a>` : ""}</p>
+    <details><summary>${esc(T.reels.text)}</summary>${r.text.map((t) => `<p>${esc(t)}</p>`).join("")}</details>
+  </article>`;
+    const [neuestes, ...uebrige] = REELS;
+    const reihen = [...new Set(uebrige.map((r) => r.zettel))].sort((a, b) => a - b);
+    const body = `
+<section class="stueck-kopf"><div class="spalte">
+  <h1 class="titel">${esc(T.reels.titel)}<small>${esc(T.reels.small)}</small></h1>
+</div></section>
+<section class="abschnitt"><div class="spalte reels">
+  ${reel(neuestes, true)}
+  ${reihen.map((n) => `<section class="zettelreihe" aria-labelledby="zettel-${n}"><h2 id="zettel-${n}"><a href="${B}zettel/${zettel[n - 1].slug}/">${esc(T.zettelN(n))}, ${esc(zettel[n - 1].title)}</a></h2><div class="reihe">${uebrige.filter((r) => r.zettel === n).sort((a, b) => a.id.localeCompare(b.id)).map((r) => reel(r)).join("")}</div></section>`).join("\n  ")}
+</div></section>
+<section class="spalte">${teilen({ pfad: "reels/", titel: T.reels.teilenTitel, text: T.reels.teilenText })}</section>`;
+    veroeffentliche({ pfad: "reels/", aktiv: "reels/", titel: T.reels.seitenTitel, beschreibung: T.reels.beschreibung, body, bildAlt: T.reels.bildAlt, nurDe: true, module: ["reels.js"],
+      kopfMehr: `<link rel="stylesheet" href="/b/reels.css?v=${V}">`,
+      jsonld: REELS.map((r) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: r.titel, description: r.satz, uploadDate: r.datum, duration: `PT${Math.floor(r.dauer / 60)}M${Math.round(r.dauer % 60)}S`, inLanguage: "de-CH", contentUrl: `${BASIS}${r.film}`, thumbnailUrl: `${BASIS}/b/bilder/reels/${r.id}.jpg` })) });
   }
 
   /* ---------- Theorie (seit 8. Dezember 2026, Entscheid von Christian: Menüpunkt «Theorie», der Zettelkasten darunter): die Theorie der Kunst (Probeseite
@@ -1026,7 +1058,7 @@ export const FUSS = ${JSON.stringify(fuss)};
      Direktlink, noindex, nicht gezählt. Die Seite selbst ist eine leere Hülle; was privat ist, liefern privat/*.php nur angemeldet aus
      (Regeln in privat/_zugang.php). Dasselbe Passwort wie die Stimme. ---------- */
   if (istDe) {
-    const PRIVAT_V = 2;
+    const PRIVAT_V = 3;
     const WEGE = [
       { name: "Stimme", kurz: "Texte in meiner Stimme sprechen lassen, als WAV oder MP3.", ziel: "/alpha/voice/" },
       { name: "Hypertext", kurz: "2725 Facebook-Beiträge, 2013 bis 2026, verknüpft über Schlagwörter. Seit 8. Dezember 2026 privat.", ziel: "/alpha/kunst/" },
@@ -1059,6 +1091,20 @@ export const FUSS = ${JSON.stringify(fuss)};
       : `<li><span class="leer"><span class="name">${esc(w.name)}</span><span class="kurz">${esc(w.kurz)}</span></span></li>`).join("")}</ul>
   </section>
 
+  <section class="teil" id="filme" hidden aria-labelledby="filme-titel">
+    <h2 id="filme-titel">Reel hochladen</h2>
+    <p class="klein">Der fertige Film eines Zettels, als MP4 bis 80 MB. Er kommt auf den eigenen Webspace und erscheint auf der Reel-Seite, sobald das Reel dort eingetragen ist. Bricht das Netz ab, einfach noch einmal auf «Hochladen» tippen: Es geht dort weiter.</p>
+    <form class="teil" id="filmform">
+      <label class="film-feld"><span class="klein">Film</span><input type="file" id="film" accept="video/mp4,.mp4" required></label>
+      <label class="film-feld"><span class="klein">Zettel</span><select id="filmzettel">${zettel.map((z) => `<option value="${String(z.number).padStart(2, "0")}">${z.number} ${esc(z.title)}</option>`).join("")}</select></label>
+      <label class="film-feld"><span class="klein">Reel</span><select id="filmreel"><option>a</option><option>b</option><option>c</option></select></label>
+      <div class="reihe-knopf"><button class="knopf voll" type="submit">Hochladen</button></div>
+      <progress id="filmbalken" max="100" value="0" aria-label="Fortschritt" hidden></progress>
+    </form>
+    <p class="klein" id="filmstand" role="status"></p>
+    <ul class="liste-linien" id="filmliste" aria-label="Hochgeladene Filme"></ul>
+  </section>
+
   <section class="teil" id="suche" hidden aria-labelledby="suche-titel">
     <h2 id="suche-titel">In meinen Texten suchen</h2>
     <p class="klein">Die erste Stufe der eigenen KI: Suche in der Wissensbasis, den Zetteln, den Begegnungen von ORNA und den Arbeitsdokumenten. Jeder Treffer sagt, wer ihn geschrieben hat.</p>
@@ -1085,7 +1131,7 @@ export const FUSS = ${JSON.stringify(fuss)};
 </div></section>`;
     const html = seite({ pfad: "privat/", titel: "Privat", kopfTitel: "Privat – ornament.cloud", noindex: true, nurDe: true, zaehlen: false, aktiv: "atelier/", body,
       beschreibung: "Privater Bereich von Christian Strickler, nur mit Passwort.", bild: `${BASIS}/b/kacheln/atelier.png`, bildAlt: "ornament.cloud",
-      kopfMehr: `<link rel="stylesheet" href="/privat/privat.css?v=${PRIVAT_V}">`, skripte: [`/privat/privat.js?v=${PRIVAT_V}`] })
+      kopfMehr: `<link rel="stylesheet" href="/privat/privat.css?v=${PRIVAT_V}">`, skripte: [`/privat/privat.js?v=${PRIVAT_V}`, `/privat/film.js?v=${PRIVAT_V}`] })
       .replace(/ aria-current="page">Atelier</, ">Atelier<");
     writeFileSync(new URL("privat/index.html", ROOT), html.replace("<head>", "<head>\n  <!-- Erzeugt von tools/build-b.mjs (Abschnitt «Privater Bereich») – nicht von Hand bearbeiten. Nur per Direktlink, nur mit Passwort. -->"));
   }
@@ -1158,6 +1204,7 @@ bau("zh");
 /* ---------- Dateien, Sitemap ---------- */
 copyFileSync(new URL("src/b/b.css", ROOT), new URL("b.css", AUS_DE));
 copyFileSync(new URL("src/b/b.js", ROOT), new URL("b.js", AUS_DE));
+for (const f of ["reels.js", "reels.css"]) copyFileSync(new URL(`src/b/${f}`, ROOT), new URL(f, AUS_DE));
 copyFileSync(new URL("src/b/thema.js", ROOT), new URL("thema.js", AUS_DE));
 copyFileSync(new URL("src/b/werk.js", ROOT), new URL("werk.js", AUS_DE));
 copyFileSync(new URL("src/b/erfassen.js", ROOT), new URL("erfassen.js", AUS_DE));

@@ -16,7 +16,8 @@ export function weiterZiel(such) {
 
 function zeigeBereich(an) {
   $("anmeldung").hidden = an;
-  for (const id of ["bereich", "suche", "ende"]) $(id).hidden = !an;
+  for (const id of ["bereich", "filme", "suche", "ende"]) $(id).hidden = !an;
+  if (an) document.dispatchEvent(new Event("privat-offen"));   // film.js holt dann die Liste der Filme
 }
 
 async function start() {
