@@ -79,6 +79,7 @@ ul, ol { padding: 0; list-style: none; }
 .hinweis-sprache { margin-top: 12px; max-width: 60ch; }
 .hauptnav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.95rem; }
 @media (max-width: 430px) { .hauptnav { gap: 4px 13px; font-size: 0.9rem; } }   /* fünf Punkte auf einer Zeile am Telefon (8. Dezember 2026) */
+@media (max-width: 430px) { .hauptnav[data-punkte="5"] { gap: 4px 10px; } }   /* mit «Reels» (27. Dezember 2026): auch bei 360 px eine Zeile */
 .hauptnav a { text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; }
 .hauptnav a[aria-current] { border-bottom-color: var(--faden); color: var(--faden); }
 .hauptnav a:hover { border-bottom-color: currentColor; }

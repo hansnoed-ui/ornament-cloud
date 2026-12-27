@@ -24,3 +24,8 @@
 .privat .treffer .text { white-space: pre-line; overflow-wrap: anywhere; margin: 0; line-height: 1.5; }
 .privat .treffer .art { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border: 1px solid var(--linie); border-radius: 999px; font-size: 0.8rem; }
 .privat .treffer .art.eigen { border-color: var(--tinte); }
+.privat .film-feld { display: grid; gap: 4px; }
+.privat select, .privat input[type="file"] { width: 100%; min-width: 0; min-height: 44px; padding: 0 14px; font: inherit; color: var(--tinte); background: var(--papier); border: 1px solid var(--linie); border-radius: 22px; }
+.privat input[type="file"] { padding: 9px 14px; }
+.privat progress { width: 100%; accent-color: var(--faden); }
+#filmliste li { padding: 12px 0; overflow-wrap: anywhere; }

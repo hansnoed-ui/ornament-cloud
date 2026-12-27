@@ -18,8 +18,9 @@ const seitenEn = walk("b/en/").filter((p) => !/\/(oeffnen|feld)\/$/.test(p));
 const meta = (html, name) => html.match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))?.[1];
 const pngMass = (buf) => [buf.readUInt32BE(16), buf.readUInt32BE(20)];
 
+const reelsDa = seiten.includes("reels/") ? 1 : 0;   // nur deutsch (tests/reels.test.mjs)
 test("b/: alle Seiten (seit 13. November 2026 mit «Hören», «Atelier», «Sehen» und der Leistung «Fotografie»), jede mit Titel, Beschreibung, Canonical oder noindex, Open Graph, X-Karte und JSON-LD", () => {
-  assert.equal(seiten.length, 1 + 1 + 49 + 1 + APPS.length + 1 + RASTER.length + 1 + ANGEBOTE.length + 4 + 3 + 1);   // + Theorie (8. Dezember 2026)
+  assert.equal(seiten.length, 1 + 1 + 49 + 1 + APPS.length + 1 + RASTER.length + 1 + ANGEBOTE.length + 4 + 3 + 1 + reelsDa);   // + Theorie (8. Dezember 2026), + Reels (27. Dezember 2026, sobald es eines gibt)
   for (const p of seiten) {
     const html = lies(`b/${p}index.html`);
     assert.match(html, /<html lang="de" data-theme="light">/, p);
@@ -324,7 +325,7 @@ test("Zettel: das kleine Feld führt zurück zum grossen; am Telefon steht die A
 });
 
 test("b/en/: jede Seite auch auf Englisch (ohne die Werkstatt), lang=en, hreflang beidseitig, der Schalter d · e neben dem Signet, nichts Deutsches in der Oberfläche", () => {
-  assert.equal(seitenEn.length, seiten.length - 1, "alle Seiten ausser der Werkstatt");
+  assert.equal(seitenEn.length, seiten.length - 1 - reelsDa, "alle Seiten ausser der Werkstatt und den Reels");
   for (const p of seitenEn) assert.ok(seiten.includes(p), `${p}: gibt es auch auf Deutsch`);
   const deutsch = ["Zum Inhalt", "Hauptnavigation", ">Fäden<", "Zettel lesen", "Noch einer", "Eintragen lassen", ">Teilen<", "Zur bisherigen Website", "Impressum und Datenschutz", "Diese Seite lädt nichts", "Weiterdenken", "Was dabei herauskommt", "Prompt kopieren", "Briefing beginnen", "Alle Zettel", "Vorher: das Ausgangsbild"];
   for (const p of seitenEn) {
@@ -346,7 +347,7 @@ test("b/en/: jede Seite auch auf Englisch (ohne die Werkstatt), lang=en, hreflan
     assert.ok(!/<nav class="hauptnav"[\s\S]*?(animations|multiverse|gamma|beta\/)[\s\S]*?<\/nav>/.test(html.match(/<nav class="hauptnav"[\s\S]*?<\/nav>/)[0]), `${p}: nichts aus dem Atelier im Hauptmenü`);
   }
   // die deutschen Seiten zeigen den Schalter mit d aktiv und verweisen auf /b/en/
-  for (const p of seiten.filter((x) => x !== "werkstatt/")) {
+  for (const p of seiten.filter((x) => x !== "werkstatt/" && x !== "reels/")) {
     const html = lies(`b/${p}index.html`);
     assert.ok(html.includes(`<a href="/${p}" lang="de" hreflang="de" title="Deutsch" aria-current="true">d</a><a href="/en/${p}" lang="en" hreflang="en" title="English">e</a>`), `${p}: Schalter auf Deutsch`);
     if (!p.startsWith("raster/")) assert.ok(html.includes(`<link rel="alternate" hreflang="en" href="https://ornament.cloud/en/${p}">`), `${p}: hreflang en`);

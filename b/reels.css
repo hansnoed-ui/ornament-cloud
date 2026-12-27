@@ -1,0 +1,18 @@
+/* Reels (/reels/, 27. Dezember 2026): nur, was b.css nicht schon hat. Das neueste gross, die übrigen je Zettel in Spalten (am Telefon zwei). */
+.reels .reihe { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px, 44%), 1fr)); gap: 28px 16px; align-items: start; }
+.reels .zettelreihe { margin-top: 44px; }
+.reels .zettelreihe h2 { font-weight: 500; font-size: 1.15rem; letter-spacing: -0.01em; padding-top: 14px; margin-bottom: 16px; border-top: 1px solid var(--linie); }
+.reel { display: grid; gap: 10px; align-content: start; min-width: 0; scroll-margin-top: 16px; }
+.reel.neuestes { max-width: 480px; }
+.reel.offen, .reel:has(details[open]) { grid-column: 1 / -1; max-width: 480px; }
+.reel-bild { position: relative; display: block; }
+.reel-bild img, .reel video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; background: #000; }
+.reel-bild::after { content: ""; position: absolute; left: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M18 14.5v15l12-7.5z' fill='%23141b34'/%3E%3C/svg%3E") center / contain; }
+.reel-bild:focus-visible { outline: 2px solid var(--faden); outline-offset: 3px; }
+.reel-titel { font-weight: 500; font-size: 1.05rem; letter-spacing: -0.01em; overflow-wrap: anywhere; hyphens: auto; }
+.reel.neuestes .reel-titel { font-size: 1.5rem; letter-spacing: -0.02em; }
+.reel .klein { margin: 0; }
+.reel summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 3px; }
+.reel details p { font-family: var(--serif); font-size: 1.08rem; line-height: 1.5; margin: 0 0 0.8em; max-width: 60ch; }
+@media (min-width: 761px) { .reels .reihe { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 32px 24px; } }

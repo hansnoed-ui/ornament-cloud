@@ -7,7 +7,7 @@
   <title>Privat – ornament.cloud</title>
   <meta name="description" content="Privater Bereich von Christian Strickler, nur mit Passwort.">
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="/privat/privat.css?v=2">
+  <link rel="stylesheet" href="/privat/privat.css?v=3">
   
   <meta name="author" content="Christian Strickler">
   <meta name="theme-color" content="#e9e2f7">
@@ -67,6 +67,20 @@
     <ul class="liste-linien wege"><li><a href="/alpha/voice/"><span class="name">Stimme</span><span class="kurz">Texte in meiner Stimme sprechen lassen, als WAV oder MP3.</span></a></li><li><a href="/alpha/kunst/"><span class="name">Hypertext</span><span class="kurz">2725 Facebook-Beiträge, 2013 bis 2026, verknüpft über Schlagwörter. Seit 8. Dezember 2026 privat.</span></a></li><li><span class="leer"><span class="name">X-Zettelkasten</span><span class="kurz">Folgt, sobald das Archiv von X da ist.</span></span></li><li><a href="/redaktion/"><span class="name">Redaktion</span><span class="kurz">Social-Media-Beiträge vorbereiten.</span></a></li><li><a href="/werke/erfassen/"><span class="name">Werke erfassen</span><span class="kurz">Ein Werk mit Bild und Angaben in den Verkauf stellen.</span></a></li></ul>
   </section>
 
+  <section class="teil" id="filme" hidden aria-labelledby="filme-titel">
+    <h2 id="filme-titel">Reel hochladen</h2>
+    <p class="klein">Der fertige Film eines Zettels, als MP4 bis 80 MB. Er kommt auf den eigenen Webspace und erscheint auf der Reel-Seite, sobald das Reel dort eingetragen ist. Bricht das Netz ab, einfach noch einmal auf «Hochladen» tippen: Es geht dort weiter.</p>
+    <form class="teil" id="filmform">
+      <label class="film-feld"><span class="klein">Film</span><input type="file" id="film" accept="video/mp4,.mp4" required></label>
+      <label class="film-feld"><span class="klein">Zettel</span><select id="filmzettel"><option value="01">1 Die Brücke</option><option value="02">2 Das Ereignis</option><option value="03">3 Der Anschluss</option><option value="04">4 Der Beobachter</option><option value="05">5 Der blinde Fleck</option><option value="06">6 Die Verspätung</option><option value="07">7 Die Zeit</option><option value="08">8 Der Speicher</option><option value="09">9 Das Gedächtnis</option><option value="10">10 Die Erinnerung</option><option value="11">11 Die Spur</option><option value="12">12 Das Vergessen</option><option value="13">13 Das Archiv</option><option value="14">14 Die Geschichte</option><option value="15">15 Die Adresse</option><option value="16">16 Der Name</option><option value="17">17 Die Person</option><option value="18">18 Die Rolle</option><option value="19">19 Die Erwartung</option><option value="20">20 Die Verantwortung</option><option value="21">21 Die Anerkennung</option><option value="22">22 Die Grenze</option><option value="23">23 Die Berührung</option><option value="24">24 Die Irritation</option><option value="25">25 Der Körper</option><option value="26">26 Die Wahrnehmung</option><option value="27">27 Die Übersetzung</option><option value="28">28 Die Koppelung</option><option value="29">29 Das Material</option><option value="30">30 Die Form</option><option value="31">31 Das Werk</option><option value="32">32 Der Stil</option><option value="33">33 Das Publikum</option><option value="34">34 Die Ausstellung</option><option value="35">35 Die Kunst</option><option value="36">36 Das Profil</option><option value="37">37 Die Information</option><option value="38">38 Die Wahrscheinlichkeit</option><option value="39">39 Der Algorithmus</option><option value="40">40 Die Empfehlung</option><option value="41">41 Der Feed</option><option value="42">42 Die Plattform</option><option value="43">43 Die Identität</option><option value="44">44 Die Möglichkeit</option><option value="45">45 Die Kontingenz</option><option value="46">46 Die Unterbrechung</option><option value="47">47 Das Neue</option><option value="48">48 Die Freiheit</option><option value="49">49 Die Zukunft</option></select></label>
+      <label class="film-feld"><span class="klein">Reel</span><select id="filmreel"><option>a</option><option>b</option><option>c</option></select></label>
+      <div class="reihe-knopf"><button class="knopf voll" type="submit">Hochladen</button></div>
+      <progress id="filmbalken" max="100" value="0" aria-label="Fortschritt" hidden></progress>
+    </form>
+    <p class="klein" id="filmstand" role="status"></p>
+    <ul class="liste-linien" id="filmliste" aria-label="Hochgeladene Filme"></ul>
+  </section>
+
   <section class="teil" id="suche" hidden aria-labelledby="suche-titel">
     <h2 id="suche-titel">In meinen Texten suchen</h2>
     <p class="klein">Die erste Stufe der eigenen KI: Suche in der Wissensbasis, den Zetteln, den Begegnungen von ORNA und den Arbeitsdokumenten. Jeder Treffer sagt, wer ihn geschrieben hat.</p>
@@ -102,7 +116,8 @@
   </footer>
 
   <script type="module" src="/b/b.js?v=83"></script>
-  <script type="module" src="/privat/privat.js?v=2"></script>
+  <script type="module" src="/privat/privat.js?v=3"></script>
+  <script type="module" src="/privat/film.js?v=3"></script>
 
 </body>
 </html>

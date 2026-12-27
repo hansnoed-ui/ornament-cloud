@@ -22,6 +22,8 @@ logs/
 animations/werke/
 # Werke zum Kaufen: Anfragen und Reservationen entstehen auf dem Server (b/werke/anfrage.php, 2. Dezember 2026) und bleiben dort.
 b/werke/anfragen/
+# Reels (27. Dezember 2026): die Filme lädt Christian unter /privat/ hoch (privat/film.php); sie sind nie in Git und bleiben auf dem Server.
+b/reels/filme/
 # ORNAMENT LAB (alpha/lab/): online sind die Oberfläche und die jev-Zwischenstelle jev/wahl.php; Dokumentation, Startskript und Werkzeuge bleiben im Repository.
 alpha/lab/docs/
 alpha/lab/werkzeuge/
