@@ -323,7 +323,7 @@ function renderSpin() {
     h("div", { class: "orma-wheel-wrap" }, svg),
     hinweis,
     pairBox,
-    h("div", { class: "orma-actions" }, spinBtn, skipBtn, goBtn),
+    h("div", { class: "orma-actions orma-actions--mitte" }, spinBtn, skipBtn, goBtn),   // mittig unter dem Rad wie Hinweis und Paar (10. Dezember 2026, Christian: «die ausrichtung des button»)
   );
   const done = byId.get(round.constellationId);
   if (done) { wheel.setTo(done.artist.slot, done.theorist.slot); landed(done); }
