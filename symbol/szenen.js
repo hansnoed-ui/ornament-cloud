@@ -1,6 +1,6 @@
 'use strict';
 // «Von der Bewegung zum Symbol» (28.12.2026): Szenen im Lichtkern der Musterseite (/muster/licht.js), gebunden an das Scrollen.
-// 0 Auftakt · 1 Schwingung · 2 Geste · 3 Geteilte Geste · 4 Ornament · 5 Zeichen · 6 Symbol · 7 Ring · 8 Kerbholz · 9 Bridget Riley
+// 0 Auftakt · 1 Schwingung · 2 Geste · 3 Geteilte Geste · 4 Ornament · 5 Zeichen · 6 Symbol · 7 Ring · 8 Kerbholz · 9 Bridget Riley · 10 Zwölf Fäden
 // Jede Szene: { dec, kam(LK, q, t), mal(LK, q, w, t) }; q ist der Weg durch den Abschnitt (0 bis 1), w das Gewicht.
 // Farben: ROT leuchtet im Kleid der Seite als Blau des Neubaus, GOLD warm, WEISS als helle Tinte.
 const GOLD = [1.0, .72, .38], WEISS = [1, .93, .82], ROT = [1.0, .12, .05];
@@ -129,3 +129,13 @@ SZENEN.push({ dec: .7,
     for (let j = 0; j < N; j++) { const u = j / (N - 1), y = 500 - 450 * (1 - (1 - u) * (1 - u)), k = .0058 * (1 + 2.4 * u * u), A = 46 * (1 - .55 * u), ph = t * (.35 + .5 * u) + u * 2.2; let P = null;
       for (let i = 0; i <= n; i++) { const x = (i / n - .5) * 1240, Q = [x, y + A * .5 * Math.sin(k * x + ph), A * 1.6 * Math.cos(k * x + ph)];
         if (P) LK.seg(P[0], P[1], P[2], Q[0], Q[1], Q[2], WEISS, w * (j % 2 ? .5 : .3), 3); P = Q; } } } });
+
+// 10 Zwölf Fäden: sechs Ringe für die sechs Stufen, übereinander wie Schichten. Zwölf Fäden steigen von innen unten nach aussen oben
+// durch alle Ringe; jeder schwingt in eigenem Takt, und ein Licht läuft an ihm entlang.
+SZENEN.push({ dec: .76,
+  kam: (LK, q, t) => umkreis(LK, t, 1650 - 150 * q, 640 - 160 * q, 230, 1100, .05, .6),
+  mal: (LK, q, w, t) => { const R = s => 90 + s * 78, Y = s => 60 + s * 62, dreh = t * .04;
+    for (let s = 0; s < 6; s++) { const n = 60 + s * 26; for (let i = 0; i < n; i++) { const g = i / n * TAU; LK.pt(Math.cos(g) * R(s), Y(s), Math.sin(g) * R(s), s % 2 ? GOLD : WEISS, w * .34); } }
+    for (let k = 0; k < 12; k++) { const g0 = k / 12 * TAU + dreh, f = 1.4 + hash(k) * 2.2, P = u => { const s = u * 5.6 - .3, g = g0 + .16 * Math.sin(u * f * TAU * .5 + t * (.4 + hash(k + 9) * .5) + k); return [Math.cos(g) * R(s), Y(s) + 14 * Math.sin(u * f * TAU + t * .7 + k), Math.sin(g) * R(s)]; }; let A = P(0);
+      for (let i = 1; i <= 70; i++) { const B = P(i / 70); LK.seg(A[0], A[1], A[2], B[0], B[1], B[2], WEISS, w * .5, 3); A = B; }
+      const L = P(fract(t * (.05 + hash(k + 3) * .05) + hash(k + 5))); LK.glow(L[0], L[1], L[2], ROT, w * 10, 5); } } });
