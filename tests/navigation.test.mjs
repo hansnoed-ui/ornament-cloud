@@ -56,6 +56,7 @@ const AUSNAHMEN = [
   ["Landing des Lab unter beta/lab/ («Werkbuch», eigene Oberfläche, 27. Oktober 2026)", /^beta\/lab\//],
   ["Gamma und Delta, Landings mit eigener Bühne (WebGL) und eigenem Kopf, Quellen unter tools/gamma/ und tools/delta/ (Oktober und November 2026)", /^(gamma|delta)\//],
   ["«Prozesse», Dreifachrad aus Bewegung, Zettel und Schwelle, eigene Oberfläche, nur per Direktlink, noindex, weil die Prüfraster nicht öffentlich sind (17. Dezember 2026)", /^prozesse\//],
+  ["«Von der Bewegung zum Symbol», Kette aus sechs Stufen mit drei geprüften Geschichten, eigene Oberfläche nach der Musterseite, nur per Direktlink, noindex (28. Dezember 2026)", /^symbol\//],
   ["Bestätigung der Search Console von Google, keine Seite (16. November 2026)", /^google[0-9a-f]+\.html$/],
   ["Arbeitsdateien, die nicht auf den Server kommen (tools/hostpoint/ausschluss.txt): Werkzeuge, Doku, Videovorlagen", /^(tools|docs|src\/videos)\//],
   ["Der Neubau unter b/ mit eigener Kopfzeile (20. Oktober 2026, docs/superpowers/specs/2026-10-20-b-neubau-design.md); eigene Tests in tests/b.test.mjs", /^b\//],

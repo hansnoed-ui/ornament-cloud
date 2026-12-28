@@ -1,0 +1,92 @@
+/* «Von der Bewegung zum Symbol» (28.12.2026): Lichtbühne nach der Musterseite, Farben und Schriften wie /prozesse/ auf origin/main
+   (Nachtblau, Instrument Sans, Newsreader). Nur dunkel. */
+:root { color-scheme: dark; --grund: #121b30; --licht: #eeeae2; --leise: #a7abb5; --linie: #323d58; --akzent: #9fb8ff;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --serif: "Newsreader", "Iowan Old Style", Georgia, serif; --rand: 22px; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--grund); -webkit-text-size-adjust: 100%; }
+body { background: var(--grund); color: var(--licht); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-color: var(--linie); text-underline-offset: 0.18em; }
+a:hover { text-decoration-color: var(--akzent); }
+:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; }
+.sprung { position: absolute; left: -999px; }
+.sprung:focus { left: var(--rand); top: 12px; background: var(--grund); padding: 6px 10px; z-index: 9; }
+
+/* Die Seite scrollt als Dokument (CLAUDE.md, 13.12.2026). Die Bühne liegt fest über der oberen Hälfte, ohne Berührung;
+   der Text läuft darunter durch und verschwindet weich hinter ihr. */
+#buehne { position: fixed; top: 0; left: 0; right: 0; height: 52vh; z-index: 2; pointer-events: none; background: var(--grund);
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 80%, transparent 100%); }
+#licht { width: 100%; height: 100%; display: block; }
+.schleier { display: none; }
+main { position: relative; z-index: 1; overflow-x: hidden; }
+.st { padding-top: 52vh; }
+.erste { min-height: 100vh; min-height: 100svh; padding-top: 50vh; }
+.text { padding: 1.2rem calc(var(--rand) + 26px) 2.6rem var(--rand); }
+.text > * { max-width: 33rem; }
+p + p { margin-top: 0.95em; }
+
+.marke, .grad, .neu dt, .schiene button, .teil { font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--leise); }
+.marke a { text-decoration: none; }
+h1, h2 { font-weight: 500; letter-spacing: -0.03em; line-height: 0.98; }
+h1 { font-size: min(13.5vw, 6.4rem); margin: 0.6rem 0 0 -0.04em; text-wrap: balance; }
+h2 { font-size: min(12.5vw, 4rem); margin: 0.7rem 0 0 -0.03em; text-wrap: balance; }
+h3 { font-size: 1.15rem; font-weight: 500; line-height: 1.3; }
+.gloss { font-family: var(--serif); font-style: italic; font-size: min(6.4vw, 1.75rem); line-height: 1.16; color: var(--akzent); margin-top: 0.6rem; text-wrap: pretty; }
+.tafel { padding-bottom: 1.4rem; }
+.leit { font-family: var(--serif); font-style: italic; font-size: 1.45rem; line-height: 1.3; margin-bottom: 1rem; text-wrap: pretty; }
+.kern { font-size: 1.12rem; }
+.leise { color: var(--leise); }
+
+/* Was neu dazukommt, und der Kreis als Leitbeispiel */
+.neu { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0.5rem 0.9rem; margin: 1.6rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--linie); font-size: 0.98rem; }
+.neu dt { margin: 0.2rem 0 0; }
+.neu dd { margin: 0; }
+
+/* Beleglage: vier Grade. Die Form des Zeichens trägt den Grad, nicht die Farbe allein. */
+.belege { list-style: none; padding: 0; margin-top: 1.5rem; }
+.belege li { padding: 0.9rem 0 1rem; border-top: 1px solid var(--linie); }
+.belege p { font-size: 0.98rem; color: var(--leise); margin-top: 0.3rem; }
+.belege p b { font-weight: 500; color: var(--licht); }
+.grad { display: inline-flex; align-items: center; gap: 0.55rem; }
+.grad::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--akzent); flex: none; }
+.grad.belegt { color: var(--licht); } .grad.belegt::before { background: var(--akzent); }
+.grad.wahrscheinlich::before { background: linear-gradient(90deg, var(--akzent) 50%, transparent 50%); }
+.grad.widerlegt::before { border-radius: 0; border-width: 0 0 1.5px; height: 0; width: 11px; border-color: var(--leise); }
+.legende { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1rem; margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid var(--linie); }
+
+/* Übergang zwischen zwei Stufen */
+.weiter { margin-top: 1.8rem; padding-left: 1rem; border-left: 1px solid var(--akzent); }
+.weiter .teil { display: block; color: var(--akzent); margin-bottom: 0.3rem; }
+.weiter p { font-size: 0.98rem; }
+
+/* Geschichten: These, Ornament, Form */
+.frage { margin-top: 1.5rem; padding-top: 0.2rem; border-top: 1px solid var(--linie); }
+.frage div { padding: 0.8rem 0 0.2rem; }
+.frage .teil { display: block; margin-bottom: 0.2rem; }
+
+.fuss { position: relative; z-index: 1; padding-top: 2rem; padding-bottom: 3rem; border-top: 1px solid var(--linie); font-size: 0.86rem; color: var(--leise); }
+
+/* Schiene: wo man steht */
+.schiene { position: fixed; z-index: 3; right: 4px; top: 3%; display: flex; flex-direction: column; }
+.schiene button { border: 0; background: none; height: min(27px, 3.6vh); line-height: min(27px, 3.6vh); padding: 0 8px; min-width: 34px; font-size: 0.72rem; letter-spacing: 0.06em; text-align: right; cursor: pointer; }
+.schiene button::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 7px; border-radius: 50%; background: var(--linie); vertical-align: 0.14em; }
+.schiene button[aria-current="true"] { color: var(--licht); }
+.schiene button[aria-current="true"]::after { background: var(--akzent); box-shadow: 0 0 8px var(--akzent); }
+
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  :root { --rand: 6vw; }
+  #buehne { height: 100vh; z-index: 0; -webkit-mask-image: none; mask-image: none; }
+  main { z-index: 2; }
+  .schleier { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--grund) 92%, transparent) 0, color-mix(in srgb, var(--grund) 92%, transparent) calc(6vw + 30rem), color-mix(in srgb, var(--grund) 0%, transparent) calc(6vw + 40rem)); }
+  .text { padding-right: var(--rand); }
+  .text > * { max-width: 31rem; }
+  .erste { padding-top: 14vh; }
+  .st { padding-top: 22vh; min-height: 100vh; }
+  .erste { padding-top: 14vh; }
+  h1 { font-size: min(7.4vw, 6.4rem); }
+  h2 { font-size: 3.6rem; }
+  .fuss { z-index: 2; }
+  .schiene { top: 50%; right: 14px; transform: translateY(-50%); }
+  .schiene button { height: 30px; line-height: 30px; font-size: 0.78rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
