@@ -1522,9 +1522,9 @@ function karte() {
   }
 }
 // ---------- Adresse: jede Karte hat ihre eigene ----------
-const WEG = {storia: "incontri", orn: "ornamenti", simboli: "simboli", arch: "architettura", farben: "colori", fam: "famiglie", mat: "materiali", tecn: "artigianato"};
+const WEG = {storia: "incontri", orn: "ornamenti", simboli: "simboli", arch: "architettura", farben: "colori", fam: "famiglie", mat: "materiali", tecn: "artigianato"}, KURZWEG = {storia: "i", orn: "o", simboli: "s", arch: "a", farben: "c", fam: "f", mat: "m", tecn: "t"};
 let adrBereit = false;
-const adresse = () => WEG[filter] + (filter === "orn" ? "-" + ortId : platzId ? "-" + platzId : grId !== "alle" ? "-tema-" + grId : "");
+const adresse = () => KURZWEG[filter] + (filter === "orn" ? "-" + ortId : platzId ? "-" + platzId : grId !== "alle" ? "." + grId : "");
 function titel() {
   const f = T(FILTER.find(x => x.id === filter)), n = filter === "orn" ? ORTE.find(o => o.id === ortId).n : platzId ? PLATZ.find(o => o.id === platzId).n : grId !== "alle" ? T(GRUPPEN.find(g => g.id === grId).n) : "";
   document.title = document.body.classList.contains("zeigt-info") ? T(UI.info) + " · Liguria" : (n ? n + ", " : "") + f + " · Liguria";
@@ -1539,10 +1539,10 @@ function adresseLesen() { // liefert true, wenn die Adresse eine Karte nennt
   document.body.classList.toggle("zeigt-info", info); if ($("info")) $("info").hidden = !info;
   if (info) return false;
   if (!h) { filter = "orn"; ortId = "genova"; return false; }
-  const m = h.match(/^([a-z]+)(?:-(tema-)?([a-z0-9]+))?$/), f = m && Object.keys(WEG).find(k => WEG[k] === m[1]); if (!f) return false;
+  const m = h.match(/^([a-z]+)(?:(-tema-|\.|-)([a-z0-9]+))?$/), f = m && Object.keys(WEG).find(k => WEG[k] === m[1] || KURZWEG[k] === m[1]); if (!f) return false;
   filter = f; satz();
   if (f === "orn") { if (ORTE.some(o => o.id === m[3])) ortId = m[3]; }
-  else if (m[2]) { if (GRUPPEN.some(g => g.id === m[3])) grId = m[3]; }
+  else if (m[2] && m[2] !== "-") { if (GRUPPEN.some(g => g.id === m[3])) grId = m[3]; }
   else if (PLATZ.some(o => o.id === m[3])) platzId = m[3];
   return !!m[3];
 }
