@@ -79,6 +79,8 @@ button.ort[aria-current=true]{background:#9e3b2f;color:#fff}
 .karteikarte p{margin:0 0 14px;max-width:62ch}
 .karteikarte .offen{margin:18px 0 4px}.karteikarte .offen summary{font-weight:700;font-size:14px;color:var(--marke);cursor:pointer;padding:6px 0}.karteikarte .offen p{margin:2px 0 0}
 .karteikarte h4{font-weight:700;font-size:14px;margin:18px 0 4px;color:var(--marke)}
+.karteikarte .quellen ul{list-style:none;padding:0;margin:2px 0 0}.karteikarte .quellen li{margin:0}.karteikarte .quellen a{display:inline-block;padding:4px 0;font-size:15px}
+.alle-quellen{margin-top:28px}.alle-quellen summary{cursor:pointer;font-weight:700;padding:8px 0}.alle-quellen ul{list-style:none;padding:0;margin:8px 0 0;columns:2 340px;column-gap:40px}.alle-quellen li{break-inside:avoid;margin:0 0 8px;font-size:15px;line-height:1.35}
 .karteikarte ul{margin:0;padding-inline-start:20px}
 .karteikarte li{margin-bottom:4px}
 .stufe{margin-top:18px!important;padding-top:10px;border-top:1px solid var(--linie);font-size:14px;color:var(--leise)}
