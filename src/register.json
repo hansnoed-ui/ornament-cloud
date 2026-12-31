@@ -743,6 +743,16 @@
    "adresse": "symbol/",
    "kurz": "Kette aus sechs Stufen (Schwingung, Geste, geteilte Geste, Ornament, Zeichen, Symbol) mit Beleglage in vier Graden und drei an Quellen geprüften Geschichten (Ring, Kerbholz, Bridget Riley) und zwölf entwickelten, ungeprüften Geschichten zum Aufklappen; Lichtbühne nach der Musterseite. Erster Bauschritt vom 28.12.2026.",
    "wartet": "Christian prüft Texte und Bilder (Vorschlag von Claude, 28.12.2026) und entscheidet über die nächsten Bereiche (Übergänge, Atlas der Geschichten, Thesen, Begriffe, Reels) und ob die Seite verlinkt wird."
+  },
+  {
+    "id": "liguria",
+    "name": "Liguria",
+    "tuer": "spielen-denken",
+    "art": "Karte",
+    "status": "direktlink",
+    "adresse": "liguria/",
+    "kurz": "Interaktive Reliefkarte Liguriens mit acht Ebenen (Begegnungen, Ornamente, Symbole, Architektur, Farben, Familien, Materialien, Handwerk) und Wissenskarten mit Quellen. Italienisch als Standard, Deutsch unter /liguria/de/, Englisch unter /liguria/en/; jede Karte hat eine eigene Adresse. Erste Arbeitsfassung vom 31.12.2026.",
+    "wartet": "Das Italienische ist noch nicht gegengelesen."
   }
- ]
+  ]
 }
