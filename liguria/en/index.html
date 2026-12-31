@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Erzeugt mit netz.mjs aus der Quelle der Karte Liguria; nicht von Hand ändern. -->
+<html lang="en" data-sprache="en" data-basis="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liguria, a map of forms</title>
+<meta name="description" content="An interactive map of Liguria: ornaments, symbols, buildings, colours, materials, crafts, families and encounters, with sources.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liguria · ornament.cloud">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://ornament.cloud/liguria/en/">
+<meta property="og:title" content="Liguria, a map of forms">
+<meta property="og:description" content="An interactive map of Liguria: ornaments, symbols, buildings, colours, materials, crafts, families and encounters, with sources.">
+<meta property="og:image" content="https://ornament.cloud/liguria/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Relief map of Liguria with the title “Liguria, a map of forms”">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Liguria, a map of forms">
+<meta name="twitter:description" content="An interactive map of Liguria: ornaments, symbols, buildings, colours, materials, crafts, families and encounters, with sources.">
+<meta name="twitter:image" content="https://ornament.cloud/liguria/og-en.jpg">
+<meta name="theme-color" content="#9e3b2f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#7a2d24" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../zeichen.svg" type="image/svg+xml">
+<link rel="preload" href="../schrift/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../liguria.css?v=d1510be9">
+<script>try{const t=localStorage.getItem("liguria-thema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<!-- Besuchsstatistik ohne Cookies: https://ornament-cloud.goatcounter.com (zählt nur Seitenaufrufe, kein Material) -->
+<script data-goatcounter="https://ornament-cloud.goatcounter.com/count" async src="/vendor/goatcounter/count.js"></script>
+</head>
+<body>
+<header class="kopf rand">
+  <div class="zeile innen">
+    <div class="marke"><h1>Liguria</h1><span id="t-lead">a map of forms</span></div>
+    <div class="rechts"><nav class="sprache" aria-label="Lingua / Sprache / Language">
+      <a data-l="it" lang="it" hreflang="it" title="Italiano" href="../">it</a>
+      <a data-l="de" lang="de-CH" hreflang="de-CH" title="Deutsch" href="../de/">de</a>
+      <a data-l="en" lang="en" hreflang="en" title="English" href="../en/" aria-current="page">en</a>
+    </nav>
+    <button type="button" id="thema" class="thema" title="Light or dark" aria-label="Light or dark"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5A7.5 7.5 0 0 1 10 17.5Z" fill="currentColor"/></svg></button></div>
+  </div>
+</header>
+<nav class="filter rand" aria-label="Filtri"><div class="scroll innen" id="filter"></div></nav>
+<div class="karte" id="karte">
+  <div class="blatt" id="blatt">
+    <canvas id="bild" role="img"></canvas>
+    <div id="orte"></div>
+    <span class="meer" id="meer" lang="it" aria-hidden="true">Mar Ligure</span>
+  </div>
+</div>
+<div class="hinweis rand"><p class="innen"><strong id="t-kern">Forms of Liguria, seen from outside and with respect. Every card names its sources.</strong> <span id="t-hinweis"><noscript>The map needs JavaScript.</noscript></span> <a class="zuinfo" href="info/">About Liguria</a></p></div>
+<main class="wissen rand">
+  <section>
+    <h2 id="t-liste"></h2>
+    <div class="liste" id="liste"></div>
+  </section>
+  <article class="karteikarte" id="karteikarte" aria-live="polite"></article>
+</main>
+<footer class="fuss rand"><div class="innen">
+  <p id="t-blick">These pages come from an outside view: that of a Swiss artist who studies forms, ornaments and symbols. If something is not right, we are grateful for every correction.</p>
+  <p><span id="t-kontakt">Corrections and contact:</span> <a href="mailto:info@ornament.cloud">info@ornament.cloud</a> · <a href="https://ornament.cloud/" rel="noopener">ornament.cloud</a> · <a class="zuinfo" href="info/">About Liguria</a></p>
+  <p id="t-daten">Working version, December 2026. Terrain: Terrain Tiles (Mapzen, AWS Open Data), produced using Copernicus data funded by the European Union (EU-DEM), ETOPO1 (NOAA), SRTM and GMTED2010 (U.S. Geological Survey). Regional boundary: ISTAT via openpolis, CC BY, simplified.</p>
+</div></footer>
+<script src="../liguria.js?v=2dfb1b2f"></script>
+</body>
+</html>
