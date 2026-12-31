@@ -753,6 +753,16 @@
     "adresse": "liguria/",
     "kurz": "Interaktive Reliefkarte Liguriens mit acht Ebenen (Begegnungen, Ornamente, Symbole, Architektur, Farben, Familien, Materialien, Handwerk) und Wissenskarten mit Quellen. Italienisch als Standard, Deutsch unter /liguria/de/, Englisch unter /liguria/en/; jede Karte hat eine eigene Adresse. Erste Arbeitsfassung vom 31.12.2026.",
     "wartet": "Das Italienische ist noch nicht gegengelesen."
+  },
+  {
+    "id": "walser",
+    "name": "Walser um Mitternacht",
+    "tuer": "spielen-denken",
+    "art": "Versuch",
+    "status": "direktlink",
+    "adresse": "walser/",
+    "kurz": "Seite zur Gemeinfreiheit der Texte von Robert Walser am 1. Januar 2027: bis Mitternacht Titelblatt, Uhr und geschwärzte Zeilen, danach «Der Spaziergang» in 15 Stationen, sieben Bücher (194 Texte), 40 Entwürfe aus den Mikrogrammen als Seiten der Kritischen Robert Walser-Ausgabe und eine Suche über alles, mit Zeichnungen von Karl Walser. Eigene Oberfläche, von Hand gepflegt. Erste Fassung vom 31.12.2026.",
+    "wartet": "Christian entscheidet, ob und wo die Seite verlinkt wird. Die Mikrogramm-Seiten stehen unter CC BY-NC-ND 4.0: nur unverändert und nicht kommerziell."
   }
   ]
 }
