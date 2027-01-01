@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ornament Cloud LAB Studio</title>
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Privater Arbeitsraum für Experimente, Varianten und Entscheidungen im Ornament Lab.">
+    <meta property="og:title" content="Ornament Cloud LAB Studio">
+    <meta property="og:description" content="Ein Arbeitsraum für Bild, Klang und Bewegung.">
+    <meta property="og:image" content="https://ornament.cloud/assets/kacheln/lab.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg?v=1">
+    <link rel="stylesheet" href="studio.css?v=1">
+    <script type="module" src="studio.js?v=1"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell header">
+        <button class="brand" data-do="home"><img src="favicon.svg?v=1" alt="">Ornament Cloud <b>LAB</b></button>
+        <nav aria-label="Studio">
+          <button data-do="tab" data-id="0">Übersicht</button><button data-do="tab" data-id="1">Vergleich</button
+          ><button data-do="tab" data-id="2">Entscheidungen</button>
+        </nav>
+        <div class="tools">
+          <label class="search"
+            ><span id="lupe"></span><input type="search" aria-label="Einträge suchen" placeholder="Suchen …"><kbd
+              >/</kbd
+            ></label
+          >
+          <button class="avatar" data-do="info" title="Lokale Speicherung und Werkstatt" aria-label="Speicher und Werkstatt">
+            i
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="shell"><p id="start" role="status">Studio wird geöffnet …</p></main>
+    <dialog aria-labelledby="titel"><div class="modal"></div></dialog>
+    <noscript>Dieses Werkzeug benötigt JavaScript.</noscript>
+  </body>
+</html>

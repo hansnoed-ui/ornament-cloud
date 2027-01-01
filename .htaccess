@@ -49,6 +49,9 @@ AddDefaultCharset UTF-8
 
   # ---- Privater Bereich (8. Dezember 2026, privat/): der Hypertext der Facebook-Beiträge ist nur noch angemeldet erreichbar.
   #      Jede Anfrage an alpha/kunst/ geht an privat/tor.php; das liefert die Datei nur mit gültigem Cookie aus und schickt sonst zum Anmelden.
+  # LAB Studio nutzt dasselbe private Tor. Die Werkstatt selbst bleibt unverändert.
+  RewriteRule ^alpha/lab/studio$ /alpha/lab/studio/ [R=301,L]
+  RewriteRule ^alpha/lab/studio/(.*)$ /privat/tor.php?bereich=studio&datei=$1 [L,B]
   RewriteRule ^alpha/kunst$ /alpha/kunst/ [R=301,L]
   #      Offen bleibt nur die Vorschaukarte (og-kunst.png), damit geteilte Links weiter ein Bild zeigen.
   RewriteCond %{REQUEST_URI} !^/alpha/kunst/og-kunst\.png$

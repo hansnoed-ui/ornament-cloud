@@ -101,6 +101,18 @@ test("zugang.php: nur Herkunft ornament.cloud und JSON; Sperre nach fünf Fehlve
   assert.equal((await holen("/privat/zugang.php", gefaelscht).then((r) => r.json())).angemeldet, false, "längere Frist ohne passende Unterschrift");
 });
 
+test("tor.php: LAB Studio verlangt die Anmeldung auch für Module und Bilder", ohne, async () => {
+  const pfad = "/privat/tor.php?bereich=studio&datei=";
+  const r = await holen(pfad, "");
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get("location"), "/privat/?weiter=%2Falpha%2Flab%2Fstudio%2F");
+  for (const name of ["studio.js", "s1-0.webp"]) {
+    assert.equal((await holen(pfad + name, "")).status, 401);
+    assert.equal((await holen(pfad + name)).status, 200);
+  }
+  assert.match(await (await holen(pfad)).text(), /Ornament Cloud LAB Studio/);
+});
+
 test("tor.php: Hypertext nur angemeldet; die Seite leitet zum Anmelden weiter, Dateien sonst 401; keine Wege aus dem Ordner", ohne, async () => {
   let r = await holen("/privat/tor.php?bereich=kunst&datei=", "");
   assert.equal(r.status, 302);
