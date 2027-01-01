@@ -1483,3 +1483,58 @@ footer button:last-child {
     margin-right: 4px;
   }
 }
+
+main.shell {
+  padding-top: 22px;
+}
+.ablage, .verbindung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ablage {
+  margin-bottom: 22px;
+  gap: 4px;
+}
+.ablage button {
+  font-size: .82rem;
+  padding: 0 11px;
+  min-height: 36px;
+  color: var(--muted);
+  background: transparent;
+  border-color: transparent;
+}
+.ablage button[aria-pressed="true"] {
+  border-color: #71432f;
+  color: var(--accent);
+  background: #2d211d;
+}
+.ablage button:last-child {
+  margin-left: auto;
+}
+.ablage button:hover {
+  color: var(--light);
+  background: var(--panel);
+}
+.verbindung {
+  margin: 14px 0;
+}
+.verbindung .select {
+  width: 100%;
+  min-width: 0;
+}
+#fortschritt {
+  flex: 1 0 100%;
+  color: var(--accent);
+}
+#kopieren p {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  main.shell { padding-top: 12px; }
+  .ablage { margin-bottom: 16px; }
+  .ablage button { padding: 0 7px; }
+  .verbindung button { width: 100%; }
+}

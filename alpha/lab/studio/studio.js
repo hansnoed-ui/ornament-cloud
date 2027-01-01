@@ -1,8 +1,10 @@
+import { hostpoint, kopie, dateiHolen, mediumURL } from "./hostpoint.js?v=1";
+import { werkstattStarten } from "../studio-bruecke.js?v=1";
 import { zeichen as I } from "./zeichen.js?v=1";
 import { blank, studies, types, statuses, toolkit } from "./studien.js?v=1";
 import { datum, links, linkGueltig, eindeutig, auswahl, variante, entscheiden, markdown } from "./modell.js?v=1";
 import { oeffnen } from "./speicher.js?v=1";
-import { projektLesen, projektText } from "./werkstatt.js?v=1";
+import { projektLesen, projektText } from "./werkstatt.js?v=2";
 
 const $ = (s) => document.querySelector(s);
 const main = $("main"),
@@ -25,6 +27,10 @@ let db,
   aktiv,
   entwurf,
   arbeitet = false;
+let server = false,
+  lokalDB;
+const ort = () => (server ? "Hostpoint" : "Dieses Gerät");
+const kopierZiel = () => (server ? "Auf Gerät kopieren" : "Auf Hostpoint kopieren");
 const filter = { sort: "Zuletzt geändert" };
 function reset() {
   Object.assign(filter, { project: "", status: "", type: "", fav: false, suche: "" });
@@ -38,6 +44,7 @@ const fund = (key) => varianten().find((p) => p.v.id === key);
 const objekte = new Map();
 function url(a) {
   if (a.url && /^s[1-6]-[0-2]\.webp$/.test(a.url)) return a.url;
+  if (a.blob) return esc(mediumURL(a));
   if (!(a.file instanceof Blob)) return "";
   if (!objekte.has(a.file)) objekte.set(a.file, URL.createObjectURL(a.file));
   return objekte.get(a.file);
@@ -89,7 +96,7 @@ function medien(a) {
   if (a.kind === "audio" || a.kind === "video")
     inhalt = `<${a.kind} controls playsinline preload="metadata" src="${u}"></${a.kind}>${link}`;
   if (a.projekt)
-    inhalt = `<h3>LAB-Projekt</h3><p>${esc(projektText(a.projekt))}</p>${link}<small>Archiv herunterladen und in der Werkstatt mit «Projekt öffnen» laden.</small>`;
+    inhalt = `<h3>LAB-Projekt</h3><p>${esc(projektText(a.projekt))}</p>${link}<small>Das Originalarchiv bleibt erhalten.</small>`;
   return `<div class="asset">${inhalt}</div>`;
 }
 function karte(e) {
@@ -106,6 +113,7 @@ function karte(e) {
       ${taste("edit", "Bearbeiten", "Pencil", "", k)}
       ${taste("copy", "Variante anlegen", "Copy", "", k)}
       ${taste("compare", "Vergleichen", "Columns2", "", k)}
+      ${taste("transfer", kopierZiel(), "Upload", "", k)}
       ${taste("export", "Markdown exportieren", "FileDown", "", k)}
       ${taste("delete", "Eintrag löschen", "Trash2", "danger", k)}
     </div></div></div></div></article>`;
@@ -142,7 +150,7 @@ function uebersicht() {
             aktiv ? taste("reset", "Alle anzeigen") : neu(),
           )
     }
-    <footer>${taste("info", "Lokal in diesem Browser", "BookOpen")}${werkstatt}
+    <footer>${taste("info", "Speicher und Werkstatt", "BookOpen")}${werkstatt}
     ${treffer.length ? taste("export", aktiv ? "Auswahl als Markdown" : "Alle Einträge als Markdown", "FileDown") : ""}</footer>`;
 }
 function notizen(e, v) {
@@ -206,6 +214,14 @@ function zeichne(n = tab) {
     b.setAttribute("aria-current", i === tab ? "page" : "false");
   });
   [uebersicht, vergleich, verlauf][tab]();
+  main.insertAdjacentHTML(
+    "afterbegin",
+    `<div class="ablage" role="group" aria-label="Speicherort">
+    ${taste("lokal", "Dieses Gerät", "", "", "", false, druck(!server))}
+    ${taste("server", "Hostpoint", "", "", "", false, druck(server))}
+    ${taste("aktualisieren", "Neu laden", "", "")}
+    </div>`,
+  );
 }
 function fenster(titel, html, breit = false) {
   dialog.classList.toggle("wide", breit);
@@ -227,7 +243,8 @@ function detail(e, v = e.variants[0]) {
       "Layers3",
     )}
     ${taste("copy", "Variante", "Plus", "", e.id)}${taste("edit", "Bearbeiten", "Pencil", "", e.id)}</div>
-    <div class="detail"><div>${v.assets.length ? v.assets.map(medien).join("") : bild(e, v)}${werkstatt}</div>
+    <div class="detail"><div>${v.assets.length ? v.assets.map(medien).join("") : bild(e, v)}<div class="verbindung">${anschluss(v)}
+    ${taste("transfer", kopierZiel(), "Upload", "", e.id)}</div></div>
     <div>${notizen(e, v)}${e.decisions.map(protokoll).join("")}</div></div>
     <div class="bar">${taste("delete", "Eintrag löschen", "Trash2", "danger delete", e.id, true)}
     ${taste("export", "Markdown", "FileDown", "", e.id)}${taste("compare", "Vergleichen", "Columns2", "primary", e.id)}</div>`,
@@ -252,10 +269,10 @@ function editor(e, v, modus) {
   const titel = kopie ? "Variante anlegen" : modus === "new" ? "Neuer Eintrag" : "Eintrag bearbeiten";
   fenster(
     titel,
-    `<form id="editor"><fieldset><small>Nur auf diesem Gerät gespeichert. Behalte deine Originale. Das Löschen der Websitedaten entfernt auch deine Einträge.</small>
+    `<form id="editor"><fieldset><small>${server ? "Ablage auf Hostpoint. Beim Speichern werden die Medien in den privaten Bereich übertragen." : "Nur auf diesem Gerät. Das Löschen der Websitedaten entfernt auch die lokalen Einträge."}</small>
     ${
       kopie
-        ? `<p class="notice">Kopie aus «${esc(e.title)}». Du kannst Medien und Notizen unabhängig ändern.</p>`
+        ? `<p class="notice">${v.vonWerkstatt ? "Aus der Werkstatt übernommen. Prüfe den Entwurf und speichere ihn als neue Variante." : `Kopie aus «${esc(e.title)}». Du kannst Medien und Notizen unabhängig ändern.`}</p>`
         : `
     ${feld("title", "Titel", e.title, "Name des Experiments", 0, true)}
     <div class="pair">${feld("project", "Projekt", e.project, "Wählen oder neu anlegen", 0, true)}
@@ -272,7 +289,7 @@ function editor(e, v, modus) {
     ${feld("notes", "Notizen zur Variante", v.notes, "Aufbau, Parameter und Beobachtungen", 3)}
     <div><h3>Medien und LAB-Projekte</h3><div id="dateien"></div>
     <label class="upload">${I.Upload}Dateien auswählen<input type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/*,audio/*,application/pdf,.zip"></label>
-    <small>Bild, Audio, Video, PDF oder .ornalab.zip · nur in diesem Browser gespeichert</small></div>
+    <small>Bild, Audio, Video, PDF oder .ornalab.zip · ${server ? "bis 512 MB pro Datei" : "lokal im Browser"}</small></div>
     ${feld("links", "Links", v.links, "https://… (ein Link pro Zeile)", 2)}
     ${feld("steps", "Nächste Schritte", v.steps, "Was ist der nächste konkrete Versuch?", 3)}
     ${feld("questions", "Offene Fragen", v.questions, "Was ist noch ungeklärt?", 2)}
@@ -293,7 +310,7 @@ function dateien() {
 }
 async function anhaengen(input) {
   const dateienListe = Array.from(input.files);
-  input.value = "";
+
   const neu = [];
   for (const file of dateienListe) {
     const name = file.name;
@@ -314,6 +331,7 @@ function lesen(d) {
   const { e, v, modus } = entwurf;
   const wert = (k) => d.get(k).trim();
   const neu = { ...v };
+  delete neu.vonWerkstatt;
   for (const k of ["name", "notes", "links", "steps", "questions"]) neu[k] = wert(k);
   if (!neu.name || e.variants.some((x) => x.id !== v.id && x.name.toLowerCase() === neu.name.toLowerCase()))
     throw new Error("Bitte einen eindeutigen Variantennamen eintragen.");
@@ -379,6 +397,7 @@ async function arbeit(fn) {
     meldung(err);
   } finally {
     arbeitet = false;
+    $("#fortschritt")?.remove();
     if (feld) feld.disabled = false;
     if (knopf) knopf.disabled = false;
   }
@@ -393,7 +412,18 @@ dialog.addEventListener("submit", (ev) => {
   ev.preventDefault();
   const d = new FormData(ev.target);
   arbeit(async () => {
-    if (ev.target.id === "editor") {
+    if (ev.target.id === "kopieren") {
+      const ziel = !server,
+        original = eintrag(ev.target.dataset.key);
+      const index = original.variants.findIndex((v) => v.id === aktiv);
+      const ablage = await speicher(ziel);
+      fortschritt("Kopie wird vorbereitet …");
+      const kopiert = await ablage.speichern(await kopie(original));
+      schliessen();
+      await wechsel(ziel);
+      const e = eintrag(kopiert.id);
+      if (e) detail(e, e.variants[index]);
+    } else if (ev.target.id === "editor") {
       const { modus, v } = entwurf;
       const e = await speichern(lesen(d));
       schliessen();
@@ -445,11 +475,26 @@ document.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-do]");
   const offen = b?.getAttribute("aria-expanded") === "true";
   menueZu();
-  if (!db || arbeitet || !b) return;
+  if (arbeitet || !b) return;
+  if (!db && !["server", "lokal", "aktualisieren"].includes(b.dataset.do)) return;
   const { do: aktion, id: k } = b.dataset;
   const e = eintrag(k),
     v = e?.variants.find((x) => x.id === aktiv) || e?.variants[0];
   switch (aktion) {
+    case "server":
+    case "lokal":
+    case "aktualisieren":
+      arbeit(() => wechsel(aktion === "aktualisieren" ? server : aktion === "server"));
+      break;
+    case "transfer":
+      fenster(
+        kopierZiel(),
+        `<form id="kopieren" data-key="${esc(e.id)}"><p>«${esc(e.title)}» mit allen Varianten, Medien und Entscheidungen ${server ? "in diesem Browser speichern" : "in den privaten Bereich auf Hostpoint hochladen"}? Die Kopie ist unabhängig vom Original. Weitere Änderungen bleiben getrennt.</p>${ende(kopierZiel())}</form>`,
+      );
+      break;
+    case "werkstatt":
+      starten(fund(aktiv));
+      break;
     case "home":
     case "reset":
       reset();
@@ -458,7 +503,9 @@ document.addEventListener("click", (ev) => {
     case "info":
       fenster(
         "Speicher und Werkstatt",
-        `<div class="notes"><p>Dieses Studio speichert Einträge und Dateien lokal in diesem Browser. Andere Geräte und die bisherige ChatGPT-Site haben eigene Datenbestände.</p><p>Wenn du die Websitedaten löschst, gehen die lokalen Studien verloren. Behalte deine Originaldateien. Markdown enthält nur Text, Dateinamen und Links.</p><p>Speichere in der Werkstatt ein Projekt und füge das .ornalab.zip einer Variante hinzu. Das Studio prüft es und bewahrt die Originaldatei auf.</p>${werkstatt}</div><div class="bar">${taste("close", "Schliessen")}</div>`,
+        `<div class="notes"><p>Aktive Ablage: ${ort()}. Hostpoint speichert deine Karten und Medien für alle Geräte mit demselben privaten Zugang. «Neu laden» holt den aktuellen Stand.</p>
+  <p>«Dieses Gerät» zeigt die bisherige Ablage im Browser. Ihre Daten bleiben nach dem Abmelden und gehen beim Löschen der Websitedaten verloren. Über das Kartenmenü kannst du eine unabhängige Kopie auf die andere Seite übertragen.</p>
+  <p>Öffne eine Karte und wähle «In Werkstatt öffnen». In der Werkstatt übergibst du den neuen Stand mit «Als Variante ins Studio». Speichere den Entwurf im Studio. Behalte deine Originaldateien. Markdown sichert nur Text und Verweise.</p>${werkstatt}</div><div class="bar">${taste("close", "Schliessen")}</div>`,
       );
       break;
     case "tab":
@@ -528,7 +575,7 @@ document.addEventListener("click", (ev) => {
     case "delete":
       fenster(
         "Eintrag löschen?",
-        `<form id="loeschen" data-key="${esc(k)}"><p>«${esc(e.title)}» mit allen Varianten, Anhängen und Entscheidungen unwiderruflich aus diesem Browser löschen?</p>${ende("Eintrag löschen", "danger")}</form>`,
+        `<form id="loeschen" data-key="${esc(k)}"><p>«${esc(e.title)}» mit allen Varianten, Anhängen und Entscheidungen ${server ? "auf Hostpoint" : "in diesem Browser"} unwiderruflich löschen?</p>${ende("Eintrag löschen", "danger")}</form>`,
       );
       break;
     case "compare":
@@ -544,7 +591,13 @@ document.addEventListener("click", (ev) => {
 });
 document.addEventListener("change", ({ target: t }) => {
   if (t.type === "file") {
-    arbeit(() => anhaengen(t));
+    arbeit(async () => {
+      try {
+        await anhaengen(t);
+      } finally {
+        t.value = "";
+      }
+    });
     return;
   }
   if (t.tagName !== "SELECT") return;
@@ -584,16 +637,99 @@ document.addEventListener("keydown", (ev) => {
     suche.focus();
   }
 });
+function fortschritt(text) {
+  const ziel = dialog.open ? dialog.querySelector(".bar") || modal : main;
+  let box = $("#fortschritt");
+  if (!box) {
+    box = document.createElement("small");
+    box.id = "fortschritt";
+    box.role = "status";
+    ziel.prepend(box);
+  }
+  box.textContent = text;
+}
+async function speicher(online) {
+  if (online) return hostpoint(studies, fortschritt);
+  lokalDB ??= await oeffnen(studies);
+  return lokalDB;
+}
+async function wechsel(online) {
+  const ziel = await speicher(online);
+  const karten = await ziel.liste();
+  db = ziel;
+  server = online;
+  alle = karten;
+  reset();
+  paar = [];
+  aufraeumen();
+  zeichne(0);
+  try {
+    localStorage.setItem("lab-studio-ablage", online ? "hostpoint" : "lokal");
+  } catch {}
+}
+function anschluss(v) {
+  const medien = v.assets.map((a, i) => [a, i]).filter(([a]) => ["image", "audio", "video", "archive"].includes(a.kind));
+  const erste = medien.find(([a]) => a.kind === "archive") || medien[0];
+  return (
+    (medien.length > 1
+      ? auswahlfeld(
+          "material",
+          "Material für die Werkstatt",
+          medien.map(([a, i]) => [String(i), a.name]),
+          String(erste[1]),
+        )
+      : "") +
+    taste(
+      "werkstatt",
+      erste ? "In Werkstatt öffnen" : "Leere Werkstatt öffnen",
+      "ExternalLink",
+      "primary",
+      erste ? String(erste[1]) : "",
+    )
+  );
+}
+function starten({ e, v }) {
+  const key = dialog.querySelector('[name="material"]')?.value ?? dialog.querySelector('[data-do="werkstatt"]').dataset.id;
+  const a = key === "" ? null : v.assets[Number(key)];
+  const speicherort = db;
+  werkstattStarten(
+    async () => ({ titel: e.title, datei: a ? await dateiHolen(a) : null, archiv: a?.kind === "archive" }),
+    async ({ archiv, vorschau }) => {
+      const bereit = () =>
+        !arbeitet &&
+        db === speicherort &&
+        eintrag(e.id) === e &&
+        (!dialog.open || (aktiv === v.id && dialog.classList.contains("wide")));
+      if (!bereit())
+        throw new Error(
+          "Bitte die ursprüngliche Karte im Studio öffnen und zuerst andere Bearbeitungen abschliessen. Alternativ das Projekt lokal speichern.",
+        );
+      const projekt = await projektLesen(archiv);
+      if (!bereit()) throw new Error("Das Studio hat die Ansicht gewechselt. Bitte erneut übergeben.");
+      const neu = variante(e, v);
+      neu.assets = [{ name: archiv.name, file: archiv, kind: "archive", projekt }];
+      if (vorschau instanceof File && vorschau.type === "image/png")
+        neu.assets.unshift({ name: vorschau.name, file: vorschau, kind: "image" });
+      neu.notes = [v.notes, projektText(projekt)].filter(Boolean).join("\n\n");
+      neu.vonWerkstatt = true;
+      aktiv = v.id;
+      editor(e, neu, "copy");
+    },
+    meldung,
+  );
+}
+
+let online = location.hostname === "ornament.cloud";
 try {
-  db = await oeffnen(studies);
-  alle = await db.liste();
-  zeichne();
+  const pref = localStorage.getItem("lab-studio-ablage");
+  if (pref) online = pref === "hostpoint";
+} catch {}
+try {
+  await wechsel(online);
 } catch (err) {
-  db = null;
-  main.innerHTML =
-    '<p role="alert">Lokaler Speicher nicht verfügbar. Bitte Websitedaten für diese Seite erlauben und neu laden.</p>';
-  console.error(err);
+  main.innerHTML = `<div class="notes"><p role="alert">${esc(err.message)} Bitte die Anmeldung und Verbindung prüfen.</p>
+  <div class="chips">${taste("server", "Hostpoint erneut laden")}${taste("lokal", "Dieses Gerät öffnen")}<a href="/privat/?weiter=%2Falpha%2Flab%2Fstudio%2F">Anmelden</a></div></div>`;
 }
 matchMedia("(max-width: 640px)").addEventListener("change", () => {
-  if (db && tab === 0) uebersicht();
+  if (db && tab === 0) zeichne();
 });
