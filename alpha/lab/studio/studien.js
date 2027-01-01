@@ -1,0 +1,157 @@
+export const statuses = ["In Arbeit", "Konzept", "Idee", "Im Test", "Abgeschlossen", "Archiviert"];
+export const types = [
+  "Animation",
+  "Orna-Konstellation",
+  "Sound",
+  "Visuelle Referenz",
+  "Experiment",
+  "Technische Notiz",
+  "Projekt",
+  "Idee",
+];
+export const toolkit = ["REA", "JEV", "TouchDesigner", "Blender", "Claude Code"];
+export const emptyV = (key) => ({
+  id: key,
+  name: "Ausgangsfassung",
+  notes: "",
+  links: "",
+  questions: "",
+  assets: [],
+  steps: "",
+});
+export const blank = (key) => ({
+  id: key,
+  rev: 0,
+  title: "",
+  description: "",
+  project: "",
+  status: "Idee",
+  type: "Experiment",
+  tools: [],
+  updated: 0,
+  fav: false,
+  variants: [emptyV(key + "-a")],
+  decisions: [],
+});
+function study(i, title, project, type, status, description, tools, steps, questions, vars) {
+  return {
+    ...blank("studie-" + i),
+    title,
+    project,
+    type,
+    status,
+    description,
+    tools,
+    updated: 7 - i,
+    variants: vars.map(([name, notes], j) => ({
+      ...emptyV("v-" + i + "-" + j),
+      name,
+      notes,
+      steps,
+      questions,
+      assets: [
+        {
+          kind: "image",
+          name: title + " · " + name,
+          url: "s" + i + "-" + j + ".webp",
+        },
+      ],
+    })),
+  };
+}
+export const studies = [
+  study(
+    1,
+    "Partikeldrift",
+    "REA",
+    "Animation",
+    "In Arbeit",
+    "Ein Partikelfeld reagiert auf Klangimpulse und verdichtet sich zu wandernden Wellen.",
+    ["TouchDesigner", "REA"],
+    "Ein zehnsekündiges Testsignal an die Partikeldichte koppeln. Die Kamera für beide Durchläufe fixieren.",
+    "Wie lange darf die Bewegung nach einem Impuls noch sichtbar bleiben?",
+    [
+      ["Wellenkamm", "Die Partikel folgen einer schmalen Welle. Die Streuung steigt zum Rand hin an."],
+      ["Diagonale", "Den Schwerpunkt schräg durchs Bild wandern lassen. Nur die Ausrichtung verändern."],
+      ["Gegenlauf", "Zwei Strömungen überlagern sich. Die zweite reagiert leicht verzögert."],
+    ],
+  ),
+  study(
+    2,
+    "Doppelspalt der Wahrnehmung",
+    "ORNA",
+    "Orna-Konstellation",
+    "Konzept",
+    "Zwei gegenläufige Räder verbinden Kunst und Theorie zu einer Konstellation.",
+    ["JEV", "Claude Code"],
+    "Eine freigegebene Paarung aus dem Bestand der 99 einsetzen. Eine Drehung mit zwei unterschiedlichen Gesten prüfen.",
+    "Wann soll die offene Frage nach dem Stillstand erscheinen?",
+    [
+      ["Überlagerung", "Die Linien bleiben beim Abbremsen beider Räder sichtbar. Die Geste steuert nur die Bewegung."],
+      [
+        "Verdichtung",
+        "Ein dichteres Linienfeld verdeckt den Text bis zum Stillstand. Die Auswahl bleibt auf die 99 kuratierten Paare begrenzt.",
+      ],
+    ],
+  ),
+  study(
+    3,
+    "Resonanzräume",
+    "JEV",
+    "Sound",
+    "Idee",
+    "Granulare Klangflächen übersetzen die Bewegung im Raum in wechselnde Dichten.",
+    ["JEV", "TouchDesigner"],
+    "Eine eigene Aufnahme in drei kurze Fragmente teilen und mit identischem Pegel testen.",
+    "Bleibt die Bewegung auch mit geschlossenen Augen nachvollziehbar?",
+    [
+      ["Kurze Körner", "Viele kurze Impulse bündeln sich in einer schmalen Frequenzzone. Die Grafik skizziert den Verlauf."],
+      ["Langer Ausklang", "Die einzelnen Impulse überlappen stärker. Nach dem letzten Signal eine Pause lassen."],
+    ],
+  ),
+  study(
+    4,
+    "Lichtfaltungen",
+    "REA",
+    "Visuelle Referenz",
+    "Im Test",
+    "Gefaltete Flächen machen den Wechsel von Licht und Schatten als Rhythmus lesbar.",
+    ["Blender", "REA"],
+    "Eine Fläche mit zwei Faltungen modellieren. Nur den Einfallswinkel des Lichts wechseln.",
+    "Wo kippt die Wahrnehmung von einer Fläche in einen Körper?",
+    [
+      ["Streiflicht", "Eine seitliche Lichtquelle zeichnet die Kanten nach."],
+      ["Gegenlicht", "Die Falten stehen enger. Den Kontrast in den Zwischenräumen prüfen."],
+    ],
+  ),
+  study(
+    5,
+    "Strömungsfeld",
+    "REA",
+    "Experiment",
+    "In Arbeit",
+    "Feine Spuren zeichnen einen Wirbel, der sich langsam auflöst und neu formiert.",
+    ["REA", "TouchDesigner"],
+    "Zwei Durchläufe mit derselben Startverteilung und unterschiedlicher Rückkopplung aufzeichnen.",
+    "Wann entsteht der Eindruck einer geschlossenen Form?",
+    [
+      ["Sog", "Alle Spuren folgen einem gemeinsamen Zentrum."],
+      ["Versatz", "Die Strömung verschiebt sich seitlich. Den Bildrand für auslaufende Spuren offen halten."],
+    ],
+  ),
+  study(
+    6,
+    "Knoten und Übergänge",
+    "JEV",
+    "Technische Notiz",
+    "Konzept",
+    "Einzelne Module tauschen Impulse über eine gemeinsame Schnittstelle aus.",
+    ["JEV", "REA", "Claude Code"],
+    "Ein isoliertes Beispiel mit Quelle, Zeitstempel und Wert anlegen. Empfang und Pause getrennt prüfen.",
+    "Welche Zustände muss ein Modul nach einem Neustart wiederherstellen?",
+    [
+      ["Direkt", "Ein Modul sendet einen normierten Wert zwischen 0 und 1 direkt an das nächste."],
+      ["Verteilt", "Mehrere Module abonnieren dasselbe Ereignis. Den Empfängerwechsel bei laufender Ausgabe testen."],
+    ],
+  ),
+];

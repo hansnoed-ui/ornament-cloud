@@ -5,7 +5,10 @@
 declare(strict_types=1);
 require __DIR__ . '/_zugang.php';
 
-const BEREICHE = ['kunst' => ['ordner' => 'alpha/kunst', 'adresse' => '/alpha/kunst/']];
+const BEREICHE = [
+  'studio' => ['ordner' => 'alpha/lab/studio', 'adresse' => '/alpha/lab/studio/'],
+  'kunst' => ['ordner' => 'alpha/kunst', 'adresse' => '/alpha/kunst/'],
+];
 const TYPEN = ['html' => 'text/html; charset=utf-8', 'js' => 'text/javascript; charset=utf-8', 'mjs' => 'text/javascript; charset=utf-8', 'css' => 'text/css; charset=utf-8',
   'json' => 'application/json; charset=utf-8', 'png' => 'image/png', 'jpg' => 'image/jpeg', 'webp' => 'image/webp', 'svg' => 'image/svg+xml', 'woff2' => 'font/woff2'];
 
