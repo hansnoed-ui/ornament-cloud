@@ -6,7 +6,8 @@ import { browserMedien } from "./medien/browser.js";
 import { dateiLesen, zugriffsMeldung } from "./medien/dateilesen.js";
 import { videoAus, FPS } from "./medien/video.js";
 import { gpuEffekte, LEBENDIG } from "./medien/gpu.js";
-import * as P from "./kern/projekt.js";
+import * as P from "./kern/projekt.js?v=049";
+import { studioAnschluss } from "./studio-bruecke.js?v=1";
 import { fuehreAus, tonAngaben, bildfolge, regelVorschlaege, experiment, ketteAnwenden, neuerStartwert } from "./kern/ausfuehrung.js";
 import * as ST from "./kern/stationen.js";
 import { packeBlob, entpacke, ENDUNG, HOECHSTENS } from "./kern/archiv.js";
@@ -1255,3 +1256,34 @@ addEventListener("beforeunload", (ev) => { if (S.ungespeichert) { ev.preventDefa
 alles();
 status(`ORNAMENT LAB ${P.LAB_VERSION}: ${R.alle().filter((o) => !o.ausgemustert).length} Operationen im Register (${R.alle().filter((o) => o.ausgemustert).length} ausgemustert).`);
 jevPruefen().then((z) => { if (!S.laeuft && letzterStatus[0]?.startsWith("ORNAMENT LAB")) status(`ORNAMENT LAB ${P.LAB_VERSION}: ${R.alle().filter((o) => !o.ausgemustert).length} Operationen im Register (${R.alle().filter((o) => o.ausgemustert).length} ausgemustert). jev live: ${z.bereit ? "bereit" : "nicht eingerichtet"}.`); zeigeVorschlaege(); });
+
+// Nur ein vom Studio geöffnetes Fenster bietet die Rückgabe an. Im öffentlichen Lab bleibt alles wie bisher.
+studioAnschluss({
+  status,
+  async starten({datei, archiv, titel}) {
+    if (S.ungespeichert || S.laeuft || S.projekt.ergebnisse.length) throw new Error("Werkstatt bereits in Gebrauch. Übergabe abgebrochen.");
+    if (archiv) {
+      const vorher = S.projekt;
+      await oeffnen(datei);
+      if (vorher === S.projekt) throw new Error("Das Studio-Archiv liess sich nicht öffnen.");
+    } else {
+      S.projekt.titel = $("titel").value = titel.slice(0,80);
+      if (datei) {
+        await importiere(datei);
+        if (!S.projekt.ergebnisse.length) throw new Error("Das gewählte Medium liess sich nicht importieren. Bitte Format prüfen.");
+      }
+    }
+  },
+  async packen() {
+    if (S.laeuft) throw new Error("Bitte zuerst die laufende Berechnung abschliessen.");
+    if (!S.projekt.ergebnisse.length) throw new Error("Bitte zuerst Material hinzufügen.");
+    S.projekt.titel = $("titel").value.trim() || "Ohne Titel";
+    const name = slug(S.projekt.titel);
+    const e = aktuellesErgebnis();
+    const bild = e?.typ === "IMAGE" && S.medien.dateien.get(e.datei);
+    const vorschau = bild ? new File([bild], name + ".png", {type:"image/png"}) : null;
+    const blob = await packeBlob(S.projekt, S.medien.dateien, {melden:a=>status("Projekt wird gepackt …",a)});
+    if (blob.size > HOECHSTENS) throw new Error("Das Projekt ist grösser als 512 MB. Bitte lokal sichern.");
+    return { archiv:new File([blob],name+ENDUNG,{type:"application/zip"}), vorschau };
+  }
+});

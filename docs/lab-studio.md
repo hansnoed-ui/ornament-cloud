@@ -1,34 +1,40 @@
 # Ornament Cloud LAB Studio
 
-## Im Studio arbeiten
+Das Studio liegt unter `alpha/lab/studio/` und nutzt die bestehende private Anmeldung. Die Werkstatt unter `alpha/lab/` kann weiterhin eigenständig benutzt werden. Die sechs Beispielstudien sind bearbeitbare Vorschläge. Das Studio erzeugt keine ORNA-Paarungen.
 
-Das Studio liegt unter `alpha/lab/studio/`. Die normale Werkstatt bleibt unter `alpha/lab/`. Der Stand im Entwicklungszweig ist unabhängig von der früheren ChatGPT-Site.
+## Karten und Varianten
 
-1. Mit «Neuer Eintrag» Titel und Projekt eintragen. Das Projektfeld nimmt auch neue Namen an. Typ, Werkzeuge und Status gelten für die ganze Karte.
-2. Das Ausgangsmaterial, die technischen Notizen, Links, nächsten Schritte und Fragen gehören zur gewählten Variante. «Variante» erstellt eine unabhängige Kopie.
-3. In der Werkstatt «Projekt speichern» wählen. Die Datei mit der Endung `.ornalab.zip` im Studio bei «Medien und LAB-Projekte» hinzufügen. Das Studio zeigt nach der Prüfung den Projekttitel, die Formatversion und die Anzahl der Schritte, Ergebnisse und Entscheidungen. Das unveränderte Archiv kann man herunterladen und über «Projekt öffnen» in der Werkstatt weiterbearbeiten.
-4. Im Vergleich zwei Varianten wählen. Die Entscheidung mit Begründung bleibt beim gewählten Eintrag. Bei einer gemeinsamen Entscheidung wird sie unter A abgelegt. Das Protokoll verweist auf beide Varianten und deren damalige Revision. Die gewählte Variante kann auf Wunsch die Vorschau der Karte übernehmen.
-5. Markdown exportiert die Notizen, Dateinamen, Links und Entscheidungen eines Eintrags oder der gefilterten Auswahl. Für eine Sicherung der Medien die Originaldateien behalten.
+1. Unter «Neuer Eintrag» Titel und Projekt eintragen. Das Projektfeld nimmt auch neue Namen an. Typ, Werkzeuge und Status gelten für die ganze Karte.
+2. Ausgangsmaterial, technische Notizen, Links, nächste Schritte und Fragen gehören zur gewählten Variante. «Variante» legt eine Kopie an.
+3. Im Vergleich zwei Varianten wählen. Die Entscheidung mit Begründung bleibt beim gewählten Eintrag. Bei einer gemeinsamen Entscheidung wird sie unter A abgelegt. Das Protokoll nennt beide Varianten und die damaligen Revisionen. Die gewählte Variante kann auf Wunsch die Vorschau der Karte übernehmen.
+4. Markdown exportiert Notizen, Dateinamen, Links und Entscheidungen eines Eintrags oder der gefilterten Auswahl. Medien und Archive separat sichern.
 
-## Speicher und Zugang
+## Die Ablage wählen
 
-Die Anwendung ist statisch. Keine Laufzeitabhängigkeiten von React, Cloudflare oder einem CDN. Sie verwendet die bisherige Gestaltung und sechs bearbeitbare Beispielstudien. Die Studien sind Vorschläge. ORNA-Paarungen werden hier weder hinterlegt noch erzeugt.
+- **Hostpoint** ist beim ersten Besuch auf ornament.cloud voreingestellt. Alle Personen mit demselben privaten Zugang sehen und bearbeiten denselben Bestand. «Neu laden» holt den aktuellen Stand. Bei konkurrierenden Änderungen bleibt der neuere Serverstand erhalten. Vor dem Neuladen eigene ungespeicherte Notizen separat sichern.
+- **Dieses Gerät** öffnet die bisherige IndexedDB im jeweiligen Browserprofil. Sie bleibt beim Abmelden erhalten, ist beim Löschen der Websitedaten aber verloren. Nur auf dem eigenen Gerät nutzen.
+- **Bisherige Arbeit übernehmen**. Im bisherigen Browser «Dieses Gerät» wählen. Karte öffnen, «Auf Hostpoint kopieren» wählen und bestätigen. Alle Varianten, Anhänge und Entscheidungen werden kopiert. Zurück geht es mit «Auf Gerät kopieren». Die Kopie hat eigene Kennungen. Änderungen und Löschungen gelten jeweils nur in der aktuellen Ablage.
 
-Die Website schützt den Ordner über die bestehende Anmeldung (`.htaccess`, `privat/tor.php`). Keine öffentliche Navigation, keine Sitemap, kein Zähler. Das öffentliche Git-Repository enthält den Programmcode und Beispielbilder, keine persönlichen Arbeitsdaten. Lokal mit `npm start` testet man ausschliesslich die statische Anwendung ohne den PHP-Zugangsschutz.
+Der Browser merkt sich die Wahl. Es gibt keine automatische Übertragung zwischen den Ablagen oder zur früheren ChatGPT-Site. Bei fehlendem Zugang oder einem Verbindungsfehler wechselt das Studio die Ablage nur auf Wunsch.
 
-**Etappe 1 speichert nur im aktuellen Browserprofil.** IndexedDB legt die Daten unter dem Ursprung der Website ab. Ein Logout löscht diesen Speicher nicht. Er ist nicht nach Anmeldungen getrennt. Nur auf dem eigenen Gerät verwenden. Beim Entfernen der Websitedaten können alle Einträge verloren gehen. Kein automatischer Datenaustausch mit der ChatGPT-Site, kein Hochladen an Hostpoint. Das Markdown ist keine vollständige Datensicherung.
+## In der Werkstatt weiterarbeiten
 
-## Schnittstellen
+Eine Karte öffnen, Variante wählen und bei mehreren Anhängen das gewünschte Material auswählen. Ein vorhandenes LAB-Archiv ist vorausgewählt. «In Werkstatt öffnen» startet einen zweiten Tab mit dem Archiv oder dem gewählten Bild, Ton oder Video. Ohne geeignetes Material gibt es «Leere Werkstatt öffnen». Beide Tabs geöffnet lassen.
 
-- `studio.js` verwaltet die Oberfläche. `studien.js` liefert Ausgangsdaten nur beim ersten Anlegen der Datenbank. `zeichen.js` enthält lokale SVG-Symbole samt Lizenzen.
-- `modell.js` fasst Filter, Varianten, Entscheidungsbezug und Export zusammen. Eine Revision zählt Änderungen an einer ganzen Karte. Gleichzeitiges Überschreiben wird abgewiesen.
-- `speicher.js` bietet `liste()` und `speichern(eintrag, entfernen)`. Ein Anhang enthält Name, Art und eine Datei oder eine lokale Beispiel-URL. Erst bei der Anzeige entstehen kurzlebige Blob-URLs.
-- `werkstatt.js` liest über den vorhandenen Archivleser aus `alpha/lab/kern/archiv.js`. Die Projekt-ID bleibt der Bezug zum Original. Die Werkstatt bestimmt allein das Format, das Studio verändert weder Knoten noch Medien.
+In der Werkstatt «Als Variante ins Studio» drücken und zum Studio-Tab wechseln. Dort Namen und Notizen prüfen und «Variante speichern» wählen. Der Entwurf enthält das LAB-Archiv und bei einem aktiven Bild auch eine PNG-Vorschau. Die Ausgangsvariante bleibt erhalten. Videos werden wie beim regulären Werkstattimport in Standbilder und gegebenenfalls Ton zerlegt.
 
-Für die nächste Etappe zuerst einen expliziten Export und Import mit Anhängen und Konfliktprüfung vorsehen. Für eine spätere Serverablage die Speicherimplementierung austauschen, Zugriff pro Anfrage prüfen und Arbeitsdateien ausserhalb von Webroot und Deploy-Verzeichnis halten. Erst danach den direkten Austausch mit der Werkstatt ergänzen.
+Wenn der Browser neue Tabs blockiert oder die Werkstatt separat geöffnet wurde, geht es auch über «Projekt speichern». Die Datei `.ornalab.zip` im Studio bei «Medien und LAB-Projekte» hinzufügen. Das Studio prüft das Archiv und zeigt Projekttitel, Formatversion sowie die Anzahl der Schritte, Ergebnisse und Entscheidungen. Das unveränderte Archiv lässt sich wieder herunterladen.
+
+## Betrieb
+
+- `privat/tor.php` schützt die Studio-Oberfläche. `privat/lab-studio.php` prüft den privaten Zugang für jede Anfrage und die Herkunft bei jedem Schreibvorgang. Die Arbeitsdaten liegen in `~/ornament-geheim/lab-studio/` ausserhalb von Webroot und Deploy-Verzeichnis. Der Webserver benötigt Schreibrechte dort und PHP ab 8.1. Für eine vollständige Sicherung diesen Ordner samt Unterordnern sichern. Keine Arbeitsdaten ins öffentliche Repository übernehmen.
+- Jede Karte hat eine JSON-Datei mit Revisionsnummer. Änderungen laufen unter einer Schreibsperre. Anhänge werden vor dem Austausch der JSON-Datei geprüft. Ein Löschvermerk verhindert die Rückkehr gelöschter Beispiele und das Überschreiben durch alte Tabs. Nicht mehr verwendete Anhänge der Karte werden entfernt.
+- `hostpoint.js` überträgt Anhänge in Stücken von 1 MiB, maximal 512 MiB pro Datei. Die Kartendaten ohne Anhänge sind auf 2 MiB begrenzt. Die Liste unterstützter Medientypen steht in `TYPEN_STUDIO`. Angebrochene Uploads werden bei einem erfolgreichen Speichervorgang nach 24 Stunden aufgeräumt. Bei grossen Projekten begrenzen auch Gerätespeicher und freier Speicherplatz auf dem Hosting die nutzbare Grösse.
+- `speicher.js` bleibt für IndexedDB zuständig. `studio-bruecke.js` verbindet ausschliesslich die beiden beteiligten Fenster über einen Nachrichtenkanal mit Prüfung von Herkunft und Fenster. `werkstatt.js` liest das reguläre Projektformat über `kern/archiv.js`. Arbeitsdaten kommen weder in die URL noch in öffentliche Seiten.
 
 ## Prüfen
 
-- `node --test tests/lab-studio.test.mjs tests/register.test.mjs tests/privat-php.test.mjs`
-- `node tests/lab-studio.e2e.mjs` mit Playwright und Chromium, optional mit `CHROMIUM_PATH`
-- `npm test` vor der Übernahme. Die PHP-Tests brauchen PHP mit curl und ZipArchive.
+- `npm start` für die statische, lokale Variante ohne PHP-Zugangsschutz
+- `node --test tests/lab-studio.test.mjs tests/lab-studio-php.test.mjs` für Fachlogik und den temporären PHP-Testserver
+- `node --test --test-concurrency=1 tests/lab-studio*.e2e.mjs` für die Browserprüfungen mit Playwright und Chromium, optional mit `CHROMIUM_PATH`. Der Test mit zwei Browserprofilen benötigt PHP ab 8.1 und nutzt einen separaten temporären Ordner.
+- `npm test` für die Prüfungen des ganzen Repositorys
